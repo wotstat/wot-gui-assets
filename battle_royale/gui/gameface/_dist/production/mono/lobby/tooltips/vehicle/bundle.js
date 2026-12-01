@@ -2,10 +2,10 @@ import { r as e } from "../../chunks/rolldown-runtime.js";
 import {
   Bt as s,
   Gt as a,
-  I as i,
+  H as i,
   Nn as t,
-  P as n,
-  Ut as c,
+  Ut as n,
+  W as c,
   Yr as o,
   gt as l,
   jr as r,
@@ -24,7 +24,7 @@ var [v, y] = a()(({ observableModel: e }) => {
         eventInfo: e.object("eventInfo"),
         dailyBonus: e.object("dailyBonus"),
       },
-      a = c.structural(() =>
+      a = n.structural(() =>
         Object.entries(s.techParams.get()).map(([e, s]) => {
           return {
             type: e,
@@ -56,45 +56,45 @@ var [v, y] = a()(({ observableModel: e }) => {
   A = "Section_paramsTypeContainer_e4739f53",
   I = "Section_icon_dc43b4b3",
   T = "Section_description_2a41345d",
-  P = t(),
-  $ = d.resolve("strings"),
+  $ = t(),
+  P = d.resolve("strings"),
   V = R.images.battle_royale.gui.maps.icons.techParams;
 function k({ type: e, className: s }) {
-  return (0, P.jsxs)("div", {
+  return (0, $.jsxs)("div", {
     className: _(A, s),
     children: [
-      (0, P.jsx)("div", { className: I, style: { backgroundImage: `url(${V.$dyn(e)})` } }),
-      (0, P.jsx)("div", {
+      (0, $.jsx)("div", { className: I, style: { backgroundImage: `url(${V.$dyn(e)})` } }),
+      (0, $.jsx)("div", {
         className: T,
-        children: $.readOrEmpty(`battle_royale.techParams.type.${e}`),
+        children: P.readOrEmpty(`battle_royale.techParams.type.${e}`),
       }),
     ],
   });
 }
 function D({ className: e, filledValue: s, baseValue: a }) {
-  return (0, P.jsxs)("div", {
+  return (0, $.jsxs)("div", {
     className: _(f, e),
     children: [
-      (0, P.jsxs)("div", {
+      (0, $.jsxs)("div", {
         className: N,
         children: [
-          (0, P.jsx)("div", { className: g, style: { width: `${s}%` } }),
-          (0, P.jsx)("div", { className: B, style: { width: `${a}%` } }),
+          (0, $.jsx)("div", { className: g, style: { width: `${s}%` } }),
+          (0, $.jsx)("div", { className: B, style: { width: `${a}%` } }),
         ],
       }),
-      (0, P.jsx)("div", { className: S, style: { width: `${s}%` } }),
+      (0, $.jsx)("div", { className: S, style: { width: `${s}%` } }),
     ],
   });
 }
 function w({ type: e, indicatorsValue: s, className: a }) {
-  return (0, P.jsxs)("div", {
+  return (0, $.jsxs)("div", {
     className: _(j, a),
     children: [
-      (0, P.jsx)(k, { type: e }),
-      (0, P.jsx)("div", {
+      (0, $.jsx)(k, { type: e }),
+      (0, $.jsx)("div", {
         className: b,
         children: s.map(({ filledValueIndicator: e, baseValueIndicator: s }, a) =>
-          (0, P.jsx)(D, { baseValue: s, filledValue: e, className: x }, `${a}-${s}-${e}`),
+          (0, $.jsx)(D, { baseValue: s, filledValue: e, className: x }, `${a}-${s}-${e}`),
         ),
       }),
     ],
@@ -129,7 +129,7 @@ var C = {
         vehicleName: s,
         vehicleNation: a,
         vehicleType: t,
-        statusLevel: c,
+        statusLevel: n,
         statusText: o,
       } = e.vehicleInfo.get(),
       {
@@ -141,19 +141,19 @@ var C = {
       } = e.dailyBonus.get(),
       v = e.eventInfo.get().subMode,
       j = e.computes.techParams();
-    return (0, P.jsxs)("div", {
+    return (0, $.jsxs)("div", {
       className: _(C.base, C[`base__${v}`]),
       children: [
-        (0, P.jsx)("div", { className: C.bg }),
-        (0, P.jsxs)("div", {
+        (0, $.jsx)("div", { className: C.bg }),
+        (0, $.jsxs)("div", {
           className: C.vehicleInfo,
           children: [
-            i(t) && (0, P.jsx)(n.Type, { type: t, size: n.Type.sizes.x64x64 }),
-            (0, P.jsxs)("div", {
+            c(t) && (0, $.jsx)(i.Type, { type: t, size: i.Type.sizes.x64x64 }),
+            (0, $.jsxs)("div", {
               className: C.vehicleContainer,
               children: [
-                (0, P.jsx)(n.Name, { className: C.vehicleName, children: s }),
-                (0, P.jsx)("div", {
+                (0, $.jsx)(i.Name, { className: C.vehicleName, children: s }),
+                (0, $.jsx)("div", {
                   className: C.modeDescription,
                   children: R.strings.battle_royale.tooltips.vehicle.description(),
                 }),
@@ -162,25 +162,25 @@ var C = {
           ],
         }),
         r &&
-          (0, P.jsxs)(P.Fragment, {
+          (0, $.jsxs)($.Fragment, {
             children: [
-              (0, P.jsx)("div", { className: C.separator }),
-              (0, P.jsxs)("div", {
+              (0, $.jsx)("div", { className: C.separator }),
+              (0, $.jsxs)("div", {
                 className: C.dailyBonusSection,
                 children: [
-                  (0, P.jsxs)("div", {
+                  (0, $.jsxs)("div", {
                     className: C.dailyBonusSectionBg,
                     children: [
-                      (0, P.jsx)("div", { className: C.dailyBonusSectionBg1 }),
-                      (0, P.jsx)("div", { className: C.dailyBonusSectionBg2 }),
+                      (0, $.jsx)("div", { className: C.dailyBonusSectionBg1 }),
+                      (0, $.jsx)("div", { className: C.dailyBonusSectionBg2 }),
                     ],
                   }),
-                  (0, P.jsx)("div", {
+                  (0, $.jsx)("div", {
                     className: C.dailyBonusText,
-                    children: (0, P.jsx)(l, {
+                    children: (0, $.jsx)(l, {
                       text: R.strings.battle_royale_extention.dailyBonus.description(),
                       binding: {
-                        dailyBonus: (0, P.jsx)(h, { dailyBonusFactor: d, coinType: m }),
+                        dailyBonus: (0, $.jsx)(h, { dailyBonusFactor: d, coinType: m }),
                         soloTopPlaces: p,
                         squadTopPlaces: u,
                       },
@@ -190,22 +190,22 @@ var C = {
               }),
             ],
           }),
-        (0, P.jsx)("div", { className: C.separator }),
-        (0, P.jsx)("div", {
+        (0, $.jsx)("div", { className: C.separator }),
+        (0, $.jsx)("div", {
           className: C.vehicleDescription,
           children: `${R.strings.tooltips.battle_royale.hangar.vehicle.description.$dyn(a)}`,
         }),
-        (0, P.jsx)("div", { className: C.separator }),
+        (0, $.jsx)("div", { className: C.separator }),
         j.map((e, s) => (0, M.createElement)(w, { ...e, key: s, className: C.section })),
-        (0, P.jsx)("div", { className: _(C.status, C[`status__${c}`]), children: o }),
+        (0, $.jsx)("div", { className: _(C.status, C[`status__${n}`]), children: o }),
       ],
     });
   });
 s(
-  (0, P.jsx)(u, {
-    children: (0, P.jsx)(v, {
-      children: (0, P.jsx)(p, {
-        children: (0, P.jsx)(p.Decorator, { children: (0, P.jsx)(q, {}) }),
+  (0, $.jsx)(u, {
+    children: (0, $.jsx)(v, {
+      children: (0, $.jsx)(p, {
+        children: (0, $.jsx)(p.Decorator, { children: (0, $.jsx)(q, {}) }),
       }),
     }),
   }),

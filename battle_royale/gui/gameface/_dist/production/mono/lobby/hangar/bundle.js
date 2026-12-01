@@ -8,113 +8,113 @@ import {
   $t as t,
   A as a,
   An as s,
-  B as r,
-  Bn as n,
-  Bt as o,
-  C as i,
-  Cn as l,
-  Cr as d,
-  D as c,
-  Dr as u,
-  E as m,
-  Er as _,
-  F as g,
-  Fn as p,
-  Fr as h,
+  Bn as r,
+  Bt as n,
+  C as o,
+  Cn as i,
+  Cr as l,
+  D as d,
+  Dr as c,
+  E as u,
+  Er as m,
+  F as _,
+  Fn as g,
+  Fr as p,
+  G as h,
   Gn as f,
   Gt as v,
-  Hn as b,
-  Ht as y,
-  I as x,
-  In as C,
-  It as w,
-  Jr as I,
-  Jt as N,
-  L as P,
-  Ln as j,
-  Lt as S,
-  M as k,
-  Mn as M,
-  Mt as E,
-  N as A,
-  Nn as B,
-  Nr as $,
-  O as T,
-  On as W,
-  Or as O,
-  P as L,
-  Pr as q,
-  Qt as H,
-  R as D,
-  Rn as V,
-  Rt as z,
-  Sr as G,
-  T as Q,
-  U,
-  Un as F,
-  Ur as K,
-  Ut as J,
-  Vn as X,
-  Vr as Y,
-  Vt as Z,
-  Wn as ee,
-  Wr as te,
-  Wt as ae,
-  Xn as se,
-  Xt as re,
-  Yr as ne,
-  Yt as oe,
-  Zt as ie,
-  _n as le,
-  _r as de,
-  an as ce,
-  at as ue,
-  b as me,
-  bn as _e,
-  br as ge,
-  cn as pe,
-  ct as he,
-  d as fe,
-  dn as ve,
-  dt as be,
-  en as ye,
-  f as xe,
-  fn as Ce,
-  g as we,
-  gn as Ie,
-  gr as Ne,
-  gt as Pe,
-  h as je,
-  hn as Se,
-  in as ke,
-  it as Me,
-  j as Ee,
-  jn as Ae,
-  jr as Re,
+  H as b,
+  Hn as y,
+  Ht as x,
+  I as C,
+  In as w,
+  It as I,
+  J as N,
+  Jr as P,
+  Jt as j,
+  K as S,
+  L as k,
+  Ln as M,
+  Lt as E,
+  M as A,
+  Mn as B,
+  Mt as $,
+  N as T,
+  Nn as W,
+  Nr as O,
+  O as L,
+  On as q,
+  Or as H,
+  P as D,
+  Pr as V,
+  Qt as G,
+  Rn as z,
+  Rt as Q,
+  S as U,
+  Sr as F,
+  T as K,
+  U as J,
+  Un as X,
+  Ur as Y,
+  Ut as Z,
+  Vn as ee,
+  Vr as te,
+  Vt as ae,
+  W as se,
+  Wn as re,
+  Wr as ne,
+  Wt as oe,
+  Xn as ie,
+  Xt as le,
+  Yr as de,
+  Yt as ce,
+  Z as ue,
+  Zt as me,
+  _ as _e,
+  _n as ge,
+  _r as pe,
+  an as he,
+  bn as fe,
+  br as ve,
+  cn as be,
+  d as ye,
+  dn as xe,
+  dt as Ce,
+  en as we,
+  fn as Ie,
+  gn as Ne,
+  gr as Pe,
+  gt as je,
+  h as Se,
+  hn as ke,
+  in as Me,
+  jn as Ee,
+  jr as Ae,
+  k as Re,
   kn as Be,
-  l as $e,
-  ln as Te,
-  lt as We,
-  ni as Oe,
-  nn as Le,
-  nt as qe,
+  ln as $e,
+  lt as Te,
+  m as We,
+  mt as Oe,
+  ni as Le,
+  nn as qe,
   on as He,
-  ot as De,
-  p as Ve,
+  p as De,
+  pt as Ve,
+  q as Ge,
   qr as ze,
-  qt as Ge,
-  tn as Qe,
-  un as Ue,
-  ut as Fe,
-  vn as Ke,
-  vr as Je,
-  w as Xe,
-  wn as Ye,
-  x as Ze,
-  xn as et,
-  yn as tt,
-  yr as at,
-  z as st,
+  qt as Qe,
+  st as Ue,
+  tn as Fe,
+  un as Ke,
+  ut as Je,
+  v as Xe,
+  vn as Ye,
+  vr as Ze,
+  wn as et,
+  xn as tt,
+  yn as at,
+  yr as st,
   zr as rt,
   zt as nt,
 } from "../chunks/lib.js";
@@ -127,7 +127,7 @@ import { i as ct, r as ut, t as mt } from "../chunks/model.js";
 import { t as _t } from "../chunks/battle_type_selector_view_model.js";
 var [gt, pt] = v()(({ observableModel: e }) => {
     const t = { root: e.object() },
-      a = ae(() =>
+      a = oe(() =>
         t.root.get().subMode === it.StPatrick
           ? {
               mainMenu: {
@@ -142,12 +142,12 @@ var [gt, pt] = v()(({ observableModel: e }) => {
             },
       );
     return { ...t, computes: { eventSettings: a } };
-  }, Re),
+  }, Ae),
   [ht, ft] = v("HeroTankModelProvider")((e) => {
     const { observableModel: t } = e;
     return { ...t.primitives(["name", "type"]), heroTankMarker: t.object("heroTankMarker") };
-  }, Re),
-  [vt, bt] = v("SpaceInteractionModel")(Re, ({ externalModel: e }) => ({
+  }, Ae),
+  [vt, bt] = v("SpaceInteractionModel")(Ae, ({ externalModel: e }) => ({
     sceneWrapper: {
       onMoveSpace: e.createCallback((e) => e, "onMoveSpace"),
       onMouseOver3dScene: e.createCallback((e) => e, "onMouseOver3dScene"),
@@ -161,20 +161,20 @@ var [gt, pt] = v()(({ observableModel: e }) => {
           slides: e.array("slides"),
           visibleGroups: e.array("visibleGroups"),
         },
-        a = J.structural(() =>
+        a = Z.structural(() =>
           t.plugins.values().map((e) => {
             const { url: t, dependencies: a } = e.get();
-            return { url: t, dependencies: d(a) };
+            return { url: t, dependencies: l(a) };
           }),
         ),
-        s = J.primitive(() => t.selectedSlide.get());
+        s = Z.primitive(() => t.selectedSlide.get());
       return {
         ...t,
         computes: {
           pathToPlugins: a,
           selectedSlide: s,
-          isGroupVisible: (e) => d(t.visibleGroups.get()).includes(e),
-          isSlideActive: (e) => d(t.slides.get()).some((t) => t.id === e),
+          isGroupVisible: (e) => l(t.visibleGroups.get()).includes(e),
+          isSlideActive: (e) => l(t.slides.get()).some((t) => t.id === e),
         },
       };
     },
@@ -203,9 +203,9 @@ var [gt, pt] = v()(({ observableModel: e }) => {
     umg_widget_event_reward: "umg_widget_event_reward",
     umg_widget_event_timer_simple: "umg_widget_event_timer_simple",
   },
-  wt = Object.values(Ct).reduce((e, t) => ({ ...e, [t]: re(t) }), {}),
-  It = e(ne(), 1),
-  Nt = e(I(), 1),
+  wt = Object.values(Ct).reduce((e, t) => ({ ...e, [t]: le(t) }), {}),
+  It = e(de(), 1),
+  Nt = e(P(), 1),
   Pt = "emptySlot",
   jt = "left",
   St = "right",
@@ -226,7 +226,7 @@ var [gt, pt] = v()(({ observableModel: e }) => {
       ...e.primitives(["carouselRowCount"]),
       nationsOrder: e.arrayClone("nationsOrder"),
     }),
-    Re,
+    Ae,
   );
 var [Tt, Wt] = v()(
     (e) => {
@@ -234,8 +234,8 @@ var [Tt, Wt] = v()(
           ...e.observableModel.primitives(["currentVehicleIntCD", "currentVehicleInventoryId"]),
           vehicles: e.observableModel.dictRef("vehicles"),
         },
-        a = W.box([], { deep: !1 }),
-        s = J.structural((e) => {
+        a = q.box([], { deep: !1 }),
+        s = Z.structural((e) => {
           const a = t.vehicles.get(e);
           if (-1 !== e && a)
             return (function (e) {
@@ -246,11 +246,11 @@ var [Tt, Wt] = v()(
               }
             })(a);
         }),
-        r = J.shallow(() => s(t.currentVehicleIntCD.get())),
-        n = J.primitive(() => a.get().some((e) => "inPrebattle" === e.status));
+        r = Z.shallow(() => s(t.currentVehicleIntCD.get())),
+        n = Z.primitive(() => a.get().some((e) => "inPrebattle" === e.status));
       return (
         e.cleanup(
-          l(() => {
+          i(() => {
             const s = [];
             for (const [e, a] of t.vehicles.entries())
               try {
@@ -259,7 +259,7 @@ var [Tt, Wt] = v()(
                 console.error(`Error parsing JSON for element ${e}:`, o);
               }
             const r = e.requires.filters.model.nationsOrder.get(),
-              n = s.sort((e, t) => r.indexOf(P(e.nationId)) - r.indexOf(P(t.nationId)));
+              n = s.sort((e, t) => r.indexOf(h(e.nationId)) - r.indexOf(h(t.nationId)));
             Be(() => a.set(n));
           }),
         ),
@@ -268,7 +268,7 @@ var [Tt, Wt] = v()(
           prebattleModeActive: n,
           selectedVehicle: r,
           getVehicle: s,
-          current: { list: () => a.get(), ids: J.shallow(() => a.get().map((e) => e.id)) },
+          current: { list: () => a.get(), ids: Z.shallow(() => a.get().map((e) => e.id)) },
         }
       );
     },
@@ -281,16 +281,16 @@ var [Tt, Wt] = v()(
   Ht = "Slot_base__disabled_334cc10f",
   Dt = "Slot_base__empty_d386066c",
   Vt = "Slot_content_1a27c8cf",
-  zt = "Slot_base__active_71f19f5c",
-  Gt = "Slot_base__selected_71f19f5c",
+  Gt = "Slot_base__active_71f19f5c",
+  zt = "Slot_base__selected_71f19f5c",
   Qt = "Slot_selected_18aa5577",
   Ut = "Slot_base__stPatrick_71f19f5c",
   Ft = "Slot_selected__border_9be57c4",
-  Kt = B(),
-  Jt = z("Slot", qt, {
+  Kt = W(),
+  Jt = Q("Slot", qt, {
     variants: {
-      active: { true: zt },
-      selected: { true: Gt },
+      active: { true: Gt },
+      selected: { true: zt },
       disabled: { true: Ht },
       empty: { true: Dt },
       stPatrick: { true: Ut },
@@ -361,9 +361,9 @@ var Yt = "ammoNotFull",
     vehicle__dimmed: "Background_vehicle__dimmed_4dddd8fc",
   };
 function ga({ vehicle: e, selected: t, active: a }) {
-  return (0, Kt.jsx)(U, {
+  return (0, Kt.jsx)(ue, {
     className: ze(_a.flag, t || (a && _a.flag__active)),
-    path: `hangar.carousel.cards.flags.x400x300.${P(e.nationId)}`,
+    path: `hangar.carousel.cards.flags.x400x300.${h(e.nationId)}`,
     position: "top left",
   });
 }
@@ -373,7 +373,7 @@ var pa = ot(function ({ vehicle: e, dimmed: t, active: a, selected: s, doubleRow
       className: ze(_a.base, _a[`base__${n}`], r && _a.base__double, s && _a.base__selected),
       children: [
         (0, Kt.jsx)(ga, { vehicle: e, active: a, selected: s }),
-        (0, Kt.jsx)(g, {
+        (0, Kt.jsx)(J, {
           className: ze(
             _a.vehicle,
             ((e?.status && "undamaged" !== e.status) || t) && _a.vehicle__dimmed,
@@ -392,15 +392,15 @@ function xa({ vehicle: e }) {
   return (0, Kt.jsxs)("div", {
     className: va,
     children: [
-      x(e.type) && (0, Kt.jsx)(L.Type, { type: e.type, size: L.Type.sizes.x24x24 }),
-      (0, Kt.jsx)(L.Name, { className: ya, children: e.shortName }),
+      se(e.type) && (0, Kt.jsx)(b.Type, { type: e.type, size: b.Type.sizes.x24x24 }),
+      (0, Kt.jsx)(b.Name, { className: ya, children: e.shortName }),
     ],
   });
 }
 function Ca({ vehicle: e, doubleRow: t }) {
   return (0, Kt.jsx)("div", {
     className: ze(ha, t && ba),
-    children: (0, Kt.jsx)(L, { className: fa, children: (0, Kt.jsx)(xa, { vehicle: e }) }),
+    children: (0, Kt.jsx)(b, { className: fa, children: (0, Kt.jsx)(xa, { vehicle: e }) }),
   });
 }
 var wa = "Overlay_c657baf9",
@@ -410,12 +410,12 @@ var wa = "Overlay_c657baf9",
   ja = "Overlay_alertText_e237f4fd",
   Sa = "Overlay_alertText__light_bece984e";
 function ka({ status: e }) {
-  const t = Oe.resolve("images"),
-    a = Ae(
+  const t = Le.resolve("images"),
+    a = Ee(
       `hangar.carousel.cards.alerts.${ma[e]}`,
       `hangar.carousel.cards.alerts.${ma[e]}_upscale`,
     ),
-    s = Ae(
+    s = Ee(
       "hangar.carousel.cards.alerts.notSuitable",
       "hangar.carousel.cards.alerts.notSuitable_upscale",
     ),
@@ -423,12 +423,12 @@ function ka({ status: e }) {
   return (0, Kt.jsxs)("div", {
     className: Ia,
     children: [
-      (0, Kt.jsx)(U, { className: Na, path: t.has(a) ? a : s }),
-      (0, Kt.jsx)(Fe, {
+      (0, Kt.jsx)(ue, { className: Na, path: t.has(a) ? a : s }),
+      (0, Kt.jsx)(C, {
         upgradeLegacy: !0,
         className: ze(ja, r && Sa),
         path: `menu.tankCarousel.vehicleStates.${e}`,
-        params: { icon: (0, Kt.jsx)(U, { path: "library.premium_small", width: 34, height: 16 }) },
+        params: { icon: (0, Kt.jsx)(ue, { path: "library.premium_small", width: 34, height: 16 }) },
       }),
     ],
   });
@@ -443,15 +443,15 @@ var Ea = "Card_e79008fd",
   Ra = "Card_content_a6141b08",
   Ba = "Card_dailyBonus_60c06806",
   $a = "Card_border_e9cb9a85",
-  Ta = Oe.resolve("aliases"),
-  Wa = Oe.resolve("views"),
+  Ta = Le.resolve("aliases"),
+  Wa = Le.resolve("views"),
   Oa = ot(function ({ vehicleId: e, selected: t = !1, doubleRow: a, children: s, ...r }) {
     const n = Wt(),
       o = n.model.inventoryId.get(),
       i = n.model.getVehicle(e),
-      l = N(),
+      l = j(),
       d = n.model.prebattleModeActive(),
-      c = Le({
+      c = qe({
         resId: Ta.read((e) => e.battle_royale.VehiclesInventory("resId")),
         contentId: Wa.read((e) => e.battle_royale.mono.lobby.tooltips.vehicle("resId")),
         args: { intCD: e },
@@ -481,7 +481,7 @@ var Ea = "Card_e79008fd",
     });
   });
 function La({ vehicle: e, doubleRow: t, disableContextMenu: a }) {
-  const s = Ge(
+  const s = Qe(
     "brVehicle",
     (0, It.useMemo)(() => ({ inventoryId: e?.inventoryId }), [e?.inventoryId]),
   );
@@ -543,8 +543,8 @@ function Va({ chunkedSlots: e, classNames: t, ...a }) {
         ),
       });
 }
-var za = { base: "CarouselScroll_3690a837", areaContent: "CarouselScroll_areaContent_f5dd7772" },
-  Ga = "dragging",
+var Ga = { base: "CarouselScroll_3690a837", areaContent: "CarouselScroll_areaContent_f5dd7772" },
+  za = "dragging",
   Qa = "idle";
 function Ua({
   api: e,
@@ -556,28 +556,28 @@ function Ua({
   onDraggingState: o,
 }) {
   const { animationScroll: i, applyScroll: l, setDisabled: d } = e,
-    c = ue(e, Me.horizontal, void 0, { gapBeforeStart: 5 });
+    c = Je(e, Te.horizontal, void 0, { gapBeforeStart: 5 });
   return (
     (0, It.useEffect)(() => {
-      o?.(c.type === Ga);
+      o?.(c.type === za);
     }, [c.type, o]),
     (0, It.useEffect)(() => {
       d(n);
     }, [n, d]),
     (0, It.useEffect)(
       () =>
-        ee(() => {
+        re(() => {
           c.type === Qa && i.scrollPosition.idle && l(i.scrollPosition.get());
         }),
       [i.scrollPosition, c, l],
     ),
     (0, Kt.jsx)("div", {
-      className: ze(za.base, a),
-      children: (0, Kt.jsxs)(De, {
+      className: ze(Ga.base, a),
+      children: (0, Kt.jsxs)(Ce, {
         className: s?.base,
         classNames: {
-          wrapper: ze(za.areaWrapper, s?.wrapper),
-          content: ze(za.areaContent, s?.content),
+          wrapper: ze(Ga.areaWrapper, s?.wrapper),
+          content: ze(Ga.areaContent, s?.content),
         },
         children: [t, r],
       }),
@@ -594,7 +594,7 @@ var Fa = {
   content: "ArrowButton_content_ff5598c7",
 };
 function Ka({ direction: e, className: t, ...a }) {
-  return (0, Kt.jsx)(S, {
+  return (0, Kt.jsx)(E, {
     ...a,
     classNames: {
       base: ze(Fa.button, Fa[`button__${e}`], t),
@@ -603,11 +603,11 @@ function Ka({ direction: e, className: t, ...a }) {
       overlay: Fa.overlay,
       content: Fa.content,
     },
-    theme: S.themes.secondary,
-    size: S.sizes.small,
+    theme: E.themes.secondary,
+    size: E.sizes.small,
     autoAlignContent: !1,
     soundTarget: "carousel:arrow_button",
-    children: (0, Kt.jsx)(U, { path: "hangar.carousel.buttonArrow", className: Fa.icon }),
+    children: (0, Kt.jsx)(ue, { path: "hangar.carousel.buttonArrow", className: Fa.icon }),
   });
 }
 Ka.direction = { up: "up", right: "right", down: "down", left: "left" };
@@ -631,7 +631,7 @@ function Ya({ itemWidth: e, api: t, children: a }) {
   const s = (0, It.useRef)(null),
     [r, n] = (0, It.useState)(!1),
     { applyScroll: o, animationScroll: i, disabled: l } = t,
-    [d, c] = he(t),
+    [d, c] = Ve(t),
     u = d || l,
     m = c || l;
   function _(t) {
@@ -691,9 +691,9 @@ function ss({
     children: (0, Kt.jsx)(Ya, {
       api: e,
       itemWidth: t,
-      children: (0, Kt.jsx)(A, {
+      children: (0, Kt.jsx)(_, {
         api: e,
-        elementWidth: t - q(1),
+        elementWidth: t - V(1),
         direction: "horizontal",
         totalElements: a,
         wrappers: { Content: as },
@@ -708,7 +708,7 @@ function ss({
 function rs({ api: e, carouselRows: t }) {
   const a = (function (e) {
       const t = s(Rt.default, Rt.breakpoints);
-      return q(2 === e ? t.double : t.single);
+      return V(2 === e ? t.double : t.single);
     })(t),
     [r, n] = (0, It.useState)({ carouselRows: 0, cardWidth: 0, visibleSlots: 0 });
   return (
@@ -724,7 +724,7 @@ function rs({ api: e, carouselRows: t }) {
       }
       return (
         s(),
-        new O().add(e.events.on("resizeHandled", s)).add(e.events.on("recalculateContent", s))
+        new H().add(e.events.on("resizeHandled", s)).add(e.events.on("recalculateContent", s))
           .dispose
       );
     }, [e, a, t]),
@@ -740,7 +740,7 @@ var ns = "CarouselContent_draggingOverlay_197a34b",
     const [e, t] = (0, It.useState)(!1),
       a = Wt(),
       s = $t(),
-      { api: r } = We(),
+      { api: r } = Oe(),
       n = s.model.carouselRowCount.get(),
       o = a.model.prebattleModeActive(),
       i = a.model.current.ids(),
@@ -753,7 +753,7 @@ var ns = "CarouselContent_draggingOverlay_197a34b",
           return { currentIndex: a, currentPosition: a >= 0 ? a + 1 : -1 };
         }, [e, t]);
       })(i, d?.id),
-      { carouselRows: u, cardWidth: m, visibleSlots: g } = rs({ api: r, carouselRows: n }),
+      { carouselRows: u, cardWidth: _, visibleSlots: g } = rs({ api: r, carouselRows: n }),
       { activeSlotsAmount: p, activeSlotsIds: h } =
         ((f = i),
         (v = g),
@@ -780,7 +780,7 @@ var ns = "CarouselContent_draggingOverlay_197a34b",
             l = e.animationScroll.scrollPosition.get();
           if (!i) return;
           n && e.applyScroll(0, { immediate: !0 });
-          const d = a - q(1),
+          const d = a - V(1),
             c = l,
             u = l + i,
             m = d * Math.floor(t / s),
@@ -795,11 +795,11 @@ var ns = "CarouselContent_draggingOverlay_197a34b",
         }
         return (
           i(),
-          new O().add(e.events.on("resizeHandled", i)).add(e.events.on("recalculateContent", i))
+          new H().add(e.events.on("resizeHandled", i)).add(e.events.on("recalculateContent", i))
             .dispose
         );
       }, [t, e, a, s, n, r]);
-    })(r, c, m, u, i.length, g > p),
+    })(r, c, _, u, i.length, g > p),
       (function (e, t, a, s, r) {
         const n = 2 === s;
         function o(s) {
@@ -807,28 +807,28 @@ var ns = "CarouselContent_draggingOverlay_197a34b",
         }
         const i = [
           {
-            key: _.ARROW_DOWN,
+            key: m.ARROW_DOWN,
             blockKey: !n || e % s === s - 1 || e === t.length - 1,
             action: () => o(1),
           },
-          { key: _.ARROW_UP, blockKey: !n || e % s === 0, action: () => o(-1) },
-          { key: _.ARROW_LEFT, blockKey: n ? e < s : 0 === e, action: () => o(-s) },
+          { key: m.ARROW_UP, blockKey: !n || e % s === 0, action: () => o(-1) },
+          { key: m.ARROW_LEFT, blockKey: n ? e < s : 0 === e, action: () => o(-s) },
           {
-            key: _.ARROW_RIGHT,
+            key: m.ARROW_RIGHT,
             blockKey: n ? e > t.length - (s + 1) : e === t.length - 1,
             action: () => o(s),
           },
-          { key: _.HOME, blockKey: 0 === t.length, action: () => a(t[0].inventoryId) },
-          { key: _.END, blockKey: 0 === t.length, action: () => a(t[t.length - 1].inventoryId) },
+          { key: m.HOME, blockKey: 0 === t.length, action: () => a(t[0].inventoryId) },
+          { key: m.END, blockKey: 0 === t.length, action: () => a(t[t.length - 1].inventoryId) },
         ];
         for (const { key: l, blockKey: d, action: c } of i) {
-          const e = r || d ? _.NONE : l;
-          Se(e, c);
+          const e = r || d ? m.NONE : l;
+          ke(e, c);
         }
       })(c, l, a.controls.select, u, 0 === i.length || o));
     const x = (function (e, t) {
       const [a, s] = (0, It.useState)(0 === t),
-        r = ce();
+        r = he();
       return (
         (0, It.useEffect)(() => {
           if (a || 0 === t) return s(!0);
@@ -836,7 +836,7 @@ var ns = "CarouselContent_draggingOverlay_197a34b",
             (s(!0), o.dispose(), r.clear());
           }
           r.run(n);
-          const o = new O()
+          const o = new H()
             .add(r.clear)
             .add(e.events.on("resizeHandled", () => r.run(n)))
             .add(e.events.on("recalculateContent", () => r.run(n)));
@@ -849,7 +849,7 @@ var ns = "CarouselContent_draggingOverlay_197a34b",
       children: [
         (0, Kt.jsx)(ss, {
           api: r,
-          widthElement: m,
+          widthElement: _,
           totalElements: 2 === u ? b.length : h.length,
           disabled: g > p,
           onDraggingState: t,
@@ -857,28 +857,28 @@ var ns = "CarouselContent_draggingOverlay_197a34b",
           renderElement: (t) => {
             const a = ze(ls, e && ds);
             return 2 === u
-              ? (0, Kt.jsx)(D, {
-                  failure: () => (0, Kt.jsx)(Ha, { className: a, width: m }),
+              ? (0, Kt.jsx)(S, {
+                  failure: () => (0, Kt.jsx)(Ha, { className: a, width: _ }),
                   children: (0, Kt.jsx)(
                     Va,
                     {
                       chunkedSlots: b[t],
                       currentVehicleId: d?.id,
-                      width: m,
+                      width: _,
                       classNames: { slot: a },
                       double: 2 === u,
                     },
                     t,
                   ),
                 })
-              : (0, Kt.jsx)(D, {
-                  failure: () => (0, Kt.jsx)(Ha, { className: a, width: m }),
+              : (0, Kt.jsx)(S, {
+                  failure: () => (0, Kt.jsx)(Ha, { className: a, width: _ }),
                   children: (0, Kt.jsx)(
                     Da,
                     {
                       slotId: h[t],
                       currentVehicleId: d?.id,
-                      width: m,
+                      width: _,
                       className: a,
                       double: 2 === u,
                     },
@@ -962,8 +962,8 @@ var ns = "CarouselContent_draggingOverlay_197a34b",
     ps(() => import("../chunks/entry_point.js"), __vite__mapDeps([0, 1]), import.meta.url),
   );
 function fs() {
-  return (0, Kt.jsx)(st, {
-    id: Oe.resolve("aliases").read((e) => e.hangar.shared.LootboxEntryPoint("resId")),
+  return (0, Kt.jsx)(Ge, {
+    id: Le.resolve("aliases").read((e) => e.hangar.shared.LootboxEntryPoint("resId")),
     children: (0, Kt.jsx)(It.Suspense, {
       children: (0, Kt.jsx)("div", {
         className: us,
@@ -973,14 +973,14 @@ function fs() {
   });
 }
 var vs = (0, It.memo)(function () {
-    return (0, Kt.jsxs)(D, {
-      children: [(0, Kt.jsx)(qe, { children: (0, Kt.jsx)(cs, {}) }), (0, Kt.jsx)(fs, {})],
+    return (0, Kt.jsxs)(S, {
+      children: [(0, Kt.jsx)(Ue, { children: (0, Kt.jsx)(cs, {}) }), (0, Kt.jsx)(fs, {})],
     });
   }),
   bs = "Perk_41a4186b",
-  ys = Oe.resolve("aliases");
+  ys = Le.resolve("aliases");
 function xs({ name: e, tooltipId: t }) {
-  const a = H({
+  const a = G({
       resId: ys.read((e) => e.battle_royale.loadoutPanelContainer.Commander("resId")),
       args: { tooltipId: t },
     }),
@@ -999,7 +999,7 @@ function xs({ name: e, tooltipId: t }) {
 }
 var [Cs, ws] = v()(({ observableModel: e }) => {
     const t = { root: e.object(), eventInfo: e.object("eventInfo") },
-      a = ae(
+      a = oe(
         (e) =>
           t.eventInfo.get().subMode === it.StPatrick
             ? {
@@ -1007,7 +1007,7 @@ var [Cs, ws] = v()(({ observableModel: e }) => {
                   R.images.battle_royale.gui.maps.st_patrick.icons.commanders.$dyn(e),
               }
             : { commanderIconPath: R.images.battle_royale.gui.maps.icons.commanders.$dyn(e) },
-        { equals: Ye.structural },
+        { equals: et.structural },
       );
     return {
       ...e.primitives(["nation"]),
@@ -1015,11 +1015,11 @@ var [Cs, ws] = v()(({ observableModel: e }) => {
       eventInfo: e.object("eventInfo"),
       computes: { settings: a },
     };
-  }, Re),
+  }, Ae),
   Is = "Commander_98c5d9f0",
   Ns = "Commander_c6dda4fe",
   Ps = "Commander_perks_e59f3f5c",
-  js = Oe.resolve("views"),
+  js = Le.resolve("views"),
   Ss = ot(function () {
     const { model: e } = ws(),
       a = e.nation.get(),
@@ -1040,7 +1040,7 @@ var [Cs, ws] = v()(({ observableModel: e }) => {
         (0, Kt.jsx)("div", { ...r, className: Ns, style: { backgroundImage: `url(${s})` } }),
         (0, Kt.jsx)("div", {
           className: Ps,
-          children: at(e.perks.get(), (e) =>
+          children: st(e.perks.get(), (e) =>
             e.name ? (0, Kt.jsx)(xs, { name: e.name, tooltipId: e.tooltipID }, e.name) : null,
           ),
         }),
@@ -1067,7 +1067,7 @@ function As(e) {
       It.useMemo(() => ({ ...e.tooltipArgs }), [e.tooltipArgs]),
     ),
     { resId: s, ...r } = e.tooltipArgs,
-    n = H({ args: { ...r }, resId: s }),
+    n = G({ args: { ...r }, resId: s }),
     o = "shell" !== e.type ? a : n;
   return (0, Kt.jsxs)("div", {
     className: ze(Es.base, Es[`base__${e.type}`], e.className),
@@ -1085,12 +1085,12 @@ var Rs = As,
   Ws = "Content_shell_293b22aa",
   Os = "Content_ability_4a4627b3",
   Ls = "Content_respawn_64e3af9f",
-  qs = Oe.resolve("aliases"),
-  Hs = Oe.resolve("images"),
-  Ds = Oe.resolve("views"),
+  qs = Le.resolve("aliases"),
+  Hs = Le.resolve("images"),
+  Ds = Le.resolve("views"),
   Vs = Ds.read((e) => e.battle_royale.mono.lobby.tooltips.ability("resId")),
-  zs = Ds.read((e) => e.battle_royale.mono.lobby.tooltips.respawn("resId")),
-  Gs = qs.read((e) => e.battle_royale.loadoutPanelContainer.Loadout("resId")),
+  Gs = Ds.read((e) => e.battle_royale.mono.lobby.tooltips.respawn("resId")),
+  zs = qs.read((e) => e.battle_royale.loadoutPanelContainer.Loadout("resId")),
   Qs = ot(function () {
     const { model: e } = Ms(),
       {
@@ -1118,7 +1118,7 @@ var Rs = As,
                 quantity: a,
                 imagePath: Hs.readOrEmpty(`shell.${n}.${e}`),
                 type: "shell",
-                tooltipArgs: { intCD: t, resId: Gs },
+                tooltipArgs: { intCD: t, resId: zs },
                 className: Ws,
               },
               t,
@@ -1161,7 +1161,7 @@ var Rs = As,
             platoonTimeToResurrect: t,
             platoonRespawnPeriod: a,
             soloRespawnPeriod: r,
-            resId: zs,
+            resId: Gs,
           },
         }),
       ],
@@ -1170,10 +1170,10 @@ var Rs = As,
   Us = "UpgradesButton_6e5b700c",
   Fs = "UpgradesButton_icon_3c7ab7cc",
   Ks = "UpgradesButton_overlay_3ece025a",
-  Js = Oe.resolve("views"),
+  Js = Le.resolve("views"),
   Xs = ot(function () {
     const { controls: e } = Ms(),
-      a = N(),
+      a = j(),
       s = t("upgrades button", {
         resId: Js.read((e) => e.battle_royale.mono.lobby.tooltips.upgrades_button("resId")),
       });
@@ -1220,7 +1220,7 @@ var Rs = As,
   rr = "HeroTankMarker_base__visible_d8b5c003",
   nr = "HeroTankMarker_vehicleName_a789e6e5",
   or = "HeroTankMarker_vehicleType_d8b5c003",
-  ir = z("HeroTankInfo"),
+  ir = Q("HeroTankInfo"),
   lr = ot(
     (0, It.forwardRef)(function (e, t) {
       const { model: a } = ft(),
@@ -1230,25 +1230,25 @@ var Rs = As,
       return (
         (0, It.useEffect)(
           () =>
-            se(() => {
+            ie(() => {
               const e = a.heroTankMarker.get();
               o(e.isVisible);
               const t = r.current;
               if (!t) return null;
-              t.style.transform = `translate(${q(e.posx)}px, ${q(e.posy)}px) translate(-50%, -50%)`;
+              t.style.transform = `translate(${V(e.posx)}px, ${V(e.posy)}px) translate(-50%, -50%)`;
             }),
           [a.heroTankMarker],
         ),
         (0, Kt.jsxs)(ir, {
           ...e,
-          ref: y([t, r]),
+          ref: x([t, r]),
           className: ze(sr, n && rr),
           children: [
             (0, Kt.jsx)("div", { className: nr, children: a.name.get() }),
             (0, Kt.jsx)("div", {
               className: or,
               children:
-                s && (0, Kt.jsx)(U, { path: `vehicleTypes.gold.${K(s)}`, width: 32, height: 32 }),
+                s && (0, Kt.jsx)(ue, { path: `vehicleTypes.gold.${Y(s)}`, width: 32, height: 32 }),
             }),
           ],
         })
@@ -1310,8 +1310,8 @@ var Rs = As,
     clanEmblem: "MenuItem_clanEmblem_fe5255ab",
   },
   Ir = "forts",
-  Nr = Oe.resolve("intl"),
-  Pr = Oe.resolve("strings"),
+  Nr = Le.resolve("intl"),
+  Pr = Le.resolve("strings"),
   jr = {
     [vr]: "tooltips.header.battleType",
     [_r]: "tooltips.header.buttons.tournaments",
@@ -1340,9 +1340,9 @@ function Mr({
   modeIconPath: i,
   battleTypesPath: l = "R.images.gui.maps.icons",
 }) {
-  const d = N(),
+  const d = j(),
     c = e === gr && n,
-    u = ye(
+    u = we(
       (0, It.useMemo)(
         () =>
           (function (e, t) {
@@ -1352,7 +1352,7 @@ function Mr({
         [e, t, c],
       ),
     ),
-    m = Qe("techtreeDiscount"),
+    m = Fe("techtreeDiscount"),
     _ = r && "techtree" === e ? m : u;
   const g = i ?? `${l}.battleTypes.c_64x64.${s}`;
   return (0, Kt.jsx)("div", {
@@ -1428,7 +1428,7 @@ var [Er, Ar] = v()(
       d = s.clanEmblem.get();
     return (0, Kt.jsx)("div", {
       className: ze(Rr, e),
-      children: at(n, (e) =>
+      children: st(n, (e) =>
         (0, It.createElement)(Mr, {
           ...e,
           key: e.name,
@@ -1454,7 +1454,7 @@ function Tr({ className: e }) {
   const { controls: t } = bt();
   return (0, Kt.jsx)("div", {
     className: e,
-    children: (0, Kt.jsx)(k, {
+    children: (0, Kt.jsx)(D, {
       moveSpace: t.sceneWrapper.onMoveSpace,
       onMouseOver3dScene: t.sceneWrapper.onMouseOver3dScene,
     }),
@@ -1464,8 +1464,8 @@ var Wr = (e) => {
   const t = e?.showDelay || 400,
     a = (0, It.useRef)({ ...e.args }),
     s = (0, It.useRef)(null),
-    r = ke(),
-    n = Le({ ...e, showDelay: 0, args: a.current });
+    r = Me(),
+    n = qe({ ...e, showDelay: 0, args: a.current });
   return {
     containerRef: s,
     tooltipProps: {
@@ -1476,8 +1476,8 @@ var Wr = (e) => {
             const t = s.current.getBoundingClientRect(),
               r = s.current.parentElement?.getBoundingClientRect();
             (Object.assign(a.current, e.args),
-              (a.current.positionY = Math.floor($(t.y)) - 13),
-              (a.current.positionX = Math.floor($(r?.x || t.x)) - 10));
+              (a.current.positionY = Math.floor(O(t.y)) - 13),
+              (a.current.positionX = Math.floor(O(r?.x || t.x)) - 10));
           }
           n.onMouseEnter(o);
         }, t);
@@ -1489,19 +1489,19 @@ var Wr = (e) => {
   };
 };
 function Or() {
-  const { screenWidthRem: e } = M();
-  return e < p.large.width;
+  const { screenWidthRem: e } = B();
+  return e < g.large.width;
 }
 var Lr = It.createContext(void 0);
 function qr() {
   const e = (0, It.useContext)(Lr);
-  return (b(void 0 !== e, "WidgetAnimationContext is undefined"), e);
+  return (y(void 0 !== e, "WidgetAnimationContext is undefined"), e);
 }
 var Hr = "small",
   Dr = "big",
   Vr = "full",
-  zr = "medium",
-  Gr = "small",
+  Gr = "medium",
+  zr = "small",
   Qr = "appear",
   Ur = "fadeIn",
   Fr = "slideUpIn",
@@ -1512,7 +1512,7 @@ var Hr = "small",
 function Zr(e, t) {
   return e >= 2
     ? (function (e) {
-        return 4 === e ? zr : 5 === e ? Gr : Vr;
+        return 4 === e ? Gr : 5 === e ? zr : Vr;
       })(t)
     : Vr;
 }
@@ -1569,11 +1569,11 @@ new Map([
       adaptive: {
         [Hr]: {
           layoutCreator: function (e, t) {
-            if (1 === e.length || t.breakpoint.weight >= p.medium.weight) return en(e);
+            if (1 === e.length || t.breakpoint.weight >= g.medium.weight) return en(e);
             const a = new Map();
             for (let s = 0; s < e.length; s++) {
               const t = e[s];
-              a.set(t, { rowIndex: Math.floor(s / 2), columnIndex: s % 2, size: zr });
+              a.set(t, { rowIndex: Math.floor(s / 2), columnIndex: s % 2, size: Gr });
             }
             return a;
           },
@@ -1598,19 +1598,19 @@ function rn(e, t, a, s = !0) {
   };
 }
 function nn(e) {
-  return { to: { x: q($(e) + 100), opacity: 0 }, config: { duration: 300, easing: tn } };
+  return { to: { x: V(O(e) + 100), opacity: 0 }, config: { duration: 300, easing: tn } };
 }
 function on(e, t, a) {
   const s = e.dataset.id,
     r = t.getCard(s),
     n = t.getCardHeight(s);
   if (!r || !n) return "";
-  const o = $(r.getPropValue("opacity")),
-    i = $(r.getPropValue("height"));
+  const o = O(r.getPropValue("opacity")),
+    i = O(r.getPropValue("height"));
   if (i < n || 0 === o) return "";
-  const l = $(r.getPropValue("width")),
-    d = $(r.getPropValue("y")),
-    c = $(r.getPropValue("x")),
+  const l = O(r.getPropValue("width")),
+    d = O(r.getPropValue("y")),
+    c = O(r.getPropValue("x")),
     u = t.getCardSize(s) !== Vr,
     m = Math.round(c),
     _ = Math.round(c + l) - 1,
@@ -1638,7 +1638,7 @@ var ln = {
     [Hr]: { gap: 0, cardHeight: 74, cardWidth: 241 },
     [Dr]: { gap: 0, cardHeight: 74, cardWidth: 319 },
   },
-  dn = { [Vr]: 1, [zr]: 0.5, [Gr]: 1 / 3 };
+  dn = { [Vr]: 1, [Gr]: 0.5, [zr]: 1 / 3 };
 function cn(e, t) {
   return { ...ln[e], ...t?.[e] };
 }
@@ -1723,8 +1723,8 @@ var un = class {
             maxRowsAmount: u,
             layoutCreator: m,
           } = cn(this._widgetConfig.size, r.adaptive);
-          n > 0 && !t.has(s) && l && (n += q(l));
-          const _ = q(d),
+          n > 0 && !t.has(s) && l && (n += V(l));
+          const _ = V(d),
             g = i.filter((e) => this._cards.get(e)?.visible),
             p = (m || r.layoutCreator || en)(g, this._widgetConfig.media);
           let h = 0;
@@ -1743,9 +1743,9 @@ var un = class {
               e.cardSizes.set(t, l),
               e.animationProps.set(t, {
                 height: _,
-                width: q(d),
+                width: V(d),
                 opacity: f && a >= g ? 1 : 0,
-                x: q(i * (d - 1)),
+                x: V(i * (d - 1)),
                 y: n + r * (_ - 1),
               }),
               f && (h = Math.max(m, h)));
@@ -1886,7 +1886,7 @@ var un = class {
     [Fr]: function (e, t, a) {
       const s = rn(e, t, a, !1);
       if (t.includes(e)) {
-        const t = a.getCardAnimationProps(e).y + q(a.getCardHeight(e));
+        const t = a.getCardAnimationProps(e).y + V(a.getCardHeight(e));
         return { ...s, from: { ...s.from, y: t } };
       }
       return s;
@@ -1901,14 +1901,14 @@ function fn({
   autostart: n = !0,
 }) {
   const o = Or() ? Hr : Dr,
-    i = M(),
+    i = B(),
     l = a ?? ((d = i.screenHeightRem) > 900 ? (d > 1016 ? 7 : 6) : 5);
   var d;
-  const { enqueue: c, runDequeue: m } = (function () {
+  const { enqueue: u, runDequeue: m } = (function () {
       const e = (0, It.useRef)([]),
         t = (0, It.useRef)(!1),
         a = (0, It.useRef)(!1),
-        s = _e(() => {
+        s = fe(() => {
           if (t.current || !a.current) return;
           const r = e.current.shift();
           r &&
@@ -1923,13 +1923,13 @@ function fn({
               }));
         });
       return {
-        enqueue: _e(
+        enqueue: fe(
           (t) =>
             new Promise((a, r) => {
               (e.current.push({ promise: t, resolve: a, reject: r }), s());
             }),
         ),
-        runDequeue: _e(() => {
+        runDequeue: fe(() => {
           ((a.current = !0), s());
         }),
       };
@@ -1940,7 +1940,7 @@ function fn({
     h = (0, It.useRef)({}),
     f = (0, It.useRef)(new un({ size: o, visibleRowsAmount: l, groups: t, media: i })),
     v = (0, It.useRef)(new Map()),
-    b = _e((e) => {
+    b = fe((e) => {
       const t = _.current?.querySelectorAll(`.${_n}`);
       t &&
         (function (e, t, a) {
@@ -1957,7 +1957,7 @@ function fn({
             });
         })(t, f.current, e);
     }),
-    y = _e(async (e) => {
+    y = fe(async (e) => {
       (b(),
         await f.current.runCardAnimations((t, a) => {
           const s = e({ id: t, settings: a });
@@ -1965,7 +1965,7 @@ function fn({
         }),
         b());
     }),
-    x = _e(async (e = !0) => {
+    x = fe(async (e = !0) => {
       if (!g.current) return;
       let t = 0,
         a = 0;
@@ -1980,7 +1980,7 @@ function fn({
         );
       });
     }),
-    C = _e(async (e, t = Qr) => {
+    C = fe(async (e, t = Qr) => {
       const a = e.filter((e) => {
         const t = f.current.getCard(e);
         return void 0 !== t && !t.visible;
@@ -1992,9 +1992,9 @@ function fn({
       const s = hn[t];
       await y((e) => s(e.id, a, f.current));
     }),
-    w = _e((e, t = !0) => !(t && !f.current.getCard(e)?.visible) && f.current.isCardDisplaying(e)),
-    I = tt(),
-    N = _e((e, t) => {
+    w = fe((e, t = !0) => !(t && !f.current.getCard(e)?.visible) && f.current.isCardDisplaying(e)),
+    I = at(),
+    N = fe((e, t) => {
       const a = f.current.getSliderById(e),
         r = v.current.get(e) || a?.selectedSlideId;
       if (!a || !a.items.some(({ id: e }) => t === e) || r === t) return;
@@ -2012,7 +2012,7 @@ function fn({
         I.trigger("change", e, t, n, o),
         s?.(e, t),
         l ||
-          c(async () => {
+          u(async () => {
             const t = new Map(f.current.getWidgetConfig().groups),
               a = t.get(e);
             if (!a || !a.slider) return;
@@ -2026,7 +2026,7 @@ function fn({
                   const s = a.getCardAnimationProps(e);
                   if (1 !== s.opacity) return;
                   const r = "left" === t ? -1 : 1;
-                  return { to: { x: s.x + q(50 * r), opacity: 0 }, config: sn };
+                  return { to: { x: s.x + V(50 * r), opacity: 0 }, config: sn };
                 })(e, o, f.current),
               ),
             ),
@@ -2040,7 +2040,7 @@ function fn({
                     if (1 !== s.opacity) return;
                     const r = "left" === t ? -1 : 1;
                     return {
-                      from: { ...s, x: s.x - q(50 * r), opacity: 0 },
+                      from: { ...s, x: s.x - V(50 * r), opacity: 0 },
                       to: { x: s.x, opacity: 1 },
                       delay: sn.duration,
                       config: sn,
@@ -2051,7 +2051,7 @@ function fn({
               await y((e) => r.get(e.id)));
           }));
     }),
-    P = _e(() => {
+    P = fe(() => {
       (g.current ? console.warn("Animations loop already started") : ((g.current = !0), x()),
         p.current || ((p.current = !0), m()));
     }),
@@ -2069,7 +2069,7 @@ function fn({
           void 0 === a || t < 0 || a.items.length <= t || N(e, a.items[t].id);
         },
         s = (e) => {
-          h.current[e] || (h.current[e] = { init: u(), mount: u() });
+          h.current[e] || (h.current[e] = { init: c(), mount: c() });
         };
       return {
         getImmutableGroupsConfig: () => new Map(f.current.getWidgetConfig().groups),
@@ -2183,10 +2183,10 @@ function fn({
         },
         updateBorders: b,
         readyForAnimations: p,
-        enqueue: c,
+        enqueue: u,
         start: P,
       };
-    }, [w, x, C, b, c, P, y, N, I, r]);
+    }, [w, x, C, b, u, P, y, N, I, r]);
   return (
     (0, It.useEffect)(() => {
       (f.current.updateWidgetConfig({ size: o, visibleRowsAmount: l, media: i }), x());
@@ -2217,7 +2217,7 @@ function fn({
 var vn = (0, It.createContext)(null);
 function bn() {
   const e = (0, It.useContext)(vn);
-  return (b(null !== e, "AnimationsContext is null"), e);
+  return (y(null !== e, "AnimationsContext is null"), e);
 }
 function yn(e, t, a = e) {
   return e + "+" + t + "+" + a;
@@ -2233,9 +2233,9 @@ function xn(e, t, ...a) {
 }
 function Cn(e, ...t) {
   const a = (e, s) => {
-    if (s === t.length) return Ee(e);
+    if (s === t.length) return T(e);
     const r = t[s];
-    return r in e && ((s === t.length - 1 || a(e[r], s + 1)) && delete e[r], Ee(e));
+    return r in e && ((s === t.length - 1 || a(e[r], s + 1)) && delete e[r], T(e));
   };
   return a(e.current, 0);
 }
@@ -2249,7 +2249,7 @@ function In(e, ...t) {
 }
 function Nn(e, t, a, s) {
   Object.entries(t).forEach(([t, r]) => {
-    Ee(r)
+    T(r)
       ? In(a, e, t, e) && s(t, e)
       : Object.entries(r).forEach(([r, n]) => {
           const o = r || e;
@@ -2269,22 +2269,22 @@ function Sn({ sound: e, soundCfg: t }) {
   e && t && ("string" == typeof t ? e.play(t) : e.play(t.eventName, t?.event));
 }
 function kn({ children: e }) {
-  const t = tt(),
+  const t = at(),
     a = (0, It.useRef)({}),
     s = (0, It.useRef)({}),
     r = (0, It.useRef)({}),
-    n = oe(),
-    o = _e(({ id: e, animName: t, elementId: s = e }) => In(a, e, t, s)),
-    i = _e((e, t, s = e) => {
+    n = ce(),
+    o = fe(({ id: e, animName: t, elementId: s = e }) => In(a, e, t, s)),
+    i = fe((e, t, s = e) => {
       Cn(a, e, t, s);
     }),
-    l = _e(
+    l = fe(
       ({ id: e, animName: t, config: s, elementId: r = e }) => (
         xn(a, s, e, t, r),
         () => i(e, t, r)
       ),
     ),
-    d = _e(
+    d = fe(
       ({
         id: e,
         animName: t,
@@ -2301,13 +2301,13 @@ function kn({ children: e }) {
           Sn({ sound: n, soundCfg: i }));
       },
     ),
-    c = _e(({ id: e, animName: a, elementId: r = e, providerCfg: n = {} }) => {
+    c = fe(({ id: e, animName: a, elementId: r = e, providerCfg: n = {} }) => {
       const o = t.on(yn(e, a, r), () => {
         (Cn(s, e, a, r), Pn({ storage: s, id: e, emitter: t, providerCfg: n }), o());
       });
       xn(s, !0, e, a, r);
     }),
-    u = _e(({ complexId: e, id: a, animName: s, elementId: n = a, providerCfg: o }) => {
+    u = fe(({ complexId: e, id: a, animName: s, elementId: n = a, providerCfg: o }) => {
       const i = t.on(yn(a, s, n), function () {
           (!(function ({
             storage: e,
@@ -2337,7 +2337,7 @@ function kn({ children: e }) {
         l = wn(r, e, a, s);
       l ? l.add(n) : xn(r, new Set().add(n), e, a, s);
     }),
-    m = _e(({ groupId: e, groupCfg: r, providerCfg: o, soundCfg: i }) => {
+    m = fe(({ groupId: e, groupCfg: r, providerCfg: o, soundCfg: i }) => {
       (Cn(s, e),
         o?.skip ||
           o?.skipTrigger ||
@@ -2350,7 +2350,7 @@ function kn({ children: e }) {
         Sn({ sound: n, soundCfg: i }),
         o?.skip && !o?.skipTrigger && jn({ id: e, emitter: t, providerCfg: o }));
     }),
-    _ = _e(({ complexId: e, complexCfg: s, providerCfg: o, soundCfg: i }) => {
+    _ = fe(({ complexId: e, complexCfg: s, providerCfg: o, soundCfg: i }) => {
       if ((Cn(r, e), !o?.skip && !o?.skipTrigger))
         for (let [t, r] of Object.entries(s))
           Nn(t, r, a, (a, s) => {
@@ -2400,7 +2400,7 @@ var $n = (function (e) {
   Tn = (function (e) {
     return ((e.Waiting = "waiting"), (e.Ready = "ready"), (e.Played = "played"), e);
   })({}),
-  Wn = e(w(), 1),
+  Wn = e(I(), 1),
   On = (0, It.forwardRef)(function (
     {
       children: e,
@@ -2418,35 +2418,35 @@ var $n = (function (e) {
     u,
   ) {
     const m = qr(),
-      [_, g] = pe(() => Yr, []),
+      [_, g] = be(() => Yr, []),
       p = (0, It.useRef)(null),
-      h = (0, It.useRef)(Re),
+      h = (0, It.useRef)(Ae),
       f = (0, It.useRef)(null),
-      v = _e((e) => {
+      v = fe((e) => {
         f.current && p.current && !r && m.updateBorders(e ? f.current : void 0);
       }),
-      b = _e((e) => _[e].get()),
-      x = _e((e) => _[e].goal),
-      C = _e(async (e) => {
+      b = fe((e) => _[e].get()),
+      y = fe((e) => _[e].goal),
+      C = fe(async (e) => {
         await new Promise((t) => {
           ((h.current = t),
             Promise.all(g.start(e)).then(() => {
-              (t(), (h.current = Re));
+              (t(), (h.current = Ae));
             }));
         });
       });
     return (
-      le(() => {
+      ge(() => {
         m.registerCard(t, {
           position: s,
           groupId: a,
           getPropValue: b,
-          getPropGoalValue: x,
+          getPropGoalValue: y,
           startLayoutAnimation: C,
           visible: n,
         });
       }),
-      Ke(() => {
+      Ye(() => {
         (h.current?.(), m.unregisterCard(t));
       }),
       (0, Kt.jsxs)(He.div, {
@@ -2457,7 +2457,7 @@ var $n = (function (e) {
           ...c?.style,
         },
         className: (0, Wn.default)(mn, !r && pn, o),
-        ref: y([u, p]),
+        ref: x([u, p]),
         onMouseEnter: (e) => {
           (v(!0), l?.(e));
         },
@@ -2500,18 +2500,18 @@ var Vn = {
     helper__two: "BorderAnimation_helper__two_9bfa23dc",
     helper__three: "BorderAnimation_helper__three_e87e7b8e",
   },
-  zn = "widgetCardBorderFadeIn",
-  Gn = (0, It.memo)(function ({ id: e, elementId: t, size: a = Vr, className: s }) {
+  Gn = "widgetCardBorderFadeIn",
+  zn = (0, It.memo)(function ({ id: e, elementId: t, size: a = Vr, className: s }) {
     const { registerAnimation: r, emitter: n } = bn(),
       { baseSpring: o, config: i } = (function (e) {
-        const [t, a] = pe(() => Hn),
-          s = _e(({ immediate: t }) => {
+        const [t, a] = be(() => Hn),
+          s = fe(({ immediate: t }) => {
             a.start({ ...Dn, immediate: t, onRest: e });
           });
-        return { baseSpring: t, config: (0, It.useMemo)(() => ({ start: s, skip: Re }), [s]) };
-      })(_e(() => n.trigger(yn(e, zn, t), e, t)));
+        return { baseSpring: t, config: (0, It.useMemo)(() => ({ start: s, skip: Ae }), [s]) };
+      })(fe(() => n.trigger(yn(e, Gn, t), e, t)));
     return (
-      qn({ id: e, elementId: t, registerAnimation: r, animName: zn, config: i }),
+      qn({ id: e, elementId: t, registerAnimation: r, animName: Gn, config: i }),
       (0, Kt.jsx)(He.div, {
         style: o,
         className: ze(Vn.base, Vn[`base__${a}`], s),
@@ -2539,7 +2539,7 @@ function Yn(e) {
 }
 var Zn = "maskAnimation";
 var eo = "maskAppearAnimationHook",
-  to = { [Kn]: {}, [Zn]: {}, [zn]: {} };
+  to = { [Kn]: {}, [Zn]: {}, [Gn]: {} };
 function ao({ id: e, elementId: t, onComplete: a }) {
   const { startGroupAnimation: s, registerAnimation: r, emitter: n } = bn(),
     o = (0, It.useCallback)(() => n.trigger(yn(e, Kn, t), e, t), [t, n, e]),
@@ -2552,22 +2552,22 @@ function ao({ id: e, elementId: t, onComplete: a }) {
     ),
     { backgroundContrast: d, config: c } = (function (e) {
       const t = (0, It.useCallback)(() => e?.(), [e]),
-        [a, s] = pe(() => ({ ...Qn, onRest: t })),
+        [a, s] = be(() => ({ ...Qn, onRest: t })),
         r = (0, It.useCallback)((e) => s.start({ ...Un, immediate: e }), [s]),
-        n = _e(({ immediate: e }) => r(e));
+        n = fe(({ immediate: e }) => r(e));
       return {
         backgroundContrast: a,
-        config: (0, It.useMemo)(() => ({ start: n, skip: Re }), [n]),
+        config: (0, It.useMemo)(() => ({ start: n, skip: Ae }), [n]),
       };
     })(o),
     { maskPosition: u, config: m } = (function (e) {
       const t = (0, It.useCallback)(() => e?.(), [e]),
-        [a, s] = pe(() => ({ ...Jn, onRest: t })),
+        [a, s] = be(() => ({ ...Jn, onRest: t })),
         r = (0, It.useCallback)((e) => s.start({ ...Xn, immediate: e }), [s]),
-        n = _e(({ immediate: e }) => r(e));
-      return { maskPosition: a, config: (0, It.useMemo)(() => ({ start: n, skip: Re }), [n]) };
+        n = fe(({ immediate: e }) => r(e));
+      return { maskPosition: a, config: (0, It.useMemo)(() => ({ start: n, skip: Ae }), [n]) };
     })(i),
-    _ = _e(async (t) => {
+    _ = fe(async (t) => {
       s({
         groupId: e,
         groupCfg: to,
@@ -2580,7 +2580,7 @@ function ao({ id: e, elementId: t, onComplete: a }) {
       elementId: t,
       registerAnimation: r,
       animName: eo,
-      config: (0, It.useMemo)(() => ({ start: _, skip: Re }), [_]),
+      config: (0, It.useMemo)(() => ({ start: _, skip: Ae }), [_]),
     }),
     qn({ id: e, elementId: t, registerAnimation: r, animName: Kn, config: c }),
     qn({ id: e, elementId: t, registerAnimation: r, animName: Zn, config: m }),
@@ -2629,7 +2629,7 @@ var so = "battlePassCardId",
   xo = "x160x160",
   Co = "x240x240",
   wo = "x320x320",
-  Io = Oe.resolve("images"),
+  Io = Le.resolve("images"),
   No = function ({
     iconSize: e,
     shieldSize: t,
@@ -2654,10 +2654,10 @@ var so = "battlePassCardId",
                   ? Co
                   : wo,
       c =
-        Io.readOrEmpty(`battlePass.emblem.shield.c_${s}.${o}.${Ae(t, l)}`, "silent") ||
+        Io.readOrEmpty(`battlePass.emblem.shield.c_${s}.${o}.${Ee(t, l)}`, "silent") ||
         Io.readOrEmpty(`battlePass.emblem.shield.default.${o}.${t}`),
       u =
-        Io.readOrEmpty(`battlePass.emblem.icon.c_${s}.${o}.${Ae(e, d)}`, "silent") ||
+        Io.readOrEmpty(`battlePass.emblem.icon.c_${s}.${o}.${Ee(e, d)}`, "silent") ||
         Io.readOrEmpty(`battlePass.emblem.icon.default_${i}.${o}.${e}`);
     return (0, Kt.jsxs)("div", {
       className: ze(ro.base, ro[`base__${a}`], n),
@@ -2669,22 +2669,22 @@ var so = "battlePassCardId",
         (0, Kt.jsx)("div", {
           className: ze(ro.icon, ro[`icon__${e}`]),
           style: {
-            backgroundImage: `url(${s > 0 ? u : Io.readOrEmpty(`battlePass.emblem.icon.not_chosen.${Ae(e, fo)}`)})`,
+            backgroundImage: `url(${s > 0 ? u : Io.readOrEmpty(`battlePass.emblem.icon.not_chosen.${Ee(e, fo)}`)})`,
           },
         }),
       ],
     });
   };
 function Po(e, t) {
-  const [a, s] = pe(() => ({
+  const [a, s] = be(() => ({
       from: { opacity: 0 },
       config: { duration: 400, easing: tn },
       onRest: t,
     })),
-    r = _e(({ immediate: t }) => {
+    r = fe(({ immediate: t }) => {
       s.start({ from: { opacity: 0 }, to: { opacity: 1 }, delay: t ? 0 : e, immediate: t });
     });
-  return { spring: a, config: (0, It.useMemo)(() => ({ start: r, skip: Re }), [r]) };
+  return { spring: a, config: (0, It.useMemo)(() => ({ start: r, skip: Ae }), [r]) };
 }
 var [jo, So] = v()(
     ({ observableModel: e }) => {
@@ -2709,7 +2709,7 @@ var [jo, So] = v()(
           ]),
           lastSeenState: e.object("lastSeenState"),
         },
-        a = J.primitive(() => t.widgetState.get() === $n.Completed);
+        a = Z.primitive(() => t.widgetState.get() === $n.Completed);
       return { ...t, computes: { isCompleted: a } };
     },
     ({ externalModel: e }) => ({
@@ -2729,7 +2729,7 @@ var [jo, So] = v()(
       { registerAnimation: o, emitter: i } = bn(),
       { spring: l, config: d } = Po(
         0,
-        _e(() => i.trigger(yn(e, Ao, t), e, t)),
+        fe(() => i.trigger(yn(e, Ao, t), e, t)),
       );
     return (
       qn({ id: e, elementId: t, registerAnimation: o, animName: Ao, config: d }),
@@ -2755,11 +2755,11 @@ function Bo(e, t) {
     if (a.current) return e();
   }, t);
 }
-var $o = Oe.resolve("images"),
-  To = Oe.resolve("views"),
-  Wo = Oe.resolve("strings"),
-  Oo = Oe.resolve("aliases"),
-  Lo = Oe.resolve("videos"),
+var $o = Le.resolve("images"),
+  To = Le.resolve("views"),
+  Wo = Le.resolve("strings"),
+  Oo = Le.resolve("aliases"),
+  Lo = Le.resolve("videos"),
   qo = (0, It.createContext)(!1);
 function Ho(e, t, a, s, r, n) {
   const o = `${t}${a ? "_extra" : ""}${s ? "_holiday" : ""}${n ? "_small" : ""}`;
@@ -2772,17 +2772,17 @@ function Do(e, t, a, s, r) {
 function Vo() {
   return (0, It.useContext)(qo);
 }
-function zo(e, t) {
+function Go(e, t) {
   return e && (t === $n.Intro || t === $n.Progression);
 }
-var Go = ot(function ({ useAdaptiveFormat: e = !0 }) {
+var zo = ot(function ({ useAdaptiveFormat: e = !0 }) {
     const { model: t } = So(),
       a = Or(),
-      s = a ? m.format.compact : m.format.default,
+      s = a ? L.format.compact : L.format.default,
       r = t.timeLeft.get();
     return (0, Kt.jsx)(
-      m,
-      { start: r, size: a ? m.size.x16x16 : m.size.x24x24, format: e ? s : m.format.default },
+      L,
+      { start: r, size: a ? L.size.x16x16 : L.size.x24x24, format: e ? s : L.format.default },
       r,
     );
   }),
@@ -2793,43 +2793,43 @@ var Go = ot(function ({ useAdaptiveFormat: e = !0 }) {
   Jo = "Labels_subTitle_c850cc3d",
   Xo = "Labels_lockIcon_c336fd47",
   Yo = "Labels_descriptionText_1d25fcad",
-  Zo = Oe.resolve("strings"),
+  Zo = Le.resolve("strings"),
   ei = "labelsFadeInAnimation",
-  ti = ot(function ({ id: e, elementId: t, className: s }) {
-    const { model: r } = So(),
-      n =
-        ((o = r.hasExtraChapter.get()),
-        (i = r.isHoliday.get()),
-        r.computes.isCompleted()
+  ti = ot(function ({ id: e, elementId: t, className: a }) {
+    const { model: s } = So(),
+      r =
+        ((n = s.hasExtraChapter.get()),
+        (o = s.isHoliday.get()),
+        s.computes.isCompleted()
           ? "completed"
-          : i
+          : o
             ? "see_new_progression"
-            : o
+            : n
               ? "activate_extra_chapter"
               : "select_chapter");
-    var o, i;
-    const { registerAnimation: l, emitter: d } = bn(),
-      { spring: c, config: u } = Po(
+    var n, o;
+    const { registerAnimation: i, emitter: l } = bn(),
+      { spring: d, config: c } = Po(
         1e3,
-        _e(() => d.trigger(yn(e, ei, t), e, t)),
+        fe(() => l.trigger(yn(e, ei, t), e, t)),
       );
-    qn({ id: e, elementId: t, registerAnimation: l, animName: ei, config: u });
+    qn({ id: e, elementId: t, registerAnimation: i, animName: ei, config: c });
     const {
-      labelStyle: m,
-      countdownStyle: _,
-      lockStyle: g,
+      labelStyle: u,
+      countdownStyle: m,
+      lockStyle: _,
     } = (function () {
       const e = Vo(),
         { model: t } = So(),
         a = t.widgetState.get(),
         s = t.isPaused.get(),
-        r = zo(e, a),
+        r = Go(e, a),
         n = (0, It.useRef)(r),
         o = (0, It.useRef)(s),
         i = { duration: 400, easing: tn },
-        [l, d] = pe(() => ({ from: { opacity: s ? 1 : 0, x: 0 }, config: i })),
-        [c, u] = pe(() => ({ from: { opacity: r && !s ? 1 : 0, x: 0 }, config: i })),
-        [m, _] = pe(() => ({ from: { opacity: r || s ? 0 : 1, x: 0 }, config: i }));
+        [l, d] = be(() => ({ from: { opacity: s ? 1 : 0, x: 0 }, config: i })),
+        [c, u] = be(() => ({ from: { opacity: r && !s ? 1 : 0, x: 0 }, config: i })),
+        [m, _] = be(() => ({ from: { opacity: r || s ? 0 : 1, x: 0 }, config: i }));
       return (
         Bo(() => {
           if (o.current === s && n.current === r) return;
@@ -2837,12 +2837,12 @@ var Go = ot(function ({ useAdaptiveFormat: e = !0 }) {
             t = e(o.current, n.current),
             a = e(s, r),
             i = [u, d, _];
-          (Promise.all(t.start({ from: { opacity: 1, x: 0 }, to: { opacity: 0, x: q(40) } })).then(
+          (Promise.all(t.start({ from: { opacity: 1, x: 0 }, to: { opacity: 0, x: V(40) } })).then(
             () => {
               (i.forEach((e) => {
                 e.start({ from: { opacity: 0 }, immediate: !0 });
               }),
-                a.start({ from: { opacity: 0, x: q(-20) }, to: { opacity: 1, x: 0 } }));
+                a.start({ from: { opacity: 0, x: V(-20) }, to: { opacity: 1, x: 0 } }));
             },
           ),
             (n.current = r),
@@ -2851,10 +2851,10 @@ var Go = ot(function ({ useAdaptiveFormat: e = !0 }) {
         { countdownStyle: c, lockStyle: l, labelStyle: m }
       );
     })();
-    return r.widgetState.get() !== $n.Progression || r.isPaused.get()
+    return s.widgetState.get() !== $n.Progression || s.isPaused.get()
       ? (0, Kt.jsxs)(He.div, {
-          style: c,
-          className: ze(Qo, s),
+          style: d,
+          className: ze(Qo, a),
           children: [
             (0, Kt.jsx)("div", {
               className: Uo,
@@ -2864,7 +2864,7 @@ var Go = ot(function ({ useAdaptiveFormat: e = !0 }) {
               className: Fo,
               children: [
                 (0, Kt.jsxs)(He.div, {
-                  style: g,
+                  style: _,
                   className: ze(Ko, Jo),
                   children: [
                     (0, Kt.jsx)("div", { className: Xo }),
@@ -2872,15 +2872,15 @@ var Go = ot(function ({ useAdaptiveFormat: e = !0 }) {
                   ],
                 }),
                 (0, Kt.jsx)(He.div, {
-                  style: _,
+                  style: m,
                   className: Ko,
-                  children: (0, Kt.jsx)(Go, { useAdaptiveFormat: !1 }),
+                  children: (0, Kt.jsx)(zo, { useAdaptiveFormat: !1 }),
                 }),
                 (0, Kt.jsx)(He.div, {
-                  style: m,
+                  style: u,
                   className: ze(Ko, Jo),
-                  children: (0, Kt.jsx)(a, {
-                    text: Zo.read(`user_missions.battle_pass_widget.sub_title.${n}`),
+                  children: (0, Kt.jsx)(A, {
+                    text: Zo.read(`user_missions.battle_pass_widget.sub_title.${r}`),
                     classMix: ze(Yo),
                     isTruncationAvailable: !0,
                   }),
@@ -2891,7 +2891,7 @@ var Go = ot(function ({ useAdaptiveFormat: e = !0 }) {
         })
       : null;
   }),
-  ai = { [zn]: {}, [ei]: {}, [Ao]: {}, [eo]: {} };
+  ai = { [Gn]: {}, [ei]: {}, [Ao]: {}, [eo]: {} };
 async function si(e, t = !1) {
   await new Promise((a) => {
     e({
@@ -2940,16 +2940,16 @@ var ci = "HighlightAnimation_splashContainer_6f7161d2",
         splashStyles: l,
         config: d,
       } = (function (e) {
-        const [t, a] = pe(() => oi),
-          [s, r] = pe(() => ii),
-          n = _e(() => {
+        const [t, a] = be(() => oi),
+          [s, r] = be(() => ii),
+          n = fe(() => {
             (a.start({ ...li, reset: !0 }), r.start({ ...di, reset: !0, onRest: e }));
           });
         return (0, It.useMemo)(
-          () => ({ highlightStyles: t, splashStyles: s, config: { start: n, skip: Re } }),
+          () => ({ highlightStyles: t, splashStyles: s, config: { start: n, skip: Ae } }),
           [t, s, n],
         );
-      })(_e(() => o.trigger(yn(e, fi, t), e, t)));
+      })(fe(() => o.trigger(yn(e, fi, t), e, t)));
     return (
       qn({ id: e, elementId: t, registerAnimation: n, animName: fi, config: d }),
       (0, Kt.jsxs)(Kt.Fragment, {
@@ -2971,11 +2971,11 @@ var ci = "HighlightAnimation_splashContainer_6f7161d2",
       })
     );
   });
-var bi = Oe.resolve("strings"),
+var bi = Le.resolve("strings"),
   yi = "progressionLabelsAnimation",
   xi = ot(function ({ className: e, id: t, elementId: a }) {
     const { spring: s, config: r } = (function () {
-        const [e, t] = pe(() => ({
+        const [e, t] = be(() => ({
             from: { x: 0, opacity: 0 },
             config: { duration: 400, easing: tn },
           })),
@@ -2983,23 +2983,23 @@ var bi = Oe.resolve("strings"),
             (e, a) => {
               e
                 ? t.start({
-                    from: { opacity: 0, x: q(-20) },
+                    from: { opacity: 0, x: V(-20) },
                     to: { opacity: 1, x: 0 },
                     delay: 400,
                     immediate: a,
                   })
                 : t.start({
                     from: { opacity: 1, x: 0 },
-                    to: { opacity: 0, x: q(40) },
+                    to: { opacity: 0, x: V(40) },
                     immediate: a,
                   });
             },
             [t],
           ),
-          s = _e(({ isPaused: e }) => {
+          s = fe(({ isPaused: e }) => {
             a(e);
           }),
-          r = _e(({ isPaused: e }) => {
+          r = fe(({ isPaused: e }) => {
             a(e, !0);
           });
         return (0, It.useMemo)(() => ({ spring: e, config: { start: s, skip: r } }), [r, e, s]);
@@ -3034,8 +3034,8 @@ var bi = Oe.resolve("strings"),
   Ii = { from: { opacity: 0 }, config: { duration: 200, easing: tn } },
   Ni = {
     init: { from: { opacity: 1, x: 0 }, config: { duration: 400, easing: tn } },
-    paused: { from: { opacity: 1, x: 0 }, to: { opacity: 0, x: q(40) } },
-    unPaused: { from: { opacity: 0, x: q(-20) }, to: { opacity: 1, x: 0 }, delay: 400 },
+    paused: { from: { opacity: 1, x: 0 }, to: { opacity: 0, x: V(40) } },
+    unPaused: { from: { opacity: 0, x: V(-20) }, to: { opacity: 1, x: 0 }, delay: 400 },
   },
   Pi = "progressOpacity";
 var ji = "progressAnimation";
@@ -3052,24 +3052,24 @@ var Si = "SelectRewardIcon_79dc47ef",
   },
   Bi = (0, It.memo)(function ({ id: e, className: t }) {
     const { registerAnimation: a } = bn(),
-      { play: s } = N(),
+      { play: s } = j(),
       { opacity: r, config: n } = (function (e, t) {
-        const a = Te(e, { onRest: _e(() => t?.()) }),
-          s = _e((e) => {
+        const a = $e(e, { onRest: fe(() => t?.()) }),
+          s = fe((e) => {
             e?.to != a.get() ? a.start({ ...e }) : t?.();
           }),
-          r = _e((e) => {
+          r = fe((e) => {
             a.start({ ...e, delay: 0, immediate: !0, config: { duration: 0 } });
           });
         return (0, It.useMemo)(() => ({ opacity: a, config: { start: s, skip: r } }), [a, r, s]);
       })(0),
-      [o, i] = pe(() => Ri),
-      l = _e(({ isPaused: e }) => {
+      [o, i] = be(() => Ri),
+      l = fe(({ isPaused: e }) => {
         e
           ? n.start(Ai)
           : (s(Ct.umg_widget_event_reward), n.start(Ei), i.start({ ...Ri, pause: !1, reset: !0 }));
       }),
-      d = _e(({ isPaused: e }) => {
+      d = fe(({ isPaused: e }) => {
         e ? n.skip(Ai) : n.skip(Ei);
       });
     return (
@@ -3090,8 +3090,8 @@ function $i({ current: e, earned: t, max: a, level: s }) {
   return {
     pointsEarned: e + t,
     level: s,
-    deltaLeft: V(e, a),
-    deltaWidth: V(t, a),
+    deltaLeft: z(e, a),
+    deltaWidth: z(t, a),
     config: { duration: 50 * t },
   };
 }
@@ -3104,10 +3104,10 @@ function Ti(e, t, a, s) {
 }
 var Wi = { highlight: { id: so, animName: fi }, rewardIcon: { id: so, animName: Mi } };
 function Oi() {
-  const e = Ie(),
+  const e = Ne(),
     t = qr(),
     { model: a, controls: s } = So(),
-    { play: r } = N(),
+    { play: r } = j(),
     n = a.isPaused.get(),
     o = a.level.get(),
     i = a.pointsEarned.get(),
@@ -3131,7 +3131,7 @@ function Oi() {
     play: d,
   }) {
     const { startAnimation: c, startGroupAnimation: u } = bn();
-    le(() => {
+    ge(() => {
       const m = r > 0,
         _ = m && r != e.rewardsHash;
       (t != e.level || a != e.pointsEarned
@@ -3164,9 +3164,9 @@ function Oi() {
       play: o,
     }) {
       const { startGroupAnimation: i } = bn(),
-        l = et(t),
-        d = et(a),
-        c = et(s);
+        l = tt(t),
+        d = tt(a),
+        c = tt(s);
       (Ln(!e, () => {
         (a === d && c === s) ||
           r.enqueue(async () => {
@@ -3194,7 +3194,7 @@ function Oi() {
       chapterID: n,
     }) {
       const { startAnimation: o } = bn(),
-        i = et(n);
+        i = tt(n);
       Ln(!e && n > 0 && -1 != i, () => {
         const e = s != t.pointsEarned || a != t.level,
           l = n !== i;
@@ -3212,8 +3212,8 @@ function Oi() {
     }),
     (function ({ isFirstRender: e, rewardsHash: t, isPaused: a }) {
       const { startAnimation: s } = bn(),
-        r = et(t),
-        n = et(a);
+        r = tt(t),
+        n = tt(a);
       Ln(!e, () => {
         const e = a != n,
           o = t > 0 && t != r;
@@ -3222,20 +3222,20 @@ function Oi() {
           s({ id: so, animName: yi, animCallParams: { isPaused: a } })),
           (o || e) && s({ ...Wi.rewardIcon, animCallParams: { isPaused: a } }),
           o && !a && s(Wi.highlight),
-          e && !a && s({ id: so, animName: zn }));
+          e && !a && s({ id: so, animName: Gn }));
       });
     })({ isFirstRender: e, rewardsHash: d, isPaused: n }));
 }
 var Li = ot(function ({ className: e }) {
     const { model: t } = So();
-    return t.isPaused.get() ? null : (0, Kt.jsx)(Gn, { id: so, className: e });
+    return t.isPaused.get() ? null : (0, Kt.jsx)(zn, { id: so, className: e });
   }),
   qi = "IntroOverlay_glow_5fc31c94",
   Hi = "IntroOverlay_hoverHelper_9cec2539",
   Di = "IntroOverlay_8d89d328",
   Vi = "IntroOverlay_base__extraChapter_d35cc3d4",
-  zi = "IntroOverlay_base__holiday_2f0d6d76",
-  Gi = "IntroOverlay_hoverHelper__withOverlay_ce4fe777",
+  Gi = "IntroOverlay_base__holiday_2f0d6d76",
+  zi = "IntroOverlay_hoverHelper__withOverlay_ce4fe777",
   Qi = "IntroOverlay_borderNoise_3087bf34",
   Ui = ot(function ({ className: e, withOverlay: t = !0 }) {
     const { model: a } = So();
@@ -3246,10 +3246,10 @@ var Li = ot(function ({ className: e }) {
           : a.isExtraChapter.get() || a.isExtraChapterHighlighted.get(),
       r = a.isHoliday.get();
     return (0, Kt.jsxs)("div", {
-      className: ze(Di, s && Vi, r && zi, e),
+      className: ze(Di, s && Vi, r && Gi, e),
       children: [
         (0, Kt.jsx)("div", { className: qi }),
-        (0, Kt.jsx)("div", { className: ze(Hi, t && Gi) }),
+        (0, Kt.jsx)("div", { className: ze(Hi, t && zi) }),
         (0, Kt.jsx)("div", { className: Qi }),
       ],
     });
@@ -3263,7 +3263,7 @@ var Li = ot(function ({ className: e }) {
       l = !o && i === $n.Progression;
     return (
       Bo(() => {
-        zo(n, i) &&
+        Go(n, i) &&
           r({
             id: e,
             animName: fi,
@@ -3313,35 +3313,35 @@ var Ji = "Intro_backgroundWrapper_dc209870",
           videoPath: Lo.read(s),
         };
       })(),
-      [l, d] = pe(() => ({ from: { opacity: 0 }, config: { duration: 400, easing: tn } })),
-      { maskPosition: c, backgroundContrast: u } = ao({
+      [l, c] = be(() => ({ from: { opacity: 0 }, config: { duration: 400, easing: tn } })),
+      { maskPosition: u, backgroundContrast: m } = ao({
         id: e,
         elementId: t,
         onComplete: (0, It.useCallback)(
           async (e) => {
-            await Promise.all(d.start({ to: { opacity: 1 }, immediate: e }));
+            await Promise.all(c.start({ to: { opacity: 1 }, immediate: e }));
           },
-          [d],
+          [c],
         ),
       });
     return (0, Kt.jsxs)(He.div, {
-      style: { maskPosition: c.val.to((e) => Yn(-e)), filter: u.val.to(Fn) },
+      style: { maskPosition: u.val.to((e) => Yn(-e)), filter: m.val.to(Fn) },
       className: ze(Yi, r && Zi, a),
       children: [
         (0, Kt.jsx)(He.div, {
-          style: { maskPosition: c.val.to(Yn) },
+          style: { maskPosition: u.val.to(Yn) },
           className: Ji,
           children: i
             ? (0, Kt.jsx)("div", {
                 className: el,
-                children: (0, Kt.jsx)(Q, { src: i, className: Xi, autoplay: !0, loop: !0 }, i),
+                children: (0, Kt.jsx)(d, { src: i, className: Xi, autoplay: !0, loop: !0 }, i),
               })
-            : (0, Kt.jsx)(U, { path: o, className: Xi }),
+            : (0, Kt.jsx)(ue, { path: o, className: Xi }),
         }),
         !n &&
           (0, Kt.jsx)(He.div, {
             style: l,
-            children: (0, Kt.jsx)(U, {
+            children: (0, Kt.jsx)(ue, {
               path: "battlePass.widget.not_chosen",
               className: tl,
               width: 60,
@@ -3353,10 +3353,10 @@ var Ji = "Intro_backgroundWrapper_dc209870",
   }),
   sl = "Index_f505a04a",
   rl = (0, It.memo)(function (e) {
-    return (0, Kt.jsx)(Xe, { ...e, classNames: { background: sl } });
+    return (0, Kt.jsx)(u, { ...e, classNames: { background: sl } });
   }),
   nl = { from: { opacity: 1, x: 0 }, config: { duration: 400, easing: tn } },
-  ol = { from: { opacity: 0, x: q(-20) }, to: { opacity: 1, x: 0 } };
+  ol = { from: { opacity: 0, x: V(-20) }, to: { opacity: 1, x: 0 } };
 var il = "Progression_de15ce34",
   ll = "Progression_label_67b446d",
   dl = "Progression_levelWrapper_20ffa2cd",
@@ -3371,14 +3371,14 @@ var il = "Progression_de15ce34",
   vl = "Progression_glow_bdccbc96",
   bl = ot(function ({ id: e, elementId: t, className: a }) {
     const { model: s } = So(),
-      r = Vo(),
+      n = Vo(),
       o = s.levelPoints.get(),
       { pointsEarned: i, level: l } = s.lastSeenState.get(),
       d = (function () {
         const e = Vo(),
           { model: t } = So(),
-          [a, s] = pe(() => nl),
-          r = zo(e, t.widgetState.get());
+          [a, s] = be(() => nl),
+          r = Go(e, t.widgetState.get());
         return (
           Bo(() => {
             r && s.start(ol);
@@ -3388,11 +3388,11 @@ var il = "Progression_de15ce34",
       })(),
       { baseSpring: c } = (function ({ id: e, elementId: t }) {
         const { registerAnimation: a } = bn(),
-          [s, r] = pe(() => Ni.init),
-          n = _e((e) => {
+          [s, r] = be(() => Ni.init),
+          n = fe((e) => {
             e.isPaused ? r.start({ ...Ni.paused }) : r.start({ ...Ni.unPaused });
           }),
-          o = _e((e) => {
+          o = fe((e) => {
             e.isPaused
               ? r.start({ ...Ni.paused, immediate: !0 })
               : r.start({ ...Ni.unPaused, delay: 0, immediate: !0 });
@@ -3413,21 +3413,21 @@ var il = "Progression_de15ce34",
         progressPoints: m,
         deltaGlowSpring: _,
         levelSpring: g,
-      } = (function ({ id: e, elementId: t, pointsEarned: a, level: s, levelPoints: r }) {
+      } = (function ({ id: e, elementId: t, pointsEarned: a, level: s, levelPoints: n }) {
         const { startAnimation: o, registerAnimation: i } = bn(),
           [l, d] = (0, It.useState)(a),
-          [c, u] = pe(() => ({ ...wi })),
-          [m, _] = pe(() => ({ ...Ii })),
-          [g, p] = pe(() => ({
-            from: { pointsEarned: a, level: s, deltaLeft: V(a, r), deltaWidth: 0 },
+          [c, u] = be(() => ({ ...wi })),
+          [m, _] = be(() => ({ ...Ii })),
+          [g, p] = be(() => ({
+            from: { pointsEarned: a, level: s, deltaLeft: z(a, n), deltaWidth: 0 },
           })),
-          h = _e((e) => {
+          h = fe((e) => {
             const { phase_1: t, phase_2: a } = e;
             (_.start({ opacity: 1 }),
               p.start({
                 to: async (e) => {
                   (await e({ deltaWidth: 0, deltaLeft: t.deltaLeft, immediate: !0 }),
-                    await n(500),
+                    await r(500),
                     await e(t),
                     d(t.pointsEarned),
                     a &&
@@ -3436,8 +3436,8 @@ var il = "Progression_de15ce34",
                       await Promise.all(
                         u.start({
                           to: async (t) => {
-                            (await t({ x: q(40), opacity: 0 }),
-                              await t({ x: q(-20), opacity: 0, immediate: !0 }),
+                            (await t({ x: V(40), opacity: 0 }),
+                              await t({ x: V(-20), opacity: 0, immediate: !0 }),
                               o({ id: so, animName: fi }),
                               await e({ level: a.level, immediate: !0 }),
                               await t({ x: 0, opacity: 1 }));
@@ -3456,7 +3456,7 @@ var il = "Progression_de15ce34",
             elementId: t,
             registerAnimation: i,
             animName: ji,
-            config: (0, It.useMemo)(() => ({ start: h, skip: Re }), [h]),
+            config: (0, It.useMemo)(() => ({ start: h, skip: Ae }), [h]),
           }),
           (0, It.useMemo)(
             () => ({
@@ -3481,28 +3481,28 @@ var il = "Progression_de15ce34",
               children: [
                 (0, Kt.jsx)(He.div, {
                   style: g,
-                  children: (0, Kt.jsx)(Fe, {
+                  children: (0, Kt.jsx)(C, {
                     path: "user_missions.battle_pass_widget.stage",
                     params: {
                       level: (0, Kt.jsx)(He.div, { children: u.level.to((e) => Math.ceil(e)) }),
                     },
                   }),
                 }),
-                r &&
+                n &&
                   (0, Kt.jsxs)(He.div, {
                     style: d,
                     className: cl,
                     children: [
-                      (0, Kt.jsx)(Fe, {
+                      (0, Kt.jsx)(C, {
                         className: ul,
                         path: "user_missions.battle_pass_widget.countdownSeparator",
                       }),
-                      (0, Kt.jsx)(Go, {}),
+                      (0, Kt.jsx)(zo, {}),
                     ],
                   }),
               ],
             }),
-            (0, Kt.jsx)(Fe, {
+            (0, Kt.jsx)(C, {
               className: ml,
               path: "user_missions.battle_pass_widget.progress",
               params: {
@@ -3541,7 +3541,7 @@ var il = "Progression_de15ce34",
   Il = ot(function ({ className: e, id: t }) {
     const { model: a } = So(),
       s = a.isExtraChapterHighlighted.get(),
-      r = Te(s ? 1 : 0, { config: { duration: 400, easing: tn } });
+      r = $e(s ? 1 : 0, { config: { duration: 400, easing: tn } });
     return (
       Bo(() => {
         r.start(s ? 1 : 0);
@@ -3586,12 +3586,12 @@ var il = "Progression_de15ce34",
   Ml = ot(function () {
     const { model: e, controls: t } = So();
     Oi();
-    const { play: a } = N(),
+    const { play: a } = j(),
       s = e.widgetState.get(),
       r = e.timeLeft.get(),
       n = e.isPaused.get(),
-      o = et(n),
-      i = Ie(),
+      o = tt(n),
+      i = Ne(),
       l = (0, It.useRef)(!1),
       d = e.rewardsHash.get(),
       { containerRef: c, tooltipProps: u } = Wr(
@@ -3626,7 +3626,7 @@ var il = "Progression_de15ce34",
           () => {
             g(!0);
           },
-          Math.min(m * te, j),
+          Math.min(m * ne, M),
         );
         return () => window.clearTimeout(e);
       }
@@ -3635,7 +3635,7 @@ var il = "Progression_de15ce34",
       (0, It.useEffect)(() => {
         i || (n && !o && a(Ct.umg_widget_event_inactive));
       }),
-      Ke(() => {
+      Ye(() => {
         (p(), t.widgetUnmounted());
       }));
     const h = kl.get(s);
@@ -3675,7 +3675,7 @@ var il = "Progression_de15ce34",
     });
   }),
   El = {
-    rootId: Oe.resolve("aliases").read((e) => e.user_missions.hangarWidget.BattlePass("resId")),
+    rootId: Le.resolve("aliases").read((e) => e.user_missions.hangarWidget.BattlePass("resId")),
   },
   Al = (0, It.memo)(function () {
     return (0, Kt.jsx)(jo, { options: El, children: (0, Kt.jsx)(Ml, {}) });
@@ -3707,8 +3707,8 @@ var il = "Progression_de15ce34",
     total__slashCenter: "ProgressCount_total__slashCenter_bb7952a3",
   },
   Vl = "fullWidth",
-  zl = Oe.resolve("intl"),
-  Gl = (0, It.memo)(function ({
+  Gl = Le.resolve("intl"),
+  zl = (0, It.memo)(function ({
     current: e,
     total: t,
     children: a,
@@ -3721,26 +3721,26 @@ var il = "Progression_de15ce34",
       children: [
         (0, Kt.jsx)("div", {
           className: ze(Dl.current, Dl[`current__${s}`], n?.current),
-          children: a ?? zl.formatNumber("integral", e),
+          children: a ?? Gl.formatNumber("integral", e),
         }),
         (0, Kt.jsx)("div", { className: ze(Dl.slash, Dl[`slash__${s}`], n?.slash), children: "/" }),
         (0, Kt.jsx)("div", {
           className: ze(Dl.total, Dl[`total__${s}`], n?.total),
-          children: zl.formatNumber("integral", t),
+          children: Gl.formatNumber("integral", t),
         }),
       ],
     });
   }),
-  Ql = Oe.resolve("strings"),
-  Ul = Oe.resolve("images"),
-  Fl = (Ze({ id: me(), textPath: i(), iconPath: i() }), "SpecConditionsIcons_ab3f13c7"),
+  Ql = Le.resolve("strings"),
+  Ul = Le.resolve("images"),
+  Fl = (o({ id: U(), textPath: K(), iconPath: K() }), "SpecConditionsIcons_ab3f13c7"),
   Kl = "SpecConditionsIcons_icon_d767e7b4";
 function Jl({ specConditions: e, className: t, ...a }) {
   return (0, Kt.jsx)("div", {
     ...a,
     className: ze(Fl, t),
-    children: at(e, (e) =>
-      (0, Kt.jsx)(U, { width: 24, height: 24, path: e.iconPath, className: Kl }, e.id),
+    children: st(e, (e) =>
+      (0, Kt.jsx)(ue, { width: 24, height: 24, path: e.iconPath, className: Kl }, e.id),
     ),
   });
 }
@@ -3794,42 +3794,42 @@ var ad = (e) =>
     glow: "QuestCard_glow_b3b6f1b4",
     pulse: "QuestCard_pulse_9c76dd70",
   },
-  rd = Oe.resolve("aliases"),
-  nd = Oe.resolve("views"),
-  od = Oe.resolve("intl"),
-  id = Oe.resolve("images"),
-  ld = Oe.resolve("strings"),
+  rd = Le.resolve("aliases"),
+  nd = Le.resolve("views"),
+  od = Le.resolve("intl"),
+  id = Le.resolve("images"),
+  ld = Le.resolve("strings"),
   dd = rd.read((e) => e.user_missions.hangarWidget.Quests("resId")),
   cd = nd.read((e) => e.mono.user_missions.tooltips.daily_quest_tooltip("resId")),
   ud = nd.read((e) => e.mono.user_missions.tooltips.weekly_quest_tooltip("resId")),
-  md = we.Small,
+  md = Xe.Small,
   _d = (0, It.forwardRef)(function (
     {
       id: e,
       animationId: t,
       totalProgress: s,
-      currentProgress: r,
+      currentProgress: n,
       earned: o,
       isCompleted: i,
       icon: l,
       description: d,
-      commonConditionId: u,
-      specialConditionIds: _,
-      missionType: g,
-      bonuses: p,
-      countdown: h,
-      position: f,
-      onClick: v,
-      tooltipParams: b,
+      commonConditionId: c,
+      specialConditionIds: u,
+      missionType: m,
+      bonuses: _,
+      countdown: g,
+      position: p,
+      onClick: h,
+      tooltipParams: f,
     },
-    y,
+    v,
   ) {
-    const x = Or(),
-      { play: C } = N(),
-      w = s > 0,
-      I = h > 0,
-      P = ge(
-        _,
+    const b = Or(),
+      { play: y } = j(),
+      x = s > 0,
+      C = g > 0,
+      w = ve(
+        u,
         (e) => ({
           id: e,
           textPath: `weekly_quests.condition.special.c_${e}`,
@@ -3837,52 +3837,52 @@ var ad = (e) =>
         }),
         (e) => void 0 !== Ql.read(e.textPath) && Ul.has(e.iconPath),
       );
-    const j = g === Wl,
-      S = Ae(
+    const I = m === Wl,
+      N = Ee(
         `userMissions.missionIcons.c_32.${l}_gold`,
         `userMissions.missionIcons.c_64.${l}_gold`,
       ),
-      k = Ae(
+      P = Ee(
         `userMissions.missionIcons.c_32.${l}_silver`,
         `userMissions.missionIcons.c_64.${l}_silver`,
       ),
-      { containerRef: M, tooltipProps: E } = Wr(
-        b ?? { args: { questID: e }, resId: dd, contentId: g === Ol ? ud : cd },
+      { containerRef: S, tooltipProps: k } = Wr(
+        f ?? { args: { questID: e }, resId: dd, contentId: m === Ol ? ud : cd },
       ),
-      A = (() => {
-        switch (g) {
+      M = (() => {
+        switch (m) {
           case Tl:
-            return S;
+            return N;
           case Ol:
-            return `userMissions.weekly.commonCond.x32x32.c_${u}`;
+            return `userMissions.weekly.commonCond.x32x32.c_${c}`;
           default:
-            return k;
+            return P;
         }
       })(),
-      R =
-        g === Ol
+      E =
+        m === Ol
           ? ((e, t) => {
               const a = Ql.readOrEmpty(`weekly_quests.condition.common.c_${e}`),
                 s = Ql.readOrEmpty("weekly_quests.specialCondition.container"),
                 r = Ql.readOrEmpty("weekly_quests.specialCondition.separator"),
                 n = t.map((e) => Ql.readOrEmpty(e.textPath)).join(r);
               return `${a}${n ? s.replace("{{specialConditions}}", n) : ""}`;
-            })(u, P)
-          : Y(d),
-      B = ((e) => {
+            })(c, w)
+          : te(d),
+      R = ((e) => {
         const t = e.length > 5,
           a = t ? 4 : Math.min(e.length, 5),
           s = [];
         return (
-          X(a, (t) => {
-            const a = Je(e, t);
+          ee(a, (t) => {
+            const a = Ze(e, t);
             a &&
               s.push({
                 size: md,
                 name: a.name,
-                image: Ve(a, md),
+                image: Se(a, md),
                 value: a.value,
-                valueType: je(a.name),
+                valueType: _e(a.name),
               });
           }),
           t &&
@@ -3890,67 +3890,67 @@ var ad = (e) =>
               size: md,
               name: "more",
               image: `${id.readOrEmpty(`quests.bonuses.${md}.default`)}`,
-              value: xe(ld.readOrEmpty("tooltips.quests.awards.additional.bottom"), {
+              value: We(ld.readOrEmpty("tooltips.quests.awards.additional.bottom"), {
                 count: e.length - a,
               }),
             }),
           s
         );
-      })(p),
+      })(_),
       {
-        contentStyle: $,
-        iconStyle: W,
-        completedIconStyle: O,
-        rewardStyles: L,
-        progressStyle: H,
-        deltaGlowStyle: D,
-        actualProgress: z,
-      } = (function (e, t, a, s, r) {
+        contentStyle: B,
+        iconStyle: $,
+        completedIconStyle: T,
+        rewardStyles: W,
+        progressStyle: O,
+        deltaGlowStyle: q,
+        actualProgress: H,
+      } = (function (e, t, a, s, n) {
         const o = t - a,
           [i, l] = (0, It.useState)(o),
-          { play: d } = N(),
-          [c, u] = pe(() => Xl),
-          [m, _] = pe(() => ({
+          { play: d } = j(),
+          [c, u] = be(() => Xl),
+          [m, _] = be(() => ({
             to: { currentProgress: o, deltaLeft: 0, deltaWidth: 0 },
             config: { duration: 1e3, easing: tn },
           })),
-          [g, p] = pe(() => Yl),
-          [h, f] = pe(() => Zl),
-          [v, b] = pe(() => ed),
-          [y, x] = Ue(s, () => ({
-            to: { y: q(-15), opacity: 0 },
+          [g, p] = be(() => Yl),
+          [h, f] = be(() => Zl),
+          [v, b] = be(() => ed),
+          [y, x] = Ke(s, () => ({
+            to: { y: V(-15), opacity: 0 },
             config: { duration: 300, easing: tn },
           })),
-          C = _e(async (t) => {
+          C = fe(async (t) => {
             if (e > 0) {
               (p.start({ opacity: 1 }), d(Ct.umg_widget_quest_progress));
               const a = t < i,
-                s = V(a ? t : i, e);
+                s = z(a ? t : i, e);
               (await Promise.all(
                 _.start({
-                  from: { currentProgress: i, deltaLeft: s, deltaWidth: a ? V(i - t, e) : 0 },
-                  to: { currentProgress: t, deltaWidth: a ? 0 : V(t, e) - s, deltaLeft: s },
+                  from: { currentProgress: i, deltaLeft: s, deltaWidth: a ? z(i - t, e) : 0 },
+                  to: { currentProgress: t, deltaWidth: a ? 0 : z(t, e) - s, deltaLeft: s },
                   [a ? "onStart" : "onRest"]: () => l(t),
                 }),
               ),
                 p.start({ opacity: 0 }));
             }
           }),
-          w = _e(async () => {
+          w = fe(async () => {
             t !== i && (await C(t));
           }),
-          I = _e(async (t, a) => {
+          I = fe(async (t, a) => {
             (C(e),
-              t && (await n(1e3)),
+              t && (await r(1e3)),
               await Promise.all(f.start(ed.to)),
               d(a ? Ct.umg_widget_quest_complete_secondary : Ct.umg_widget_quest_complete),
               await Promise.all(b.start(Zl.to)),
-              await Promise.all(u.start({ opacity: 0, y: q(15) })),
+              await Promise.all(u.start({ opacity: 0, y: V(15) })),
               d(a ? Ct.umg_widget_quest_reward_secondary : Ct.umg_widget_quest_reward),
               await Promise.all(x.start((e) => ({ ...td, delay: 200 * e }))));
           });
         return (
-          (0, It.useImperativeHandle)(r, () => ({
+          (0, It.useImperativeHandle)(n, () => ({
             playProgressAnimation: w,
             playCompletedAnimation: I,
           })),
@@ -3964,43 +3964,43 @@ var ad = (e) =>
             actualProgress: i,
           }
         );
-      })(s, r, o, B.length, y);
+      })(s, n, o, R.length, v);
     return (0, Kt.jsxs)(On, {
       id: t,
       groupId: Jr,
-      position: f,
-      ...E,
+      position: p,
+      ...k,
       onMouseEnter: (e) => {
-        i || (C("mouse-enter"), E.onMouseEnter(e));
+        i || (y("mouse-enter"), k.onMouseEnter(e));
       },
-      ref: M,
+      ref: S,
       className: ze(
         sd.base,
         i && sd.base__completed,
-        I && sd.base__withTimer,
+        C && sd.base__withTimer,
         sd[`base__${ad(s)}`],
       ),
-      onClick: v,
+      onClick: h,
       children: [
-        (0, Kt.jsx)(He.div, { style: { opacity: O.opacity }, className: sd.completeBg }),
+        (0, Kt.jsx)(He.div, { style: { opacity: T.opacity }, className: sd.completeBg }),
         (0, Kt.jsxs)(He.div, {
-          style: $,
+          style: B,
           className: sd.contentWrapper,
           children: [
-            (0, Kt.jsx)(He.div, { style: { opacity: O.opacity }, className: sd.completeBg }),
+            (0, Kt.jsx)(He.div, { style: { opacity: T.opacity }, className: sd.completeBg }),
             (0, Kt.jsx)("div", { className: sd.hoverBg }),
             (0, Kt.jsxs)("div", {
               className: sd.iconWrapper,
               children: [
                 (0, Kt.jsx)(He.div, {
-                  style: W,
+                  style: $,
                   className: sd.icon,
-                  children: (0, Kt.jsx)(U, { path: A, width: 32, height: 32 }),
+                  children: (0, Kt.jsx)(ue, { path: M, width: 32, height: 32 }),
                 }),
                 (0, Kt.jsx)(He.div, {
-                  style: O,
+                  style: T,
                   className: sd.icon,
-                  children: (0, Kt.jsx)(U, {
+                  children: (0, Kt.jsx)(ue, {
                     path: "userMissions.icons.check_green",
                     width: 32,
                     height: 32,
@@ -4016,58 +4016,58 @@ var ad = (e) =>
                   {
                     className: ze(sd.description, sd.description__noProgress),
                     children: [
-                      (0, Kt.jsx)(a, {
-                        text: R,
-                        classMix: ze(sd.descriptionText, sd.condition, j && sd.condition__bonus),
+                      (0, Kt.jsx)(A, {
+                        text: E,
+                        classMix: ze(sd.descriptionText, sd.condition, I && sd.condition__bonus),
                         isTruncationAvailable: !0,
                       }),
-                      w &&
-                        (0, Kt.jsx)(Gl, {
+                      x &&
+                        (0, Kt.jsx)(zl, {
                           className: sd.progressCounter,
                           total: s,
                           children: (0, Kt.jsx)(He.div, {
-                            children: H.currentProgress.to((e) =>
+                            children: O.currentProgress.to((e) =>
                               od.formatNumber("integral", Math.ceil(e)),
                             ),
                           }),
                         }),
                     ],
                   },
-                  R,
+                  E,
                 ),
-                w &&
+                x &&
                   (0, Kt.jsx)(rl, {
                     className: sd.progressBar,
                     size: "small",
-                    value: z,
+                    value: H,
                     maxValue: s,
                     children: (0, Kt.jsx)(He.div, {
                       style: {
-                        width: H.deltaWidth.to((e) => `${e}%`),
-                        left: H.deltaLeft.to((e) => `${e}%`),
+                        width: O.deltaWidth.to((e) => `${e}%`),
+                        left: O.deltaLeft.to((e) => `${e}%`),
                       },
                       className: sd.delta,
-                      children: (0, Kt.jsx)(He.div, { style: D, className: sd.glow }),
+                      children: (0, Kt.jsx)(He.div, { style: q, className: sd.glow }),
                     }),
                   }),
               ],
             }),
-            g === Ol && (0, Kt.jsx)(Jl, { specConditions: P, className: sd.specialConditions }),
-            I &&
+            m === Ol && (0, Kt.jsx)(Jl, { specConditions: w, className: sd.specialConditions }),
+            C &&
               (0, Kt.jsx)("div", {
                 className: sd.countdown,
                 children: (0, Kt.jsx)(
-                  m,
-                  { start: h, format: x ? c.superCompact : c.default, size: T.x24x24 },
-                  h,
+                  L,
+                  { start: g, format: b ? Re.superCompact : Re.default, size: a.x24x24 },
+                  g,
                 ),
               }),
           ],
         }),
         (0, Kt.jsx)("div", {
           className: sd.rewardsWrapper,
-          children: B.map((e, t) =>
-            (0, Kt.jsx)(He.div, { style: L?.[t], children: (0, Kt.jsx)(fe, { ...e }) }, t),
+          children: R.map((e, t) =>
+            (0, Kt.jsx)(He.div, { style: W?.[t], children: (0, Kt.jsx)(De, { ...e }) }, t),
           ),
         }),
       ],
@@ -4077,11 +4077,11 @@ var ad = (e) =>
   pd = { duration: 500, easing: tn },
   hd = { from: gd, to: { opacity: 1, scale: 1 } };
 function fd() {
-  return { x: q(-20), opacity: 0 };
+  return { x: V(-20), opacity: 0 };
 }
-var vd = Oe.resolve("aliases"),
-  bd = Oe.resolve("views"),
-  yd = Oe.resolve("strings"),
+var vd = Le.resolve("aliases"),
+  bd = Le.resolve("views"),
+  yd = Le.resolve("strings"),
   xd = vd.read((e) => e.user_missions.hangarWidget.Quests("resId")),
   Cd = bd.read((e) => e.mono.user_missions.tooltips.all_quests_done_tooltip("resId")),
   wd = (0, It.forwardRef)(function (
@@ -4090,13 +4090,13 @@ var vd = Oe.resolve("aliases"),
   ) {
     const { iconStyle: o, contentStyle: i } = (function (e, t, a) {
         const s = qr().isVisible(e),
-          [r, n] = pe(() => ({ from: gd, config: pd })),
-          [o, i] = pe(() => ({ from: fd(), config: pd })),
-          l = _e((e = !1) => {
+          [r, n] = be(() => ({ from: gd, config: pd })),
+          [o, i] = be(() => ({ from: fd(), config: pd })),
+          l = fe((e = !1) => {
             (n.start({ ...hd, immediate: e }),
               i.start({ from: fd(), to: { x: 0, opacity: 1 }, immediate: e }));
           }),
-          d = _e(() => {
+          d = fe(() => {
             (n.start({ to: gd, immediate: !0 }), i.start({ to: fd(), immediate: !0 }));
           });
         return (
@@ -4128,7 +4128,7 @@ var vd = Oe.resolve("aliases"),
               children: (0, Kt.jsx)(He.div, {
                 style: o,
                 className: sd.icon,
-                children: (0, Kt.jsx)(U, {
+                children: (0, Kt.jsx)(ue, {
                   className: sd.icon,
                   path: l ? "userMissions.icons.check_green" : "userMissions.icons.check_white",
                   width: 32,
@@ -4158,7 +4158,7 @@ function Id(e) {
   return !e.isCompleted || e.animateCompletion;
 }
 function Nd(e, t) {
-  return G(e, (e) => e.isCompleted && e.animateCompletion && e.missionType === t);
+  return F(e, (e) => e.isCompleted && e.animateCompletion && e.missionType === t);
 }
 function Pd(e, t, a) {
   if (e.current !== t)
@@ -4176,7 +4176,7 @@ function jd({
   appearedPredicate: t,
   api: a,
   allDailyCompletedRef: s,
-  allCompletedRef: r,
+  allCompletedRef: n,
   previousMap: o,
 }) {
   let i = !0,
@@ -4200,8 +4200,8 @@ function jd({
   const p = Pd(s, l, Ed),
     h = void 0 !== p;
   if (o)
-    for (const [n] of o)
-      if (!_.has(n)) {
+    for (const [r] of o)
+      if (!_.has(r)) {
         g(0 === u.length && 0 === m.length, Sd);
         break;
       }
@@ -4217,13 +4217,13 @@ function jd({
     }),
     g(u.length > 0, async (e) => {
       await (async function (e, t, a) {
-        const { api: s, play: r } = e,
+        const { api: s, play: n } = e,
           o = s.findMaxVisibleRowsInGroup(Jr),
           i = f(t, Math.max(o, 1));
         for (let l = 0; l < i.length; l++)
           (await Md(e, i[l]),
             l !== i.length - 1 &&
-              (r(Ct.umg_widget_quest_backlog), await s.applyLayout(!1), await n(200)));
+              (n(Ct.umg_widget_quest_backlog), await s.applyLayout(!1), await r(200)));
         a || (await s.applyLayout(!1));
       })(e, u, m.length > 0 || h);
     }),
@@ -4243,7 +4243,7 @@ function jd({
         );
       })(e, c);
     }));
-  const v = Pd(r, i, Ad);
+  const v = Pd(n, i, Ad);
   return (g(h, p), g(void 0 !== v, v), d);
 }
 async function Sd({ api: e }) {
@@ -4253,13 +4253,13 @@ async function kd({ play: e, api: t }) {
   (e(Ct.umg_widget_quest_disappear), await t.disappear(Hl));
 }
 async function Md({ questCardRefs: e, play: t, api: a }, s) {
-  const r = s.some((e) => e.totalProgress > 0);
+  const n = s.some((e) => e.totalProgress > 0);
   await Promise.all(
     s.map(async ({ animationId: s }, o) => {
       const i = o > 0;
-      (await n(400 * o),
-        await e.get(s)?.playCompletedAnimation(r, i),
-        await n(500),
+      (await r(400 * o),
+        await e.get(s)?.playCompletedAnimation(n, i),
+        await r(500),
         t(i ? Ct.umg_widget_quest_disappear_secondary : Ct.umg_widget_quest_disappear),
         await a.disappear(s));
     }),
@@ -4270,7 +4270,7 @@ async function Ed({ api: e, play: t, allDailyCompletedCard: a }) {
     a?.resetAnimations(),
     await e.appear([ql], Ur),
     a?.runAnimations(),
-    await n(1500),
+    await r(1500),
     t(Ct.umg_widget_quest_disappear),
     await e.disappear(ql),
     await e.applyLayout(!1));
@@ -4280,7 +4280,7 @@ async function Ad({ api: e, play: t, allCompletedCard: a }) {
     a?.resetAnimations(),
     await e.appear([Hl], Ur),
     a?.runAnimations(),
-    await n(1500));
+    await r(1500));
 }
 function Rd() {
   const { model: e, controls: t } = Bl(),
@@ -4294,8 +4294,8 @@ function Rd() {
     d = (0, It.useRef)(!1),
     c = (0, It.useRef)(!1),
     u = (0, It.useRef)(!1),
-    m = Ie(),
-    { play: _ } = N(),
+    m = Ne(),
+    { play: _ } = j(),
     g = (0, It.useRef)(!1),
     p = (0, It.useRef)([]),
     [h, f] = (0, It.useState)(() => {
@@ -4312,7 +4312,7 @@ function Rd() {
           n = Nd(e, $l),
           o = [];
         return (
-          de(e, (e) => {
+          pe(e, (e) => {
             ((t = t && e.isCompleted && !e.animateCompletion),
               Ll.has(e.missionType) && (a = a && e.isCompleted && !e.animateCompletion),
               ((e.missionType === Tl && !e.isCompleted && r) ||
@@ -4340,7 +4340,7 @@ function Rd() {
         e
       );
     }),
-    v = _e(async (e) => {
+    v = fe(async (e) => {
       const s = new Set();
       (h.forEach(({ animationId: e }) => {
         (a.updateCard(e, { visible: !1 }), s.add(e));
@@ -4352,7 +4352,7 @@ function Rd() {
         t.markAsViewed(),
         f(e));
     }),
-    b = _e(async (e) => {
+    b = fe(async (e) => {
       if (void 0 !== e.data) ((u.current = !1), await v(e.data), p.current.shift());
       else if (
         (await e?.animationHandler?.({
@@ -4383,12 +4383,12 @@ function Rd() {
         t.markAsViewed());
     }),
     (0, It.useEffect)(() => {
-      if (!C.structural(r, n.current)) {
+      if (!w.structural(r, n.current)) {
         const e = (function (e) {
-            return new Map(at(e, (e) => [e.animationId, e]));
+            return new Map(st(e, (e) => [e.animationId, e]));
           })(n.current),
           t = (function (e, t) {
-            return at(e, (e) => ({
+            return st(e, (e) => ({
               ...e,
               animateCompletion: !t.get(e.animationId)?.isCompleted && e.isCompleted,
             })).filter(Id);
@@ -4434,7 +4434,7 @@ var Bd = ot(function () {
         allDailyCompletedCardRef: s,
         allCompletedCardRef: r,
       } = Rd(),
-      { play: n } = N(),
+      { play: n } = j(),
       o = t.every((e) => e.isCompleted && !e.animateCompletion);
     return (0, Kt.jsxs)(Kt.Fragment, {
       children: [
@@ -4465,7 +4465,7 @@ var Bd = ot(function () {
       ],
     });
   }),
-  $d = { rootId: Oe.resolve("aliases").read((e) => e.user_missions.hangarWidget.Quests("resId")) };
+  $d = { rootId: Le.resolve("aliases").read((e) => e.user_missions.hangarWidget.Quests("resId")) };
 function Td() {
   return (0, Kt.jsx)(Rl, { options: $d, children: (0, Kt.jsx)(Bd, {}) });
 }
@@ -4475,11 +4475,11 @@ var Wd = (function (e) {
   [Od, Ld] = v()(
     ({ observableModel: e }) => {
       const t = { root: e.object(), eventInfo: e.object("eventInfo") },
-        a = ae(() => {
+        a = oe(() => {
           const { status: e, isCompleted: a } = t.root.get();
           return e === Wd.Active && !a;
         }),
-        s = ae(() =>
+        s = oe(() =>
           t.eventInfo.get().subMode === it.StPatrick
             ? {
                 card: R.videos.st_patrick.umg.card_effect(),
@@ -4490,9 +4490,9 @@ var Wd = (function (e) {
       return {
         ...t,
         computes: { isActiveProgress: a, videos: s },
-        battleTypes: e.transform((e) => at(e, (e) => e), "leaderBoard.battleTypes"),
+        battleTypes: e.transform((e) => st(e, (e) => e), "leaderBoard.battleTypes"),
         battleModes: e.transform(
-          (e) => at(e, (e) => at(e, (e) => ({ ...e }))),
+          (e) => st(e, (e) => st(e, (e) => ({ ...e }))),
           "leaderBoard.battleModes",
         ),
       };
@@ -4525,7 +4525,7 @@ var Wd = (function (e) {
       children: [
         (0, Kt.jsx)("div", {
           className: qd.container,
-          children: (0, Kt.jsx)(be, {
+          children: (0, Kt.jsx)(k, {
             text: R.strings.battle_royale_extention.progress.counter(),
             params: {
               current: (0, Kt.jsx)("span", { className: qd.current, children: s }),
@@ -4537,14 +4537,14 @@ var Wd = (function (e) {
         }),
         (0, Kt.jsx)("div", {
           className: qd.progress,
-          children: (0, Kt.jsx)(Xe, {
+          children: (0, Kt.jsx)(u, {
             value: s,
             maxValue: n,
             animationEnabled: !0,
             size: "small",
             classNames: { background: qd.progressBackground },
             filledClassNames: { pattern: qd.pattern },
-            children: (0, Kt.jsx)($e, {
+            children: (0, Kt.jsx)(ye, {
               initValue: r,
               initMaxValue: n,
               animationProps: { onRest: a.progressionAnimationEnd },
@@ -4556,14 +4556,14 @@ var Wd = (function (e) {
   }),
   Dd = ot(function ({ animated: e, className: t, ...a }) {
     const s = (0, It.useRef)(null),
-      [r, n] = Ce(
+      [r, n] = Ie(
         () => !s.current?.getCachedKeyframes()?.length || (s.current?.goToAndStop(0), !1),
       );
     return (
-      le(() => (r(), n)),
+      ge(() => (r(), n)),
       (0, It.useEffect)(
         () =>
-          F(
+          X(
             () => {
               e ? s.current?.play() : s.current?.stop();
             },
@@ -4571,7 +4571,7 @@ var Wd = (function (e) {
           ),
         [e],
       ),
-      (0, Kt.jsx)(Q, { className: t, ref: s, preload: "auto", ...a })
+      (0, Kt.jsx)(d, { className: t, ref: s, preload: "auto", ...a })
     );
   }),
   Vd = {
@@ -4590,8 +4590,8 @@ var Wd = (function (e) {
     progressionComplete: "ProgressionEntryPoint_progressionComplete_6fd8d1c5",
     pulse: "ProgressionEntryPoint_pulse_cd4dbad9",
   },
-  zd = Oe.resolve("aliases"),
-  Gd = Oe.resolve("views"),
+  Gd = Le.resolve("aliases"),
+  zd = Le.resolve("views"),
   Qd = "progressionEntryPoint",
   Ud = ot(() => {
     const { model: e, controls: t } = Ld(),
@@ -4599,10 +4599,10 @@ var Wd = (function (e) {
       r = e.eventInfo.get().subMode,
       n = e.computes.videos(),
       o = qr(),
-      { play: i } = N(),
-      [l, d] = (0, It.useState)(!1),
-      c = e.computes.isActiveProgress(),
-      u = ve(s, {
+      { play: i } = j(),
+      [l, c] = (0, It.useState)(!1),
+      u = e.computes.isActiveProgress(),
+      m = xe(s, {
         key: s,
         from: { opacity: 0 },
         enter: { opacity: 1 },
@@ -4610,12 +4610,12 @@ var Wd = (function (e) {
         config: { duration: 300 },
         exitBeforeEnter: !0,
       }),
-      { containerRef: m, tooltipProps: _ } = Wr({
-        resId: zd.read((e) => e.battle_royale.hangarWidget.Progression("resId")),
-        contentId: Gd.read((e) => e.battle_royale.mono.lobby.tooltips.progression_widget("resId")),
+      { containerRef: _, tooltipProps: g } = Wr({
+        resId: Gd.read((e) => e.battle_royale.hangarWidget.Progression("resId")),
+        contentId: zd.read((e) => e.battle_royale.mono.lobby.tooltips.progression_widget("resId")),
       });
     return (
-      le(() => {
+      ge(() => {
         o.enqueue(async () => {
           (o.updateCard(Qd, { visible: !0 }), await o.applyLayout());
         });
@@ -4624,22 +4624,22 @@ var Wd = (function (e) {
         position: 1,
         id: Qd,
         groupId: Rn,
-        className: ze(Vd.base, c && Vd.base__activeProgress, Vd[`base__${r}`]),
+        className: ze(Vd.base, u && Vd.base__activeProgress, Vd[`base__${r}`]),
         onClick: function () {
-          (i("click"), t.openProgression(), _.onClick());
+          (i("click"), t.openProgression(), g.onClick());
         },
         onMouseEnter: function (e) {
-          (i("mouse-enter"), _.onMouseEnter(e), d(!0));
+          (i("mouse-enter"), g.onMouseEnter(e), c(!0));
         },
         onMouseLeave: function () {
-          (_.onMouseLeave(), d(!1));
+          (g.onMouseLeave(), c(!1));
         },
-        ref: m,
+        ref: _,
         children: [
           (0, Kt.jsx)("div", { className: Vd.background }),
-          c && (0, Kt.jsx)("div", { className: Vd.effect }),
+          u && (0, Kt.jsx)("div", { className: Vd.effect }),
           (0, Kt.jsx)("div", { className: Vd.hoverBg }),
-          c &&
+          u &&
             (0, Kt.jsx)(Dd, {
               src: n.card,
               animated: l,
@@ -4647,7 +4647,7 @@ var Wd = (function (e) {
               autoplay: !1,
               loop: !0,
             }),
-          u((e, t) =>
+          m((e, t) =>
             (0, Kt.jsxs)(He.div, {
               className: Vd.content,
               style: e,
@@ -4655,21 +4655,21 @@ var Wd = (function (e) {
                 (0, Kt.jsxs)("div", {
                   className: ze(Vd.icon, Vd[`icon__${t}`]),
                   children: [
-                    c &&
-                      (0, Kt.jsx)(Q, {
+                    u &&
+                      (0, Kt.jsx)(d, {
                         className: Vd.iconVideo,
                         src: n.icon,
                         autoplay: !0,
                         loop: !0,
                       }),
-                    c && (0, Kt.jsx)("div", { className: Vd.label, children: a }),
+                    u && (0, Kt.jsx)("div", { className: Vd.label, children: a }),
                   ],
                 }),
-                c
+                u
                   ? (0, Kt.jsx)(Hd, { hovered: l })
                   : (0, Kt.jsx)("div", {
                       className: Vd.progressionComplete,
-                      children: (0, Kt.jsx)(be, {
+                      children: (0, Kt.jsx)(k, {
                         text: R.strings.battle_royale_extention.progressionComplete(),
                       }),
                     }),
@@ -4695,12 +4695,12 @@ var Wd = (function (e) {
     text: "ShopButton_text_f38dd54f",
     pulse: "ShopButton_pulse_a770931",
   },
-  Xd = Oe.resolve("views"),
-  Yd = Oe.resolve("aliases"),
+  Xd = Le.resolve("views"),
+  Yd = Le.resolve("aliases"),
   Zd = ot(function () {
     const { model: e, controls: t } = Kd(),
       { subMode: a, coinType: s } = pt().model.root.get(),
-      { play: r } = N(),
+      { play: r } = j(),
       n = e.balance.get(),
       o = e.isWGMoneyAvailable.get(),
       { containerRef: i, tooltipProps: l } = Wr({
@@ -4729,12 +4729,12 @@ var Wd = (function (e) {
           children: [
             (0, Kt.jsx)("div", {
               className: Jd.text,
-              children: (0, Kt.jsx)(Pe, { text: R.strings.battle_royale_extention.eventShop() }),
+              children: (0, Kt.jsx)(je, { text: R.strings.battle_royale_extention.eventShop() }),
             }),
             (0, Kt.jsxs)("div", {
               className: Jd.amount,
               children: [
-                o && n >= 0 ? (0, Kt.jsx)(E, { value: n }) : R.strings.common.common.dashes(),
+                o && n >= 0 ? (0, Kt.jsx)($, { value: n }) : R.strings.common.common.dashes(),
                 (0, Kt.jsx)(dt, { type: s }),
               ],
             }),
@@ -4744,7 +4744,7 @@ var Wd = (function (e) {
     });
   }),
   ec = "Widget_9097a2b5",
-  tc = Oe.resolve("aliases").read((e) => e.user_missions.hangarWidget.Quests("resId")),
+  tc = Le.resolve("aliases").read((e) => e.user_missions.hangarWidget.Quests("resId")),
   ac = ot(() => {
     const { model: e, controls: t } = xt(),
       a = (function (e) {
@@ -4754,14 +4754,14 @@ var Wd = (function (e) {
           [r, n] = (0, It.useState)(e);
         return (
           (0, It.useEffect)(() => {
-            C.shallow(r, e) || a.current.push(e);
+            w.shallow(r, e) || a.current.push(e);
           }),
           (0, It.useEffect)(() => {
             if (s.current) return;
             const e = a.current.shift();
             if (!e) return;
             s.current = !0;
-            const o = Ne(
+            const o = Pe(
               Object.entries(e),
               ([e, t]) => r[e] && !t,
               ([e]) => e,
@@ -4780,7 +4780,7 @@ var Wd = (function (e) {
         [An]: e.computes.isGroupVisible(An),
         [En]: !0,
       }),
-      s = r(tc);
+      s = N(tc);
     return (0, Kt.jsxs)("div", {
       className: ec,
       children: [
@@ -4801,8 +4801,8 @@ var Wd = (function (e) {
   dc = "Message_icon_fdc90528",
   cc = "Message_button_42eac0db",
   uc = "Message_buttonContent_2adf24d6",
-  mc = Oe.resolve("strings"),
-  _c = Oe.resolve("views"),
+  mc = Le.resolve("strings"),
+  _c = Le.resolve("views"),
   gc = ot(function () {
     const { model: e, controls: a } = ut(),
       s = e.computes.battleSchedule(),
@@ -4840,7 +4840,7 @@ var Wd = (function (e) {
               ],
             }),
             o &&
-              (0, Kt.jsx)(S, {
+              (0, Kt.jsx)(E, {
                 theme: "secondary",
                 size: "small",
                 classNames: { base: cc, content: uc },
@@ -4867,14 +4867,14 @@ var Wd = (function (e) {
     base__default: "Tab_base__default_0",
     base__stPatrick: "Tab_base__stPatrick_0",
   },
-  vc = Oe.resolve("views");
+  vc = Le.resolve("views");
 function bc(e, t, a) {
   return a === it.StPatrick
     ? `R.images.battle_royale.gui.maps.st_patrick.icons.battleTypeSelector.${e}.${t}`
     : `R.images.battle_royale.gui.maps.icons.battleTypeSelector.${e}.${t}`;
 }
 function yc({ selectedTab: e, tabId: a, onClick: s, subMode: r, className: n }) {
-  const o = N(),
+  const o = j(),
     i = e === a,
     l = t(
       "battle_selector",
@@ -4935,14 +4935,14 @@ var xc = "App_61b49552",
       ),
     });
   }),
-  Nc = { rootId: Oe.resolve("aliases").read((e) => e.battle_royale.BattleSelector("resId")) };
+  Nc = { rootId: Le.resolve("aliases").read((e) => e.battle_royale.BattleSelector("resId")) };
 function Pc() {
   return (0, Kt.jsx)(pc, { options: Nc, children: (0, Kt.jsx)(Ic, {}) });
 }
 var jc = (function (e) {
     return ((e.Alert = "alert"), (e.BattleSelector = "battleSelector"), e);
   })({}),
-  [Sc, kc] = v()(({ observableModel: e }) => ({ ...e.primitives(["modeStatus"]) }), Re),
+  [Sc, kc] = v()(({ observableModel: e }) => ({ ...e.primitives(["modeStatus"]) }), Ae),
   Mc = ot(function () {
     const { model: e } = kc(),
       t = e.modeStatus.get();
@@ -4968,9 +4968,9 @@ var jc = (function (e) {
   Hc = "HangarScreen_shadow__right_bottom_a838e83a",
   Dc = "HangarScreen_mainMenu_df15cee4",
   Vc = "HangarScreen_hangarWidget_81fee245",
-  zc = Oe.resolve("aliases"),
-  Gc = zc.read((e) => e.hangar.shared.HeroTank("resId")),
-  Qc = { rootId: zc.read((e) => e.hangar.shared.MainMenu("resId")) },
+  Gc = Le.resolve("aliases"),
+  zc = Gc.read((e) => e.hangar.shared.HeroTank("resId")),
+  Qc = { rootId: Gc.read((e) => e.hangar.shared.MainMenu("resId")) },
   Uc = ot(function () {
     const { modeIconPath: e } = pt().model.computes.eventSettings().mainMenu;
     return (0, Kt.jsxs)("div", {
@@ -4987,13 +4987,13 @@ var jc = (function (e) {
             (0, Kt.jsx)("div", { className: ze($c, Wc, Hc) }),
           ],
         }),
-        (0, Kt.jsx)(st, { id: Gc, children: (0, Kt.jsx)(lr, {}) }),
+        (0, Kt.jsx)(Ge, { id: zc, children: (0, Kt.jsx)(lr, {}) }),
         (0, Kt.jsx)(Tr, { className: Bc }),
         (0, Kt.jsx)(Mc, {}),
         (0, Kt.jsx)($r, { className: Dc, options: Qc, modeIconPath: e }),
         (0, Kt.jsx)("div", {
           className: Vc,
-          children: (0, Kt.jsx)(D, { children: (0, Kt.jsx)(sc, {}) }),
+          children: (0, Kt.jsx)(S, { children: (0, Kt.jsx)(sc, {}) }),
         }),
       ],
     });
@@ -5002,19 +5002,19 @@ var jc = (function (e) {
   Kc = "Page_carousel_2e3eb473",
   Jc = "Page_carousel__double_b4782e51",
   Xc = "Page_loadout_757c2bdf",
-  Yc = Oe.resolve("aliases"),
+  Yc = Le.resolve("aliases"),
   Zc = Yc.read((e) => e.battle_royale.loadoutPanelContainer.Loadout("resId")),
   eu = Yc.read((e) => e.battle_royale.loadoutPanelContainer.Commander("resId"));
 var tu = ot(function () {
     const e = $t().model.carouselRowCount.get(),
       t = (function () {
-        const e = r(Zc),
-          t = r(eu);
+        const e = N(Zc),
+          t = N(eu);
         return e && t;
       })();
     return (
       It.useEffect(() => {
-        h(!0);
+        p(!0);
       }, []),
       (0, Kt.jsxs)("div", {
         className: Fc,
@@ -5030,13 +5030,13 @@ var tu = ot(function () {
 function su() {
   return (0, Kt.jsx)("div", { className: au, children: (0, Kt.jsx)(tu, {}) });
 }
-var ru = Oe.resolve("aliases");
+var ru = Le.resolve("aliases");
 function nu(e, t, a) {
   return { options: { rootId: t.read(e) }, ...a };
 }
-var ou = ie(wt);
-o(
-  new Z()
+var ou = me(wt);
+n(
+  new ae()
     .addWithProps(nt, { soundsOverrides: ou })
     .addWithProps(
       gt,
@@ -5080,4 +5080,4 @@ o(
     )
     .render((0, Kt.jsx)(su, {})),
   { fullScreen: !0 },
-).then(() => h(!1));
+).then(() => p(!1));

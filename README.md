@@ -1,4 +1,4 @@
-# wot-gui-assets • wot-asia • 2.4.2.0 #1006
+# wot-gui-assets • wot-asia • 2.4.2.1 #1014
 
 [![wot-eu status](https://img.shields.io/endpoint?url=https%3A%2F%2Fwotstat.github.io%2Fgame-unpack-pipeline%2Fbadges%2Fwot-eu.json)](https://github.com/wotstat/wot-gui-assets/tree/wot-eu)
 [![wot-na status](https://img.shields.io/endpoint?url=https%3A%2F%2Fwotstat.github.io%2Fgame-unpack-pipeline%2Fbadges%2Fwot-na.json)](https://github.com/wotstat/wot-gui-assets/tree/wot-na)
@@ -56,9 +56,9 @@ locales/<LANG>/<RESOURCE_ROOT>/gui/
 
 - Target: `wot-asia`
 - Ветка: `wot-asia`
-- Версия: `2.4.2.5532`
+- Версия: `2.4.2.5543`
 - Publisher: `wargaming`
-- GameSnapshot: `sha256:883efff8470a33f30f72c9c252337440d83efedd7911f1b95c2d658e02d39e1a`
+- GameSnapshot: `sha256:5dd9e7d5f161299036ca39817eb28fe8ef08a68ebcecfc2ac330fe51158a33a8`
 
 Машиночитаемые метаданные и контрольные идентификаторы находятся в `.publication.json`.
 
@@ -66,6 +66,7 @@ locales/<LANG>/<RESOURCE_ROOT>/gui/
 
 Эти файлы не включены в публикацию, потому что их размер превышает 100 MiB:
 
+- `gui/videos/reserves/currency_reserves/idle.webm` — **200,77 MiB**
 - `story_mode/gui/flash/videos/intro.usm` — **185,28 MiB**
 - `story_mode/gui/flash/videos/scc_intro.usm` — **151,27 MiB**
 - `story_mode/gui/flash/videos/scc_outro.usm` — **139,57 MiB**

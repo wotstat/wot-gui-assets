@@ -1,31 +1,31 @@
 import {
-  Bt as e,
-  E as t,
-  Gt as a,
-  Nn as s,
-  O as i,
-  Wt as n,
-  ft as r,
-  gt as o,
-  ht as c,
-  jr as l,
-  k as p,
-  mt as m,
-  pt as d,
-  qr as _,
-  t as b,
-  wn as x,
+  A as e,
+  B as t,
+  Bt as a,
+  Gt as s,
+  Nn as i,
+  O as n,
+  R as r,
+  V as o,
+  Wt as c,
+  gt as l,
+  j as p,
+  jr as m,
+  qr as d,
+  t as _,
+  wn as b,
+  z as x,
   zt as u,
 } from "../../chunks/lib.js";
 import "../../chunks/globals.js";
 import { i as g } from "../../chunks/vendor.js";
 import { t as f } from "../../chunks/enums.js";
-var h = (function (e) {
+var j = (function (e) {
     return ((e.Low = "low"), (e.Medium = "medium"), (e.High = "high"), e);
   })({}),
-  [j, v] = a()(({ observableModel: e }) => {
+  [h, v] = s()(({ observableModel: e }) => {
     const t = { root: e.object(), eventInfo: e.object("eventInfo") },
-      a = n(
+      a = c(
         () =>
           t.eventInfo.get().subMode === f.StPatrick
             ? {
@@ -39,11 +39,11 @@ var h = (function (e) {
                 description: R.strings.battle_royale_extention.tooltip.banner.description(),
                 backgroundImage: R.images.battle_royale.gui.maps.tooltips.bannerBg(),
               },
-        { equals: x.structural },
+        { equals: b.structural },
       );
     return { ...t, computes: { settings: a } };
-  }, l),
-  k = {
+  }, m),
+  A = {
     base: "App_97a7e598",
     img: "App_img_f167336c",
     base__inactive: "App_base__inactive_0",
@@ -61,66 +61,66 @@ var h = (function (e) {
     separator: "App_separator_bad28223",
     timerStatus: "App_timerStatus_a52e51dd",
   },
-  y = s();
-function A(e, t = {}) {
-  return m(c(`{{@ split}}${e}{{/}}`, r), d, t);
+  y = i();
+function k(e, a = {}) {
+  return t(o(`{{@ split}}${e}{{/}}`, r), x, a);
 }
 var N = g(function () {
-  const { model: e } = v(),
-    { performanceRisk: a, time: s, modeState: n } = e.root.get(),
-    r = "inactive" === n ? p.cooldown : p.accent,
-    { backgroundImage: c, description: l, subTitle: m } = e.computes.settings();
+  const { model: t } = v(),
+    { performanceRisk: a, time: s, modeState: i } = t.root.get(),
+    r = "inactive" === i ? p.cooldown : p.accent,
+    { backgroundImage: o, description: c, subTitle: m } = t.computes.settings();
   return (0, y.jsxs)("div", {
-    className: _(k.base, k[`base__${a}`], k[`base__${n}`]),
+    className: d(A.base, A[`base__${a}`], A[`base__${i}`]),
     children: [
-      (0, y.jsx)("div", { className: k.img, style: { backgroundImage: `url(${c})` } }),
+      (0, y.jsx)("div", { className: A.img, style: { backgroundImage: `url(${o})` } }),
       (0, y.jsx)("div", {
-        className: k.header,
+        className: A.header,
         children: R.strings.battle_royale_extention.tooltip.banner.title(),
       }),
-      m && (0, y.jsx)("div", { className: k.subTitle, children: m }),
-      (0, y.jsx)("div", { className: k.description, children: (0, y.jsx)(o, { text: l }) }),
+      m && (0, y.jsx)("div", { className: A.subTitle, children: m }),
+      (0, y.jsx)("div", { className: A.description, children: (0, y.jsx)(l, { text: c }) }),
       (0, y.jsxs)("div", {
-        className: k.modeContainer,
+        className: A.modeContainer,
         children: [
           (0, y.jsx)("div", {
-            className: k.modeLabel,
+            className: A.modeLabel,
             children: R.strings.battle_royale_extention.tooltip.banner.mode.label(),
           }),
-          A(R.strings.battle_royale_extention.tooltip.banner.mode.description()),
+          k(R.strings.battle_royale_extention.tooltip.banner.mode.description()),
         ],
       }),
-      a !== h.Low &&
+      a !== j.Low &&
         (0, y.jsxs)("div", {
-          className: k.performance,
+          className: A.performance,
           children: [
-            (0, y.jsx)("div", { className: k.performanceIcon }),
+            (0, y.jsx)("div", { className: A.performanceIcon }),
             (0, y.jsx)("div", {
-              className: k.performanceTitle,
+              className: A.performanceTitle,
               children: `${R.strings.battle_royale_extention.tooltip.banner.performanceRisk.title.$dyn(a)}`,
             }),
             (0, y.jsx)("div", {
-              className: k.performanceText,
-              children: (0, y.jsx)(o, {
+              className: A.performanceText,
+              children: (0, y.jsx)(l, {
                 text: `${R.strings.battle_royale_extention.tooltip.banner.performanceRisk.description.$dyn(a)}`,
               }),
             }),
           ],
         }),
-      (0, y.jsx)("div", { className: k.separator }),
-      (0, y.jsx)(o, {
+      (0, y.jsx)("div", { className: A.separator }),
+      (0, y.jsx)(l, {
         text: `${R.strings.battle_royale_extention.tooltip.banner.timer.text.$dyn(r)}`,
-        binding: { timer: (0, y.jsx)(t, { size: i.x24x24, type: r, start: s }) },
-        classMix: k.timerStatus,
+        binding: { timer: (0, y.jsx)(n, { size: e.x24x24, type: r, start: s }) },
+        classMix: A.timerStatus,
       }),
     ],
   });
 });
-e(
+a(
   (0, y.jsx)(u, {
-    children: (0, y.jsx)(j, {
-      children: (0, y.jsx)(b, {
-        children: (0, y.jsx)(b.Decorator, { children: (0, y.jsx)(N, {}) }),
+    children: (0, y.jsx)(h, {
+      children: (0, y.jsx)(_, {
+        children: (0, y.jsx)(_.Decorator, { children: (0, y.jsx)(N, {}) }),
       }),
     }),
   }),

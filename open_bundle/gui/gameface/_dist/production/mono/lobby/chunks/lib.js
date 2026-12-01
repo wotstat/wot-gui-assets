@@ -21155,230 +21155,7 @@ var fd = { primary: "primary", secondary: "secondary", custom: "custom" },
     });
   });
 ((gd.themes = fd), (gd.sizes = dd));
-var vd = {
-    superCompact: "superCompact",
-    compact: "compact",
-    default: "default",
-    detailed: "detailed",
-  },
-  yd = { x16x16: "x16x16", x24x24: "x24x24", x32x32: "x32x32", x48x48: "x48x48", x80x80: "x80x80" },
-  bd = { accent: "accent", cooldown: "cooldown" },
-  _d = {
-    item__x16x16: "FormattedValue_item__x16x16_9eb36ff5",
-    item__x24x24: "FormattedValue_item__x24x24_9eb36ff5",
-    item__x32x32: "FormattedValue_item__x32x32_bd66be3c",
-    item__x48x48: "FormattedValue_item__x48x48_43bf6d1b",
-    item__x80x80: "FormattedValue_item__x80x80_c03e8347",
-    part__x16x16: "FormattedValue_part__x16x16_2186b32f",
-    part__x24x24: "FormattedValue_part__x24x24_2186b32f",
-    part__x32x32: "FormattedValue_part__x32x32_f9323fe3",
-    part__x48x48: "FormattedValue_part__x48x48_bd002d69",
-    part__x80x80: "FormattedValue_part__x80x80_dca9ec18",
-    detailedSeparator: "FormattedValue_detailedSeparator_30bfaeef",
-    detailedSeparator__x16x16: "FormattedValue_detailedSeparator__x16x16_2b8550e4",
-    detailedSeparator__x24x24: "FormattedValue_detailedSeparator__x24x24_2b8550e4",
-    detailedSeparator__x32x32: "FormattedValue_detailedSeparator__x32x32_bc7822fa",
-    detailedSeparator__x48x48: "FormattedValue_detailedSeparator__x48x48_4cb1e66b",
-    detailedSeparator__x80x80: "FormattedValue_detailedSeparator__x80x80_2c1c84ee",
-  };
-function wd({ size: e, preFormatted: t }) {
-  const n = [];
-  for (let r = 0; r < t.items.length; ++r)
-    (t.separator &&
-      r > 0 &&
-      n.push(
-        (0, ln.jsx)(
-          "span",
-          { className: (0, Uf.default)(_d.detailedSeparator, _d[`detailedSeparator__${e}`]) },
-          "separator",
-        ),
-      ),
-      n.push(
-        (0, ln.jsx)(
-          "span",
-          {
-            className: (0, Uf.default)(_d.item, _d[`item__${e}`]),
-            children: t.items[r]
-              ?.split(" ")
-              .map((t, n) =>
-                (0, ln.jsx)(
-                  "span",
-                  { className: (0, Uf.default)(_d.part, _d[`part__${e}`]), children: t },
-                  `part_${n}`,
-                ),
-              ),
-          },
-          `item_${r}`,
-        ),
-      ));
-  return n;
-}
-var Sd = z.resolve("strings"),
-  kd = "D",
-  Ed = "h",
-  xd = "m",
-  Pd = {
-    [vd.compact]: [kd, Ed, xd],
-    [vd.default]: [kd, Ed, xd],
-    [vd.detailed]: [kd, "hh", "mm", "ss"],
-  },
-  Od = {
-    [vd.compact]: function (e, t) {
-      const n = e.length,
-        r = Pd[t],
-        a = { separator: !1, items: [] };
-      for (let o = 0; o < n; ++o) if (Number(e[o]) > 0) return ((a.items = [Td[r[o]]?.(e[o])]), a);
-      return ((a.items = [Td[xd]?.(1)]), a);
-    },
-    [vd.default]: function (e, t) {
-      let n = 0;
-      const r = e.length - 1,
-        a = Pd[t],
-        o = { separator: !1, items: [] };
-      for (; n < r && !(Number(e[n]) > 0); ++n);
-      a[n] === xd && 0 === Number(e[n])
-        ? (o.items = [Td[xd]?.(1)])
-        : (o.items = [n, n + 1].map((t) => Td[a[t]]?.(e[t])));
-      return o;
-    },
-    [vd.detailed]: function (e) {
-      const [t, ...n] = e,
-        r = n.join(":");
-      return { separator: !0, items: Number(t) > 0 ? [Td[kd]?.(t), r] : [r] };
-    },
-  },
-  Td = {
-    [kd]: (e) =>
-      Ce(
-        Sd.readOr("common.timer.days", () => kd.toLowerCase()),
-        { days: e },
-      ),
-    [Ed]: (e) =>
-      Ce(
-        Sd.readOr("common.timer.hours", () => Ed),
-        { hours: e },
-      ),
-    [xd]: (e) =>
-      Ce(
-        Sd.readOr("common.timer.minutes", () => xd),
-        { minutes: e },
-      ),
-  };
-var Cd = (e, t) =>
-    Od[t]?.(
-      (function (e, t) {
-        const n = ke(e);
-        return t.map((e) => Te[e](n));
-      })(e, Pd[t]),
-      t,
-    ),
-  Ad = {
-    base: "Timer_dac0a0aa",
-    icon: "Timer_icon_a61415df",
-    icon__x16x16: "Timer_icon__x16x16_5bab55e2",
-    icon__accent: "Timer_icon__accent_2cf70c3b",
-    icon__cooldown: "Timer_icon__cooldown_4a26d3f",
-    icon__x24x24: "Timer_icon__x24x24_31571381",
-    icon__x32x32: "Timer_icon__x32x32_807dde34",
-    icon__x48x48: "Timer_icon__x48x48_ae779a9e",
-    icon__x80x80: "Timer_icon__x80x80_251aafea",
-    label: "Timer_label_1565f308",
-    label__x16x16: "Timer_label__x16x16_e3ff224",
-    label__x24x24: "Timer_label__x24x24_ca748cca",
-    label__x32x32: "Timer_label__x32x32_13cccf38",
-    label__x48x48: "Timer_label__x48x48_e3a9b542",
-    label__x80x80: "Timer_label__x80x80_10a84ee6",
-    label__accent: "Timer_label__accent_ac7d4f7b",
-    label__cooldown: "Timer_label__cooldown_c2349ab9",
-  };
-function Rd({
-  start: e,
-  limit: t = 0,
-  tick: n = 1,
-  size: r = yd.x24x24,
-  type: a = bd.accent,
-  format: o = vd.default,
-  autostart: i = !0,
-  className: s,
-  classNames: l,
-}) {
-  const [u] = (function (e) {
-    const { type: t, tick: n, limit: r } = e,
-      a = e.autostart ?? !1,
-      o = e.start ?? me,
-      i = ke(n),
-      [s, l] = (0, se.useState)({ current: o, running: a }),
-      u = (0, se.useRef)(0),
-      c = (0, se.useRef)(null);
-    (0, se.useEffect)(() => {
-      const e = (e) => {
-        l((a) => {
-          if (!a.running) return a;
-          const o = "countdown" === t ? xe(a.current, e) : Ee(a.current, e),
-            i = { ...a, current: o };
-          return (
-            pe(r) &&
-              ("countdown" === t
-                ? Oe(xe(o, n), r) && ((i.current = r), (i.running = !1))
-                : Pe(Ee(o, n), r) && ((i.current = r), (i.running = !1))),
-            i
-          );
-        });
-      };
-      u.current = window.setInterval(() => {
-        s.running ? e(n) : window.clearInterval(u.current);
-      }, i);
-      const a = Me((t) => {
-        if (t) c.current = Date.now();
-        else {
-          if (null === c.current) return;
-          const t = Date.now() - c.current,
-            n = Math.floor(t / i),
-            r = he(n * i);
-          (n > 0 && e(r), (c.current = null));
-        }
-      });
-      return () => {
-        (window.clearInterval(u.current), a());
-      };
-    }, [r, n, i, s.running, t]);
-    const f = (0, se.useMemo)(
-      () => ({
-        start: () => l((e) => ({ ...e, running: !0 })),
-        stop: () => l((e) => ({ ...e, running: !1 })),
-        isRunning: () => s.running,
-      }),
-      [s.running],
-    );
-    return [s.current, f];
-  })(
-    (0, se.useMemo)(
-      () => ({
-        type: "countdown",
-        start: pe(e) ? e : ge(e),
-        limit: pe(t) ? t : ge(t),
-        tick: pe(n) ? n : ge(n),
-        autostart: i,
-      }),
-      [i, t, e, n],
-    ),
-  );
-  return (0, ln.jsxs)("div", {
-    className: (0, Uf.default)(Ad.base, s),
-    children: [
-      (0, ln.jsx)("div", {
-        className: (0, Uf.default)(Ad.icon, Ad[`icon__${r}`], Ad[`icon__${a}`], l?.icon),
-      }),
-      o !== vd.superCompact &&
-        (0, ln.jsx)("div", {
-          className: (0, Uf.default)(Ad.label, Ad[`label__${r}`], Ad[`label__${a}`], l?.label),
-          children: (0, ln.jsx)(wd, { size: r, preFormatted: Cd(u, o) }),
-        }),
-    ],
-  });
-}
-((Rd.format = vd), (Rd.size = yd), (Rd.type = bd));
-var Nd = (function (e) {
+var vd = (function (e) {
     return (
       (e.Items = "items"),
       (e.Equipment = "equipment"),
@@ -21430,7 +21207,7 @@ var Nd = (function (e) {
       e
     );
   })({}),
-  Dd = (function (e) {
+  yd = (function (e) {
     return (
       (e.Big = "big"),
       (e.Small = "small"),
@@ -21450,7 +21227,7 @@ var Nd = (function (e) {
       e
     );
   })({}),
-  Md = (function (e) {
+  bd = (function (e) {
     return (
       (e.ATTACHMENT_RARE = "rare"),
       (e.ATTACHMENT_EPIC = "epic"),
@@ -21473,7 +21250,7 @@ var Nd = (function (e) {
       e
     );
   })({}),
-  Ld = (function (e) {
+  _d = (function (e) {
     return (
       (e.ATTACHMENT_RARE = "rare"),
       (e.ATTACHMENT_EPIC = "epic"),
@@ -21496,93 +21273,93 @@ var Nd = (function (e) {
       e
     );
   })({}),
-  Id =
-    (Nd.Items,
-    Nd.Equipment,
-    Nd.Xp,
-    Nd.XpFactor,
-    Nd.Blueprints,
-    Nd.BlueprintsAny,
-    Nd.Goodies,
-    Nd.Berths,
-    Nd.Slots,
-    Nd.Tokens,
-    Nd.CrewSkins,
-    Nd.CrewBooks,
-    Nd.Customizations,
-    Nd.CreditsFactor,
-    Nd.TankmenXp,
-    Nd.TankmenXpFactor,
-    Nd.FreeXpFactor,
-    Nd.BattleToken,
-    Nd.LootBox,
-    Nd.PremiumUniversal,
-    Nd.NaturalCover,
-    Nd.BpCoin,
-    Nd.BattlePassSelectToken,
-    Nd.BattlaPassFinalAchievement,
-    Nd.BattleBadge,
-    Nd.BonusX5,
-    Nd.CrewBonusX3,
-    Nd.EpicSelectToken,
-    Nd.Comp7TokenWeeklyReward,
-    Nd.DeluxeGift,
-    Nd.BattleBoosterGift,
-    Nd.OptionalDevice,
-    Nd.TmanToken,
-    Nd.Pet,
-    Nd.Gold,
-    Nd.Credits,
-    Nd.Crystal,
-    Nd.FreeXp,
-    Nd.BattlePassPoints,
-    Nd.EquipCoin,
-    Nd.PremiumPlus,
-    Nd.Premium,
-    Dd.Small,
-    Dd.Big,
+  wd =
+    (vd.Items,
+    vd.Equipment,
+    vd.Xp,
+    vd.XpFactor,
+    vd.Blueprints,
+    vd.BlueprintsAny,
+    vd.Goodies,
+    vd.Berths,
+    vd.Slots,
+    vd.Tokens,
+    vd.CrewSkins,
+    vd.CrewBooks,
+    vd.Customizations,
+    vd.CreditsFactor,
+    vd.TankmenXp,
+    vd.TankmenXpFactor,
+    vd.FreeXpFactor,
+    vd.BattleToken,
+    vd.LootBox,
+    vd.PremiumUniversal,
+    vd.NaturalCover,
+    vd.BpCoin,
+    vd.BattlePassSelectToken,
+    vd.BattlaPassFinalAchievement,
+    vd.BattleBadge,
+    vd.BonusX5,
+    vd.CrewBonusX3,
+    vd.EpicSelectToken,
+    vd.Comp7TokenWeeklyReward,
+    vd.DeluxeGift,
+    vd.BattleBoosterGift,
+    vd.OptionalDevice,
+    vd.TmanToken,
+    vd.Pet,
+    vd.Gold,
+    vd.Credits,
+    vd.Crystal,
+    vd.FreeXp,
+    vd.BattlePassPoints,
+    vd.EquipCoin,
+    vd.PremiumPlus,
+    vd.Premium,
+    yd.Small,
+    yd.Big,
     (e) => {
       if (void 0 === e) return null;
       switch (e) {
-        case Md.BATTLE_BOOSTER:
-          return Ld.BATTLE_BOOSTER;
-        case Md.BATTLE_BOOSTER_REPLACE:
-          return Ld.BATTLE_BOOSTER_REPLACE;
-        case Md.BUILT_IN_EQUIPMENT:
-          return Ld.BUILT_IN_EQUIPMENT;
-        case Md.EQUIPMENT_PLUS:
-          return Ld.EQUIPMENT_PLUS;
-        case Md.EQUIPMENT_TROPHY_BASIC:
-          return Ld.EQUIPMENT_TROPHY_BASIC;
-        case Md.EQUIPMENT_TROPHY_UPGRADED:
-          return Ld.EQUIPMENT_TROPHY_UPGRADED;
-        case Md.EQUIPMENT_MODERNIZED_UPGRADED_1:
-          return Ld.EQUIPMENT_MODERNIZED_UPGRADED_1;
-        case Md.EQUIPMENT_MODERNIZED_UPGRADED_2:
-          return Ld.EQUIPMENT_MODERNIZED_UPGRADED_2;
-        case Md.EQUIPMENT_MODERNIZED_UPGRADED_3:
-          return Ld.EQUIPMENT_MODERNIZED_UPGRADED_3;
-        case Md.PROGRESSION_STYLE_UPGRADED_1:
-          return Ld.PROGRESSION_STYLE_UPGRADED_1;
-        case Md.PROGRESSION_STYLE_UPGRADED_2:
-          return Ld.PROGRESSION_STYLE_UPGRADED_2;
-        case Md.PROGRESSION_STYLE_UPGRADED_3:
-          return Ld.PROGRESSION_STYLE_UPGRADED_3;
-        case Md.PROGRESSION_STYLE_UPGRADED_4:
-          return Ld.PROGRESSION_STYLE_UPGRADED_4;
-        case Md.PROGRESSION_STYLE_UPGRADED_5:
-          return Ld.PROGRESSION_STYLE_UPGRADED_5;
-        case Md.PROGRESSION_STYLE_UPGRADED_6:
-          return Ld.PROGRESSION_STYLE_UPGRADED_6;
-        case Md.ATTACHMENT_RARE:
-          return Ld.ATTACHMENT_RARE;
-        case Md.ATTACHMENT_EPIC:
-          return Ld.ATTACHMENT_EPIC;
-        case Md.ATTACHMENT_LEGENDARY:
-          return Ld.ATTACHMENT_LEGENDARY;
+        case bd.BATTLE_BOOSTER:
+          return _d.BATTLE_BOOSTER;
+        case bd.BATTLE_BOOSTER_REPLACE:
+          return _d.BATTLE_BOOSTER_REPLACE;
+        case bd.BUILT_IN_EQUIPMENT:
+          return _d.BUILT_IN_EQUIPMENT;
+        case bd.EQUIPMENT_PLUS:
+          return _d.EQUIPMENT_PLUS;
+        case bd.EQUIPMENT_TROPHY_BASIC:
+          return _d.EQUIPMENT_TROPHY_BASIC;
+        case bd.EQUIPMENT_TROPHY_UPGRADED:
+          return _d.EQUIPMENT_TROPHY_UPGRADED;
+        case bd.EQUIPMENT_MODERNIZED_UPGRADED_1:
+          return _d.EQUIPMENT_MODERNIZED_UPGRADED_1;
+        case bd.EQUIPMENT_MODERNIZED_UPGRADED_2:
+          return _d.EQUIPMENT_MODERNIZED_UPGRADED_2;
+        case bd.EQUIPMENT_MODERNIZED_UPGRADED_3:
+          return _d.EQUIPMENT_MODERNIZED_UPGRADED_3;
+        case bd.PROGRESSION_STYLE_UPGRADED_1:
+          return _d.PROGRESSION_STYLE_UPGRADED_1;
+        case bd.PROGRESSION_STYLE_UPGRADED_2:
+          return _d.PROGRESSION_STYLE_UPGRADED_2;
+        case bd.PROGRESSION_STYLE_UPGRADED_3:
+          return _d.PROGRESSION_STYLE_UPGRADED_3;
+        case bd.PROGRESSION_STYLE_UPGRADED_4:
+          return _d.PROGRESSION_STYLE_UPGRADED_4;
+        case bd.PROGRESSION_STYLE_UPGRADED_5:
+          return _d.PROGRESSION_STYLE_UPGRADED_5;
+        case bd.PROGRESSION_STYLE_UPGRADED_6:
+          return _d.PROGRESSION_STYLE_UPGRADED_6;
+        case bd.ATTACHMENT_RARE:
+          return _d.ATTACHMENT_RARE;
+        case bd.ATTACHMENT_EPIC:
+          return _d.ATTACHMENT_EPIC;
+        case bd.ATTACHMENT_LEGENDARY:
+          return _d.ATTACHMENT_LEGENDARY;
       }
     }),
-  jd = (function (e) {
+  Sd = (function (e) {
     return (
       (e.Items = "items"),
       (e.Equipment = "equipment"),
@@ -21634,7 +21411,7 @@ var Nd = (function (e) {
       e
     );
   })({}),
-  zd = (function (e) {
+  kd = (function (e) {
     return (
       (e.Big = "big"),
       (e.Small = "small"),
@@ -21654,7 +21431,7 @@ var Nd = (function (e) {
       e
     );
   })({}),
-  Fd = (function (e) {
+  Ed = (function (e) {
     return (
       (e.ATTACHMENT_RARE = "rare"),
       (e.ATTACHMENT_EPIC = "epic"),
@@ -21677,77 +21454,77 @@ var Nd = (function (e) {
       e
     );
   })({}),
-  Bd = (function (e) {
+  xd = (function (e) {
     return ((e.BATTLE_BOOSTER = "battleBooster"), e);
   })({}),
-  Ud =
-    (jd.Items,
-    jd.Equipment,
-    jd.Xp,
-    jd.XpFactor,
-    jd.Blueprints,
-    jd.BlueprintsAny,
-    jd.Goodies,
-    jd.Berths,
-    jd.Slots,
-    jd.Tokens,
-    jd.CrewSkins,
-    jd.CrewBooks,
-    jd.Customizations,
-    jd.CreditsFactor,
-    jd.TankmenXp,
-    jd.TankmenXpFactor,
-    jd.FreeXpFactor,
-    jd.BattleToken,
-    jd.LootBox,
-    jd.PremiumUniversal,
-    jd.NaturalCover,
-    jd.BpCoin,
-    jd.BattlePassSelectToken,
-    jd.BattlaPassFinalAchievement,
-    jd.BattleBadge,
-    jd.BonusX5,
-    jd.CrewBonusX3,
-    jd.EpicSelectToken,
-    jd.Comp7TokenWeeklyReward,
-    jd.DeluxeGift,
-    jd.BattleBoosterGift,
-    jd.OptionalDevice,
-    jd.TmanToken,
-    jd.Pet,
-    jd.Gold,
-    jd.Credits,
-    jd.Crystal,
-    jd.FreeXp,
-    jd.BattlePassPoints,
-    jd.EquipCoin,
-    jd.PremiumPlus,
-    jd.Premium,
-    [zd.Small, zd.Big]),
-  Vd = (e, t) => {
-    if (void 0 === t || !Ud.includes(e)) return null;
+  Pd =
+    (Sd.Items,
+    Sd.Equipment,
+    Sd.Xp,
+    Sd.XpFactor,
+    Sd.Blueprints,
+    Sd.BlueprintsAny,
+    Sd.Goodies,
+    Sd.Berths,
+    Sd.Slots,
+    Sd.Tokens,
+    Sd.CrewSkins,
+    Sd.CrewBooks,
+    Sd.Customizations,
+    Sd.CreditsFactor,
+    Sd.TankmenXp,
+    Sd.TankmenXpFactor,
+    Sd.FreeXpFactor,
+    Sd.BattleToken,
+    Sd.LootBox,
+    Sd.PremiumUniversal,
+    Sd.NaturalCover,
+    Sd.BpCoin,
+    Sd.BattlePassSelectToken,
+    Sd.BattlaPassFinalAchievement,
+    Sd.BattleBadge,
+    Sd.BonusX5,
+    Sd.CrewBonusX3,
+    Sd.EpicSelectToken,
+    Sd.Comp7TokenWeeklyReward,
+    Sd.DeluxeGift,
+    Sd.BattleBoosterGift,
+    Sd.OptionalDevice,
+    Sd.TmanToken,
+    Sd.Pet,
+    Sd.Gold,
+    Sd.Credits,
+    Sd.Crystal,
+    Sd.FreeXp,
+    Sd.BattlePassPoints,
+    Sd.EquipCoin,
+    Sd.PremiumPlus,
+    Sd.Premium,
+    [kd.Small, kd.Big]),
+  Od = (e, t) => {
+    if (void 0 === t || !Pd.includes(e)) return null;
     switch (t) {
-      case Fd.BATTLE_BOOSTER:
-      case Fd.BATTLE_BOOSTER_REPLACE:
-        return Bd.BATTLE_BOOSTER;
+      case Ed.BATTLE_BOOSTER:
+      case Ed.BATTLE_BOOSTER_REPLACE:
+        return xd.BATTLE_BOOSTER;
     }
   };
-function $d(e) {
+function Td(e) {
   return (
     !(null != e && !["string", "number", "boolean"].includes(typeof e)) ||
-    (!(0, se.isValidElement)(e) && !!Array.isArray(e) && e.every($d))
+    (!(0, se.isValidElement)(e) && !!Array.isArray(e) && e.every(Td))
   );
 }
-var Hd = "MultilineOverflow_ec9f8e47",
-  Gd = "MultilineOverflow_content_b539970d";
-function qd(e) {
+var Cd = "MultilineOverflow_ec9f8e47",
+  Ad = "MultilineOverflow_content_b539970d";
+function Rd(e) {
   return e instanceof HTMLElement
     ? e.cloneNode(!0)
     : e.nodeType === Node.TEXT_NODE
       ? document.createTextNode(e.nodeValue ?? "")
       : void 0;
 }
-var Wd = (0, se.forwardRef)(function (
+var Nd = (0, se.forwardRef)(function (
   {
     text: e,
     brackets: t,
@@ -21783,7 +21560,7 @@ var Wd = (0, se.forwardRef)(function (
       const e = t.children[0];
       if (!e) return console.warn("MultilineOverflow can't get first child to handle it", t);
       (r.remove(),
-        (r.className = ce(Gd, t.children[0].className)),
+        (r.className = ce(Ad, t.children[0].className)),
         (r.innerHTML = ""),
         e instanceof HTMLElement && (r.style.cssText = e.style.cssText));
       const a = e.childNodes.length - 1;
@@ -21813,7 +21590,7 @@ var Wd = (0, se.forwardRef)(function (
         for (let t = 0; t <= o; t++) {
           const n = e.childNodes[t];
           if (!(n instanceof HTMLElement)) continue;
-          const a = qd(n);
+          const a = Rd(n);
           a ? r.appendChild(a) : console.warn("Unexpected type of target node", n);
         }
         const i = n.cloneNode(!0);
@@ -21834,7 +21611,7 @@ var Wd = (0, se.forwardRef)(function (
     );
   }, [v, e]);
   const S = (function (e) {
-      return !e || Object.values(e).every($d);
+      return !e || Object.values(e).every(Td);
     })(n),
     k = (function (e, t, n) {
       return Dc({
@@ -21880,7 +21657,7 @@ var Wd = (0, se.forwardRef)(function (
       (s?.(e), u || E.onMouseLeave());
     },
     ref: pf([v, y]),
-    className: ce(Hd, f, d?.base),
+    className: ce(Cd, f, d?.base),
     style: { ...p, ...h },
     children: [
       (0, ln.jsx)(Ff, {
@@ -21901,7 +21678,7 @@ var Wd = (0, se.forwardRef)(function (
     ],
   });
 });
-var Qd = (0, se.forwardRef)(function (
+var Dd = (0, se.forwardRef)(function (
     {
       src: e,
       className: t,
@@ -22078,9 +21855,269 @@ var Qd = (0, se.forwardRef)(function (
       (0, ln.jsx)("video", { src: e, className: t, style: r, loop: a, ref: f, onClick: s, ...l })
     );
   }),
-  Kd = (0, se.memo)(Qd),
-  Xd = "NotificationWrapper_6fe65b7",
-  Yd = ({ children: e, ref: t, className: n }) => {
+  Md = (0, se.memo)(Dd),
+  Ld = {
+    superCompact: "superCompact",
+    compact: "compact",
+    default: "default",
+    detailed: "detailed",
+  },
+  Id = { x16x16: "x16x16", x24x24: "x24x24", x32x32: "x32x32", x48x48: "x48x48", x80x80: "x80x80" },
+  jd = { accent: "accent", cooldown: "cooldown" },
+  zd = {
+    item__x16x16: "FormattedValue_item__x16x16_9eb36ff5",
+    item__x24x24: "FormattedValue_item__x24x24_9eb36ff5",
+    item__x32x32: "FormattedValue_item__x32x32_bd66be3c",
+    item__x48x48: "FormattedValue_item__x48x48_43bf6d1b",
+    item__x80x80: "FormattedValue_item__x80x80_c03e8347",
+    part__x16x16: "FormattedValue_part__x16x16_2186b32f",
+    part__x24x24: "FormattedValue_part__x24x24_2186b32f",
+    part__x32x32: "FormattedValue_part__x32x32_f9323fe3",
+    part__x48x48: "FormattedValue_part__x48x48_bd002d69",
+    part__x80x80: "FormattedValue_part__x80x80_dca9ec18",
+    detailedSeparator: "FormattedValue_detailedSeparator_30bfaeef",
+    detailedSeparator__x16x16: "FormattedValue_detailedSeparator__x16x16_2b8550e4",
+    detailedSeparator__x24x24: "FormattedValue_detailedSeparator__x24x24_2b8550e4",
+    detailedSeparator__x32x32: "FormattedValue_detailedSeparator__x32x32_bc7822fa",
+    detailedSeparator__x48x48: "FormattedValue_detailedSeparator__x48x48_4cb1e66b",
+    detailedSeparator__x80x80: "FormattedValue_detailedSeparator__x80x80_2c1c84ee",
+  };
+function Fd({ size: e, preFormatted: t }) {
+  const n = [];
+  for (let r = 0; r < t.items.length; ++r)
+    (t.separator &&
+      r > 0 &&
+      n.push(
+        (0, ln.jsx)(
+          "span",
+          { className: (0, Uf.default)(zd.detailedSeparator, zd[`detailedSeparator__${e}`]) },
+          "separator",
+        ),
+      ),
+      n.push(
+        (0, ln.jsx)(
+          "span",
+          {
+            className: (0, Uf.default)(zd.item, zd[`item__${e}`]),
+            children: t.items[r]
+              ?.split(" ")
+              .map((t, n) =>
+                (0, ln.jsx)(
+                  "span",
+                  { className: (0, Uf.default)(zd.part, zd[`part__${e}`]), children: t },
+                  `part_${n}`,
+                ),
+              ),
+          },
+          `item_${r}`,
+        ),
+      ));
+  return n;
+}
+var Bd = z.resolve("strings"),
+  Ud = "D",
+  Vd = "h",
+  $d = "m",
+  Hd = {
+    [Ld.compact]: [Ud, Vd, $d],
+    [Ld.default]: [Ud, Vd, $d],
+    [Ld.detailed]: [Ud, "hh", "mm", "ss"],
+  },
+  Gd = {
+    [Ld.compact]: function (e, t) {
+      const n = e.length,
+        r = Hd[t],
+        a = { separator: !1, items: [] };
+      for (let o = 0; o < n; ++o) if (Number(e[o]) > 0) return ((a.items = [qd[r[o]]?.(e[o])]), a);
+      return ((a.items = [qd[$d]?.(1)]), a);
+    },
+    [Ld.default]: function (e, t) {
+      let n = 0;
+      const r = e.length - 1,
+        a = Hd[t],
+        o = { separator: !1, items: [] };
+      for (; n < r && !(Number(e[n]) > 0); ++n);
+      a[n] === $d && 0 === Number(e[n])
+        ? (o.items = [qd[$d]?.(1)])
+        : (o.items = [n, n + 1].map((t) => qd[a[t]]?.(e[t])));
+      return o;
+    },
+    [Ld.detailed]: function (e) {
+      const [t, ...n] = e,
+        r = n.join(":");
+      return { separator: !0, items: Number(t) > 0 ? [qd[Ud]?.(t), r] : [r] };
+    },
+  },
+  qd = {
+    [Ud]: (e) =>
+      Ce(
+        Bd.readOr("common.timer.days", () => Ud.toLowerCase()),
+        { days: e },
+      ),
+    [Vd]: (e) =>
+      Ce(
+        Bd.readOr("common.timer.hours", () => Vd),
+        { hours: e },
+      ),
+    [$d]: (e) =>
+      Ce(
+        Bd.readOr("common.timer.minutes", () => $d),
+        { minutes: e },
+      ),
+  };
+var Wd = (e, t) =>
+    Gd[t]?.(
+      (function (e, t) {
+        const n = ke(e);
+        return t.map((e) => Te[e](n));
+      })(e, Hd[t]),
+      t,
+    ),
+  Qd = {
+    base: "Timer_dac0a0aa",
+    icon: "Timer_icon_a61415df",
+    icon__x16x16: "Timer_icon__x16x16_5bab55e2",
+    icon__accent: "Timer_icon__accent_2cf70c3b",
+    icon__cooldown: "Timer_icon__cooldown_4a26d3f",
+    icon__x24x24: "Timer_icon__x24x24_31571381",
+    icon__x32x32: "Timer_icon__x32x32_807dde34",
+    icon__x48x48: "Timer_icon__x48x48_ae779a9e",
+    icon__x80x80: "Timer_icon__x80x80_251aafea",
+    label: "Timer_label_1565f308",
+    label__x16x16: "Timer_label__x16x16_e3ff224",
+    label__x24x24: "Timer_label__x24x24_ca748cca",
+    label__x32x32: "Timer_label__x32x32_13cccf38",
+    label__x48x48: "Timer_label__x48x48_e3a9b542",
+    label__x80x80: "Timer_label__x80x80_10a84ee6",
+    label__accent: "Timer_label__accent_ac7d4f7b",
+    label__cooldown: "Timer_label__cooldown_c2349ab9",
+  };
+function Kd({
+  start: e,
+  limit: t = 0,
+  tick: n = 1,
+  size: r = Id.x24x24,
+  type: a = jd.accent,
+  format: o = Ld.default,
+  autostart: i = !0,
+  className: s,
+  classNames: l,
+}) {
+  const [u] = (function (e) {
+    const { type: t, tick: n, limit: r } = e,
+      a = e.autostart ?? !1,
+      o = e.start ?? me,
+      i = ke(n),
+      [s, l] = (0, se.useState)({ current: o, running: a }),
+      u = (0, se.useRef)(0),
+      c = (0, se.useRef)(null);
+    (0, se.useEffect)(() => {
+      const e = (e) => {
+        l((a) => {
+          if (!a.running) return a;
+          const o = "countdown" === t ? xe(a.current, e) : Ee(a.current, e),
+            i = { ...a, current: o };
+          return (
+            pe(r) &&
+              ("countdown" === t
+                ? Oe(xe(o, n), r) && ((i.current = r), (i.running = !1))
+                : Pe(Ee(o, n), r) && ((i.current = r), (i.running = !1))),
+            i
+          );
+        });
+      };
+      u.current = window.setInterval(() => {
+        s.running ? e(n) : window.clearInterval(u.current);
+      }, i);
+      const a = Me((t) => {
+        if (t) c.current = Date.now();
+        else {
+          if (null === c.current) return;
+          const t = Date.now() - c.current,
+            n = Math.floor(t / i),
+            r = he(n * i);
+          (n > 0 && e(r), (c.current = null));
+        }
+      });
+      return () => {
+        (window.clearInterval(u.current), a());
+      };
+    }, [r, n, i, s.running, t]);
+    const f = (0, se.useMemo)(
+      () => ({
+        start: () => l((e) => ({ ...e, running: !0 })),
+        stop: () => l((e) => ({ ...e, running: !1 })),
+        isRunning: () => s.running,
+      }),
+      [s.running],
+    );
+    return [s.current, f];
+  })(
+    (0, se.useMemo)(
+      () => ({
+        type: "countdown",
+        start: pe(e) ? e : ge(e),
+        limit: pe(t) ? t : ge(t),
+        tick: pe(n) ? n : ge(n),
+        autostart: i,
+      }),
+      [i, t, e, n],
+    ),
+  );
+  return (0, ln.jsxs)("div", {
+    className: (0, Uf.default)(Qd.base, s),
+    children: [
+      (0, ln.jsx)("div", {
+        className: (0, Uf.default)(Qd.icon, Qd[`icon__${r}`], Qd[`icon__${a}`], l?.icon),
+      }),
+      o !== Ld.superCompact &&
+        (0, ln.jsx)("div", {
+          className: (0, Uf.default)(Qd.label, Qd[`label__${r}`], Qd[`label__${a}`], l?.label),
+          children: (0, ln.jsx)(Fd, { size: r, preFormatted: Wd(u, o) }),
+        }),
+    ],
+  });
+}
+((Kd.format = Ld), (Kd.size = Id), (Kd.type = jd));
+var Xd = "Tooltip_decorator_b3486d4e",
+  Yd = Jf("Base", "Tooltip_6d997cee"),
+  Zd = Jf("Decorator", Xd),
+  Jd = (0, se.forwardRef)(function ({ children: e, ...t }, n) {
+    const r = (0, se.useRef)(null);
+    return (
+      (0, se.useLayoutEffect)(() => {
+        const e = Ie("rem");
+        ((document.body.style.width = `${e.width}rem`),
+          (document.body.style.height = `${e.height}rem`));
+      }, []),
+      Ii(r, (e) => {
+        const t = e.target;
+        if (!(t instanceof HTMLElement)) return;
+        const n = t.scrollWidth,
+          r = t.scrollHeight;
+        (st(n, r), (document.body.style.width = `${n}px`), (document.body.style.height = `${r}px`));
+        const a = window.getComputedStyle(t);
+        var o;
+        ((o = {
+          top: parseInt(a.getPropertyValue("padding-top"), 10),
+          left: parseInt(a.getPropertyValue("padding-left"), 10),
+          right: parseInt(a.getPropertyValue("padding-right"), 10),
+          bottom: parseInt(a.getPropertyValue("padding-bottom"), 10),
+        }),
+          viewEnv.setHitAreaPaddingsRem(o.top, o.right, o.bottom, o.left, 15));
+      }),
+      (0, ln.jsx)(Yd, {
+        ...t,
+        ref: function (e) {
+          ((r.current = e), "function" == typeof n ? n(e) : n && (n.current = e));
+        },
+        children: e,
+      })
+    );
+  });
+Jd.Decorator = Zd;
+var ep = "NotificationWrapper_6fe65b7",
+  tp = ({ children: e, ref: t, className: n }) => {
     const r = (0, se.useRef)(null),
       a = 288 * lt(),
       o = 500 * lt();
@@ -22093,11 +22130,11 @@ var Qd = (0, se.forwardRef)(function (
         const e = r.current.scrollHeight;
         e > o ? (console.warn(`maximum height exceeded ${e}`), st(a, o)) : st(a, e);
       }, []),
-      (0, ln.jsx)("div", { ref: pf(t ? [t, r] : [r]), className: ce(Xd, n), children: e })
+      (0, ln.jsx)("div", { ref: pf(t ? [t, r] : [r]), className: ce(ep, n), children: e })
     );
   },
-  Zd = "TruncateText_dcb41d92",
-  Jd = (0, se.forwardRef)(function ({ text: e, tooltipParams: t, className: n, ...r }, a) {
+  np = "TruncateText_dcb41d92",
+  rp = (0, se.forwardRef)(function ({ text: e, tooltipParams: t, className: n, ...r }, a) {
     const o = Mc({ header: t?.header, body: t?.body || e }),
       i = (0, se.useRef)(null),
       [s, l] = (0, se.useState)(!1),
@@ -22129,49 +22166,12 @@ var Qd = (0, se.forwardRef)(function (
       (0, ln.jsx)("div", {
         ...r,
         ref: pf([a, i]),
-        className: ce(Zd, n),
+        className: ce(np, n),
         ...(s ? o : {}),
         children: e,
       })
     );
-  }),
-  ep = "Tooltip_decorator_b3486d4e",
-  tp = Jf("Base", "Tooltip_6d997cee"),
-  np = Jf("Decorator", ep),
-  rp = (0, se.forwardRef)(function ({ children: e, ...t }, n) {
-    const r = (0, se.useRef)(null);
-    return (
-      (0, se.useLayoutEffect)(() => {
-        const e = Ie("rem");
-        ((document.body.style.width = `${e.width}rem`),
-          (document.body.style.height = `${e.height}rem`));
-      }, []),
-      Ii(r, (e) => {
-        const t = e.target;
-        if (!(t instanceof HTMLElement)) return;
-        const n = t.scrollWidth,
-          r = t.scrollHeight;
-        (st(n, r), (document.body.style.width = `${n}px`), (document.body.style.height = `${r}px`));
-        const a = window.getComputedStyle(t);
-        var o;
-        ((o = {
-          top: parseInt(a.getPropertyValue("padding-top"), 10),
-          left: parseInt(a.getPropertyValue("padding-left"), 10),
-          right: parseInt(a.getPropertyValue("padding-right"), 10),
-          bottom: parseInt(a.getPropertyValue("padding-bottom"), 10),
-        }),
-          viewEnv.setHitAreaPaddingsRem(o.top, o.right, o.bottom, o.left, 15));
-      }),
-      (0, ln.jsx)(tp, {
-        ...t,
-        ref: function (e) {
-          ((r.current = e), "function" == typeof n ? n(e) : n && (n.current = e));
-        },
-        children: e,
-      })
-    );
   });
-rp.Decorator = np;
 export {
   qt as $,
   Pc as A,
@@ -22203,11 +22203,11 @@ export {
   Qt as Z,
   Gf as _,
   ee as _t,
-  Wd as a,
+  Id as a,
   Nt as at,
   Ff as b,
   U as bt,
-  Id as c,
+  Od as c,
   Ot as ct,
   gd as d,
   ut as dt,
@@ -22222,24 +22222,24 @@ export {
   zt as it,
   ic as j,
   Oc as k,
-  Rd as l,
+  Ed as l,
   Et as lt,
   cd as m,
   Fe as mt,
-  Jd as n,
+  tp as n,
   It as nt,
-  Vd as o,
+  Md as o,
   Lt as ot,
   fd as p,
   Ue as pt,
   sn as q,
-  Yd as r,
+  Jd as r,
   jt as rt,
-  Fd as s,
+  Nd as s,
   Dt as st,
   rp as t,
   Bt as tt,
-  yd as u,
+  wd as u,
   ct as ut,
   $f as v,
   Z as vt,
