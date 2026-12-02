@@ -1,0 +1,5 @@
+var r = (r, t) => {
+  const e = [...r];
+  return [e, e.splice(t)];
+};
+export { r as t };

@@ -1,57 +1,57 @@
 import { r as e } from "../../chunks/rolldown-runtime.js";
 import {
-  B as s,
-  H as o,
-  I as t,
+  G as s,
+  J as o,
+  K as t,
   Kr as r,
   So as a,
-  U as i,
-  Ua as n,
-  Uo as l,
-  V as d,
+  Ua as i,
+  Uo as n,
+  V as l,
+  W as d,
   Zr as p,
   oa as c,
-  z as u,
+  q as u,
 } from "../../chunks/lib.js";
 import "../../chunks/globals.js";
 import { a as m } from "../../chunks/vendor.js";
 import { n as v, t as I } from "../../chunks/extended_tooltip_decorator.js";
 var T = e(c(), 1);
-function b({ bonuses: e, questId: o, size: r, resId: a, ...l }) {
-  const p = n(e, (e) => {
+function b({ bonuses: e, questId: r, size: a, resId: n, ...p }) {
+  const c = i(e, (e) => {
       return {
-        size: r,
+        size: a,
         name: e.name,
-        image: u(e, r),
+        image: d(e, a),
         value: e.value,
-        valueType: d(e.name),
+        valueType: t(e.name),
         special:
           "overlayType" in e &&
           e.overlayType &&
-          ((t = e.overlayType),
-          ("string" == typeof t && Object.values(i).includes(t)) ||
-            (console.warn(`Invalid overlayType value: ${t}`), 0))
+          ((i = e.overlayType),
+          ("string" == typeof i && Object.values(o).includes(i)) ||
+            (console.warn(`Invalid overlayType value: ${i}`), 0))
             ? e.overlayType
             : void 0,
         tooltipArgs: {
           ...s(
-            { tooltipId: `${o}:${e.tooltipId}` },
+            { tooltipId: `${r}:${e.tooltipId}` },
             Number(e.tooltipContentId) ||
               R.views.common.tooltip_window.backport_tooltip_content.BackportTooltipContent(
                 "resId",
               ),
           ),
-          resId: a,
+          resId: n,
         },
       };
-      var t;
+      var i;
     }),
-    c = {
+    u = {
       contentId: R.views.lobby.tooltips.AdditionalRewardsTooltip("resId"),
-      args: { showFromIndex: l.count, questId: o },
-      resId: a,
+      args: { showFromIndex: p.count, questId: r },
+      resId: n,
     };
-  return (0, T.jsx)(t, { ...l, data: p, boxRewardTooltip: c, size: r });
+  return (0, T.jsx)(l, { ...p, data: c, boxRewardTooltip: u, size: a });
 }
 var [w, g] = p()(({ observableModel: e }) => ({
     ...e.primitives([
@@ -72,18 +72,18 @@ var [w, g] = p()(({ observableModel: e }) => ({
   y = "BattleQuestTooltip_divider_31b2f465",
   _ = "BattleQuestTooltip_rewardItem_462d39e4",
   h = "BattleQuestTooltip_rewards_863df0c8",
-  j = l.resolve("aliases"),
+  j = n.resolve("aliases"),
   f = R.strings.comp7_light.battleQuestTooltips,
   k = m(function () {
     const { model: e } = g(),
       s = e.bonuses.get(),
-      t = e.countdown.get();
+      o = e.countdown.get();
     return (0, T.jsxs)(I, {
       header: f.mission(),
       description: a(e.description.get()),
       invertedColors: !0,
       timerText: f.expiresIn(),
-      timerTimeLeft: t,
+      timerTimeLeft: o,
       children: [
         (0, T.jsx)(v, { className: y }),
         (0, T.jsx)("div", { className: x, children: f.rewards(s.length) }),
@@ -91,7 +91,7 @@ var [w, g] = p()(({ observableModel: e }) => ({
           bonuses: s,
           questId: e.id.get(),
           resId: j.read((e) => e.comp7_light.shared.Quests("resId")),
-          size: o.Small,
+          size: u.Small,
           rewardItemClassMix: _,
           count: 3,
           classMix: h,

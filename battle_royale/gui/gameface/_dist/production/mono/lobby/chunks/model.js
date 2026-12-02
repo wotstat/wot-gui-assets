@@ -1,4 +1,4 @@
-import { Br as e, C as r, Gt as a, Qr as s, Ut as o, v as t, x as n } from "./lib.js";
+import { Br as e, C as r, Gt as a, Qr as s, T as o, Ut as t, b as n } from "./lib.js";
 var l = (function (e) {
     return (
       (e.None = "none"),
@@ -9,18 +9,18 @@ var l = (function (e) {
       e
     );
   })({}),
-  i = t(n({ goal: r(), periods: t(t(r())) }));
+  i = n(r({ goal: o(), periods: n(n(o())) }));
 function c(r) {
   return r.map(([r, a]) => [e(r, s.ShortTime), e(a, s.ShortTime)]);
 }
-var [d, v] = a()(
+var [d, u] = a()(
   ({ observableModel: e }) => {
     const r = { ...e.primitives(["alertType"]) },
       a = e.dict("battleSchedule");
     return {
       ...r,
       computes: {
-        battleSchedule: o.shallow(() => {
+        battleSchedule: t.shallow(() => {
           const e = [];
           for (const [s, o] of a.entries())
             try {
@@ -35,4 +35,4 @@ var [d, v] = a()(
   },
   ({ externalModel: e }) => ({ changeServer: e.createCallbackNoArgs("onChangeServer") }),
 );
-export { l as i, i as n, v as r, d as t };
+export { l as i, i as n, u as r, d as t };

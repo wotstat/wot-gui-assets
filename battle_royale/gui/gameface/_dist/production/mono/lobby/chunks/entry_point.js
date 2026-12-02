@@ -1,16 +1,16 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
   $r as t,
-  E as s,
+  D as s,
   Fn as o,
   Gt as n,
-  Lr as r,
-  Mn as a,
-  Nn as i,
-  T as c,
-  Xr as l,
-  Yr as d,
-  dt as u,
+  L as r,
+  Lr as a,
+  Mn as i,
+  Nn as c,
+  O as l,
+  Xr as d,
+  Yr as u,
   ei as m,
   ni as p,
   nn as g,
@@ -20,11 +20,11 @@ import {
   xt as x,
 } from "./lib.js";
 import { i as y, n as v, t as _ } from "./vendor.js";
-var N = e(d()),
+var N = e(u()),
   w = (function (e) {
     return ((e.Common = "common"), (e.Rare = "rare"), (e.Epic = "epic"), e);
   })({});
-var E = class extends l {
+var E = class extends d {
     root;
     prefix;
     constructor(e, t) {
@@ -276,25 +276,25 @@ var G = (e, t) => {
   J = "Glow_base__hover_bba0fce1",
   K = "Glow_video_2d774833",
   Q = "Glow_img_90334d0",
-  ee = i(),
+  ee = c(),
   te = y(function ({ hover: e = !1, className: t }) {
-    const { model: s } = F(),
-      { images: o, videos: n } = s.resources.get(),
-      r = s.style.get(),
-      a = ((e, t) => {
+    const { model: o } = F(),
+      { images: n, videos: r } = o.resources.get(),
+      a = o.style.get(),
+      i = ((e, t) => {
         const s = q(e, t);
         return { src: s, type: s.split(":")[0] };
-      })(o.shine, n.glow);
+      })(n.shine, r.glow);
     return (0, ee.jsx)("div", {
       className: h(Z, e && J, t),
       style: {
-        "--opacity-initial": r.shine.opacity.initial,
-        "--opacity-hover": r.shine.opacity.hover,
+        "--opacity-initial": a.shine.opacity.initial,
+        "--opacity-hover": a.shine.opacity.hover,
       },
       children:
-        a.type === X
-          ? (0, ee.jsx)(c, { loop: !0, autoplay: !0, className: K, src: a.src })
-          : (0, ee.jsx)("div", { className: Q, style: { backgroundImage: `url(${a.src})` } }),
+        i.type === X
+          ? (0, ee.jsx)(s, { loop: !0, autoplay: !0, className: K, src: i.src })
+          : (0, ee.jsx)("div", { className: Q, style: { backgroundImage: `url(${i.src})` } }),
     });
   }),
   se = "Icon_4b931f4c";
@@ -312,7 +312,7 @@ var ne = "Counter_e7ec423c";
 function re({ count: e, text: t, maxText: s, className: o }) {
   return (0, ee.jsx)("div", {
     className: h(ne, o),
-    children: e < 1e3 ? (0, ee.jsx)(u, { text: t, params: { count: e }, upgradeLegacy: !0 }) : s,
+    children: e < 1e3 ? (0, ee.jsx)(r, { text: t, params: { count: e }, upgradeLegacy: !0 }) : s,
   });
 }
 var ae = {
@@ -325,34 +325,34 @@ var ae = {
   },
   ie = y(function ({ className: e }) {
     const { model: t } = F(),
-      { breakpoint: n } = a(),
-      { texts: r } = t.resources.get(),
-      { boxesCount: i, eventExpireTime: c } = t.root.get(),
-      l = t.computes.getState(),
-      d = n.weight > o.small.weight ? s.size.x32x32 : s.size.x24x24,
-      u = 259200 >= c,
-      m = u || l === Y.Empty;
+      { breakpoint: s } = i(),
+      { texts: n } = t.resources.get(),
+      { boxesCount: r, eventExpireTime: a } = t.root.get(),
+      c = t.computes.getState(),
+      d = s.weight > o.small.weight ? l.size.x32x32 : l.size.x24x24,
+      u = 259200 >= a,
+      m = u || c === Y.Empty;
     return (0, ee.jsxs)("div", {
       className: h(ae.base, e),
       children: [
         m &&
           (0, ee.jsx)("div", {
-            className: h(ae.additional, l !== Y.Boxes && ae.additional__center),
+            className: h(ae.additional, c !== Y.Boxes && ae.additional__center),
             children: u
-              ? (0, ee.jsx)(s, {
+              ? (0, ee.jsx)(l, {
                   className: ae.timer,
                   classNames: { label: ae.timerLabel },
-                  start: c,
+                  start: a,
                   size: d,
                 })
-              : (0, ee.jsx)("div", { className: ae.text, children: r.boxes }),
+              : (0, ee.jsx)("div", { className: ae.text, children: n.boxes }),
           }),
-        l === Y.Boxes &&
+        c === Y.Boxes &&
           (0, ee.jsx)(re, {
             className: ae.counter,
-            maxText: r.maxBoxesCount,
-            count: i,
-            text: r.boxesCount,
+            maxText: n.maxBoxesCount,
+            count: r,
+            text: n.boxesCount,
           }),
       ],
     });
@@ -372,7 +372,7 @@ var he = y(function () {
       resId: t.read((e) => e.hangar.shared.LootboxEntryPoint("resId")),
       contentId: s.read((e) => e.mono.lootbox.tooltips.entry_point("resId")),
     }),
-    [n, a] = (0, N.useState)(!1),
+    [n, r] = (0, N.useState)(!1),
     { model: i, controls: c } = F(),
     { isEnabled: l } = i.root.get(),
     d = i.computes.getState(),
@@ -391,9 +391,9 @@ var he = y(function () {
           (e.play("yes1"), c.showLanding());
         },
         onMouseEnter: function () {
-          (r.sound(b.entryHover), a(!0));
+          (a.sound(b.entryHover), r(!0));
         },
-        onMouseLeave: () => a(!1),
+        onMouseLeave: () => r(!1),
         children: [
           (0, ee.jsx)(ie, { className: pe }),
           d === Y.Boxes && l && (0, ee.jsx)(te, { className: ue, hover: n }),
