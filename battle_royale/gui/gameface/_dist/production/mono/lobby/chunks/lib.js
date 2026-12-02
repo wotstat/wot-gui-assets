@@ -27923,318 +27923,183 @@ var convertNbsp = (e) => e.replace(/&nbsp;/g, " "),
               ),
             ),
         }),
-  NodeTypes = { Text: 1, Tag: 2, Var: 3 };
-function parseArguments(e) {
-  const t = [];
-  let n = "",
-    r = !1,
-    a = !1,
-    o = "";
-  for (let i = 0; i < e.length; i++) {
-    const s = e[i];
-    ("'" !== s && '"' !== s) || a || r
-      ? s === o && a
-        ? ((a = !1), (n += s))
-        : "(" !== s || a
-          ? ")" === s && r && !a
-            ? ((r = !1), (n += s))
-            : " " !== s || r || a
-              ? (n += s)
-              : n && (t.push(n), (n = ""))
-          : ((r = !0), (n += s))
-      : ((a = !0), (o = s), (n += s));
-  }
-  return (n && t.push(n), t);
+  TabsContext = (0, import_react.createContext)(null);
+function useTabsContext() {
+  const e = (0, import_react.useContext)(TabsContext);
+  return (assert$1(null !== e, "You can use tabs hooks only with Tabs component"), e);
 }
-function parse$1(e, t) {
-  const n = [],
-    r = [];
-  let a = "",
-    o = !1,
-    i = "",
-    s = 0;
-  for (let u = 0; u < e.length; u++) {
-    const l = e[u];
-    if (l === t.start[0] && e.slice(u, u + t.start.length) === t.start)
-      (a &&
-        (r.length > 0
-          ? r[r.length - 1].node.children.push({ type: NodeTypes.Text, value: a })
-          : n.push({ type: NodeTypes.Text, value: a }),
-        (a = "")),
-        (o = !0),
-        (u += t.start.length - 1));
-    else if (l === t.end[0] && e.slice(u, u + t.end.length) === t.end) {
-      ((o = !1), (u += t.end.length - 1));
-      const e = i.trim();
-      if (e.startsWith("@")) {
-        const t = e.slice(1).trim(),
-          a = { type: NodeTypes.Tag, attrs: t.split("|"), instanceId: ++s, children: [] };
-        (r.length > 0 ? r[r.length - 1].node.children.push(a) : n.push(a),
-          r.push({ node: a, startIndex: n.length }));
-      } else if ("/" === e) r.length > 0 && r.pop();
-      else {
-        const t = { type: NodeTypes.Var, instanceId: ++s, name: e };
-        r.length > 0 ? r[r.length - 1].node.children.push(t) : n.push(t);
-      }
-      i = "";
-    } else o ? (i += l) : (a += l);
-  }
-  return (
-    a &&
-      (r.length
-        ? r[r.length - 1].node.children.push({ type: NodeTypes.Text, value: a })
-        : n.push({ type: NodeTypes.Text, value: a })),
-    n
+function Content({ children: e, keyOverride: t }) {
+  const n = useTabsContext();
+  return (0, import_jsx_runtime.jsx)(
+    import_react.Fragment,
+    { children: e(n.active) },
+    t ?? n.active,
   );
 }
-var COLORS =
-    "blackReal, whiteReal, white, whiteOrange, whiteSpanish, par, parSecondary, parTertiary, infoRed, red, redDark, yellow, orange, cream, brown, greenBright, green, greenDark, blueBooster, blueTeamkiller, cred, gold, bond, prom",
-  base$28 = "FormatText_db904f12",
-  base__fullSize = "FormatText_base__fullSize_a514958e",
-  nowrap = "FormatText_nowrap_ff69eca3",
-  format_text_module_default = {
-    COLORS: COLORS,
+var themes = { primary: "primary", custom: "custom" },
+  sizes$5 = { large: "large", medium: "medium", small: "small" },
+  background$5 = "HorizontalTabs_background_5e3af03e",
+  mainBorderImage = "HorizontalTabs_mainBorderImage_ee367896",
+  base$28 = "HorizontalTabs_69e3c6f3",
+  outerBorder = "HorizontalTabs_outerBorder_3255d0c5",
+  mainBorder = "HorizontalTabs_mainBorder_61e34c2c",
+  content$3 = "HorizontalTabs_content_1ae3c4bd",
+  horizontal_tabs_module_default = {
+    background: background$5,
+    mainBorderImage: mainBorderImage,
     base: base$28,
-    base__fullSize: base__fullSize,
-    nowrap: nowrap,
+    "base__size-small": "HorizontalTabs_base__size-small_75fae891",
+    "base__size-medium": "HorizontalTabs_base__size-medium_afc0934f",
+    "base__size-large": "HorizontalTabs_base__size-large_12c75e24",
+    outerBorder: outerBorder,
+    "base__theme-primary": "HorizontalTabs_base__theme-primary_5e3af03e",
+    mainBorder: mainBorder,
+    content: content$3,
   },
-  legacyColors = new Set(format_text_module_default.COLORS?.split(", ") ?? []),
-  keyId = 0;
-function takeKey() {
-  return ++keyId;
-}
-var startsWithPunctuationRe =
-  /^[*"'ー.,、。，:;：；！？》」•%)(!?\u0EAF\u0E3B\u0E3F\u0E31\u0E32\u0E33\u0E47-\u0E4F\u0E5A-\u0E5F\u0E00-\u0E7F\u3000-\u303F\uFF00-\uFFEF\]]/u;
-function splitString(e) {
-  const t = resources.resolve("langCode");
-  return addSpaceAndMap(
-    splitLocale(e, t),
-    t,
-    (e, t) => e && (0, import_jsx_runtime.jsx)("span", { children: e }, `${e}${t}`),
-  );
-}
-function splitArray(e) {
-  const t = [];
-  for (let n = 0; n < e.length; n++) {
-    const r = e[n],
-      a = e[n + 1];
-    if ("string" != typeof a || !startsWithPunctuationRe.test(a)) {
-      t.push(split(r));
-      continue;
-    }
-    const o = splitString(a.slice(1));
-    (t.push(
-      (0, import_jsx_runtime.jsxs)(
-        import_react.Fragment,
-        {
-          children: [
-            (0, import_jsx_runtime.jsxs)("span", {
-              className: format_text_module_default.nowrap,
-              children: [split(r), a[0]],
-            }),
-            o,
-          ],
-        },
-        takeKey(),
-      ),
-    ),
-      (n += 1));
-  }
-  return t;
-}
-function split(e) {
-  return Array.isArray(e)
-    ? splitArray(e)
-    : "string" == typeof e
-      ? (0, import_jsx_runtime.jsx)(import_react.Fragment, { children: splitString(e) }, takeKey())
-      : e;
-}
-function style(e, ...t) {
-  return (0, import_jsx_runtime.jsx)(
-    "span",
-    {
-      style: t.reduce((n, r) => {
-        if (Array.isArray(r)) {
-          const [e, t] = r;
-          return ((n[e] = t), n);
-        }
-        return (console.warn(`Invalid argument ${r} in ${e}: ${t}`), n);
-      }, {}),
-      children: e,
+  Base$7 = defineStyledComponent("Tabs", horizontal_tabs_module_default.base, {
+    variants: {
+      size: {
+        [sizes$5.large]: horizontal_tabs_module_default["base__size-large"],
+        [sizes$5.medium]: horizontal_tabs_module_default["base__size-medium"],
+        [sizes$5.small]: horizontal_tabs_module_default["base__size-small"],
+      },
+      theme: {
+        [themes.primary]: horizontal_tabs_module_default["base__theme-primary"],
+        [themes.custom]: void 0,
+      },
     },
-    takeKey(),
-  );
-}
-function className(e, ...t) {
-  return (0, import_jsx_runtime.jsx)(
-    "span",
-    { className: t.filter((e) => "string" == typeof e && e.length > 0).join(" "), children: e },
-    takeKey(),
-  );
-}
-var color = (e, t) => ["color", t],
-  fontSize = (e, t) => ["fontSize", t],
-  fontWeight = (e, t) => ["fontWeight", t],
-  textDecoration = (e, t) => ["textDecoration", t],
-  bold = (e) => ["fontWeight", "bold"];
-function colorLegacy(e, t) {
-  const n = takeKey();
-  return legacyColors.has(String(t))
-    ? (0, import_jsx_runtime.jsx)(
-        "span",
-        { className: `FormatText_colorLegacy__${t}`, children: e },
-        n,
-      )
-    : (0, import_jsx_runtime.jsx)("span", { style: { color: `#${t}` }, children: e }, n);
-}
-var defaultFormatters = {
-  class: className,
-  colorLegacy: colorLegacy,
-  bold: bold,
-  split: split,
-  style: style,
-  color: color,
-  fontSize: fontSize,
-  fontWeight: fontWeight,
-  textDecoration: textDecoration,
-};
-function applyFunction(e, t, n, r) {
-  const a = n.map((t) => {
-      if ("string" != typeof t) return t;
-      const n = t.trim();
-      if (n.startsWith("(") && n.endsWith(")")) {
-        const [t, ...a] = n.slice(1, -1).split(" ");
-        return t ? applyFunction(e, t, a, r) : e;
-      }
-      return n.startsWith("'") && n.endsWith("'") ? n.slice(1, -1) : n;
-    }),
-    o = r[t];
-  return o ? o(e, ...a) : (console.error(`Function ${t} is not registered`), e);
-}
-function applyFunctions(e, t, n) {
-  return e.reduce((e, t) => {
-    const [r, ...a] = parseArguments(t.trim());
-    return r ? applyFunction(e, r, a, n) : e;
-  }, t);
-}
-function isEnd(e) {
-  return !((e >= "a" && e <= "z") || (e >= "A" && e <= "Z") || (e >= "0" && e <= "9") || "_" === e);
-}
-function resolveAttrParams(e, t) {
-  for (let n = 0; n < e.length; n++)
-    if ("$" === e[n]) {
-      let r = n + 1;
-      for (; r < e.length && !isEnd(e[r]);) r++;
-      const a = e.slice(n + 1, r),
-        o = t[a];
-      if (o) return resolveAttrParams(e.replace(`$${a}`, String(o)), t);
-    }
-  return e;
-}
-function resolveAttrsParams(e, t) {
-  const n = [];
-  for (let r = 0; r < e.length; r++) n[r] = resolveAttrParams(e[r], t);
-  return n;
-}
-var primitives = ["number", "string", "undefined"];
-function render(e, t, n = {}, r = !0) {
-  r && (keyId = 0);
-  const a = [];
-  function o(e) {
-    if (primitives.includes(typeof e)) {
-      const t = a.at(-1);
-      if ("string" == typeof t) return void (a[a.length - 1] = t + e);
-    }
-    a.push(e);
-  }
-  for (const i of e)
-    if (i.type === NodeTypes.Text) o(i.value);
-    else if (i.type === NodeTypes.Var)
-      null === n[i.name] || primitives.includes(typeof n[i.name])
-        ? o(n[i.name] ?? `{{${i.name}}}`)
-        : a.push(
-            (0, import_jsx_runtime.jsx)(
-              import_react.Fragment,
-              { children: n[i.name] },
-              `var-${i.name}-${i.instanceId}`,
-            ),
-          );
-    else if (i.type === NodeTypes.Tag) {
-      const e = render(i.children, t, n, !1),
-        r = applyFunctions(resolveAttrsParams(i.attrs, n), e, t);
-      a.push(r);
-    }
-  return a;
-}
-function upgradeColorTag(e) {
-  return e
-    .replace(
-      /%\(([a-zA-Z0-9]+)_(Open|Start)\)s(.+?)%\(\1_(Close|End)\)s/,
-      "{{@ colorLegacy '$1'}}$3{{/}}",
-    )
-    .replace(
-      /\{([a-zA-Z0-9]+)_(Open|Start)\}(.+?)\{\1_(Close|End)\}/gi,
-      "{{@ colorLegacy '$1'}}$3{{/}}",
-    );
-}
-function upgradeVariables(e) {
-  return e.replace(/%\((\w+|\d)\)(?:s|d)?/gi, "{{$1}}").replace(/(?<!\{)\{(\w+|\d)\}/g, "{{$1}}");
-}
-function upgradeSymbols(e) {
-  return e.replaceAll("&nbsp;", " ").replaceAll("&zwnbsp;", "\ufeff");
-}
-function upgradeLegacy(e) {
-  return pipe(e, upgradeSymbols, upgradeColorTag, upgradeVariables);
-}
-var defaultBrackets = { start: "{{", end: "}}" },
-  FormatText = (0, import_react.memo)(function (e) {
-    const {
-        brackets: t = defaultBrackets,
-        text: n,
-        params: r,
-        upgradeLegacy: a,
-        fullSize: o,
-        inline: i,
-        formatters: s,
-        split: u,
-        ...l
-      } = e,
-      c = (0, import_react.useMemo)(
-        () => (e.upgradeLegacy ? upgradeLegacy(e.text) : e.text),
-        [e.text, e.upgradeLegacy],
-      ),
-      d = (0, import_react.useMemo)(
-        () => (e.formatters ? { ...defaultFormatters, ...e.formatters } : defaultFormatters),
-        [e.formatters],
-      ),
-      f = (0, import_react.useMemo)(() => parse$1(u ? `{{@ split}}${c}{{/}}` : c, t), [t, c, u]),
-      p = (0, import_react.useMemo)(() => render(f, d, e.params), [f, d, e.params]),
-      m = clsx(
-        format_text_module_default.base,
-        o && format_text_module_default.base__fullSize,
-        l.className,
-      );
-    return e.inline
-      ? (console.warn(
-          "[FormatText] using the 'inline' props causes memory leaks due to incorrect working of the 'cohinline' attribute in GF version 1.48.2.3. Can cause client crashes.",
-          "Use 'split' prop instead.",
-        ),
-        (0, import_jsx_runtime.jsx)("p", {
-          ...l,
-          className: m,
-          ref: (e) => {
-            e?.setAttribute("cohinline", "true");
-          },
-          children: p,
-        }))
-      : (0, import_jsx_runtime.jsx)("span", { ...l, className: m, children: p });
+  }),
+  Switcher = (0, import_react.forwardRef)(function ({ children: e, classNames: t, ...n }, r) {
+    const a = useTabsContext();
+    return (0, import_jsx_runtime.jsx)(Base$7, {
+      ...n,
+      ref: r,
+      className: clsx(n.className, t?.base),
+      size: a.size,
+      theme: a.theme,
+      children: (0, import_jsx_runtime.jsx)("div", {
+        className: clsx(horizontal_tabs_module_default.outerBorder, t?.outerBorder),
+        children: (0, import_jsx_runtime.jsxs)("div", {
+          className: clsx(horizontal_tabs_module_default.mainBorder, t?.mainBorder),
+          children: [
+            (0, import_jsx_runtime.jsx)("div", {
+              className: clsx(horizontal_tabs_module_default.mainBorderImage, t?.mainBorderImage),
+            }),
+            (0, import_jsx_runtime.jsx)("div", {
+              className: clsx(horizontal_tabs_module_default.content, t?.content),
+              children: e,
+            }),
+          ],
+        }),
+      }),
+    });
+  }),
+  border$1 = "Tab_border_d4435cf2",
+  background$4 = "Tab_background_763456",
+  backgroundPattern$1 = "Tab_backgroundPattern_32ac7949",
+  innerBorderImage = "Tab_innerBorderImage_77cde9e",
+  base$27 = "Tab_806d6908",
+  base__active$1 = "Tab_base__active_a872a63f",
+  content$2 = "Tab_content_4eefcae7",
+  base__inactive = "Tab_base__inactive_0",
+  tab_module_default = {
+    border: border$1,
+    background: background$4,
+    backgroundPattern: backgroundPattern$1,
+    innerBorderImage: innerBorderImage,
+    base: base$27,
+    "base__theme-primary": "Tab_base__theme-primary_209414fd",
+    base__active: base__active$1,
+    content: content$2,
+    "base__size-small": "Tab_base__size-small_0",
+    "base__size-medium": "Tab_base__size-medium_0",
+    "base__size-large": "Tab_base__size-large_0",
+    base__inactive: base__inactive,
+  },
+  Base$6 = defineStyledComponent("Tab", tab_module_default.base, {
+    variants: {
+      size: {
+        [sizes$5.large]: tab_module_default["base__size-large"],
+        [sizes$5.medium]: tab_module_default["base__size-medium"],
+        [sizes$5.small]: tab_module_default["base__size-small"],
+      },
+      theme: {
+        [themes.primary]: tab_module_default["base__theme-primary"],
+        [themes.custom]: void 0,
+      },
+      state: {
+        active: tab_module_default.base__active,
+        inactive: tab_module_default.base__inactive,
+      },
+    },
+    defaultVariants: { size: sizes$5.medium, theme: themes.primary },
+  }),
+  HeadlessTab = (0, import_react.forwardRef)(function (
+    { theme: e, size: t, tabId: n, active: r, children: a, onClick: o, onMouseEnter: i, ...s },
+    u,
+  ) {
+    const l = useSounds();
+    return (0, import_jsx_runtime.jsx)(Base$6, {
+      ...s,
+      ref: u,
+      theme: e,
+      size: t,
+      state: r === n ? "active" : "inactive",
+      onMouseEnter: function (e) {
+        (r !== n && l.play("mouse-enter", { target: Base$6.displayName, original: e }), i?.(e));
+      },
+      onClick: function (e) {
+        (r !== n && l.play("click", { target: Base$6.displayName, original: e }), o?.(e));
+      },
+      children: a,
+    });
   });
-function FormatString({ path: e, ...t }) {
-  return (0, import_jsx_runtime.jsx)(FormatText, {
-    text: resources.resolve("strings").readOrEmpty(e),
-    ...t,
+function Tab({ tabId: e, classNames: t, className: n, children: r, ...a }) {
+  const o = useTabsContext();
+  return (0, import_jsx_runtime.jsxs)(HeadlessTab, {
+    "data-test-id": `${e}Tab`,
+    ...a,
+    tabId: e,
+    theme: o.theme,
+    size: o.size,
+    active: o.active,
+    className: clsx(t?.base, n),
+    onClick: (t) => {
+      (a.onClick?.(t), o.change(e));
+    },
+    children: [
+      (0, import_jsx_runtime.jsx)("div", {
+        className: clsx(tab_module_default.background, t?.background),
+      }),
+      (0, import_jsx_runtime.jsx)("div", {
+        className: clsx(tab_module_default.backgroundPattern, t?.backgroundPattern),
+      }),
+      (0, import_jsx_runtime.jsx)("div", { className: clsx(tab_module_default.border, t?.border) }),
+      (0, import_jsx_runtime.jsx)("div", {
+        className: clsx(tab_module_default.innerBorderImage, t?.borderImage),
+      }),
+      (0, import_jsx_runtime.jsx)("div", {
+        className: clsx(tab_module_default.content, t?.content),
+        children: r,
+      }),
+    ],
   });
 }
+function Tabs({ active: e, theme: t, size: n, children: r, onActiveChange: a }) {
+  const [o, i] = (0, import_react.useState)(e),
+    s = (0, import_react.useRef)(e),
+    u = (0, import_react.useMemo)(() => ({ active: o, theme: t, size: n, change: i }), [o, n, t]);
+  return (
+    (0, import_react.useLayoutEffect)(() => {
+      i(e);
+    }, [e]),
+    (0, import_react.useEffect)(() => {
+      s.current !== o && ((s.current = o), a?.(o));
+    }, [o, a]),
+    (0, import_jsx_runtime.jsx)(TabsContext.Provider, { value: u, children: r })
+  );
+}
+((Tabs.Switcher = Switcher), (Tabs.Tab = Tab), (Tabs.Content = Content));
 var Context$2 = (0, import_react.createContext)(void 0);
 function useHorizontalScroll() {
   const e = (0, import_react.useContext)(Context$2);
@@ -28437,23 +28302,23 @@ function useScrollBounding(e, [t, n] = IGNORE_DEFAULT) {
   );
 }
 var scrollOrientations = { horizontal: "horizontal", vertical: "vertical" },
-  background$5 = "Thumb_background_7f3dd6ac",
-  border$1 = "Thumb_border_5749138b",
+  background$3 = "Thumb_background_7f3dd6ac",
+  border = "Thumb_border_5749138b",
   innerBorder = "Thumb_innerBorder_42bafd18",
   icon$6 = "Thumb_icon_dca8bf26",
-  base$27 = "Thumb_6ff3e706",
+  base$26 = "Thumb_6ff3e706",
   base__vertical$2 = "Thumb_base__vertical_55a67c91",
   base__horizontal = "Thumb_base__horizontal_27ca7ace",
-  base__active$1 = "Thumb_base__active_830942bb",
+  base__active = "Thumb_base__active_830942bb",
   thumb_module_default = {
-    background: background$5,
-    border: border$1,
+    background: background$3,
+    border: border,
     innerBorder: innerBorder,
     icon: icon$6,
-    base: base$27,
+    base: base$26,
     base__vertical: base__vertical$2,
     base__horizontal: base__horizontal,
-    base__active: base__active$1,
+    base__active: base__active,
   },
   BOUNCING_OFFSET = 2,
   FORWARD_DISABLED = "forwardDisabled",
@@ -28730,7 +28595,7 @@ function useBarHandlers(e, t, n, r, a, o, i) {
   );
 }
 var rail$1 = "HorizontalBar_rail_37858d8f",
-  base$26 = "HorizontalBar_4df27ac3",
+  base$25 = "HorizontalBar_4df27ac3",
   track$1 = "HorizontalBar_track_649dc296",
   rail__left = "HorizontalBar_rail__left_1a906b4e",
   rail__right = "HorizontalBar_rail__right_cd24364e",
@@ -28739,7 +28604,7 @@ var rail$1 = "HorizontalBar_rail_37858d8f",
   button$1 = "HorizontalBar_button_cbabd91",
   horizontal_bar_module_default = {
     rail: rail$1,
-    base: base$26,
+    base: base$25,
     track: track$1,
     rail__left: rail__left,
     rail__right: rail__right,
@@ -28859,14 +28724,14 @@ var rail$1 = "HorizontalBar_rail_37858d8f",
       ],
     });
   }),
-  base$25 = "HorizontalScroll_5b201d2b",
+  base$24 = "HorizontalScroll_5b201d2b",
   wrapper$2 = "HorizontalScroll_wrapper_2fb60496",
   wrapper__left = "HorizontalScroll_wrapper__left_adacfff",
   wrapper__right = "HorizontalScroll_wrapper__right_a6825027",
   wrapper__both = "HorizontalScroll_wrapper__both_7917ea88",
   defaultScrollArea = "HorizontalScroll_defaultScrollArea_a5c0f45",
   horizontal_scroll_module_default = {
-    base: base$25,
+    base: base$24,
     wrapper: wrapper$2,
     wrapper__left: wrapper__left,
     wrapper__right: wrapper__right,
@@ -29052,7 +28917,7 @@ function useScrollByDragElements(e, t, n, r) {
 function useHorizontalDrag(e, t) {
   return useScrollByDragElements(e, scrollOrientations.horizontal, t);
 }
-function Base$7({ settings: e, children: t }) {
+function Base$5({ settings: e, children: t }) {
   const n = useApi$1({ settings: e }),
     r = (0, import_react.useMemo)(() => ({ api: n }), [n]);
   return (0, import_jsx_runtime.jsx)(Context$2.Provider, { value: r, children: t });
@@ -29074,7 +28939,7 @@ var DEFAULT_VERTICAL_API_CONFIG = {
   },
   useApi = createApiHook(DEFAULT_VERTICAL_API_CONFIG),
   rail = "VerticalBar_rail_3d663c9",
-  base$24 = "VerticalBar_7187fa00",
+  base$23 = "VerticalBar_7187fa00",
   track = "VerticalBar_track_ff482708",
   rail__top = "VerticalBar_rail__top_ee531f43",
   rail__bottom = "VerticalBar_rail__bottom_3eaa33b1",
@@ -29083,7 +28948,7 @@ var DEFAULT_VERTICAL_API_CONFIG = {
   button = "VerticalBar_button_7b0e4aca",
   vertical_bar_module_default = {
     rail: rail,
-    base: base$24,
+    base: base$23,
     track: track,
     rail__top: rail__top,
     rail__bottom: rail__bottom,
@@ -29203,7 +29068,7 @@ var DEFAULT_VERTICAL_API_CONFIG = {
       ],
     });
   }),
-  content$3 = "VerticalScroll_content_f30246e6",
+  content$1 = "VerticalScroll_content_f30246e6",
   content__top = "VerticalScroll_content__top_b27098a4",
   content__bottom = "VerticalScroll_content__bottom_d6604290",
   content__both = "VerticalScroll_content__both_8d905712",
@@ -29211,7 +29076,7 @@ var DEFAULT_VERTICAL_API_CONFIG = {
   bar = "VerticalScroll_bar_c5afe570",
   area = "VerticalScroll_area_a3c0086a",
   vertical_scroll_module_default = {
-    content: content$3,
+    content: content$1,
     content__top: content__top,
     content__bottom: content__bottom,
     content__both: content__both,
@@ -29264,313 +29129,12 @@ var DEFAULT_VERTICAL_API_CONFIG = {
       })
     );
   };
-function Base$6({ settings: e, children: t }) {
+function Base$4({ settings: e, children: t }) {
   const n = useApi({ settings: e }),
     r = (0, import_react.useMemo)(() => ({ api: n }), [n]);
   return (0, import_jsx_runtime.jsx)(Context$1.Provider, { value: r, children: t });
 }
 Area.Default = DefaultScroll;
-var DAYS_IN_WEEK = 7,
-  HOURS_IN_DAY = 24,
-  MS_IN_SECOND = 1e3,
-  ONE_MINUTE = 60,
-  ONE_HOUR = 3600,
-  ONE_DAY = 24 * ONE_HOUR,
-  ONE_WEEK = 7 * ONE_DAY,
-  NOW_IN_SECONDS = Date.now() / 1e3,
-  getRegionalDateTime = RegionalDateTime.getRegionalDateTime,
-  getFormattedDateTime = RegionalDateTime.getFormattedDateTime;
-function getTimeUnits(e = 0) {
-  let t = e;
-  const n = Math.trunc(t / ONE_DAY);
-  t -= n * ONE_DAY;
-  const r = Math.trunc(t / ONE_HOUR);
-  t -= r * ONE_HOUR;
-  const a = Math.trunc(t / 60);
-  return ((t -= 60 * a), { days: n, hours: r, minutes: a, seconds: t });
-}
-var getRoundedTimeUnitDescription = (e, t = !0) =>
-    e.days > 7 && t
-      ? format(R.strings.common.duration.days(), { days: e.days })
-      : e.days >= 1
-        ? 0 === e.hours
-          ? format(R.strings.common.duration.days(), { days: e.days })
-          : `${format(R.strings.common.duration.days(), { days: e.days })} ${format(R.strings.common.duration.hours(), { hours: e.hours })}`
-        : e.hours >= 1
-          ? 0 === e.minutes
-            ? format(R.strings.common.duration.hours(), { hours: e.hours })
-            : `${format(R.strings.common.duration.hours(), { hours: e.hours })} ${format(R.strings.common.duration.minutes(), { minutes: e.minutes })}`
-          : format(R.strings.common.duration.minutes(), { minutes: e.minutes || 1 }),
-  DateTime = ({
-    datetime: e,
-    format: t = DateTimeFormatsEnum.ShortDate,
-    isConvertedToLocal: n = !0,
-  }) =>
-    Object.values(DateTimeFormatsEnum).includes(t)
-      ? getRegionalDateTime(e, t, n)
-      : getFormattedDateTime(e, t, n),
-  DateTime_default = (0, import_react.memo)(DateTime),
-  blackReal = "Formattextwithcolortags_blackReal_55a1402e",
-  whiteReal = "Formattextwithcolortags_whiteReal_3cbb298b",
-  white = "Formattextwithcolortags_white_e509d98",
-  whiteOrange = "Formattextwithcolortags_whiteOrange_7338e183",
-  whiteSpanish = "Formattextwithcolortags_whiteSpanish_e4b7820a",
-  par = "Formattextwithcolortags_par_485c5228",
-  parSecondary = "Formattextwithcolortags_parSecondary_19563067",
-  parTertiary = "Formattextwithcolortags_parTertiary_f9aabcb9",
-  red = "Formattextwithcolortags_red_9f8bd43",
-  redDark = "Formattextwithcolortags_redDark_5f4161da",
-  yellow = "Formattextwithcolortags_yellow_cfb15b8d",
-  orange = "Formattextwithcolortags_orange_11869493",
-  cream = "Formattextwithcolortags_cream_12fdbea3",
-  brown = "Formattextwithcolortags_brown_e49e35ef",
-  greenBright = "Formattextwithcolortags_greenBright_93ef1ba5",
-  green = "Formattextwithcolortags_green_55b7d967",
-  greenDark = "Formattextwithcolortags_greenDark_2b347344",
-  blueBooster = "Formattextwithcolortags_blueBooster_837aca9f",
-  blueTeamkiller = "Formattextwithcolortags_blueTeamkiller_94b7ca24",
-  cred = "Formattextwithcolortags_cred_b30a4efa",
-  gold = "Formattextwithcolortags_gold_616e4d7",
-  bond = "Formattextwithcolortags_bond_b29091",
-  prom = "Formattextwithcolortags_prom_85aada4f",
-  parNoWidth = "Formattextwithcolortags_parNoWidth_bb0f73ce",
-  FormatTextWithColorTags_module_default = {
-    blackReal: blackReal,
-    whiteReal: whiteReal,
-    white: white,
-    whiteOrange: whiteOrange,
-    whiteSpanish: whiteSpanish,
-    par: par,
-    parSecondary: parSecondary,
-    parTertiary: parTertiary,
-    red: red,
-    redDark: redDark,
-    yellow: yellow,
-    orange: orange,
-    cream: cream,
-    brown: brown,
-    greenBright: greenBright,
-    green: green,
-    greenDark: greenDark,
-    blueBooster: blueBooster,
-    blueTeamkiller: blueTeamkiller,
-    cred: cred,
-    gold: gold,
-    bond: bond,
-    prom: prom,
-    parNoWidth: parNoWidth,
-  },
-  TAGGED_PHRASE_REGEXP =
-    /(?:%\(|{)\w*(?:_[Oo]pen|Start)(?:\)s|})?(.*?)(?:%\(|{)\w*(?:_[Cc]lose|End)(?:\)s|})?/g,
-  COLOR_REGEXP = /(?<=(?:%\(|{))(.*?)(?=(?:_[Oo]pen|Start))/,
-  WORDS_REGEXP = /(?<=(?:_[Oo]pen|Start)(?:\)s?|}))(.*?)(?=(?:%\(|{))/,
-  FormatTextWithColorTagsComponent = ({ text: e, binding: t, classMix: n }) => {
-    const r = (0, import_react.useCallback)((e) => ({ color: `#${e}` }), []),
-      a = (0, import_react.useMemo)(() => t || {}, [t]);
-    let o = TAGGED_PHRASE_REGEXP.exec(e),
-      i = e,
-      s = 0;
-    for (; o;) {
-      const n = o[0],
-        u = COLOR_REGEXP.exec(n),
-        l = WORDS_REGEXP.exec(n),
-        c = o[1];
-      if (u && l) {
-        const e = u[0],
-          o = e + s++ + e;
-        ((i = i.replace(n, `%(${o})`)),
-          (a[o] = FormatTextWithColorTags_module_default[e]
-            ? (0, import_jsx_runtime.jsx)("span", {
-                className: FormatTextWithColorTags_module_default[e],
-                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
-              })
-            : (0, import_jsx_runtime.jsx)("span", {
-                style: r(e),
-                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
-              })));
-      }
-      o = TAGGED_PHRASE_REGEXP.exec(e);
-    }
-    return (0, import_jsx_runtime.jsx)(FormatText$1, { text: i, classMix: n, binding: a });
-  },
-  FormatTextWithColorTags = (0, import_react.memo)(FormatTextWithColorTagsComponent),
-  TabsContext = (0, import_react.createContext)(null);
-function useTabsContext() {
-  const e = (0, import_react.useContext)(TabsContext);
-  return (assert$1(null !== e, "You can use tabs hooks only with Tabs component"), e);
-}
-function Content({ children: e, keyOverride: t }) {
-  const n = useTabsContext();
-  return (0, import_jsx_runtime.jsx)(
-    import_react.Fragment,
-    { children: e(n.active) },
-    t ?? n.active,
-  );
-}
-var themes = { primary: "primary", custom: "custom" },
-  sizes$5 = { large: "large", medium: "medium", small: "small" },
-  background$4 = "HorizontalTabs_background_5e3af03e",
-  mainBorderImage = "HorizontalTabs_mainBorderImage_ee367896",
-  base$23 = "HorizontalTabs_69e3c6f3",
-  outerBorder = "HorizontalTabs_outerBorder_3255d0c5",
-  mainBorder = "HorizontalTabs_mainBorder_61e34c2c",
-  content$2 = "HorizontalTabs_content_1ae3c4bd",
-  horizontal_tabs_module_default = {
-    background: background$4,
-    mainBorderImage: mainBorderImage,
-    base: base$23,
-    "base__size-small": "HorizontalTabs_base__size-small_75fae891",
-    "base__size-medium": "HorizontalTabs_base__size-medium_afc0934f",
-    "base__size-large": "HorizontalTabs_base__size-large_12c75e24",
-    outerBorder: outerBorder,
-    "base__theme-primary": "HorizontalTabs_base__theme-primary_5e3af03e",
-    mainBorder: mainBorder,
-    content: content$2,
-  },
-  Base$5 = defineStyledComponent("Tabs", horizontal_tabs_module_default.base, {
-    variants: {
-      size: {
-        [sizes$5.large]: horizontal_tabs_module_default["base__size-large"],
-        [sizes$5.medium]: horizontal_tabs_module_default["base__size-medium"],
-        [sizes$5.small]: horizontal_tabs_module_default["base__size-small"],
-      },
-      theme: {
-        [themes.primary]: horizontal_tabs_module_default["base__theme-primary"],
-        [themes.custom]: void 0,
-      },
-    },
-  }),
-  Switcher = (0, import_react.forwardRef)(function ({ children: e, classNames: t, ...n }, r) {
-    const a = useTabsContext();
-    return (0, import_jsx_runtime.jsx)(Base$5, {
-      ...n,
-      ref: r,
-      className: clsx(n.className, t?.base),
-      size: a.size,
-      theme: a.theme,
-      children: (0, import_jsx_runtime.jsx)("div", {
-        className: clsx(horizontal_tabs_module_default.outerBorder, t?.outerBorder),
-        children: (0, import_jsx_runtime.jsxs)("div", {
-          className: clsx(horizontal_tabs_module_default.mainBorder, t?.mainBorder),
-          children: [
-            (0, import_jsx_runtime.jsx)("div", {
-              className: clsx(horizontal_tabs_module_default.mainBorderImage, t?.mainBorderImage),
-            }),
-            (0, import_jsx_runtime.jsx)("div", {
-              className: clsx(horizontal_tabs_module_default.content, t?.content),
-              children: e,
-            }),
-          ],
-        }),
-      }),
-    });
-  }),
-  border = "Tab_border_d4435cf2",
-  background$3 = "Tab_background_763456",
-  backgroundPattern$1 = "Tab_backgroundPattern_32ac7949",
-  innerBorderImage = "Tab_innerBorderImage_77cde9e",
-  base$22 = "Tab_806d6908",
-  base__active = "Tab_base__active_a872a63f",
-  content$1 = "Tab_content_4eefcae7",
-  base__inactive = "Tab_base__inactive_0",
-  tab_module_default = {
-    border: border,
-    background: background$3,
-    backgroundPattern: backgroundPattern$1,
-    innerBorderImage: innerBorderImage,
-    base: base$22,
-    "base__theme-primary": "Tab_base__theme-primary_209414fd",
-    base__active: base__active,
-    content: content$1,
-    "base__size-small": "Tab_base__size-small_0",
-    "base__size-medium": "Tab_base__size-medium_0",
-    "base__size-large": "Tab_base__size-large_0",
-    base__inactive: base__inactive,
-  },
-  Base$4 = defineStyledComponent("Tab", tab_module_default.base, {
-    variants: {
-      size: {
-        [sizes$5.large]: tab_module_default["base__size-large"],
-        [sizes$5.medium]: tab_module_default["base__size-medium"],
-        [sizes$5.small]: tab_module_default["base__size-small"],
-      },
-      theme: {
-        [themes.primary]: tab_module_default["base__theme-primary"],
-        [themes.custom]: void 0,
-      },
-      state: {
-        active: tab_module_default.base__active,
-        inactive: tab_module_default.base__inactive,
-      },
-    },
-    defaultVariants: { size: sizes$5.medium, theme: themes.primary },
-  }),
-  HeadlessTab = (0, import_react.forwardRef)(function (
-    { theme: e, size: t, tabId: n, active: r, children: a, onClick: o, onMouseEnter: i, ...s },
-    u,
-  ) {
-    const l = useSounds();
-    return (0, import_jsx_runtime.jsx)(Base$4, {
-      ...s,
-      ref: u,
-      theme: e,
-      size: t,
-      state: r === n ? "active" : "inactive",
-      onMouseEnter: function (e) {
-        (r !== n && l.play("mouse-enter", { target: Base$4.displayName, original: e }), i?.(e));
-      },
-      onClick: function (e) {
-        (r !== n && l.play("click", { target: Base$4.displayName, original: e }), o?.(e));
-      },
-      children: a,
-    });
-  });
-function Tab({ tabId: e, classNames: t, className: n, children: r, ...a }) {
-  const o = useTabsContext();
-  return (0, import_jsx_runtime.jsxs)(HeadlessTab, {
-    "data-test-id": `${e}Tab`,
-    ...a,
-    tabId: e,
-    theme: o.theme,
-    size: o.size,
-    active: o.active,
-    className: clsx(t?.base, n),
-    onClick: (t) => {
-      (a.onClick?.(t), o.change(e));
-    },
-    children: [
-      (0, import_jsx_runtime.jsx)("div", {
-        className: clsx(tab_module_default.background, t?.background),
-      }),
-      (0, import_jsx_runtime.jsx)("div", {
-        className: clsx(tab_module_default.backgroundPattern, t?.backgroundPattern),
-      }),
-      (0, import_jsx_runtime.jsx)("div", { className: clsx(tab_module_default.border, t?.border) }),
-      (0, import_jsx_runtime.jsx)("div", {
-        className: clsx(tab_module_default.innerBorderImage, t?.borderImage),
-      }),
-      (0, import_jsx_runtime.jsx)("div", {
-        className: clsx(tab_module_default.content, t?.content),
-        children: r,
-      }),
-    ],
-  });
-}
-function Tabs({ active: e, theme: t, size: n, children: r, onActiveChange: a }) {
-  const [o, i] = (0, import_react.useState)(e),
-    s = (0, import_react.useRef)(e),
-    u = (0, import_react.useMemo)(() => ({ active: o, theme: t, size: n, change: i }), [o, n, t]);
-  return (
-    (0, import_react.useLayoutEffect)(() => {
-      i(e);
-    }, [e]),
-    (0, import_react.useEffect)(() => {
-      s.current !== o && ((s.current = o), a?.(o));
-    }, [o, a]),
-    (0, import_jsx_runtime.jsx)(TabsContext.Provider, { value: u, children: r })
-  );
-}
-((Tabs.Switcher = Switcher), (Tabs.Tab = Tab), (Tabs.Content = Content));
 var MOUSE_BUTTON_CODES = (function (e) {
   return (
     (e[(e.LEFT = 0)] = "LEFT"),
@@ -29660,8 +29224,8 @@ var Sound = {
       }
     );
   },
-  base$21 = "Textoverflow_3e47b075",
-  TextOverflow_module_default = { base: base$21 },
+  base$22 = "Textoverflow_3e47b075",
+  TextOverflow_module_default = { base: base$22 },
   TextOverflow = ({ content: e, classMix: t, className: n, ...r }) => {
     const a = (0, import_react.useRef)(null),
       [o, i] = (0, import_react.useState)(!0);
@@ -29690,13 +29254,13 @@ var Sound = {
   AnimationType = (function (e) {
     return ((e[(e.Simple = 0)] = "Simple"), (e[(e.Growing = 1)] = "Growing"), e);
   })({}),
-  base$20 = "Progressbar_a6e35bd7",
+  base$21 = "Progressbar_a6e35bd7",
   base__small$4 = "Progressbar_base__small_7338ff19",
   background$2 = "Progressbar_background_27d9dd7c",
   background__small = "Progressbar_background__small_7338ff19",
   lineWrapper = "Progressbar_lineWrapper_fc5022a6",
   ProgressBar_module_default = {
-    base: base$20,
+    base: base$21,
     base__small: base__small$4,
     background: background$2,
     background__small: background__small,
@@ -29709,9 +29273,9 @@ var Sound = {
         ProgressBar_module_default[`background__${e}`],
       ),
     }),
-  base$19 = "Progressbarblink_c6146c1c",
+  base$20 = "Progressbarblink_c6146c1c",
   base__small$3 = "Progressbarblink_base__small_9a4d3786",
-  ProgressBarBlink_module_default = { base: base$19, base__small: base__small$3 },
+  ProgressBarBlink_module_default = { base: base$20, base__small: base__small$3 },
   ProgressBarBlink = ({ size: e }) =>
     (0, import_jsx_runtime.jsx)("div", {
       className: (0, import_classnames.default)(
@@ -29719,7 +29283,7 @@ var Sound = {
         ProgressBarBlink_module_default[`base__${e}`],
       ),
     }),
-  base$18 = "Progresslineimpose_24e17c02",
+  base$19 = "Progresslineimpose_24e17c02",
   base__disabled = "Progresslineimpose_base__disabled_bcd461f4",
   base__finished = "Progresslineimpose_base__finished_803677d6",
   base__withoutBounce$1 = "Progresslineimpose_base__withoutBounce_df0aed59",
@@ -29729,7 +29293,7 @@ var Sound = {
   glow$2 = "Progresslineimpose_glow_76f8072f",
   glow__left = "Progresslineimpose_glow__left_c2e964b3",
   ProgressLineImpose_module_default = {
-    base: base$18,
+    base: base$19,
     base__disabled: base__disabled,
     base__finished: base__finished,
     base__withoutBounce: base__withoutBounce$1,
@@ -29786,11 +29350,11 @@ var Sound = {
   SimpleAnimationState = (function (e) {
     return ((e.Idle = "Idle"), (e.In = "In"), (e.End = "End"), e);
   })({}),
-  base$17 = "Progressbardeltagrow_c42a7a2c",
+  base$18 = "Progressbardeltagrow_c42a7a2c",
   base__withoutBounce = "Progressbardeltagrow_base__withoutBounce_8900411d",
   glow$1 = "Progressbardeltagrow_glow_e08fafeb",
   ProgressBarDeltaGrow_module_default = {
-    base: base$17,
+    base: base$18,
     base__withoutBounce: base__withoutBounce,
     glow: glow$1,
   },
@@ -29924,9 +29488,9 @@ var Sound = {
     });
   },
   ProgressBarGrowLine = (0, import_react.memo)(ProgressBarGrowLineComponent),
-  base$16 = "Progressbardeltasimple_4b8901e3",
+  base$17 = "Progressbardeltasimple_4b8901e3",
   delta$1 = "Progressbardeltasimple_delta_9a540ec7",
-  ProgressBarDeltaSimple_module_default = { base: base$16, delta: delta$1 },
+  ProgressBarDeltaSimple_module_default = { base: base$17, delta: delta$1 },
   ProgressBarDeltaSimpleComponent = ({
     transitionDuration: e,
     transitionDelay: t,
@@ -30465,7 +30029,7 @@ var defaultUnknownStyle = {
     [sizes$4.extraLarge]: { width: "140rem", height: "84rem" },
     [sizes$4.xxl]: { width: "140rem", height: "84rem" },
   },
-  base$15 = "Currency_72d4be39",
+  base$16 = "Currency_72d4be39",
   base__reverse = "Currency_base__reverse_f12e61b0",
   base__notEnough = "Currency_base__notEnough_9a7842f",
   base__credits = "Currency_base__credits_7b9ae721",
@@ -30474,7 +30038,7 @@ var defaultUnknownStyle = {
   base__crystal = "Currency_base__crystal_f830cb47",
   base__tankXP = "Currency_base__tankXP_1707c68b",
   currency_module_default = {
-    base: base$15,
+    base: base$16,
     base__reverse: base__reverse,
     base__notEnough: base__notEnough,
     base__credits: base__credits,
@@ -30721,8 +30285,8 @@ var VehicleImage = (0, import_react.forwardRef)(function (
       }));
 });
 ((VehicleImage.UnknownVehicleImage = UnknownVehicleImage), (VehicleImage.size = sizes$3));
-var base$14 = "VehicleLevel_3c938122",
-  vehicle_level_module_default = { base: base$14 },
+var base$15 = "VehicleLevel_3c938122",
+  vehicle_level_module_default = { base: base$15 },
   numberTypes = { arabic: "arabic", roman: "roman" };
 function getLevelType(e, t) {
   return e || (t ? numberTypes.arabic : numberTypes.roman);
@@ -30743,7 +30307,7 @@ var TYPE_PRESTIGE = "prestige",
   lengths = { short: "short", medium: "medium", long: "long" },
   iconLength = (e) => (e < 10 ? lengths.short : e < 100 ? lengths.medium : lengths.long),
   icon$5 = (e, t, n) => ("prestige" === t ? TYPE_PRESTIGE : `${t}.${iconLength(e)}.c_${n}`),
-  base$13 = "VehiclePrestigeLevel_a750cce",
+  base$14 = "VehiclePrestigeLevel_a750cce",
   icon$4 = "VehiclePrestigeLevel_icon_ef024cc3",
   base__left = "VehiclePrestigeLevel_base__left_4426b46c",
   level = "VehiclePrestigeLevel_level_10f410ba",
@@ -30757,7 +30321,7 @@ var TYPE_PRESTIGE = "prestige",
   base__gold = "VehiclePrestigeLevel_base__gold_4426b46c",
   base__enamel = "VehiclePrestigeLevel_base__enamel_4426b46c",
   vehicle_prestige_level_module_default = {
-    base: base$13,
+    base: base$14,
     icon: icon$4,
     base__left: base__left,
     level: level,
@@ -30801,13 +30365,13 @@ function PrestigeLevel({ level: e, grade: t, type: n, direction: r, classNames: 
       });
 }
 PrestigeLevel.direction = directions$1;
-var base$12 = "VehicleRole_e70537d3",
+var base$13 = "VehicleRole_e70537d3",
   icon__x16x16$1 = "VehicleRole_icon__x16x16_f444f190",
   icon__x24x24$1 = "VehicleRole_icon__x24x24_cc02d077",
   icon__x32x32$1 = "VehicleRole_icon__x32x32_2180a099",
   icon__x48x48$1 = "VehicleRole_icon__x48x48_2a01e86c",
   vehicle_role_module_default = {
-    base: base$12,
+    base: base$13,
     icon__x16x16: icon__x16x16$1,
     icon__x24x24: icon__x24x24$1,
     icon__x32x32: icon__x32x32$1,
@@ -30840,7 +30404,7 @@ var sizes$1 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "x
     [types$1.SPG]: "spg",
     [types$1["AT-SPG"]]: "tank_destroyer",
   },
-  base$11 = "VehicleType_30b4aab0",
+  base$12 = "VehicleType_30b4aab0",
   base__x24x24 = "VehicleType_base__x24x24_a3dc7aa3",
   base__x48x48 = "VehicleType_base__x48x48_cb59f57a",
   base__x64x64 = "VehicleType_base__x64x64_bb9b890",
@@ -30851,7 +30415,7 @@ var sizes$1 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "x
   base__premium__x96x96 = "VehicleType_base__premium__x96x96_d837a523",
   icon$3 = "VehicleType_icon_b15d2628",
   vehicle_type_module_default = {
-    base: base$11,
+    base: base$12,
     base__x24x24: base__x24x24,
     base__x48x48: base__x48x48,
     base__x64x64: base__x64x64,
@@ -30882,10 +30446,10 @@ var sizes$1 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "x
     });
   });
 ((VehicleType.types = types$1), (VehicleType.sizes = sizes$1));
-var base$10 = "VehicleInfo_1732f1f0",
+var base$11 = "VehicleInfo_1732f1f0",
   name = "VehicleInfo_name_3989ca04",
   name__premium = "VehicleInfo_name__premium_258b3b93",
-  vehicle_info_module_default = { base: base$10, name: name, name__premium: name__premium },
+  vehicle_info_module_default = { base: base$11, name: name, name__premium: name__premium },
   VehicleName = defineStyledComponent("VehicleName", vehicle_info_module_default.name, {
     variants: { premium: { true: vehicle_info_module_default.name__premium } },
   }),
@@ -30901,6 +30465,318 @@ var base$10 = "VehicleInfo_1732f1f0",
   (VehicleInfo.Type = VehicleType),
   (VehicleInfo.Name = VehicleName),
   (VehicleInfo.Role = VehicleRole));
+var NodeTypes = { Text: 1, Tag: 2, Var: 3 };
+function parseArguments(e) {
+  const t = [];
+  let n = "",
+    r = !1,
+    a = !1,
+    o = "";
+  for (let i = 0; i < e.length; i++) {
+    const s = e[i];
+    ("'" !== s && '"' !== s) || a || r
+      ? s === o && a
+        ? ((a = !1), (n += s))
+        : "(" !== s || a
+          ? ")" === s && r && !a
+            ? ((r = !1), (n += s))
+            : " " !== s || r || a
+              ? (n += s)
+              : n && (t.push(n), (n = ""))
+          : ((r = !0), (n += s))
+      : ((a = !0), (o = s), (n += s));
+  }
+  return (n && t.push(n), t);
+}
+function parse$1(e, t) {
+  const n = [],
+    r = [];
+  let a = "",
+    o = !1,
+    i = "",
+    s = 0;
+  for (let u = 0; u < e.length; u++) {
+    const l = e[u];
+    if (l === t.start[0] && e.slice(u, u + t.start.length) === t.start)
+      (a &&
+        (r.length > 0
+          ? r[r.length - 1].node.children.push({ type: NodeTypes.Text, value: a })
+          : n.push({ type: NodeTypes.Text, value: a }),
+        (a = "")),
+        (o = !0),
+        (u += t.start.length - 1));
+    else if (l === t.end[0] && e.slice(u, u + t.end.length) === t.end) {
+      ((o = !1), (u += t.end.length - 1));
+      const e = i.trim();
+      if (e.startsWith("@")) {
+        const t = e.slice(1).trim(),
+          a = { type: NodeTypes.Tag, attrs: t.split("|"), instanceId: ++s, children: [] };
+        (r.length > 0 ? r[r.length - 1].node.children.push(a) : n.push(a),
+          r.push({ node: a, startIndex: n.length }));
+      } else if ("/" === e) r.length > 0 && r.pop();
+      else {
+        const t = { type: NodeTypes.Var, instanceId: ++s, name: e };
+        r.length > 0 ? r[r.length - 1].node.children.push(t) : n.push(t);
+      }
+      i = "";
+    } else o ? (i += l) : (a += l);
+  }
+  return (
+    a &&
+      (r.length
+        ? r[r.length - 1].node.children.push({ type: NodeTypes.Text, value: a })
+        : n.push({ type: NodeTypes.Text, value: a })),
+    n
+  );
+}
+var COLORS =
+    "blackReal, whiteReal, white, whiteOrange, whiteSpanish, par, parSecondary, parTertiary, infoRed, red, redDark, yellow, orange, cream, brown, greenBright, green, greenDark, blueBooster, blueTeamkiller, cred, gold, bond, prom",
+  base$10 = "FormatText_db904f12",
+  base__fullSize = "FormatText_base__fullSize_a514958e",
+  nowrap = "FormatText_nowrap_ff69eca3",
+  format_text_module_default = {
+    COLORS: COLORS,
+    base: base$10,
+    base__fullSize: base__fullSize,
+    nowrap: nowrap,
+  },
+  legacyColors = new Set(format_text_module_default.COLORS?.split(", ") ?? []),
+  keyId = 0;
+function takeKey() {
+  return ++keyId;
+}
+var startsWithPunctuationRe =
+  /^[*"'ー.,、。，:;：；！？》」•%)(!?\u0EAF\u0E3B\u0E3F\u0E31\u0E32\u0E33\u0E47-\u0E4F\u0E5A-\u0E5F\u0E00-\u0E7F\u3000-\u303F\uFF00-\uFFEF\]]/u;
+function splitString(e) {
+  const t = resources.resolve("langCode");
+  return addSpaceAndMap(
+    splitLocale(e, t),
+    t,
+    (e, t) => e && (0, import_jsx_runtime.jsx)("span", { children: e }, `${e}${t}`),
+  );
+}
+function splitArray(e) {
+  const t = [];
+  for (let n = 0; n < e.length; n++) {
+    const r = e[n],
+      a = e[n + 1];
+    if ("string" != typeof a || !startsWithPunctuationRe.test(a)) {
+      t.push(split(r));
+      continue;
+    }
+    const o = splitString(a.slice(1));
+    (t.push(
+      (0, import_jsx_runtime.jsxs)(
+        import_react.Fragment,
+        {
+          children: [
+            (0, import_jsx_runtime.jsxs)("span", {
+              className: format_text_module_default.nowrap,
+              children: [split(r), a[0]],
+            }),
+            o,
+          ],
+        },
+        takeKey(),
+      ),
+    ),
+      (n += 1));
+  }
+  return t;
+}
+function split(e) {
+  return Array.isArray(e)
+    ? splitArray(e)
+    : "string" == typeof e
+      ? (0, import_jsx_runtime.jsx)(import_react.Fragment, { children: splitString(e) }, takeKey())
+      : e;
+}
+function style(e, ...t) {
+  return (0, import_jsx_runtime.jsx)(
+    "span",
+    {
+      style: t.reduce((n, r) => {
+        if (Array.isArray(r)) {
+          const [e, t] = r;
+          return ((n[e] = t), n);
+        }
+        return (console.warn(`Invalid argument ${r} in ${e}: ${t}`), n);
+      }, {}),
+      children: e,
+    },
+    takeKey(),
+  );
+}
+function className(e, ...t) {
+  return (0, import_jsx_runtime.jsx)(
+    "span",
+    { className: t.filter((e) => "string" == typeof e && e.length > 0).join(" "), children: e },
+    takeKey(),
+  );
+}
+var color = (e, t) => ["color", t],
+  fontSize = (e, t) => ["fontSize", t],
+  fontWeight = (e, t) => ["fontWeight", t],
+  textDecoration = (e, t) => ["textDecoration", t],
+  bold = (e) => ["fontWeight", "bold"];
+function colorLegacy(e, t) {
+  const n = takeKey();
+  return legacyColors.has(String(t))
+    ? (0, import_jsx_runtime.jsx)(
+        "span",
+        { className: `FormatText_colorLegacy__${t}`, children: e },
+        n,
+      )
+    : (0, import_jsx_runtime.jsx)("span", { style: { color: `#${t}` }, children: e }, n);
+}
+var defaultFormatters = {
+  class: className,
+  colorLegacy: colorLegacy,
+  bold: bold,
+  split: split,
+  style: style,
+  color: color,
+  fontSize: fontSize,
+  fontWeight: fontWeight,
+  textDecoration: textDecoration,
+};
+function applyFunction(e, t, n, r) {
+  const a = n.map((t) => {
+      if ("string" != typeof t) return t;
+      const n = t.trim();
+      if (n.startsWith("(") && n.endsWith(")")) {
+        const [t, ...a] = n.slice(1, -1).split(" ");
+        return t ? applyFunction(e, t, a, r) : e;
+      }
+      return n.startsWith("'") && n.endsWith("'") ? n.slice(1, -1) : n;
+    }),
+    o = r[t];
+  return o ? o(e, ...a) : (console.error(`Function ${t} is not registered`), e);
+}
+function applyFunctions(e, t, n) {
+  return e.reduce((e, t) => {
+    const [r, ...a] = parseArguments(t.trim());
+    return r ? applyFunction(e, r, a, n) : e;
+  }, t);
+}
+function isEnd(e) {
+  return !((e >= "a" && e <= "z") || (e >= "A" && e <= "Z") || (e >= "0" && e <= "9") || "_" === e);
+}
+function resolveAttrParams(e, t) {
+  for (let n = 0; n < e.length; n++)
+    if ("$" === e[n]) {
+      let r = n + 1;
+      for (; r < e.length && !isEnd(e[r]);) r++;
+      const a = e.slice(n + 1, r),
+        o = t[a];
+      if (o) return resolveAttrParams(e.replace(`$${a}`, String(o)), t);
+    }
+  return e;
+}
+function resolveAttrsParams(e, t) {
+  const n = [];
+  for (let r = 0; r < e.length; r++) n[r] = resolveAttrParams(e[r], t);
+  return n;
+}
+var primitives = ["number", "string", "undefined"];
+function render(e, t, n = {}, r = !0) {
+  r && (keyId = 0);
+  const a = [];
+  function o(e) {
+    if (primitives.includes(typeof e)) {
+      const t = a.at(-1);
+      if ("string" == typeof t) return void (a[a.length - 1] = t + e);
+    }
+    a.push(e);
+  }
+  for (const i of e)
+    if (i.type === NodeTypes.Text) o(i.value);
+    else if (i.type === NodeTypes.Var)
+      null === n[i.name] || primitives.includes(typeof n[i.name])
+        ? o(n[i.name] ?? `{{${i.name}}}`)
+        : a.push(
+            (0, import_jsx_runtime.jsx)(
+              import_react.Fragment,
+              { children: n[i.name] },
+              `var-${i.name}-${i.instanceId}`,
+            ),
+          );
+    else if (i.type === NodeTypes.Tag) {
+      const e = render(i.children, t, n, !1),
+        r = applyFunctions(resolveAttrsParams(i.attrs, n), e, t);
+      a.push(r);
+    }
+  return a;
+}
+function upgradeColorTag(e) {
+  return e
+    .replace(
+      /%\(([a-zA-Z0-9]+)_(Open|Start)\)s(.+?)%\(\1_(Close|End)\)s/,
+      "{{@ colorLegacy '$1'}}$3{{/}}",
+    )
+    .replace(
+      /\{([a-zA-Z0-9]+)_(Open|Start)\}(.+?)\{\1_(Close|End)\}/gi,
+      "{{@ colorLegacy '$1'}}$3{{/}}",
+    );
+}
+function upgradeVariables(e) {
+  return e.replace(/%\((\w+|\d)\)(?:s|d)?/gi, "{{$1}}").replace(/(?<!\{)\{(\w+|\d)\}/g, "{{$1}}");
+}
+function upgradeSymbols(e) {
+  return e.replaceAll("&nbsp;", " ").replaceAll("&zwnbsp;", "\ufeff");
+}
+function upgradeLegacy(e) {
+  return pipe(e, upgradeSymbols, upgradeColorTag, upgradeVariables);
+}
+var defaultBrackets = { start: "{{", end: "}}" },
+  FormatText = (0, import_react.memo)(function (e) {
+    const {
+        brackets: t = defaultBrackets,
+        text: n,
+        params: r,
+        upgradeLegacy: a,
+        fullSize: o,
+        inline: i,
+        formatters: s,
+        split: u,
+        ...l
+      } = e,
+      c = (0, import_react.useMemo)(
+        () => (e.upgradeLegacy ? upgradeLegacy(e.text) : e.text),
+        [e.text, e.upgradeLegacy],
+      ),
+      d = (0, import_react.useMemo)(
+        () => (e.formatters ? { ...defaultFormatters, ...e.formatters } : defaultFormatters),
+        [e.formatters],
+      ),
+      f = (0, import_react.useMemo)(() => parse$1(u ? `{{@ split}}${c}{{/}}` : c, t), [t, c, u]),
+      p = (0, import_react.useMemo)(() => render(f, d, e.params), [f, d, e.params]),
+      m = clsx(
+        format_text_module_default.base,
+        o && format_text_module_default.base__fullSize,
+        l.className,
+      );
+    return e.inline
+      ? (console.warn(
+          "[FormatText] using the 'inline' props causes memory leaks due to incorrect working of the 'cohinline' attribute in GF version 1.48.2.3. Can cause client crashes.",
+          "Use 'split' prop instead.",
+        ),
+        (0, import_jsx_runtime.jsx)("p", {
+          ...l,
+          className: m,
+          ref: (e) => {
+            e?.setAttribute("cohinline", "true");
+          },
+          children: p,
+        }))
+      : (0, import_jsx_runtime.jsx)("span", { ...l, className: m, children: p });
+  });
+function FormatString({ path: e, ...t }) {
+  return (0, import_jsx_runtime.jsx)(FormatText, {
+    text: resources.resolve("strings").readOrEmpty(e),
+    ...t,
+  });
+}
 var directions = { horizontal: "horizontal", vertical: "vertical" },
   PERCENT_OF_VISIBLE_ELEMENTS = 1.5,
   SAFETY_FACTOR = 0.25;
@@ -32944,6 +32820,37 @@ var base$4 = "RewardsList_b956755b",
   IS_SPLIT_BY_SYMBOL = SPLIT_BY_SYMBOL_LANGUAGE_CODES.includes(
     R.strings.settings.LANGUAGE_CODE().toLowerCase(),
   ),
+  DAYS_IN_WEEK = 7,
+  HOURS_IN_DAY = 24,
+  MS_IN_SECOND = 1e3,
+  ONE_MINUTE = 60,
+  ONE_HOUR = 3600,
+  ONE_DAY = 24 * ONE_HOUR,
+  ONE_WEEK = 7 * ONE_DAY,
+  NOW_IN_SECONDS = Date.now() / 1e3,
+  getRegionalDateTime = RegionalDateTime.getRegionalDateTime,
+  getFormattedDateTime = RegionalDateTime.getFormattedDateTime;
+function getTimeUnits(e = 0) {
+  let t = e;
+  const n = Math.trunc(t / ONE_DAY);
+  t -= n * ONE_DAY;
+  const r = Math.trunc(t / ONE_HOUR);
+  t -= r * ONE_HOUR;
+  const a = Math.trunc(t / 60);
+  return ((t -= 60 * a), { days: n, hours: r, minutes: a, seconds: t });
+}
+var getRoundedTimeUnitDescription = (e, t = !0) =>
+    e.days > 7 && t
+      ? format(R.strings.common.duration.days(), { days: e.days })
+      : e.days >= 1
+        ? 0 === e.hours
+          ? format(R.strings.common.duration.days(), { days: e.days })
+          : `${format(R.strings.common.duration.days(), { days: e.days })} ${format(R.strings.common.duration.hours(), { hours: e.hours })}`
+        : e.hours >= 1
+          ? 0 === e.minutes
+            ? format(R.strings.common.duration.hours(), { hours: e.hours })
+            : `${format(R.strings.common.duration.hours(), { hours: e.hours })} ${format(R.strings.common.duration.minutes(), { minutes: e.minutes })}`
+          : format(R.strings.common.duration.minutes(), { minutes: e.minutes || 1 }),
   defaultOnFinish = () => {},
   useCountdown$1 = (e = 0, t, n = 0, r = defaultOnFinish) => {
     const [a, o] = (0, import_react.useState)(e);
@@ -33141,6 +33048,99 @@ var base$4 = "RewardsList_b956755b",
       })
     );
   },
+  DateTime = ({
+    datetime: e,
+    format: t = DateTimeFormatsEnum.ShortDate,
+    isConvertedToLocal: n = !0,
+  }) =>
+    Object.values(DateTimeFormatsEnum).includes(t)
+      ? getRegionalDateTime(e, t, n)
+      : getFormattedDateTime(e, t, n),
+  DateTime_default = (0, import_react.memo)(DateTime),
+  blackReal = "Formattextwithcolortags_blackReal_55a1402e",
+  whiteReal = "Formattextwithcolortags_whiteReal_3cbb298b",
+  white = "Formattextwithcolortags_white_e509d98",
+  whiteOrange = "Formattextwithcolortags_whiteOrange_7338e183",
+  whiteSpanish = "Formattextwithcolortags_whiteSpanish_e4b7820a",
+  par = "Formattextwithcolortags_par_485c5228",
+  parSecondary = "Formattextwithcolortags_parSecondary_19563067",
+  parTertiary = "Formattextwithcolortags_parTertiary_f9aabcb9",
+  red = "Formattextwithcolortags_red_9f8bd43",
+  redDark = "Formattextwithcolortags_redDark_5f4161da",
+  yellow = "Formattextwithcolortags_yellow_cfb15b8d",
+  orange = "Formattextwithcolortags_orange_11869493",
+  cream = "Formattextwithcolortags_cream_12fdbea3",
+  brown = "Formattextwithcolortags_brown_e49e35ef",
+  greenBright = "Formattextwithcolortags_greenBright_93ef1ba5",
+  green = "Formattextwithcolortags_green_55b7d967",
+  greenDark = "Formattextwithcolortags_greenDark_2b347344",
+  blueBooster = "Formattextwithcolortags_blueBooster_837aca9f",
+  blueTeamkiller = "Formattextwithcolortags_blueTeamkiller_94b7ca24",
+  cred = "Formattextwithcolortags_cred_b30a4efa",
+  gold = "Formattextwithcolortags_gold_616e4d7",
+  bond = "Formattextwithcolortags_bond_b29091",
+  prom = "Formattextwithcolortags_prom_85aada4f",
+  parNoWidth = "Formattextwithcolortags_parNoWidth_bb0f73ce",
+  FormatTextWithColorTags_module_default = {
+    blackReal: blackReal,
+    whiteReal: whiteReal,
+    white: white,
+    whiteOrange: whiteOrange,
+    whiteSpanish: whiteSpanish,
+    par: par,
+    parSecondary: parSecondary,
+    parTertiary: parTertiary,
+    red: red,
+    redDark: redDark,
+    yellow: yellow,
+    orange: orange,
+    cream: cream,
+    brown: brown,
+    greenBright: greenBright,
+    green: green,
+    greenDark: greenDark,
+    blueBooster: blueBooster,
+    blueTeamkiller: blueTeamkiller,
+    cred: cred,
+    gold: gold,
+    bond: bond,
+    prom: prom,
+    parNoWidth: parNoWidth,
+  },
+  TAGGED_PHRASE_REGEXP =
+    /(?:%\(|{)\w*(?:_[Oo]pen|Start)(?:\)s|})?(.*?)(?:%\(|{)\w*(?:_[Cc]lose|End)(?:\)s|})?/g,
+  COLOR_REGEXP = /(?<=(?:%\(|{))(.*?)(?=(?:_[Oo]pen|Start))/,
+  WORDS_REGEXP = /(?<=(?:_[Oo]pen|Start)(?:\)s?|}))(.*?)(?=(?:%\(|{))/,
+  FormatTextWithColorTagsComponent = ({ text: e, binding: t, classMix: n }) => {
+    const r = (0, import_react.useCallback)((e) => ({ color: `#${e}` }), []),
+      a = (0, import_react.useMemo)(() => t || {}, [t]);
+    let o = TAGGED_PHRASE_REGEXP.exec(e),
+      i = e,
+      s = 0;
+    for (; o;) {
+      const n = o[0],
+        u = COLOR_REGEXP.exec(n),
+        l = WORDS_REGEXP.exec(n),
+        c = o[1];
+      if (u && l) {
+        const e = u[0],
+          o = e + s++ + e;
+        ((i = i.replace(n, `%(${o})`)),
+          (a[o] = FormatTextWithColorTags_module_default[e]
+            ? (0, import_jsx_runtime.jsx)("span", {
+                className: FormatTextWithColorTags_module_default[e],
+                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
+              })
+            : (0, import_jsx_runtime.jsx)("span", {
+                style: r(e),
+                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
+              })));
+      }
+      o = TAGGED_PHRASE_REGEXP.exec(e);
+    }
+    return (0, import_jsx_runtime.jsx)(FormatText$1, { text: i, classMix: n, binding: a });
+  },
+  FormatTextWithColorTags = (0, import_react.memo)(FormatTextWithColorTagsComponent),
   base = "Tooltip_6d997cee",
   decorator = "Tooltip_decorator_b3486d4e",
   tooltip_module_default = { base: base, decorator: decorator },
@@ -33181,221 +33181,221 @@ var base$4 = "RewardsList_b956755b",
   });
 Tooltip.Decorator = Decorator;
 export {
-  DateTime_default as $,
+  defaultAnimationSettings as $,
   getAdministration$1 as $n,
   ImagesRClassProvider as $r,
   useParamTooltip as $t,
-  ExtendedText as A,
+  sizes as A,
   useAdaptive as An,
   identity as Ar,
   getRewardTooltipConfig$1 as At,
-  useLazyModel as B,
+  render as B,
   delay as Bn,
   getRegionalDateTime$1 as Br,
   runView as Bt,
-  string as C,
+  object as C,
   autorun as Cn,
   toArray$1 as Cr,
   addChunkIndexToEndPath as Ct,
-  formats as D,
+  Video as D,
   makeObservable as Dn,
   promiseWithResolvers as Dr,
   BackportTooltip as Dt,
-  Timer as E,
+  ProgressBar as E,
   getDependencyTree as En,
   keyCodes as Er,
   SimpleTooltip as Et,
-  VehicleImage as F,
+  List as F,
   breakpointsByType as Fn,
   setContentReady as Fr,
   CloseButton as Ft,
-  defaultAnimationSettings as G,
+  nationById as G,
   chunks as Gn,
   ONE_DAY$1 as Gr,
   initializeModelWithContext as Gt,
-  types$2 as H,
+  VehicleInfo as H,
   assert$1 as Hn,
   format$1 as Hr,
   assignRefs as Ht,
-  isTypeValidValue as I,
+  FormatString as I,
   comparer$1 as In,
   sendEvent$2 as Ir,
   require_classnames as It,
-  Size as J,
+  useLazyModel as J,
   ObservableMap$1 as Jn,
   require_react_dom as Jr,
   useSounds as Jt,
-  GreenNoise as K,
+  ErrorHandler as K,
   makeActions as Kn,
   ONE_HOUR$1 as Kr,
   useServerTimePolling as Kt,
-  nationById as L,
+  FormatText as L,
   MAX_i32 as Ln,
   play$1 as Lr,
   Button as Lt,
-  SceneWrapper as M,
+  ExtendedText as M,
   useMedia as Mn,
   clamp$2 as Mr,
   FormatNumber as Mt,
-  List as N,
+  isEmptyObject as N,
   require_jsx_runtime as Nn,
   pxToRem$1 as Nr,
   ImageSize$1 as Nt,
-  sizes as O,
+  Timer as O,
   observable as On,
   DisposeBuilder as Or,
   Tooltip$1 as Ot,
-  VehicleInfo as P,
+  SceneWrapper as P,
   MediaSize as Pn,
   remToPx$1 as Pr,
   RewardType$1 as Pt,
-  FormatTextWithColorTags as Q,
+  ProgressBar$1 as Q,
   extendObservable$1 as Qn,
   DateTimeFormatsEnum as Qr,
   useBackdropTooltip as Qt,
-  ErrorHandler as R,
+  defaultBrackets as R,
   calcPercent as Rn,
   graphicsQuality$1 as Rr,
   defineStyledComponent as Rt,
-  parse as S,
+  number as S,
   Reaction as Sn,
   some as Sr,
   CanvasSequence as St,
-  Video as T,
+  string as T,
   configure as Tn,
   unwrapItem as Tr,
   Reward$1 as Tt,
-  Image$1 as U,
+  VehicleImage as U,
   createTimeoutInEffect$1 as Un,
   normalizeResource as Ur,
   computeds as Ut,
-  Currency as V,
+  parse$1 as V,
   mapRange as Vn,
   capitalize as Vr,
   JSXBuilder as Vt,
-  ProgressBar$1 as W,
+  isTypeValidValue as W,
   createLayoutReadyInEffect$1 as Wn,
   MS_IN_SECOND$1 as Wr,
   computedFn as Wt,
-  BackportContextMenu as X,
+  types$2 as X,
   autorun$1 as Xn,
   SoundsRClassProvider as Xr,
   createSoundPlay as Xt,
-  TextOverflow as Y,
+  Currency as Y,
   action$1 as Yn,
   require_react as Yr,
   useSoundsOptional as Yt,
-  Tabs as Z,
+  Image$1 as Z,
   computed$1 as Zn,
   intl$2 as Zr,
   createTargetOverrides as Zt,
-  createParser as _,
+  getRewardValueType as _,
   useMount as _n,
   forEach as _r,
   Alignment$1 as _t,
-  CountdownIcon as a,
+  getInitialApi as a,
   useSkipFrame as an,
   isObservableArray$1 as ar,
-  useScrollByDragElements as at,
-  number as b,
+  Base$4 as at,
+  array as b,
   useEvent as bn,
   mapFilter as br,
   formatString as bt,
-  Rewards as c,
+  CountdownStyle as c,
   useSpring as cn,
   keys$1 as cr,
-  useScrollBounding as ct,
-  Reward as d,
+  useHorizontalDrag as ct,
+  Delta as d,
   useTransition$1 as dn,
   observe$1 as dr,
-  FormatText as dt,
+  Area$1 as dt,
   logBySeverity as ei,
   useSimpleTooltip as en,
   getGlobalState$1 as er,
-  Base$6 as et,
-  formatPrintf as f,
+  GreenNoise as et,
+  Rewards$1 as f,
   useLoop as fn,
   onBecomeUnobserved$1 as fr,
-  defaultBrackets as ft,
-  ImageSize as g,
+  Bar$1 as ft,
+  getRewardTooltipConfig as g,
   useIsFirstRender as gn,
   filterMap as gr,
   FormatText$1 as gt,
-  getRewardValueType as h,
+  getRewardImage as h,
   useHandleKeydown as hn,
   transaction$1 as hr,
-  parse$1 as ht,
-  Countdown_default as i,
+  Tabs as ht,
+  OptimizedProgressBar as i,
   useTimeout as in,
   isComputingDerivation$1 as ir,
-  dragDirections as it,
-  isEmptyObject as j,
+  BackportContextMenu as it,
+  types as j,
   useUpscale as jn,
   noop$3 as jr,
   getRewardValueType$1 as jt,
-  types as k,
+  formats as k,
   runInAction as kn,
   constFalse as kr,
   getRewardImage$1 as kt,
-  Delta as l,
+  Alignment as l,
   useSpringValue as ln,
   makeObservable$1 as lr,
-  useHorizontalScroll as lt,
-  getRewardTooltipConfig as m,
+  dragDirections as lt,
+  formatPrintf as m,
   useKeydownListener as mn,
   runInAction$1 as mr,
-  render as mt,
-  OptimizedProgressBar as n,
+  useHorizontalScroll as mt,
+  FormatTextWithColorTags as n,
   resources as ni,
   useTooltip as nn,
   isComputed$1 as nr,
-  Base$7 as nt,
-  CountdownStyle as o,
+  Size as nt,
+  Countdown_default as o,
   animated as on,
   isObservableMap$1 as or,
-  Area$1 as ot,
-  getRewardImage as p,
+  DefaultScroll as ot,
+  Reward as p,
   useCallbackOnEsc as pn,
   reaction$1 as pr,
-  defaultFormatters as pt,
-  AnimationType as q,
+  useScrollBounding as pt,
+  LazyModel as q,
   $mobx$1 as qn,
   clsx as qr,
   useSpecialContextMenu as qt,
-  getInitialApi as r,
+  DateTime_default as r,
   usePreloadImagesState as rn,
   isComputedProp$1 as rr,
-  useHorizontalDrag as rt,
-  Alignment as s,
+  TextOverflow as rt,
+  CountdownIcon as s,
   config as sn,
   isObservableObject$1 as sr,
-  Bar$1 as st,
+  Base$5 as st,
   Tooltip as t,
   concatWithPath as ti,
   useSpecialTooltip as tn,
   isAction$1 as tr,
-  DefaultScroll as tt,
-  Rewards$1 as u,
+  AnimationType as tt,
+  Rewards as u,
   useSprings as un,
   observable$1 as ur,
-  FormatString as ut,
-  array as v,
+  useScrollByDragElements as ut,
+  ImageSize as v,
   useUnmount as vn,
   get as vr,
   format as vt,
-  ProgressBar as w,
+  parse as w,
   comparer as wn,
   unsafeGet as wr,
   createGridImgSourceGetter as wt,
-  object as x,
+  enum_ as x,
   usePrevious as xn,
   reduce as xr,
   snakeToCamel as xt,
-  enum_ as y,
+  createParser as y,
   useEmitter as yn,
   map as yr,
   formatPrintf$1 as yt,
-  LazyModel as z,
+  defaultFormatters as z,
   arabicToRoman as zn,
   onRescale as zr,
   UIProvider as zt,

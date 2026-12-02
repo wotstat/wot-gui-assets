@@ -2,41 +2,41 @@ import {
   N as e,
   S as s,
   _ as a,
-  b as t,
-  d as r,
-  f as i,
-  ht as c,
-  l as n,
-  lt as l,
-  q as o,
-  u as d,
+  a as t,
+  b as r,
+  d as i,
+  f as c,
+  ht as n,
+  i as l,
+  lt as o,
+  q as d,
   w as m,
   x as _,
 } from "../chunks/lib.js";
 import { n as x } from "../chunks/base.js";
 import { t as p } from "../chunks/vendor.js";
-import { t as u } from "../chunks/background.js";
-import { n as N, t as j } from "../chunks/arrow.js";
+import { n as N, t as u } from "../chunks/arrow.js";
+import { t as j } from "../chunks/background.js";
 var b = "IntroCard_3fb7822b",
   g = "IntroCard_image_90f7189",
   k = "IntroCard_cardTitle_8314c32d",
   f = "IntroCard_description_311a8e9a",
-  h = o();
+  h = d();
 function v({
   children: e,
   description: s,
   image: a,
-  title: r,
+  title: t,
   bundleName: i = "",
-  className: n = "",
+  className: c = "",
   classNames: l,
 }) {
   return (0, h.jsxs)("div", {
-    className: c(b, n),
+    className: n(b, c),
     children: [
-      (0, h.jsx)("div", { className: c(g, l?.image), style: { backgroundImage: a } }),
-      (0, h.jsx)("div", { className: c(k, l?.title), children: r }),
-      (0, h.jsx)(t, { className: c(f, l?.description), text: s, params: { eventName: i } }),
+      (0, h.jsx)("div", { className: n(g, l?.image), style: { backgroundImage: a } }),
+      (0, h.jsx)("div", { className: n(k, l?.title), children: t }),
+      (0, h.jsx)(r, { className: n(f, l?.description), text: s, params: { eventName: i } }),
       e,
     ],
   });
@@ -44,11 +44,11 @@ function v({
 var C = "Link_f4d8f841",
   A = "Link_linkText_e5373f66",
   I = "Link_linkAsset_375c69fe";
-function T({ text: e, image: s, linkClick: a, className: r = "" }) {
+function T({ text: e, image: s, linkClick: a, className: t = "" }) {
   return (0, h.jsx)("div", {
-    className: c(C, r),
+    className: n(C, t),
     onClick: a,
-    children: (0, h.jsx)(t, {
+    children: (0, h.jsx)(r, {
       className: A,
       text: e,
       params: { icon: (0, h.jsx)("span", { className: I, style: { backgroundImage: s } }) },
@@ -69,18 +69,18 @@ var [y, w] = m()(
   E = p(function ({ className: e = "" }) {
     const { model: s, controls: a } = w(),
       { bundleType: t } = s.root.get(),
-      { getText: n, getExtImage: l } = x(t);
+      { getText: r, getExtImage: l } = x(t);
     return (0, h.jsxs)("div", {
-      className: c(L, e),
+      className: n(L, e),
       children: [
-        (0, h.jsx)(j, { image: l("main.header.arrow"), className: H }),
-        (0, h.jsx)(r, {
+        (0, h.jsx)(u, { image: l("main.header.arrow"), className: H }),
+        (0, h.jsx)(i, {
           className: $,
-          size: i.medium,
+          size: c.medium,
           onClick: a.close,
-          children: n("entryPoint.button"),
+          children: r("entryPoint.button"),
         }),
-        (0, h.jsx)(j, { image: l("main.header.arrow"), side: N.right, className: H }),
+        (0, h.jsx)(u, { image: l("main.header.arrow"), side: N.right, className: H }),
       ],
     });
   }),
@@ -90,17 +90,17 @@ var [y, w] = m()(
   S = "Header_title_db08c631",
   q = p(function ({ className: e = "" }) {
     const { model: s } = w(),
-      { timeLeft: a, bundleType: r } = s.root.get(),
-      { getText: i } = x(r);
+      { timeLeft: a, bundleType: i } = s.root.get(),
+      { getText: c } = x(i);
     return (0, h.jsxs)("div", {
-      className: c(F, e),
+      className: n(F, e),
       children: [
-        (0, h.jsx)(t, {
+        (0, h.jsx)(r, {
           className: z,
-          text: i("intro.timer"),
-          params: { timer: (0, h.jsx)(n, { start: a, classNames: { label: M }, size: d.x32x32 }) },
+          text: c("intro.timer"),
+          params: { timer: (0, h.jsx)(l, { start: a, classNames: { label: M }, size: t.x32x32 }) },
         }),
-        (0, h.jsx)(t, { className: S, text: i("intro.title") }),
+        (0, h.jsx)(r, { className: S, text: c("intro.title") }),
       ],
     });
   }),
@@ -121,7 +121,7 @@ var [y, w] = m()(
       (0, h.jsxs)("div", {
         className: B,
         children: [
-          (0, h.jsx)(u, { image: i("intro.background"), className: P }),
+          (0, h.jsx)(j, { image: i("intro.background"), className: P }),
           (0, h.jsx)(q, { className: W }),
           (0, h.jsxs)("div", {
             className: G,
@@ -161,4 +161,4 @@ var [y, w] = m()(
   });
 s((0, h.jsx)(y, { children: (0, h.jsx)(_, { children: (0, h.jsx)(Q, {}) }) }), {
   fullScreen: !0,
-}).then(l);
+}).then(o);

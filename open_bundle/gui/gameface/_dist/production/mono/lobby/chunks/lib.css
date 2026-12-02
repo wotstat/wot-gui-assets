@@ -602,6 +602,17 @@ html[lang="th"] .Button_base__size-large_83da852e .Button_content__fontAligned_6
   font-size: 28rem;
 } /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
+.MultilineOverflow_ec9f8e47 {
+  position: relative;
+}
+
+.MultilineOverflow_content_b539970d {
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+} /* stylelint-disable selector-no-qualifying-type */
+/* stylelint-disable selector-no-qualifying-type */
 .FormattedValue_item__x16x16_9eb36ff5 + .FormattedValue_item__x16x16_9eb36ff5 {
   margin-left: 6rem;
 }
@@ -757,15 +768,17 @@ html[lang="th"] .Button_base__size-large_83da852e .Button_content__fontAligned_6
   opacity: 0.8;
 } /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
-.MultilineOverflow_ec9f8e47 {
-  position: relative;
+.Tooltip_6d997cee {
+  display: flex;
+  position: absolute;
 }
 
-.MultilineOverflow_content_b539970d {
-  width: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
+.Tooltip_decorator_b3486d4e {
+  padding: 4rem 6rem 8rem;
+  border-image-source: url(R.atlases.components.tooltip_background) repeat center/contain;
+  border-image-slice: 24 fill;
+  border-image-width: 24rem;
+  position: relative;
 } /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
 .NotificationWrapper_6fe65b7 {
@@ -779,17 +792,4 @@ html[lang="th"] .Button_base__size-large_83da852e .Button_content__fontAligned_6
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
-} /* stylelint-disable selector-no-qualifying-type */
-/* stylelint-disable selector-no-qualifying-type */
-.Tooltip_6d997cee {
-  display: flex;
-  position: absolute;
-}
-
-.Tooltip_decorator_b3486d4e {
-  padding: 4rem 6rem 8rem;
-  border-image-source: url(R.atlases.components.tooltip_background) repeat center/contain;
-  border-image-slice: 24 fill;
-  border-image-width: 24rem;
-  position: relative;
 }

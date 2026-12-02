@@ -10,14 +10,14 @@ import {
   Wa as c,
   Ya as l,
   _r as d,
-  m,
+  h as m,
   n as p,
   qa as u,
   r as _,
-  t as g,
-  vi as h,
-  vn as v,
-  vr as x,
+  s as g,
+  t as h,
+  vi as x,
+  vr as v,
   wr as b,
   za as f,
   zi as T,
@@ -28,7 +28,7 @@ var w = (function (e) {
 })({});
 (w.News, w.News, w.ShopPromo, Math.floor(Date.now() / 1e3));
 var y = {
-    getter: x({
+    getter: v({
       type: w.News,
       description:
         "Watch very interesting video, with very long, very very interesting and meaningful description!",
@@ -72,12 +72,12 @@ var y = {
     extendedText: "Teaser_extendedText_286b5b73",
     countdown: "Teaser_countdown_40e45fc1",
   },
-  M = h(),
+  M = x(),
   B = "Teaser:Base",
   E = N(function ({ className: e, classNames: a }) {
     const { model: l, controls: d } = C(),
-      h = l.type.get() || w.News,
-      x = l.postCounter.get(),
+      x = l.type.get() || w.News,
+      v = l.postCounter.get(),
       T = l.text.get(),
       N = l.description.get(),
       y = l.finishTime.get(),
@@ -126,7 +126,7 @@ var y = {
       }, [E]),
       I
         ? (0, M.jsxs)("div", {
-            className: u(W.base, W[`base__${h}Type`], j && W.base__video, e),
+            className: u(W.base, W[`base__${x}Type`], j && W.base__video, e),
             onClick: function (e) {
               (P.play("click", { target: B, original: e }), d.onClick());
             },
@@ -158,16 +158,16 @@ var y = {
                     className: u(W.title, a?.title),
                     children: [
                       S.readOrEmpty("menu.promo.teaser.title"),
-                      Boolean(x) &&
-                        x > 0 &&
-                        (0, M.jsx)(g, {
+                      Boolean(v) &&
+                        v > 0 &&
+                        (0, M.jsx)(h, {
                           className: u(W.counter, a?.counter),
-                          value: x,
+                          value: v,
                           size: "small",
                         }),
                     ],
                   }),
-                  (0, M.jsx)(v, {
+                  (0, M.jsx)(g, {
                     type: "close",
                     side: "right",
                     classNames: { base: u(W.closeButton, a?.closeButton) },

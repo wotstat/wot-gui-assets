@@ -1,10 +1,10 @@
 import {
   Bt as e,
-  Gt as s,
-  Nn as t,
-  Ut as a,
-  _ as r,
-  dt as l,
+  C as s,
+  Gt as t,
+  L as a,
+  Nn as r,
+  Ut as l,
   jr as i,
   t as o,
   x as c,
@@ -13,12 +13,12 @@ import {
 } from "../../chunks/lib.js";
 import "../../chunks/globals.js";
 import { t as d } from "../../chunks/battle_type_selector_view_model.js";
-var [b, _] = s()((e) => {
+var [b, _] = t()((e) => {
   const s = e.observableModel.primitives(["params", "type"]);
   return {
     type: s.type,
     computes: {
-      params: a.primitive(function (e) {
+      params: l.primitive(function (e) {
         return e(s.params.get());
       }),
     },
@@ -36,9 +36,9 @@ var m,
   A = "App_bonusHeader_4ba45cb1",
   g = "App_bonusValue_34fac843",
   T = "App_bonusText_1072bf2a",
-  S = t(),
+  S = r(),
   D =
-    ((m = r(c({ tabId: n(d) }))),
+    ((m = n(s({ tabId: c(d) }))),
     function () {
       return _().model.computes.params(m);
     });
@@ -54,7 +54,7 @@ function $() {
       }),
       (0, S.jsx)("div", {
         className: j,
-        children: (0, S.jsx)(l, {
+        children: (0, S.jsx)(a, {
           split: !0,
           text: `${R.strings.battle_royale.tooltip.battleTypeSelector.description.$dyn(e)}`,
         }),
@@ -75,12 +75,12 @@ function $() {
                       className: A,
                       children: R.strings.battle_royale.tooltip.battleTypeSelector.bonusTitle(),
                     }),
-                    (0, S.jsx)(l, {
+                    (0, S.jsx)(a, {
                       text: R.strings.battle_royale.tooltip.battleTypeSelector.bonusDescription.experience(),
                       params: { experience: (0, S.jsx)("span", { className: g, children: s }) },
                       className: T,
                     }),
-                    (0, S.jsx)(l, {
+                    (0, S.jsx)(a, {
                       text: R.strings.battle_royale.tooltip.battleTypeSelector.bonusDescription.credits(),
                       params: { credits: (0, S.jsx)("span", { className: g, children: s }) },
                       className: T,
