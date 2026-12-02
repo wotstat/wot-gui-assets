@@ -1,25 +1,25 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
-  $ as t,
-  Bt as i,
-  Ft as a,
-  Gt as s,
+  Bt as t,
+  Ft as i,
+  Gt as a,
+  L as s,
   Lr as l,
   Nn as r,
-  Q as o,
-  Qr as n,
-  Ut as c,
-  Vt as g,
-  Wt as p,
-  Yr as m,
-  dt as _,
-  et as b,
-  gt as d,
-  kr as f,
+  Qr as o,
+  Ut as n,
+  Vt as c,
+  Wt as g,
+  Yr as p,
+  at as m,
+  gt as _,
+  kr as b,
+  n as d,
+  ot as f,
   pn as h,
   qr as u,
-  rn as y,
-  tt as x,
+  r as y,
+  rn as x,
   vr as v,
   yr as k,
   zt as j,
@@ -27,7 +27,7 @@ import {
 import "../chunks/globals.js";
 import { i as N } from "../chunks/vendor.js";
 import { t as P } from "../chunks/enums.js";
-var [T, w] = s()(
+var [T, w] = a()(
     ({ observableModel: e }) => {
       const t = {
           ...e.primitives(["platoonTimeToResurrect", "platoonRespawnPeriod", "soloRespawnPeriod"]),
@@ -36,12 +36,12 @@ var [T, w] = s()(
           bp: e.array("modesBP"),
           eventInfo: e.object("eventInfo"),
         },
-        i = c.shallow((e) => {
+        i = n.shallow((e) => {
           const i = v(t.sh.types.get(), e);
           if (!i) throw Error("battleType is undefined");
           return i;
         }),
-        a = c.shallow(
+        a = n.shallow(
           () => {
             const e = v(
               k(t.bp.get(), (e) => e),
@@ -50,13 +50,13 @@ var [T, w] = s()(
             if (!e) throw Error("Tables of BP are undefined");
             return e;
           },
-          { equals: f },
+          { equals: b },
         ),
-        s = p(() => {
+        s = g(() => {
           const { subMode: e } = t.eventInfo.get();
           return e === P.StPatrick ? R.strings.battle_royale_infopage.stPatrickSubTitle() : "";
         }),
-        l = p(() => {
+        l = g(() => {
           const { subMode: e } = t.eventInfo.get();
           return e === P.StPatrick;
         });
@@ -323,12 +323,12 @@ var [T, w] = s()(
     footer: R.strings.battle_royale_infopage.marauders.footer(),
     imagePath: R.images.battle_royale.gui.maps.infopage.marauders(),
   },
-  $ = {
+  E = {
     default: R.strings.battle_royale_infopage.footer(),
     stPatrick: R.strings.battle_royale_infopage.stPatrickFooter(),
   },
-  E = e(m(), 1),
-  Y = {
+  Y = e(p(), 1),
+  $ = {
     base: "Article_4c8e50ad",
     title: "Article_title_659722c4",
     subtitle: "Article_subtitle_49e05acb",
@@ -344,46 +344,46 @@ var [T, w] = s()(
   q = r(),
   O = ({ description: e, className: t, classNames: i, mapsStyle: a }) =>
     (0, q.jsxs)("div", {
-      className: u(Y.base, i?.alignCenter, t),
+      className: u($.base, i?.alignCenter, t),
       children: [
         (0, q.jsxs)("div", {
-          className: u(Y.head, i?.head),
+          className: u($.head, i?.head),
           children: [
-            (0, q.jsx)("div", { className: u(Y.title, i?.title), children: e.title }),
+            (0, q.jsx)("div", { className: u($.title, i?.title), children: e.title }),
             e.subtitles.map(({ subtitle: e }, t) =>
               (0, q.jsx)(
                 "div",
                 {
-                  className: Y.subtitle,
-                  children: (0, q.jsx)(_, { text: e, split: !0, className: i?.alignCenter }),
+                  className: $.subtitle,
+                  children: (0, q.jsx)(s, { text: e, split: !0, className: i?.alignCenter }),
                 },
                 t,
               ),
             ),
-            e.accent && (0, q.jsx)("div", { className: Y.accent, children: e.accent }),
+            e.accent && (0, q.jsx)("div", { className: $.accent, children: e.accent }),
           ],
         }),
         e.images &&
           (0, q.jsx)("div", {
-            className: u(Y.images, a && Y.images__mapStyle),
+            className: u($.images, a && $.images__mapStyle),
             children: e.images.map(({ imagePath: e, title: t, subtitle: a }, s) =>
               (0, q.jsxs)(
-                E.Fragment,
+                Y.Fragment,
                 {
                   children: [
                     (0, q.jsxs)(
                       "div",
                       {
-                        className: Y.imageContainer,
+                        className: $.imageContainer,
                         children: [
-                          (0, q.jsx)("img", { className: u(Y.image, i?.image), src: e, alt: t }),
-                          (0, q.jsx)("div", { className: u(Y.text, i?.text), children: t }),
-                          a && (0, q.jsx)("div", { className: Y.subtitle, children: a }),
+                          (0, q.jsx)("img", { className: u($.image, i?.image), src: e, alt: t }),
+                          (0, q.jsx)("div", { className: u($.text, i?.text), children: t }),
+                          a && (0, q.jsx)("div", { className: $.subtitle, children: a }),
                         ],
                       },
                       s,
                     ),
-                    1 !== s && (0, q.jsx)("div", { className: Y.divider }),
+                    1 !== s && (0, q.jsx)("div", { className: $.divider }),
                   ],
                 },
                 s,
@@ -402,9 +402,9 @@ var [T, w] = s()(
   ae = "Details_description_27a0d131",
   se = "Details_devider_eb6cc254",
   le = "Details_textBlock_51423ea5",
-  re = ({ description: e, reverse: t, smallImage: i, classNames: a, className: s, binding: l }) =>
+  re = ({ description: e, reverse: t, smallImage: i, classNames: a, className: l, binding: r }) =>
     (0, q.jsxs)("div", {
-      className: u(Q, t && U, i && X, s),
+      className: u(Q, t && U, i && X, l),
       children: [
         (0, q.jsxs)("div", {
           className: u(ae, a?.description),
@@ -420,7 +420,7 @@ var [T, w] = s()(
                     t &&
                       (0, q.jsx)("div", {
                         className: te,
-                        children: (0, q.jsx)(_, { params: l, split: !0, text: t }),
+                        children: (0, q.jsx)(s, { params: r, split: !0, text: t }),
                       }),
                   ],
                 },
@@ -428,7 +428,7 @@ var [T, w] = s()(
               ),
             ),
             e.list?.map((e, t) =>
-              (0, q.jsx)("div", { className: te, children: (0, q.jsx)(_, { text: e }) }, t),
+              (0, q.jsx)("div", { className: te, children: (0, q.jsx)(s, { text: e }) }, t),
             ),
             e.footer && (0, q.jsx)("div", { className: te, children: e.footer }),
           ],
@@ -494,11 +494,11 @@ var [T, w] = s()(
   Re = "Header_video_60c6b98f",
   ke = "Header_preview_a64158df",
   je = N(() => {
-    const { controls: e, model: i } = w(),
-      { openVideo: a } = e,
-      { startDate: s, endDate: r } = i.root.get(),
-      o = i.computes.headerSubtitle(),
-      c = i.computes.hasHeaderInfoBlock();
+    const { controls: e, model: t } = w(),
+      { openVideo: i } = e,
+      { startDate: a, endDate: s } = t.root.get(),
+      r = t.computes.headerSubtitle(),
+      n = t.computes.hasHeaderInfoBlock();
     return (0, q.jsxs)("div", {
       className: fe,
       children: [
@@ -509,23 +509,23 @@ var [T, w] = s()(
               className: ue,
               children: R.strings.battle_royale_infopage.title(),
             }),
-            o && (0, q.jsx)("div", { className: ye, children: o }),
+            r && (0, q.jsx)("div", { className: ye, children: r }),
             (0, q.jsx)("div", {
               className: xe,
-              children: (0, q.jsx)(d, {
+              children: (0, q.jsx)(_, {
                 text: R.strings.battle_royale_infopage.eventTime(),
                 binding: {
-                  startDate: (0, q.jsx)(t, { datetime: s, format: n.ShortDate }),
-                  endDate: (0, q.jsx)(t, { datetime: r, format: n.ShortDate }),
+                  startDate: (0, q.jsx)(y, { datetime: a, format: o.ShortDate }),
+                  endDate: (0, q.jsx)(y, { datetime: s, format: o.ShortDate }),
                 },
               }),
             }),
           ],
         }),
-        c && (0, q.jsx)(de, {}),
+        n && (0, q.jsx)(de, {}),
         (0, q.jsxs)("div", {
           onClick: () => {
-            (l.click(), a());
+            (l.click(), i());
           },
           onMouseEnter: () => l.highlight(),
           className: ve,
@@ -734,9 +734,9 @@ var [T, w] = s()(
         }),
       ],
     }),
-  $e = R.strings.battle_royale_vehicles,
-  Ee = "light",
-  Ye = "medium",
+  Ee = R.strings.battle_royale_vehicles,
+  Ye = "light",
+  $e = "medium",
   qe = "heavy",
   Oe = "ussr",
   Qe = "germany",
@@ -750,59 +750,59 @@ var [T, w] = s()(
   st = [
     {
       imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.repairKit",
-      title: $e.abilities.repairKit(),
-      description: $e.abilities.repairKitDescription(),
+      title: Ee.abilities.repairKit(),
+      description: Ee.abilities.repairKitDescription(),
     },
     {
       imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.recoveryKit",
-      title: $e.abilities.recoveryKit(),
-      description: $e.abilities.recoveryKitDescription(),
+      title: Ee.abilities.recoveryKit(),
+      description: Ee.abilities.recoveryKitDescription(),
     },
   ],
   lt = {
     [Oe]: {
-      name: $e.tanks.ussr.title(),
-      description: $e.tanks.ussr.description(),
+      name: Ee.tanks.ussr.title(),
+      description: Ee.tanks.ussr.description(),
       tabImagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.slots.ussr",
       imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.ussr",
       abilities: [
         ...st,
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.minefield",
-          title: $e.abilities.minefield(),
-          description: $e.abilities.minefieldDescription(),
+          title: Ee.abilities.minefield(),
+          description: Ee.abilities.minefieldDescription(),
         },
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.recoveryZone",
-          title: $e.abilities.recoveryZone(),
-          description: $e.abilities.recoveryZoneDescription(),
+          title: Ee.abilities.recoveryZone(),
+          description: Ee.abilities.recoveryZoneDescription(),
         },
       ],
       vehicleType: qe,
     },
     [Qe]: {
-      name: $e.tanks.germany.title(),
-      description: $e.tanks.germany.description(),
+      name: Ee.tanks.germany.title(),
+      description: Ee.tanks.germany.description(),
       tabImagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.slots.germany",
       imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.germany",
       abilities: [
         ...st,
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.nitro",
-          title: $e.abilities.nitro(),
-          description: $e.abilities.nitroDescription(),
+          title: Ee.abilities.nitro(),
+          description: Ee.abilities.nitroDescription(),
         },
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.recoveryDot",
-          title: $e.abilities.recoveryDot(),
-          description: $e.abilities.recoveryDotDescription(),
+          title: Ee.abilities.recoveryDot(),
+          description: Ee.abilities.recoveryDotDescription(),
         },
       ],
       vehicleType: qe,
     },
     [Ue]: {
-      name: $e.tanks.usa.title(),
-      description: $e.tanks.usa.description(),
+      name: Ee.tanks.usa.title(),
+      description: Ee.tanks.usa.description(),
       tabImagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.slots.usa",
       imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.usa",
       abilities: [
@@ -810,115 +810,115 @@ var [T, w] = s()(
         {
           imagePath:
             "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.extremeConcentration",
-          title: $e.abilities.extremeConcentration(),
-          description: $e.abilities.extremeConcentrationDescription(),
+          title: Ee.abilities.extremeConcentration(),
+          description: Ee.abilities.extremeConcentrationDescription(),
         },
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.trap",
-          title: $e.abilities.trap(),
-          description: $e.abilities.trapDescription(),
+          title: Ee.abilities.trap(),
+          description: Ee.abilities.trapDescription(),
         },
       ],
-      vehicleType: Ye,
+      vehicleType: $e,
     },
     [Xe]: {
-      name: $e.tanks.britain.title(),
-      description: $e.tanks.britain.description(),
+      name: Ee.tanks.britain.title(),
+      description: Ee.tanks.britain.description(),
       tabImagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.slots.britain",
       imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.britain",
       abilities: [
         ...st,
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.rustCloud",
-          title: $e.abilities.rustCloud(),
-          description: $e.abilities.rustCloudDescription(),
+          title: Ee.abilities.rustCloud(),
+          description: Ee.abilities.rustCloudDescription(),
         },
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.berserk",
-          title: $e.abilities.berserk(),
-          description: $e.abilities.berserkDescription(),
+          title: Ee.abilities.berserk(),
+          description: Ee.abilities.berserkDescription(),
         },
       ],
-      vehicleType: Ye,
+      vehicleType: $e,
     },
     [Je]: {
-      name: $e.tanks.france.title(),
-      description: $e.tanks.france.description(),
+      name: Ee.tanks.france.title(),
+      description: Ee.tanks.france.description(),
       tabImagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.slots.france",
       imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.france",
       abilities: [
         ...st,
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.airstrike",
-          title: $e.abilities.airstrike(),
-          description: $e.abilities.airstrikeDescription(),
+          title: Ee.abilities.airstrike(),
+          description: Ee.abilities.airstrikeDescription(),
         },
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.brander",
-          title: $e.abilities.brander(),
-          description: $e.abilities.branderDescription(),
+          title: Ee.abilities.brander(),
+          description: Ee.abilities.branderDescription(),
         },
       ],
-      vehicleType: Ee,
+      vehicleType: Ye,
       hasCN360Image: !0,
     },
     [et]: {
-      name: $e.tanks.china.title(),
-      description: $e.tanks.china.description(),
+      name: Ee.tanks.china.title(),
+      description: Ee.tanks.china.description(),
       tabImagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.slots.china",
       imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.china",
       abilities: [
         ...st,
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.corrodingShot",
-          title: $e.abilities.corrodingShot(),
-          description: $e.abilities.corrodingShotDescription(),
+          title: Ee.abilities.corrodingShot(),
+          description: Ee.abilities.corrodingShotDescription(),
         },
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.clingBrander",
-          title: $e.abilities.clingBrander(),
-          description: $e.abilities.clingBranderDescription(),
+          title: Ee.abilities.clingBrander(),
+          description: Ee.abilities.clingBranderDescription(),
         },
       ],
-      vehicleType: Ee,
+      vehicleType: Ye,
     },
     [tt]: {
-      name: $e.tanks.poland.title(),
-      description: $e.tanks.poland.description(),
+      name: Ee.tanks.poland.title(),
+      description: Ee.tanks.poland.description(),
       tabImagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.slots.poland",
       imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.poland",
       abilities: [
         ...st,
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.thunderStrike",
-          title: $e.abilities.thunderStrike(),
-          description: $e.abilities.thunderStrikeDescription(),
+          title: Ee.abilities.thunderStrike(),
+          description: Ee.abilities.thunderStrikeDescription(),
         },
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.shotPassion",
-          title: $e.abilities.shotPassion(),
-          description: $e.abilities.shotPassionDescription(),
+          title: Ee.abilities.shotPassion(),
+          description: Ee.abilities.shotPassionDescription(),
         },
       ],
-      vehicleType: Ye,
+      vehicleType: $e,
     },
     [it]: {
-      name: $e.tanks.sweden.title(),
-      description: $e.tanks.sweden.description(),
+      name: Ee.tanks.sweden.title(),
+      description: Ee.tanks.sweden.description(),
       tabImagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.slots.sweden",
       imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.sweden",
       abilities: [
         ...st,
         {
           imagePath: "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.fireCircle",
-          title: $e.abilities.fireCircle(),
-          description: $e.abilities.fireCircleDescription(),
+          title: Ee.abilities.fireCircle(),
+          description: Ee.abilities.fireCircleDescription(),
         },
         {
           imagePath:
             "R.images.battle_royale.gui.maps.infopage.vehicles.abilities.adaptationHealthRestore",
-          title: $e.abilities.adaptationHealthRestore(),
-          description: $e.abilities.adaptationHealthRestoreDescription(),
+          title: Ee.abilities.adaptationHealthRestore(),
+          description: Ee.abilities.adaptationHealthRestoreDescription(),
         },
       ],
       vehicleType: qe,
@@ -950,9 +950,9 @@ var [T, w] = s()(
   ot = [];
 for (const [, R] of Object.entries(lt)) ot.push(R.imagePath);
 var nt = () => {
-    const [e, t] = (0, E.useState)(0);
+    const [e, t] = (0, Y.useState)(0);
     return (
-      "success" === y(ot) &&
+      "success" === x(ot) &&
       (0, q.jsxs)("div", {
         className: rt.base,
         children: [
@@ -1030,7 +1030,7 @@ var nt = () => {
                             (0, q.jsx)("div", { className: rt.abilitiesTitle, children: e.title }),
                             (0, q.jsx)("div", {
                               className: rt.abilitiesSubtitle,
-                              children: (0, q.jsx)(o, { text: e.description }),
+                              children: (0, q.jsx)(d, { text: e.description }),
                             }),
                           ],
                         }),
@@ -1091,15 +1091,15 @@ var nt = () => {
   gt = { base: ct.scrollBar },
   pt = N(() => {
     const { model: e, controls: t } = w(),
-      i = e.eventInfo.get().subMode;
+      a = e.eventInfo.get().subMode;
     return (
       h(t.closeWindow),
       (0, q.jsxs)("div", {
-        className: u(ct.base, ct[`base__${i}`]),
+        className: u(ct.base, ct[`base__${a}`]),
         children: [
-          (0, q.jsx)(a, { className: ct.closeButton, onClose: t.closeWindow }),
-          (0, q.jsx)(b, {
-            children: (0, q.jsx)(x, {
+          (0, q.jsx)(i, { className: ct.closeButton, onClose: t.closeWindow }),
+          (0, q.jsx)(m, {
+            children: (0, q.jsx)(f, {
               className: ct.scroll,
               barClassNames: gt,
               children: (0, q.jsx)("div", {
@@ -1110,7 +1110,7 @@ var nt = () => {
                     (0, q.jsx)(je, {}),
                     (0, q.jsx)(Ce, {
                       title: R.strings.battle_royale_infopage.mosaic.title(),
-                      parameters: D[i],
+                      parameters: D[a],
                     }),
                     (0, q.jsx)("div", { className: ct.divider }),
                     (0, q.jsx)(O, {
@@ -1135,7 +1135,7 @@ var nt = () => {
                       classNames: { titleStyling: ct.respawnTitle, image: ct.respawn },
                     }),
                     (0, q.jsx)("div", { className: ct.divider }),
-                    (0, q.jsx)(Ze, { parameters: A[i] }),
+                    (0, q.jsx)(Ze, { parameters: A[a] }),
                     (0, q.jsx)(re, {
                       description: Z,
                       className: ct.maraudersContainer,
@@ -1160,11 +1160,11 @@ var nt = () => {
                         children: [
                           (0, q.jsx)("div", { className: ct.divider }),
                           (0, q.jsx)(re, {
-                            description: H[i],
+                            description: H[a],
                             classNames: { image: ct.progression },
                           }),
                           (0, q.jsx)(re, {
-                            description: z[i],
+                            description: z[a],
                             smallImage: !0,
                             className: ct.battleTask,
                             classNames: {
@@ -1175,7 +1175,7 @@ var nt = () => {
                             reverse: !0,
                           }),
                           (0, q.jsx)(O, {
-                            description: L[i],
+                            description: L[a],
                             classNames: {
                               alignCenter: ct.indentBPTable,
                               title: ct.progressionTitle,
@@ -1187,7 +1187,7 @@ var nt = () => {
                       }),
                     (0, q.jsx)("div", { className: ct.divider }),
                     (0, q.jsx)(re, {
-                      description: M[i],
+                      description: M[a],
                       classNames: { image: ct.shop, description: ct.shopDescription },
                     }),
                     (0, q.jsx)("div", { className: ct.divider }),
@@ -1222,7 +1222,7 @@ var nt = () => {
                       }),
                     (0, q.jsx)("div", {
                       className: ct.footer,
-                      children: (0, q.jsx)(_, { text: $[i] }),
+                      children: (0, q.jsx)(s, { text: E[a] }),
                     }),
                   ],
                 }),
@@ -1233,8 +1233,8 @@ var nt = () => {
       })
     );
   });
-i(
-  new g()
+t(
+  new c()
     .add(j)
     .add(T)
     .render((0, q.jsx)(pt, {})),

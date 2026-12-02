@@ -9,17 +9,17 @@ import {
   U as c,
   Y as o,
   b as d,
-  g as r,
-  h as _,
-  m as u,
-  p as g,
+  l as r,
+  n as _,
+  r as u,
+  t as g,
   w as p,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
 import { t as m } from "../chunks/vendor.js";
 var x = e(o()),
-  h = e(m()),
-  b = "PageButton_bgTexture_3def5334",
+  b = e(m()),
+  h = "PageButton_bgTexture_3def5334",
   j = "PageButton_bgColor_a8383c6",
   f = "PageButton_selectedBg_6e395bfc",
   N = "PageButton_f54e0361",
@@ -30,13 +30,13 @@ var x = e(o()),
   A = t();
 function H({ index: e, isSelected: a, onClick: s }) {
   return (0, A.jsxs)(r, {
-    className: (0, h.default)(N, a && v),
+    className: (0, b.default)(N, a && v),
     onClick: () => s(e),
     children: [
-      (0, A.jsx)("div", { className: (0, h.default)(b, a && P) }),
+      (0, A.jsx)("div", { className: (0, b.default)(h, a && P) }),
       (0, A.jsx)("div", { className: j }),
       a && (0, A.jsx)("div", { className: f }),
-      (0, A.jsx)("div", { className: (0, h.default)(k, a && B), children: e + 1 }),
+      (0, A.jsx)("div", { className: (0, b.default)(k, a && B), children: e + 1 }),
     ],
   });
 }
@@ -59,9 +59,9 @@ var C = {
   })({});
 function S({ onClick: e, direction: a, isDisabled: s, className: t }) {
   return (0, A.jsx)("div", {
-    className: (0, h.default)(C.base, s && C.base__locked, t),
+    className: (0, b.default)(C.base, s && C.base__locked, t),
     children: (0, A.jsx)("div", {
-      className: (0, h.default)(C.icon, C[`icon__${a}`]),
+      className: (0, b.default)(C.icon, C[`icon__${a}`]),
       onClick: () => {
         s || (e(), c.click());
       },
@@ -80,7 +80,7 @@ function I({ className: e, selectedIndex: a, children: s }) {
       return null == e || !1 === e ? [] : Array.isArray(e) ? e : [e];
     })(s);
   return (0, A.jsxs)("div", {
-    className: (0, h.default)($, e),
+    className: (0, b.default)($, e),
     children: [
       (0, A.jsxs)("div", {
         className: D,
@@ -108,7 +108,7 @@ var M = "HintSlide_e291e2ca",
   L = "HintSlide_description_29ae5c05",
   U = (0, x.memo)(function ({ sourceCount: e, className: a, bgPath: s, localePath: t }) {
     return (0, A.jsxs)("div", {
-      className: (0, h.default)(M, a),
+      className: (0, b.default)(M, a),
       children: [
         (0, A.jsx)("div", { className: T, style: { backgroundImage: `url(${s}${e})` } }),
         (0, A.jsxs)("div", {
@@ -151,7 +151,7 @@ function ee({
           className: q,
           children: [
             (0, A.jsx)("span", { className: G, children: c }),
-            (0, A.jsx)(u, { size: _.small, className: J, onClose: () => n.close() }),
+            (0, A.jsx)(_, { size: u.small, className: J, onClose: () => n.close() }),
           ],
         }),
         (0, A.jsx)(I, {

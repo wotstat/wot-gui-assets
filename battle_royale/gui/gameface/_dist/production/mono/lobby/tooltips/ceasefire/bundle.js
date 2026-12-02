@@ -1,29 +1,29 @@
 import {
   Bt as e,
-  Gt as s,
-  Nn as a,
-  S as r,
-  Ut as t,
-  dt as i,
+  C as s,
+  Gt as a,
+  L as r,
+  Nn as t,
+  Ut as i,
   jr as l,
   ni as c,
   t as d,
-  x as n,
-  y as p,
+  w as n,
+  x as p,
   zt as o,
 } from "../../chunks/lib.js";
 import "../../chunks/globals.js";
 import { i as h } from "../../chunks/vendor.js";
 import { i as m, n as u } from "../../chunks/model.js";
-var j = n({ alertType: p(m), battleSchedule: u }),
-  [_, x] = s()((e) => {
+var j = s({ alertType: p(m), battleSchedule: u }),
+  [_, x] = a()((e) => {
     const s = e.observableModel.primitives(["params", "type"]);
     return {
       type: s.type,
       computes: {
-        params: t.primitive(() => {
+        params: i.primitive(() => {
           try {
-            return r(j, JSON.parse(s.params.get()));
+            return n(j, JSON.parse(s.params.get()));
           } catch (e) {
             return (console.error(e), { alertType: m.None, battleSchedule: [] });
           }
@@ -47,7 +47,7 @@ var v = {
     period: "App_period_b93939b2",
     goal: "App_goal_d5b93517",
   },
-  f = a(),
+  f = t(),
   N = c.resolve("strings"),
   y = R.strings.battle_royale.ceasefire,
   A = h(function () {
@@ -70,7 +70,7 @@ var v = {
                       className: v.periodList,
                       children: s.map(([e, s], a) =>
                         (0, f.jsx)(
-                          i,
+                          r,
                           {
                             text: y.template.schedule(),
                             params: { start: e, end: s },
@@ -108,7 +108,7 @@ var v = {
                 }),
                 (0, f.jsx)("div", {
                   className: v.description,
-                  children: (0, f.jsx)(i, {
+                  children: (0, f.jsx)(r, {
                     text: N.readOrEmpty(`battle_royale.ceasefire.text.${e}`),
                     split: !0,
                   }),

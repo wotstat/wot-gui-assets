@@ -1,57 +1,57 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
   $ as s,
-  A as t,
-  Bt as a,
-  Dt as r,
-  Er as o,
-  G as n,
-  Gt as i,
-  In as l,
-  J as d,
-  K as c,
-  Kn as _,
-  Kt as m,
-  Lr as p,
-  Mn as u,
-  Mr as b,
-  Nn as g,
-  Nt as v,
-  On as h,
-  Ot as f,
-  Pt as x,
-  Qr as C,
-  Tr as w,
-  Tt as j,
-  Un as N,
-  W as B,
-  Wn as T,
-  Wt as k,
-  Yr as S,
-  Zr as L,
-  _n as P,
-  _t as y,
-  a as A,
-  an as I,
-  bt as Q,
-  c as V,
-  gt as W,
-  i as E,
-  jr as $,
-  lt as F,
-  mn as D,
-  n as M,
-  nt as z,
-  o as G,
-  ot as H,
-  q,
-  qr as K,
-  r as O,
-  rt as J,
-  s as U,
-  st as X,
-  vr as Y,
-  wr as Z,
+  Bt as t,
+  Dt as a,
+  Er as r,
+  Gt as o,
+  In as n,
+  Kn as i,
+  Kt as l,
+  Lr as d,
+  M as c,
+  Mn as _,
+  Mr as m,
+  Nn as p,
+  Nt as u,
+  On as b,
+  Ot as g,
+  Pt as v,
+  Q as h,
+  Qr as f,
+  Tr as x,
+  Tt as C,
+  Un as w,
+  Wn as j,
+  Wt as N,
+  Yr as B,
+  Zr as T,
+  _n as k,
+  _t as S,
+  a as L,
+  an as P,
+  bt as y,
+  c as A,
+  ct as I,
+  dt as Q,
+  et as V,
+  ft as W,
+  gt as E,
+  i as $,
+  jr as F,
+  l as D,
+  mn as M,
+  mt as z,
+  nt as G,
+  o as H,
+  qr as q,
+  r as K,
+  s as O,
+  st as U,
+  tt as X,
+  u as Y,
+  vr as Z,
+  wr as J,
   yr as ee,
   yt as se,
   zt as te,
@@ -116,13 +116,13 @@ var ne = {
     const t = [];
     if ("or" === e.conditionType || "and" === e.conditionType)
       e.items.forEach((e) => {
-        const a = w(e);
+        const a = x(e);
         a && t.push(...me(a, s));
       });
     else {
       const { descrData: a } = e;
       let { titleData: r, current: o, total: n, earned: i, iconKey: l } = e;
-      const d = Y(s, 0);
+      const d = Z(s, 0);
       (d &&
         ((r = a || d.descrData), (l = l || d.iconKey), ({ current: o, total: n, earned: i } = d)),
         0 === n && (r = a),
@@ -138,7 +138,7 @@ var ne = {
       me(e, s).forEach(
         ({ condition: e, lastValue: s, currentValue: t, maxValue: n, icon: i }, l) => {
           ((a[_e[l]] = ((e, s) =>
-            Q(e, y.left)
+            y(e, S.left)
               .flat()
               .map((e, t) => (0 === t && s > 0 && (e = e.toLowerCase()), e)))(e, l)),
             (o = i),
@@ -159,7 +159,7 @@ var ne = {
       e
     );
   })({}),
-  [be, ge] = i()(
+  [be, ge] = o()(
     ({ observableModel: e }) => {
       const s = {
           ...e.primitives(["currentTimerDate", "showPrimeTime", "showEventEnded"], "battleQuests"),
@@ -177,38 +177,38 @@ var ne = {
             "serverTimestamp",
             "calendarTooltipId",
           ]),
-          progressAnimationState: h.box(0),
+          progressAnimationState: b.box(0),
         },
-        t = k(() => Math.floor(s.curProgressPoints.get() / s.pointsForLevel.get())),
-        a = k(() => Math.floor(s.prevProgressPoints.get() / s.pointsForLevel.get())),
-        r = k(
+        t = N(() => Math.floor(s.curProgressPoints.get() / s.pointsForLevel.get())),
+        a = N(() => Math.floor(s.prevProgressPoints.get() / s.pointsForLevel.get())),
+        r = N(
           (e) => ({
             wasProgressionVisited: a() === t(),
             isRecentlyCompletedLevel: a() <= e && e <= t(),
             isPrevLevel: e <= a(),
           }),
-          { equals: l.shallow },
+          { equals: n.shallow },
         ),
-        o = k((e) =>
-          b(0, s.pointsForLevel.get(), s.curProgressPoints.get() - e * s.pointsForLevel.get()),
+        o = N((e) =>
+          m(0, s.pointsForLevel.get(), s.curProgressPoints.get() - e * s.pointsForLevel.get()),
         ),
-        n = k(() =>
+        i = N(() =>
           ee(s.battleQuests.get(), (e) => ({
             ...pe(e.postBattleCondition, e.bonusCondition.items, e.status),
             awardsBattle: e.bonuses,
           })),
         ),
-        i = k(() => 4 >= n().length),
-        d = k(() => {
+        l = N(() => 4 >= i().length),
+        d = N(() => {
           let e = 0;
           return (
-            n().forEach((s) => {
+            i().forEach((s) => {
               "done" === s.taskConditions[0].progression.status && ++e;
             }),
             e
           );
         }),
-        c = k(() => {
+        c = N(() => {
           const e = t(),
             a = s.progressLevels.get();
           return ee(s.progressLevels.get(), ({ rewards: s }, t) => ({
@@ -219,17 +219,17 @@ var ne = {
             rewards: s,
           }));
         }),
-        _ = k((e) => {
-          const t = Z(n(), e).taskConditions[0].progression.status,
+        _ = N((e) => {
+          const t = J(i(), e).taskConditions[0].progression.status,
             a = s.missionsCompletedVisited.get()[e].value;
           return "done" !== t ? le : a ? ce : de;
         }),
-        m = k(() => {
+        p = N(() => {
           const e = s.pointsForLevel.get() * s.progressLevels.get().length;
           return s.curProgressPoints.get() >= e;
         }),
-        p = k(() => m() && s.curProgressPoints.get() === s.prevProgressPoints.get()),
-        u = k(() => {
+        u = N(() => p() && s.curProgressPoints.get() === s.prevProgressPoints.get()),
+        g = N(() => {
           const e = s.currentTimerDate.get(),
             t = s.showPrimeTime.get();
           return {
@@ -240,8 +240,8 @@ var ne = {
             showPrimeTime: t,
           };
         }),
-        g = k(() => (p() ? 5 : s.progressAnimationState.get())),
-        v = k(() => {
+        v = N(() => (u() ? 5 : s.progressAnimationState.get())),
+        h = N(() => {
           const { subMode: e } = s.eventInfo.get();
           if (e === re.StPatrick) return ie;
         });
@@ -249,23 +249,23 @@ var ne = {
         ...s,
         computes: {
           levels: c,
-          battleQuests: n,
+          battleQuests: i,
           currentLevel: t,
           levelStatus: r,
           currentPointsForLevel: o,
-          isProgressionCompleted: m,
-          wasProgressionCompletedBeforeStart: p,
+          isProgressionCompleted: p,
+          wasProgressionCompletedBeforeStart: u,
           missionCompletedVisitedStatus: _,
-          areDefaultNumberQuests: i,
+          areDefaultNumberQuests: l,
           numberCompletedQuests: d,
-          timerContent: u,
-          animationState: g,
-          progressBarTheme: v,
+          timerContent: g,
+          animationState: v,
+          progressBarTheme: h,
         },
       };
     },
     ({ externalModel: e, model: s }) => ({
-      ..._({
+      ...i({
         finishScrolling: () => s.progressAnimationState.set(1),
         finishProgressionChange: () => s.progressAnimationState.set(2),
         finishHighlightCard: () => s.progressAnimationState.set(3),
@@ -275,7 +275,7 @@ var ne = {
       pollServerTime: e.createCallbackNoArgs("pollServerTime"),
     }),
   ),
-  ve = e(S()),
+  ve = e(B()),
   he = {
     base: "ArrowButton_6b3aeda7",
     base__disabled: "ArrowButton_base__disabled_66128a31",
@@ -291,7 +291,7 @@ var ne = {
     layer__active: "ArrowButton_layer__active_a807ac2e",
     layer__disabled: "ArrowButton_layer__disabled_2af2a5f5",
   },
-  fe = g(),
+  fe = p(),
   xe = ["default", "hover", "active", "disabled"];
 function Ce({
   size: e = "large",
@@ -303,11 +303,11 @@ function Ce({
   onMouseEnter: n,
   ...i
 }) {
-  const l = K(he.layer, o?.layer);
+  const l = q(he.layer, o?.layer);
   return (0, fe.jsx)("div", {
-    className: K(he.base, he[`base__${s}`], he[`base__${e}`], t && he.base__disabled, r),
+    className: q(he.base, he[`base__${s}`], he[`base__${e}`], t && he.base__disabled, r),
     onMouseEnter: (e) => {
-      (n?.(e), p.sound(a));
+      (n?.(e), d.sound(a));
     },
     ...i,
     children: (0, fe.jsx)("div", {
@@ -316,7 +316,7 @@ function Ce({
         (0, fe.jsx)(
           "div",
           {
-            className: K(l, he[`layer__${s}`]),
+            className: q(l, he[`layer__${s}`]),
             style: {
               backgroundImage: `url(R.images.battle_royale.gui.maps.icons.arrows.${s}_${e})`,
             },
@@ -348,21 +348,21 @@ var we = {
       [o, n] = (0, ve.useState)(0),
       i = (0, ve.useRef)(null),
       l = (0, ve.useRef)(null),
-      { screenWidthRem: d } = u(),
-      c = ((e, s, t) => !(!s || !t) && e === s.offsetWidth - t.offsetWidth)(
+      { screenWidthRem: c } = _(),
+      m = ((e, s, t) => !(!s || !t) && e === s.offsetWidth - t.offsetWidth)(
         a,
         i.current,
         l.current,
       ),
-      _ = Te(a, s),
-      m = Te(!c, s),
+      p = Te(a, s),
+      u = Te(!m, s),
       b = (e) => {
-        e || p.sound("highlight");
+        e || d.sound("highlight");
       };
     return (
       (0, ve.useEffect)(
         () =>
-          T(() => {
+          j(() => {
             const e = i.current,
               s = l.current;
             if (e && s && e.offsetWidth > s.offsetWidth) {
@@ -370,17 +370,17 @@ var we = {
               (n(t.getBoundingClientRect().left - s.getBoundingClientRect().left), r(0));
             } else (n(0), r(0));
           }),
-        [d, s],
+        [c, s],
       ),
       (0, fe.jsxs)("div", {
-        className: K(we.base, t),
+        className: q(we.base, t),
         children: [
           (0, fe.jsx)("div", {
             className: we.block,
             ref: l,
             children: (0, fe.jsx)("div", {
               ref: i,
-              className: K(we.content, !s && we.content__scroll),
+              className: q(we.content, !s && we.content__scroll),
               style: { transform: `translateX(-${a}px)` },
               children: e,
             }),
@@ -389,20 +389,20 @@ var we = {
             size: "small",
             onMouseEnter: () => b(!a),
             direction: "left",
-            disabled: _ === Ne,
-            className: K(we.button, we[`button__${_}`], we.button__back),
+            disabled: p === Ne,
+            className: q(we.button, we[`button__${p}`], we.button__back),
             onClick: () => {
-              a && (p.sound("play"), r((e) => e - o));
+              a && (d.sound("play"), r((e) => e - o));
             },
           }),
           (0, fe.jsx)(Ce, {
             size: "small",
-            onMouseEnter: () => b(c),
+            onMouseEnter: () => b(m),
             direction: "right",
-            disabled: m === Ne,
-            className: K(we.button, we[`button__${m}`], we.button__forward),
+            disabled: u === Ne,
+            className: q(we.button, we[`button__${u}`], we.button__forward),
             onClick: () => {
-              c || (p.sound("play"), r((e) => e + o));
+              m || (d.sound("play"), r((e) => e + o));
             },
           }),
         ],
@@ -410,7 +410,7 @@ var we = {
     );
   };
 function Se(e) {
-  return (0, fe.jsx)(B, { theme: c, ...e });
+  return (0, fe.jsx)(h, { theme: V, ...e });
 }
 var Le = {
     base: "TaskProgression_398777cb",
@@ -433,7 +433,7 @@ var Le = {
       const { model: o } = ge(),
         n = o.computes.progressBarTheme();
       return (0, fe.jsx)("div", {
-        className: K(Le.base, Le[`base__${a}`]),
+        className: q(Le.base, Le[`base__${a}`]),
         children: (0, fe.jsxs)("div", {
           className: Le.progression,
           children: [
@@ -441,20 +441,20 @@ var Le = {
               className: Le.progressionNumerical,
               children: [
                 (0, fe.jsx)("span", {
-                  className: K(Le.currentValue, Boolean(e) && Le.currentValue__inProgress),
-                  children: L.formatNumber("integral", e),
+                  className: q(Le.currentValue, Boolean(e) && Le.currentValue__inProgress),
+                  children: T.formatNumber("integral", e),
                 }),
                 (0, fe.jsx)("span", {
                   className: Le.separator,
                   children: R.strings.common.common.slash(),
                 }),
-                (0, fe.jsx)("span", { children: L.formatNumber("integral", s) }),
+                (0, fe.jsx)("span", { children: T.formatNumber("integral", s) }),
               ],
             }),
             (0, fe.jsx)("div", {
               className: Le.progressBar,
               children: (0, fe.jsx)(Se, {
-                size: d.Small,
+                size: G.Small,
                 value: e,
                 deltaFrom: e - t,
                 maxValue: s,
@@ -472,21 +472,21 @@ var Le = {
     ({
       conditions: e,
       setStatusAnimation: s,
-      statusAnimation: a,
-      progression: r,
-      conditionIndex: o,
+      statusAnimation: t,
+      progression: a,
+      conditionIndex: r,
     }) => {
-      const { model: n } = ge(),
-        i = n.computes.missionCompletedVisitedStatus,
-        l = (0, ve.useCallback)(() => {
-          s(i(o));
-        }, [o, i, s]),
-        d = { ...r, statusAnimation: a, updateStatusAnimation: l },
-        { maxValue: c, status: _ } = r,
-        m = 0 === c;
+      const { model: o } = ge(),
+        n = o.computes.missionCompletedVisitedStatus,
+        i = (0, ve.useCallback)(() => {
+          s(n(r));
+        }, [r, n, s]),
+        l = { ...a, statusAnimation: t, updateStatusAnimation: i },
+        { maxValue: d, status: _ } = a,
+        m = 0 === d;
       (0, ve.useEffect)(() => {
-        "done" === _ ? m && l() : s(le);
-      }, [m, s, _, l]);
+        "done" === _ ? m && i() : s(le);
+      }, [m, s, _, i]);
       const p = se(
         `${R.strings.battle_royale_extention.progressionView.battleQuests.$dyn(((e) => ("secondCondition" in e ? "multiConditions" : "oneCondition"))(e))}`,
         {
@@ -495,16 +495,16 @@ var Le = {
         },
       );
       return (0, fe.jsxs)("div", {
-        className: K(ye.base, ye[`base__${a}`]),
+        className: q(ye.base, ye[`base__${t}`]),
         children: [
-          (0, fe.jsx)(t, {
+          (0, fe.jsx)(c, {
             text: p,
             classMix: ye.text,
             isTooltipEnable: !0,
             isTruncationAvailable: !0,
-            justifyContent: U.Center,
+            justifyContent: D.Center,
           }),
-          Boolean(c) && (0, fe.jsx)(Pe, { ...d }),
+          Boolean(d) && (0, fe.jsx)(Pe, { ...l }),
         ],
       });
     },
@@ -519,7 +519,7 @@ var Le = {
   },
   Ie = ({ taskBattleIcon: e, statusAnimation: s, className: t }) =>
     (0, fe.jsxs)("div", {
-      className: K(Re.base, t, Re[`base__${s}`]),
+      className: q(Re.base, t, Re[`base__${s}`]),
       children: [
         (0, fe.jsx)("div", {
           className: Re.typeIcon,
@@ -555,12 +555,12 @@ var Le = {
   },
   Ve = ae(({ taskConditions: e, awardsBattle: s, taskBattleIcon: t, index: a, className: r }) => {
     const [o, n] = (0, ve.useState)(le);
-    u();
-    const { parsedRewards: i } = oe(s, v.Small),
+    _();
+    const { parsedRewards: i } = oe(s, u.Small),
       l = i.length > (d = 3) ? d - 1 : void 0;
     var d;
     return (0, fe.jsxs)("div", {
-      className: K(Qe.base, Qe[`base__${o}`], r),
+      className: q(Qe.base, Qe[`base__${o}`], r),
       children: [
         (0, fe.jsx)("div", { className: Qe.centerBorderCommon }),
         (0, fe.jsx)("div", { className: Qe.outerBorderCommon }),
@@ -588,7 +588,7 @@ var Le = {
           className: Qe.awards,
           children: [
             (0, fe.jsxs)("div", {
-              className: K(Qe.separator, Qe.separator__left),
+              className: q(Qe.separator, Qe.separator__left),
               children: [
                 (0, fe.jsx)("div", { className: Qe.centerBorderBottom }),
                 (0, fe.jsx)("div", { className: Qe.outerBorderBottom }),
@@ -597,11 +597,11 @@ var Le = {
             }),
             (0, fe.jsx)("div", {
               className: Qe.awardsList,
-              children: (0, fe.jsx)(V, {
+              children: (0, fe.jsx)(Y, {
                 data: i,
                 rewardItemClassMix: Qe.award,
                 count: l,
-                size: v.Small,
+                size: u.Small,
                 boxRewardTooltip: {
                   contentId: R.views.lobby.tooltips.AdditionalRewardsTooltip("resId"),
                   args: { fromIndex: l, index: a },
@@ -609,7 +609,7 @@ var Le = {
               }),
             }),
             (0, fe.jsxs)("div", {
-              className: K(Qe.separator, Qe.separator__right),
+              className: q(Qe.separator, Qe.separator__right),
               children: [
                 (0, fe.jsx)("div", { className: Qe.centerBorderBottom }),
                 (0, fe.jsx)("div", { className: Qe.outerBorderBottom }),
@@ -648,10 +648,10 @@ var Le = {
   })({}),
   $e = ({ children: e, statusAnimation: s, type: t }) =>
     (0, fe.jsxs)("div", {
-      className: K(We.base, We[`base__${t}`], We[`base__${s}`]),
+      className: q(We.base, We[`base__${t}`], We[`base__${s}`]),
       children: [
         (0, fe.jsx)("div", {
-          className: K(We.separator, We.separator__left),
+          className: q(We.separator, We.separator__left),
           children: (0, fe.jsx)("div", {
             className: We.ellipse,
             children: (0, fe.jsx)("div", {
@@ -662,7 +662,7 @@ var Le = {
         }),
         e,
         (0, fe.jsx)("div", {
-          className: K(We.separator, We.separator__right),
+          className: q(We.separator, We.separator__right),
           children: (0, fe.jsx)("div", {
             className: We.ellipse,
             children: (0, fe.jsx)("div", {
@@ -696,10 +696,10 @@ var Le = {
               className: Fe.countdown,
               children: [
                 (0, fe.jsx)("div", { className: Fe.countDownIcon }),
-                (0, fe.jsx)(E, {
+                (0, fe.jsx)(H, {
                   duration: t,
-                  icon: A.None,
-                  style: G.Description,
+                  icon: O.None,
+                  style: A.Description,
                   classNames: { text: Fe.countDownText },
                   className: Fe.countdown,
                 }),
@@ -717,11 +717,11 @@ var Le = {
   qe = "TimerWithQuestsTotal_countDownIcon_df370d94",
   Ke = "TimerWithQuestsTotal_description_efb0c4aa",
   Oe = "TimerWithQuestsTotal_separatorBlock_c9d75110",
-  Je = "TimerWithQuestsTotal_separator_720e8cff",
-  Ue = "TimerWithQuestsTotal_ellipse_9709d7b3",
-  Xe = "TimerWithQuestsTotal_ellipse__left_6d2c8221",
-  Ye = "TimerWithQuestsTotal_ellipse__right_15a6723b",
-  Ze = "TimerWithQuestsTotal_totalBlock_5d8a8e9f",
+  Ue = "TimerWithQuestsTotal_separator_720e8cff",
+  Xe = "TimerWithQuestsTotal_ellipse_9709d7b3",
+  Ye = "TimerWithQuestsTotal_ellipse__left_6d2c8221",
+  Ze = "TimerWithQuestsTotal_ellipse__right_15a6723b",
+  Je = "TimerWithQuestsTotal_totalBlock_5d8a8e9f",
   es = "TimerWithQuestsTotal_currentCount_c06c9104",
   ss = "TimerWithQuestsTotal_slash_1b2e3159",
   ts = "TimerWithQuestsTotal_total_a7c180b3",
@@ -739,10 +739,10 @@ var Le = {
             children: [
               (0, fe.jsx)("div", { className: He, children: t }),
               (0, fe.jsx)("div", { className: qe }),
-              (0, fe.jsx)(E, {
-                icon: A.None,
+              (0, fe.jsx)(H, {
+                icon: O.None,
                 duration: a,
-                style: G.Description,
+                style: A.Description,
                 classNames: { text: Ke },
               }),
             ],
@@ -750,9 +750,9 @@ var Le = {
           (0, fe.jsxs)("div", {
             className: Oe,
             children: [
-              (0, fe.jsx)("div", { className: K(Ue, Xe) }),
-              (0, fe.jsx)("div", { className: Je }),
-              (0, fe.jsx)("div", { className: K(Ue, Ye) }),
+              (0, fe.jsx)("div", { className: q(Xe, Ye) }),
+              (0, fe.jsx)("div", { className: Ue }),
+              (0, fe.jsx)("div", { className: q(Xe, Ze) }),
             ],
           }),
           (0, fe.jsxs)("div", {
@@ -764,7 +764,7 @@ var Le = {
                   R.strings.battle_royale_extention.progressionView.battleQuests.questsTotal.text(),
               }),
               (0, fe.jsxs)("div", {
-                className: Ze,
+                className: Je,
                 children: [
                   (0, fe.jsx)("span", {
                     className: es,
@@ -790,7 +790,7 @@ var Le = {
       t = s.computes.battleQuests(),
       a = s.computes.areDefaultNumberQuests();
     return (0, fe.jsxs)("div", {
-      className: K(os, e, s.showEventEnded.get() && ls),
+      className: q(os, e, s.showEventEnded.get() && ls),
       children: [
         s.currentTimerDate.get() > 0 &&
           !s.showEventEnded.get() &&
@@ -799,7 +799,7 @@ var Le = {
           }),
         (0, fe.jsx)(ke, {
           areDefaultNumberQuests: a,
-          className: K(ns, a && is),
+          className: q(ns, a && is),
           children: ee(t, (e, s) => (0, fe.jsx)(Ve, { ...e, index: s, className: ds }, s)),
         }),
       ],
@@ -816,12 +816,12 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
         return e ? "endEvent" : s >= ue.ProgressFinished ? "completed" : "inProgress";
       })(s.showEventEnded.get(), t);
     return (0, fe.jsx)("div", {
-      className: K(_s, e),
-      children: (0, fe.jsx)(W, {
+      className: q(_s, e),
+      children: (0, fe.jsx)(E, {
         text: `${R.strings.battle_royale_extention.progressionView.subTitle.$dyn(a)}`,
         classMix: ms,
         binding: {
-          infotip: (0, fe.jsx)(f, {
+          infotip: (0, fe.jsx)(g, {
             contentId: us,
             children: (0, fe.jsx)("div", { className: ps }),
           }),
@@ -830,7 +830,7 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
     });
   }),
   gs = (e, s, t) =>
-    K(
+    q(
       e[t],
       s === ue.ProgressAlreadyFinished
         ? e[`${t}__fast`]
@@ -847,9 +847,9 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
     progressBar: "Container_progressBar_ebe2af86",
   },
   hs = {
-    ...n,
+    ...s,
     withStack: !0,
-    type: q.Growing,
+    type: X.Growing,
     delta: { duration: 400, delay: 300 },
     line: { duration: 400, delay: 300 },
   },
@@ -861,11 +861,11 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
       n = s.prevProgressPoints.get(),
       i = s.curProgressPoints.get(),
       l = s.pointsForLevel.get(),
-      d = (0, ve.useRef)(O());
+      c = (0, ve.useRef)(L());
     e.current.moveProgressBars = (0, ve.useCallback)((e) => {
-      d.current.update(e);
+      c.current.update(e);
     }, []);
-    const [{ previousEarnedPoints: c, maxPoints: _, progressionSize: m }, u] = (0, ve.useState)({
+    const [{ previousEarnedPoints: _, maxPoints: m, progressionSize: p }, u] = (0, ve.useState)({
       maxPoints: r * l,
       previousEarnedPoints: n,
       progressionSize: n,
@@ -876,11 +876,11 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
           const s = 0 === e.progressionSize ? n : e.progressionSize;
           return { maxPoints: r * l, previousEarnedPoints: s, progressionSize: i };
         }),
-          n !== i && p.sound("pr_progress_bar"));
+          n !== i && d.sound("pr_progress_bar"));
       }, [n, l, i, r]),
       (0, ve.useEffect)(() => {
         if (a === ue.ProgressChange)
-          return N(() => {
+          return w(() => {
             t.finishProgressionChange();
           }, 700);
       }, [t, a]),
@@ -890,12 +890,12 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
           (0, fe.jsx)("div", { className: vs.bg }),
           (0, fe.jsx)("div", {
             className: gs(vs, a, "progressWrapper"),
-            children: (0, fe.jsx)(M, {
+            children: (0, fe.jsx)($, {
               animationSettings: hs,
-              deltaFrom: c,
-              value: m,
-              maxValue: _,
-              api: d,
+              deltaFrom: _,
+              value: p,
+              maxValue: m,
+              api: c,
               theme: o,
               className: vs.progressBar,
             }),
@@ -922,15 +922,15 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
     const { model: a } = ge(),
       { subMode: r } = a.eventInfo.get();
     return (0, fe.jsxs)("div", {
-      className: K(xs.base, xs[`base__${r}`]),
+      className: q(xs.base, xs[`base__${r}`]),
       children: [
-        (0, fe.jsx)("div", { className: K(xs.activeGlow, s && xs.activeGlow__completed) }),
+        (0, fe.jsx)("div", { className: q(xs.activeGlow, s && xs.activeGlow__completed) }),
         (0, fe.jsx)("div", {
-          className: K(xs.levelCurrent, s && xs.levelCurrent__completed),
+          className: q(xs.levelCurrent, s && xs.levelCurrent__completed),
           children: e,
         }),
         (0, fe.jsx)("div", {
-          className: K(xs.level, t && xs.level__completed, s && xs.level__active),
+          className: q(xs.level, t && xs.level__completed, s && xs.level__active),
           children: e,
         }),
       ],
@@ -959,37 +959,37 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
       i = (0, ve.useRef)(null),
       {
         wasProgressionVisited: l,
-        isRecentlyCompletedLevel: d,
-        isPrevLevel: c,
+        isRecentlyCompletedLevel: c,
+        isPrevLevel: _,
       } = n.computes.levelStatus(e);
     (0, ve.useEffect)(() => {
-      t && !l && d && o(js);
-    }, [t, l, d]);
-    const _ = (0, ve.useCallback)(() => {
-      p.sound("pr_progress_tick");
+      t && !l && c && o(js);
+    }, [t, l, c]);
+    const m = (0, ve.useCallback)(() => {
+      d.sound("pr_progress_tick");
     }, []);
     return (
       (0, ve.useEffect)(() => {
         const e = i.current;
-        return T(() => {
+        return j(() => {
           if (e)
             return (
-              e.addEventListener("transitionstart", _),
+              e.addEventListener("transitionstart", m),
               () => {
-                e.removeEventListener("transitionstart", _);
+                e.removeEventListener("transitionstart", m);
               }
             );
         });
-      }, [i, _]),
+      }, [i, m]),
       (0, fe.jsxs)("div", {
         className: ws.base,
         children: [
           (0, fe.jsx)("div", {
-            className: K(ws.bgCompleted, (s || t) && ws.bgCompleted__completed),
+            className: q(ws.bgCompleted, (s || t) && ws.bgCompleted__completed),
             ref: i,
           }),
           (0, fe.jsxs)("div", {
-            className: K(ws.completedIconContainer, ws[`completedIconContainer__${Ts(c, !t, r)}`]),
+            className: q(ws.completedIconContainer, ws[`completedIconContainer__${Ts(_, !t, r)}`]),
             children: [
               (0, fe.jsx)("div", { className: ws.completedIconGlow }),
               (0, fe.jsx)("div", { className: ws.completedIcon }),
@@ -997,7 +997,7 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
           }),
           (0, fe.jsx)(Cs, { level: e, isCompleted: t, isActive: s }),
           (0, fe.jsx)("div", { className: ws.border }),
-          a && (0, fe.jsx)("div", { className: K(ws.border, ws.border__right) }),
+          a && (0, fe.jsx)("div", { className: q(ws.border, ws.border__right) }),
         ],
       })
     );
@@ -1019,15 +1019,15 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
   Rs = "Rewards_reward_1f8103c2",
   Is = "Rewards_info_2ee481cc";
 function Qs(e) {
-  if (e === x.BrCoin || e === x.EquipCoin) return { info: Is };
+  if (e === v.BrCoin || e === v.EquipCoin) return { info: Is };
 }
 var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
     const { parsedRewards: a, imageSize: r } = oe(t),
-      o = r === v.Small && a.length > 2;
+      o = r === u.Small && a.length > 2;
     return (0, fe.jsx)("div", {
-      className: K(Ps, o && As, e && !s && ys),
+      className: q(Ps, o && As, e && !s && ys),
       children: ee(a, (e, s) =>
-        (0, ve.createElement)(j, {
+        (0, ve.createElement)(C, {
           ...e,
           key: `${e.name}_${s}`,
           className: Rs,
@@ -1066,14 +1066,14 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
       const { model: i } = ge(),
         { subMode: l } = i.eventInfo.get();
       return (0, fe.jsxs)("div", {
-        className: K(Ws.base, Ws[`base__${l}`]),
+        className: q(Ws.base, Ws[`base__${l}`]),
         children: [
           (0, fe.jsx)("div", {
-            className: K(Ws.activeBlock, r && Ws.activeBlock__completed),
+            className: q(Ws.activeBlock, r && Ws.activeBlock__completed),
             children: (0, fe.jsxs)("div", {
               className: Ws.pointsContainer,
               children: [
-                (0, fe.jsx)(W, {
+                (0, fe.jsx)(E, {
                   classMix: Ws.points,
                   text: R.strings.battle_royale_extention.progressionView.card.points(),
                   binding: {
@@ -1088,10 +1088,10 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
           (0, fe.jsx)(Vs, { rewards: n, isActive: r, isCompleted: a }),
           (0, fe.jsx)("div", { className: Ws.border }),
           (0, fe.jsx)("div", { className: Ws.pointsBorder, children: e }),
-          o && (0, fe.jsx)("div", { className: K(Ws.border, Ws.border__right) }),
+          o && (0, fe.jsx)("div", { className: q(Ws.border, Ws.border__right) }),
           o &&
             (0, fe.jsx)("div", {
-              className: K(Ws.pointsBorder, Ws.pointsBorder__right),
+              className: q(Ws.pointsBorder, Ws.pointsBorder__right),
               children: e + s,
             }),
         ],
@@ -1128,17 +1128,17 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
   Gs = { base: "Content_horizontalBar_e925daa8" },
   Hs = ae(function () {
     const { model: e } = ge(),
-      { api: s } = F(),
+      { api: s } = z(),
       [t, a] = (0, ve.useState)(!1),
       r = e.computes.animationState(),
       o = e.curProgressPoints.get(),
       { computes: n } = e,
-      i = (0, ve.useRef)({ moveProgressBars: $ }),
+      i = (0, ve.useRef)({ moveProgressBars: F }),
       l = (0, ve.useRef)(null),
       d = (0, ve.useRef)(null),
-      c = I(),
-      _ = J(s, s.settings.animationConfig),
-      m = (0, ve.useCallback)(() => {
+      c = P(),
+      _ = I(s, s.settings.animationConfig),
+      p = (0, ve.useCallback)(() => {
         const e = s.contentRef.current,
           t = n.levels().length;
         if (e && t > 0) {
@@ -1147,14 +1147,14 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
             i = r / t,
             l = n.currentLevel() * i,
             d = (o - e.offsetLeft - i) / 2;
-          (s.applyScroll(b(0, r - o, l - d)), a(o > r));
+          (s.applyScroll(m(0, r - o, l - d)), a(o > r));
         }
       }, [n, s]);
     return (
-      P(() => c.run(m)),
+      k(() => c.run(p)),
       (0, ve.useEffect)(
         () =>
-          T(() => {
+          j(() => {
             "idle" === _.type &&
               s.animationScroll.scrollPosition.idle &&
               s.applyScroll(s.animationScroll.scrollPosition.get());
@@ -1166,10 +1166,10 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
         r === ue.ProgressAlreadyFinished && e && s.applyScroll(e, { immediate: !0 });
       }, [r, s]),
       (0, ve.useEffect)(() => {
-        m();
-      }, [o, m]),
+        p();
+      }, [o, p]),
       (0, ve.useEffect)(() => {
-        const e = () => c.run(m);
+        const e = () => c.run(p);
         return (
           s.events.on("recalculateContent", e),
           s.events.on("resizeHandled", e),
@@ -1177,12 +1177,12 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
             (c.clear(), s.events.off("recalculateContent", e), s.events.off("resizeHandled", e));
           }
         );
-      }, [s, m, c]),
+      }, [s, p, c]),
       (0, fe.jsxs)("div", {
-        className: K(Ds, t && Ms),
+        className: q(Ds, t && Ms),
         ref: l,
         children: [
-          (0, fe.jsxs)(H, {
+          (0, fe.jsxs)(Q, {
             classNames: zs,
             children: [
               (0, fe.jsx)(Ls, { ref: d }),
@@ -1190,7 +1190,7 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
               (0, fe.jsx)(Fs, {}),
             ],
           }),
-          (0, fe.jsx)(X, { classNames: Gs }),
+          (0, fe.jsx)(W, { classNames: Gs }),
         ],
       })
     );
@@ -1211,7 +1211,7 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
       o = ve.useRef(null),
       n = s.computes.isProgressionCompleted(),
       i = s.computes.wasProgressionCompletedBeforeStart(),
-      { api: l } = F();
+      { api: l } = z();
     return (
       (0, ve.useEffect)(() => {
         const e = () => {
@@ -1241,62 +1241,62 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
       (0, ve.useEffect)(
         () =>
           a === ue.ChangeCompleted && n
-            ? N(() => {
+            ? w(() => {
                 t.completeProgression();
               }, 1600)
             : a !== ue.Scrolling || i
               ? a === ue.HighlightCard
-                ? N(() => {
+                ? w(() => {
                     t.finishHighlightCard();
                   }, 500)
                 : void 0
-              : N(() => {
+              : w(() => {
                   t.finishScrolling();
                 }, 1200),
         [a, i, n, t],
       ),
       (0, fe.jsxs)("div", {
-        className: K(gs(qs, a, "base"), e),
+        className: q(gs(qs, a, "base"), e),
         children: [
-          (0, fe.jsx)("div", { className: K(qs.shadow, qs.shadow__left), ref: r }),
-          (0, fe.jsx)("div", { className: K(qs.shadow, qs.shadow__right), ref: o }),
+          (0, fe.jsx)("div", { className: q(qs.shadow, qs.shadow__left), ref: r }),
+          (0, fe.jsx)("div", { className: q(qs.shadow, qs.shadow__right), ref: o }),
           (0, fe.jsx)(Hs, {}),
         ],
       })
     );
   }),
   Os = "ScheduleSubheading_35580d17",
-  Js = "ScheduleSubheading_calendarIcon_ec4b9215",
-  Us = "ScheduleSubheading_calendarText_5779804",
-  Xs = ae(() => {
-    const { model: e, controls: t } = ge(),
-      a = e.startTimestamp.get(),
-      o = e.endTimestamp.get(),
-      n = e.serverTimestamp.get(),
-      i = e.calendarTooltipId.get(),
-      l = (0, ve.useMemo)(() => ({ tooltipId: i }), [i]);
+  Us = "ScheduleSubheading_calendarIcon_ec4b9215",
+  Xs = "ScheduleSubheading_calendarText_5779804",
+  Ys = ae(() => {
+    const { model: e, controls: s } = ge(),
+      t = e.startTimestamp.get(),
+      r = e.endTimestamp.get(),
+      o = e.serverTimestamp.get(),
+      n = e.calendarTooltipId.get(),
+      i = (0, ve.useMemo)(() => ({ tooltipId: n }), [n]);
     return (
-      m(n, o, t.pollServerTime),
-      (0, fe.jsx)(r, {
-        args: l,
+      l(o, r, s.pollServerTime),
+      (0, fe.jsx)(a, {
+        args: i,
         children: (0, fe.jsxs)("div", {
           className: Os,
           children: [
-            (0, fe.jsx)("div", { className: Js }),
-            (0, fe.jsx)(W, {
+            (0, fe.jsx)("div", { className: Us }),
+            (0, fe.jsx)(E, {
               text: R.strings.battle_royale_extention.progressionView.seasonRange(),
               binding: {
-                startDate: (0, fe.jsx)(s, { datetime: a, format: C.ShortDate }),
-                endDate: (0, fe.jsx)(s, { datetime: o, format: C.ShortDate }),
+                startDate: (0, fe.jsx)(K, { datetime: t, format: f.ShortDate }),
+                endDate: (0, fe.jsx)(K, { datetime: r, format: f.ShortDate }),
               },
-              classMix: Us,
+              classMix: Xs,
             }),
           ],
         }),
       })
     );
   }),
-  Ys = {
+  Zs = {
     base: "App_59e8526b",
     windowIn: "App_windowIn_0",
     bgContainer: "App_bgContainer_c158fc6a",
@@ -1309,34 +1309,34 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
     taskBattleList: "App_taskBattleList_601f4264",
     progression: "App_progression_2ca6911b",
   },
-  Zs = ae(() => {
+  Js = ae(() => {
     const { model: e, controls: s } = ge(),
       { subMode: t } = e.eventInfo.get();
     return (
-      D(o.ESCAPE, s.onClose),
+      M(r.ESCAPE, s.onClose),
       (0, fe.jsxs)("div", {
-        className: K(Ys.base, Ys[`base__${t}`]),
+        className: q(Zs.base, Zs[`base__${t}`]),
         children: [
           (0, fe.jsxs)("div", {
-            className: Ys.bgContainer,
+            className: Zs.bgContainer,
             children: [
-              (0, fe.jsx)("div", { className: Ys.bg }),
-              (0, fe.jsx)("div", { className: Ys.noise }),
+              (0, fe.jsx)("div", { className: Zs.bg }),
+              (0, fe.jsx)("div", { className: Zs.noise }),
             ],
           }),
-          (0, fe.jsx)("div", { className: Ys.schedule, children: (0, fe.jsx)(Xs, {}) }),
-          (0, fe.jsx)(bs, { className: Ys.header }),
-          (0, fe.jsx)(cs, { className: Ys.taskBattleList }),
-          (0, fe.jsx)(z, { children: (0, fe.jsx)(Ks, { className: Ys.progression }) }),
+          (0, fe.jsx)("div", { className: Zs.schedule, children: (0, fe.jsx)(Ys, {}) }),
+          (0, fe.jsx)(bs, { className: Zs.header }),
+          (0, fe.jsx)(cs, { className: Zs.taskBattleList }),
+          (0, fe.jsx)(U, { children: (0, fe.jsx)(Ks, { className: Zs.progression }) }),
         ],
       })
     );
   });
-a(
+t(
   (0, fe.jsx)(te, {
     children: (0, fe.jsx)(be, {
       options: { context: "model.progressionModel" },
-      children: (0, fe.jsx)(Zs, {}),
+      children: (0, fe.jsx)(Js, {}),
     }),
   }),
   { fullScreen: !0 },

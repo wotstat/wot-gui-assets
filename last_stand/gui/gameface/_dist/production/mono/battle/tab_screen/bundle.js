@@ -18,15 +18,15 @@ import {
   c as f,
   d as v,
   f as y,
-  i as x,
-  k as p,
-  l as g,
-  n as N,
-  o as j,
-  q as C,
-  r as I,
-  s as S,
-  t as w,
+  g as x,
+  h as p,
+  i as g,
+  k as N,
+  m as j,
+  o as C,
+  p as I,
+  q as S,
+  s as w,
   u as D,
   v as P,
   x as B,
@@ -89,7 +89,7 @@ function F({
     ],
   });
 }
-var z = [g, v, D, "SPG", f],
+var z = [I, p, j, "SPG", y],
   G = (function (e) {
     return ((e[(e.desc = 1)] = "desc"), (e[(e.asc = -1)] = "asc"), e);
   })({}),
@@ -122,7 +122,7 @@ var z = [g, v, D, "SPG", f],
       return { ...l, sortBy: s, sortDirection: t, computes: { getSortedTeam: n } };
     },
     ({ externalModel: e, model: a }) => ({
-      setSortBy: p((e) => {
+      setSortBy: N((e) => {
         (e === a.sortBy.get()
           ? a.sortDirection.set(-1 * a.sortDirection.get())
           : a.sortDirection.set(1),
@@ -188,7 +188,7 @@ var Z = "Divider_80a19f4b",
     return (0, V.jsx)("div", {
       ...s,
       ref: t,
-      className: C(Z, e?.base, a),
+      className: S(Z, e?.base, a),
       children: (0, V.jsx)(P, {
         className: e?.image,
         width: "100%",
@@ -330,13 +330,13 @@ var te = {
           children: (0, V.jsxs)("div", {
             className: oe.base,
             children: [
-              (0, V.jsx)(j, {
+              (0, V.jsx)(D, {
                 body: R.strings.last_stand_tooltips.teamList.squad.header(),
                 children: (0, V.jsx)("div", {
                   children: (0, V.jsx)(ne, { icon: le.SquadSmall, className: oe.squad }),
                 }),
               }),
-              (0, V.jsx)(j, {
+              (0, V.jsx)(D, {
                 body: R.strings.last_stand_tooltips.teamList.name.header(),
                 children: (0, V.jsx)("span", {
                   className: (0, $.default)(oe.text, oe[`text__${o}`]),
@@ -348,7 +348,7 @@ var te = {
         }),
         (0, V.jsx)(X, {
           cellStyle: Q.Actions,
-          children: (0, V.jsx)(j, {
+          children: (0, V.jsx)(D, {
             header: R.strings.last_stand_tooltips.teamList.actions.header(),
             body: R.strings.last_stand_tooltips.teamList.actions.body(),
             children: (0, V.jsx)("div", {
@@ -363,7 +363,7 @@ var te = {
             {
               cellStyle: re(e),
               bordered: !0,
-              children: (0, V.jsx)(S, {
+              children: (0, V.jsx)(v, {
                 ...ie(e, l),
                 children: (0, V.jsx)("div", {
                   className: (0, $.default)(oe.cell, oe[`cell__${l}`]),
@@ -475,7 +475,7 @@ var te = {
     isPlatoonRequestSent: b,
   }) {
     const {
-        controls: { sendFriendRequest: u, removeFromBlacklist: h, sendPlatoonInvitation: f },
+        controls: { sendFriendRequest: u, removeFromBlacklist: m, sendPlatoonInvitation: h },
       } = O(),
       v = ((e, a, s) => (e ? "blacklisted" : a ? "requestSent" : s ? "friend" : "default"))(
         i,
@@ -490,15 +490,15 @@ var te = {
       ),
       x = (0, H.useCallback)(
         (e) => {
-          (je(e), "blacklisted" === v && h(t, l), "default" === v && u(t, l, n));
+          (je(e), "blacklisted" === v && m(t, l), "default" === v && u(t, l, n));
         },
-        [u, h, v, t, l, n],
+        [u, m, v, t, l, n],
       ),
       p = (0, H.useCallback)(
         (e) => {
-          (je(e), "platoonCanMade" === y && f(t, l));
+          (je(e), "platoonCanMade" === y && h(t, l));
         },
-        [f, y, t, l],
+        [h, y, t, l],
       ),
       g = (0, H.useMemo)(() => ({ body: Ie[y].tooltipBody }), [y]),
       N = s(
@@ -509,20 +509,20 @@ var te = {
           [t, l, n, r, o],
         ),
       ),
-      C = (0, H.useCallback)((e) => {
+      j = (0, H.useCallback)((e) => {
         je(e);
       }, []);
     return (0, V.jsxs)("div", {
       className: (0, $.default)(de, e),
       children: [
-        (0, V.jsx)(j, {
+        (0, V.jsx)(D, {
           body: Ce[v].tooltipBody,
           children: (0, V.jsx)("div", {
             className: _e,
             children: Ce[v].isButton
-              ? (0, V.jsx)(m, {
-                  size: m.sizes.small,
-                  theme: m.themes.secondary,
+              ? (0, V.jsx)(f, {
+                  size: f.sizes.small,
+                  theme: f.themes.secondary,
                   className: be,
                   disabled: Ce[v].isDisabled,
                   onClick: x,
@@ -535,14 +535,14 @@ var te = {
                 }),
           }),
         }),
-        (0, V.jsx)(j, {
+        (0, V.jsx)(D, {
           ...g,
           children: (0, V.jsx)("div", {
             className: _e,
             children: Ie[y].isButton
-              ? (0, V.jsx)(m, {
-                  size: m.sizes.small,
-                  theme: m.themes.secondary,
+              ? (0, V.jsx)(f, {
+                  size: f.sizes.small,
+                  theme: f.themes.secondary,
                   className: be,
                   disabled: Ie[y].isDisabled,
                   onClick: p,
@@ -555,7 +555,7 @@ var te = {
                 }),
           }),
         }),
-        (0, V.jsx)(j, {
+        (0, V.jsx)(D, {
           body: R.strings.last_stand_tooltips.battleResult.interaction.menu(),
           children: (0, V.jsx)("div", {
             children: (0, V.jsx)("div", {
@@ -564,11 +564,11 @@ var te = {
               onMouseDown: (e) => {
                 0 === e.button && N.onMouseDown({ ...e, button: 2 });
               },
-              children: (0, V.jsx)(m, {
-                size: m.sizes.small,
-                theme: m.themes.secondary,
+              children: (0, V.jsx)(f, {
+                size: f.sizes.small,
+                theme: f.themes.secondary,
                 className: be,
-                onClick: C,
+                onClick: j,
                 autoAlignContent: !1,
                 children: (0, V.jsx)("div", { className: (0, $.default)(ue, ge) }),
               }),
@@ -666,7 +666,7 @@ function Be({ user: e, squadNum: a, isOwnSquad: s = !1, banType: t, isCurrentPla
         className: (0, $.default)(Re.nickName, i && Re.nickName__withSquad),
         children: [
           t !== De.NotBanned &&
-            (0, V.jsx)(j, {
+            (0, V.jsx)(D, {
               ...(() => {
                 if (t === De.NotBanned) return { body: void 0, header: void 0 };
                 const e = R.strings.last_stand_tooltips.teamList.$dyn(t);
@@ -680,7 +680,7 @@ function Be({ user: e, squadNum: a, isOwnSquad: s = !1, banType: t, isCurrentPla
             }),
           (0, V.jsx)("div", {
             className: Re.name,
-            children: (0, V.jsx)(x, {
+            children: (0, V.jsx)(w, {
               ...e,
               igrType: e.igrType,
               badge: e.badge,
@@ -756,9 +756,9 @@ var ke = {
     return (0, V.jsxs)("div", {
       className: $e,
       children: [
-        (0, V.jsx)(w, { size: N.x48x48, type: a, className: Ve }),
+        (0, V.jsx)(g, { size: m.x48x48, type: a, className: Ve }),
         He(s, "premiumIGR") && (0, V.jsx)("div", { className: Me }),
-        (0, V.jsx)(I, { text: e, classMix: Le, isTruncationAvailable: !0, isTooltipEnable: !0 }),
+        (0, V.jsx)(C, { text: e, classMix: Le, isTruncationAvailable: !0, isTooltipEnable: !0 }),
       ],
     });
   }),
@@ -963,7 +963,7 @@ var ta = "Header_ec75a40",
               className: oa,
               children: R.strings.last_stand_battle.eventStats.eventName(),
             }),
-            (0, V.jsx)(I, {
+            (0, V.jsx)(C, {
               classMix: ra,
               text: R.strings.last_stand_battle.eventStats.difficulty(),
               binding: { difficulty: R.strings.last_stand_lobby.difficult.$dyn(`level_${a}`) },
