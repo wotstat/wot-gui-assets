@@ -4231,11 +4231,11 @@ var eu = Fs(function ({ className: e }) {
     const { model: t } = Fc();
     return t.isPaused.get() ? null : (0, Mr.jsx)(oc, { id: bc, className: e });
   }),
-  tu = "IntroOverlay_glow_5fc31c94",
+  tu = "IntroOverlay_glow_58f38046",
   au = "IntroOverlay_hoverHelper_9cec2539",
   su = "IntroOverlay_8d89d328",
   nu = "IntroOverlay_base__extraChapter_d35cc3d4",
-  ru = "IntroOverlay_base__holiday_2f0d6d76",
+  ru = "IntroOverlay_base__holiday_2351f6cf",
   iu = "IntroOverlay_hoverHelper__withOverlay_ce4fe777",
   ou = "IntroOverlay_borderNoise_3087bf34",
   lu = Fs(function ({ className: e, withOverlay: t = !0 }) {

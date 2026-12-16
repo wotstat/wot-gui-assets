@@ -121,9 +121,9 @@ import { t as wa } from "../chunks/weekly_quests_model.js";
 import { n as ja } from "../chunks/consts.js";
 import { t as Na } from "../chunks/get_button_size.js";
 import { n as Ca, t as Pa } from "../chunks/schedule_subheading.js";
-import { t as ka } from "../chunks/arrow_button.js";
-import { n as Ra, t as Ia } from "../chunks/get_division_points_step.js";
-import { t as ya } from "../chunks/divine_glow.js";
+import { n as ka, t as Ra } from "../chunks/get_division_points_step.js";
+import { t as Ia } from "../chunks/divine_glow.js";
+import { t as ya } from "../chunks/arrow_button.js";
 import { t as Aa } from "../chunks/diff.js";
 import { t as Ba } from "../chunks/formatted_statistic_value.js";
 import { n as Ta, t as Da } from "../chunks/get_statistic_value.js";
@@ -374,10 +374,10 @@ var Ya = e(c()),
   xs = aa(({ pageView: e, className: a }) => {
     const { model: s, controls: t } = ms(),
       r = is(),
-      i = (0, Ya.useCallback)((e) => t.changeSidebarTab(e), [t]);
-    return (0, Ka.jsx)(O, {
+      n = (0, Ya.useCallback)((e) => t.changeSidebarTab(e), [t]);
+    return (0, Ka.jsx)(i, {
       tabs: s.computes.tabs(r.isMedium),
-      onClick: i,
+      onClick: n,
       active: e,
       size: r.size,
       className: a,
@@ -629,7 +629,7 @@ var Ya = e(c()),
       ],
     }),
   qs = ({ children: e, isEnabled: a, contextMenuArgs: s }) =>
-    a ? (0, Ka.jsx)(b, { args: s, children: e }) : e,
+    a ? (0, Ka.jsx)(O, { args: s, children: e }) : e,
   Os = {
     base: "Row_c0c9eb7f",
     base__personal: "Row_base__personal_c123bba9",
@@ -693,7 +693,7 @@ var Ya = e(c()),
               body: R.strings.comp7_ext.leaderboard.table.tooltip.player.body(),
               children: (0, Ka.jsx)("div", {
                 className: Os.player,
-                children: (0, Ka.jsx)(I, {
+                children: (0, Ka.jsx)(Ze, {
                   userName: i,
                   clanAbbrev: n,
                   clanTagClassName: o && Os.clanTag,
@@ -1186,22 +1186,22 @@ var Ya = e(c()),
     className: s,
     classNames: t,
     dateTimeFormat: r = X.ShortTime,
-    contentId: n = R.views.comp7.mono.lobby.tooltips.last_update_tooltip("resId"),
-    tooltipDescription: o = It,
-    ...d
+    contentId: i = R.views.comp7.mono.lobby.tooltips.last_update_tooltip("resId"),
+    tooltipDescription: n = It,
+    ...o
   }) =>
     (0, Ka.jsxs)("div", {
       className: (0, Ga.default)(yt, s),
       children: [
         (0, Ka.jsx)(a, {
           text: `${R.strings.comp7_ext.lastUpdateNote.info()}`,
-          binding: { date: (0, Ka.jsx)(i, { datetime: e, format: r }) },
+          binding: { date: (0, Ka.jsx)(I, { datetime: e, format: r }) },
         }),
         (0, Ka.jsx)(oe, {
           ignoreShowDelay: !0,
-          contentId: n,
-          args: { description: o },
-          ...d,
+          contentId: i,
+          args: { description: n },
+          ...o,
           children: (0, Ka.jsx)("div", { className: (0, Ga.default)(At, t?.icon) }),
         }),
       ],
@@ -1343,14 +1343,14 @@ var Ya = e(c()),
             return {
               list: Ht(a),
               count: a.length,
-              currentDivisionIndex: we(a, (e) => e.state === Ra.Current),
+              currentDivisionIndex: we(a, (e) => e.state === ka.Current),
             };
           },
           { equals: Ge.shallow },
         ),
         i = Se(
           (e) => ({
-            division: je(t(e), (e) => e.state === Ra.Current)?.name,
+            division: je(t(e), (e) => e.state === ka.Current)?.name,
             hasInfo: !ma(s(e).rank),
           }),
           { equals: Ge.shallow },
@@ -1960,15 +1960,15 @@ var jr = "LoadingSpinner_13d3cf96",
   Vr = aa(function () {
     const { model: e, controls: s } = Qt(),
       { statisticsUpdateTimestamp: t, isStatisticsLoading: r } = e.root.get(),
-      { mediaSize: n } = A(),
-      [o, d] = wr(s.refresh);
+      { mediaSize: i } = A(),
+      [n, o] = wr(s.refresh);
     return (0, Ka.jsxs)("div", {
       className: Lr,
       children: [
         (0, Ka.jsx)(a, {
           text: R.strings.comp7_ext.progressionPage.chartHeader.update(),
           binding: {
-            time: (0, Ka.jsx)(i, { datetime: t, format: X.ShortTime }),
+            time: (0, Ka.jsx)(I, { datetime: t, format: X.ShortTime }),
             info: (0, Ka.jsx)(se, {
               body: R.strings.comp7_ext.progressionPage.chartHeader.tooltip.update(),
               children: (0, Ka.jsx)("div", { className: zr }),
@@ -1977,11 +1977,11 @@ var jr = "LoadingSpinner_13d3cf96",
           classMix: Er,
         }),
         (0, Ka.jsx)(De, {
-          size: n >= h.Large ? De.sizes.small : De.sizes.extraSmall,
+          size: i >= h.Large ? De.sizes.small : De.sizes.extraSmall,
           theme: De.themes.secondary,
           autoAlignContent: !1,
-          onClick: d,
-          disabled: Boolean(o || r),
+          onClick: o,
+          disabled: Boolean(n || r),
           className: Ur,
           children: (0, Ka.jsx)(Cr, { loading: r, className: Hr }),
         }),
@@ -2095,7 +2095,7 @@ var jr = "LoadingSpinner_13d3cf96",
     return (0, Ka.jsx)("div", {
       className: Zr,
       children: d(i, (e, r) => {
-        const i = e.state === Ra.Current;
+        const i = e.state === ka.Current;
         return (0, Ka.jsxs)(
           Jr,
           {
@@ -2210,7 +2210,7 @@ var jr = "LoadingSpinner_13d3cf96",
       { currentScore: n } = i.root.get(),
       o = i.computes.divisionsConfig(a),
       d = t - s,
-      c = Ia(s, t, o.count);
+      c = Ra(s, t, o.count);
     return (0, Ka.jsxs)("div", {
       className: (0, Ga.default)(fi, r),
       children: [
@@ -2302,7 +2302,7 @@ var jr = "LoadingSpinner_13d3cf96",
         (0, Ka.jsxs)("div", {
           className: Bi,
           children: [
-            (0, Ka.jsx)(ya, { className: Ti, classNames: Oi }),
+            (0, Ka.jsx)(Ia, { className: Ti, classNames: Oi }),
             (0, Ka.jsx)(oe, {
               contentId: R.views.comp7.mono.lobby.tooltips.progression_table_tooltip("resId"),
               ignoreShowDelay: !0,
@@ -2417,7 +2417,7 @@ var nn = aa(function ({ index: e, style: s }) {
       className: Yi,
       style: s,
       children: [
-        (0, Ka.jsx)(Ze, {
+        (0, Ka.jsx)(b, {
           args: { tooltipId: "techCustomizationItem", customizationId: l, progressionLevel: _ },
           children: (0, Ka.jsx)("div", {
             className: Gi,
@@ -2482,7 +2482,7 @@ var nn = aa(function ({ index: e, style: s }) {
       className: (0, Ga.default)(on, e),
       children: [
         (0, Ka.jsx)(
-          ka,
+          ya,
           {
             size: "extraSmall",
             direction: "left",
@@ -2493,7 +2493,7 @@ var nn = aa(function ({ index: e, style: s }) {
           `prev_${r}`,
         ),
         (0, Ka.jsx)(
-          ka,
+          ya,
           {
             size: "extraSmall",
             direction: "right",
@@ -3239,7 +3239,7 @@ var od = aa(({ className: e }) => {
                 (0, Ka.jsxs)("div", {
                   className: qo,
                   children: [
-                    (0, Ka.jsx)(ya, { className: Oo, classNames: { glow: Fo } }),
+                    (0, Ka.jsx)(Ia, { className: Oo, classNames: { glow: Fo } }),
                     (0, Ka.jsx)(Sa, {
                       size: Uo(i),
                       seasonName: r.season.name.get(),
@@ -3635,7 +3635,7 @@ var jd = (e, a) => (e > a ? a - 1 : void 0),
         (0, Ka.jsxs)("div", {
           className: Ld,
           children: [
-            t && (0, Ka.jsx)(ya, { className: Ed, classNames: { glow: zd } }),
+            t && (0, Ka.jsx)(Ia, { className: Ed, classNames: { glow: zd } }),
             (0, Ka.jsx)(z, { ...Wa({ reward: o, size: s, rank: a }) }),
             Td(o) &&
               (0, Ka.jsx)("div", {
@@ -4068,7 +4068,7 @@ var jd = (e, a) => (e > a ? a - 1 : void 0),
             },
             children: s,
           }),
-          (0, Ka.jsx)(ka, {
+          (0, Ka.jsx)(ya, {
             size: "small",
             direction: "left",
             disabled: "prevDisabled" === _,
@@ -4077,7 +4077,7 @@ var jd = (e, a) => (e > a ? a - 1 : void 0),
             onMouseDown: x(_e.Next),
             onMouseUp: p,
           }),
-          (0, Ka.jsx)(ka, {
+          (0, Ka.jsx)(ya, {
             size: "small",
             direction: "right",
             disabled: "nextDisabled" === _,
@@ -4263,7 +4263,7 @@ var jd = (e, a) => (e > a ? a - 1 : void 0),
       { id: i, state: n, isNew: d, rank: c, type: l, tooltipId: _ } = t.computes.product(e),
       u = t.computes.priceConfig(e).hasDiscount,
       m = e === t.computes.selectedProductIndex();
-    return (0, Ka.jsx)(Ze, {
+    return (0, Ka.jsx)(b, {
       args: { id: i, tooltipId: _ },
       ignoreShowDelay: !0,
       children: (0, Ka.jsxs)("div", {
@@ -4491,7 +4491,7 @@ var jd = (e, a) => (e > a ? a - 1 : void 0),
                     onMouseEnter: i === e ? void 0 : q.highlight,
                     ref: i === e ? r : void 0,
                     children: [
-                      (0, Ka.jsx)(ya, {
+                      (0, Ka.jsx)(Ia, {
                         className: (0, Ga.default)(sl, e === i && rl),
                         classNames: nl,
                       }),
@@ -4519,7 +4519,7 @@ var jd = (e, a) => (e > a ? a - 1 : void 0),
     return (0, Ka.jsxs)(Ka.Fragment, {
       children: [
         i &&
-          (0, Ka.jsx)(Ze, {
+          (0, Ka.jsx)(b, {
             args: { tooltipId: r },
             isEnabled: !t,
             children: (0, Ka.jsx)("div", {
@@ -4761,7 +4761,7 @@ var jd = (e, a) => (e > a ? a - 1 : void 0),
         return (0, Ka.jsxs)("div", {
           className: (0, Ga.default)(Yl, e),
           children: [
-            (0, Ka.jsx)(Ze, {
+            (0, Ka.jsx)(b, {
               args: i,
               children: (0, Ka.jsx)("div", {
                 children: (0, Ka.jsx)(a, {
@@ -4791,7 +4791,7 @@ var jd = (e, a) => (e > a ? a - 1 : void 0),
       case Ua.Reward:
         return (0, Ka.jsx)("div", {
           className: (0, Ga.default)(Yl, e),
-          children: (0, Ka.jsx)(Ze, {
+          children: (0, Ka.jsx)(b, {
             args: i,
             children: (0, Ka.jsx)("div", { className: Xl, children: r.reward.label }),
           }),
@@ -5439,7 +5439,7 @@ var jd = (e, a) => (e > a ? a - 1 : void 0),
                 className: hu.highlightContainer,
                 children: (0, Ka.jsx)("div", { className: hu.highlight }),
               }),
-              (0, Ka.jsx)(ya, { className: hu.glowContainer, classNames: { glow: hu.glow } }),
+              (0, Ka.jsx)(Ia, { className: hu.glowContainer, classNames: { glow: hu.glow } }),
             ],
           }),
         (0, Ka.jsx)("div", {
@@ -6235,7 +6235,7 @@ var [Um, Vm] = de()(
     return (0, Ka.jsx)(p.div, {
       className: (0, Ga.default)(Fm, t),
       style: r,
-      children: (0, Ka.jsx)(ya, { className: Ym, animated: e }),
+      children: (0, Ka.jsx)(Ia, { className: Ym, animated: e }),
     });
   },
   Xm = "AdditionalRewards_rewardItem_ee31ff1d",

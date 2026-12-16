@@ -14706,11 +14706,11 @@ var FA = hn(function ({ className: e }) {
     const { model: t } = DE();
     return t.isPaused.get() ? null : (0, $r.jsx)(JP, { id: uE, className: e });
   }),
-  QA = "IntroOverlay_glow_5fc31c94",
+  QA = "IntroOverlay_glow_58f38046",
   ZA = "IntroOverlay_hoverHelper_9cec2539",
   GA = "IntroOverlay_8d89d328",
   KA = "IntroOverlay_base__extraChapter_d35cc3d4",
-  XA = "IntroOverlay_base__holiday_2f0d6d76",
+  XA = "IntroOverlay_base__holiday_2351f6cf",
   YA = "IntroOverlay_hoverHelper__withOverlay_ce4fe777",
   JA = "IntroOverlay_borderNoise_3087bf34",
   eM = hn(function ({ className: e, withOverlay: t = !0 }) {
@@ -15655,23 +15655,25 @@ function vT({
   nextSize: g,
   showTimerBeforeEventEnd: b,
   timerText: v,
+  hasTooltip: x,
 }) {
-  const x = "intro" === r && l,
-    y = !("intro" === r || "inProgress" === r),
-    { play: C } = Ze(),
-    I = (0, cr.useRef)(!1),
-    w = () => {
-      I.current && ((I.current = !1), C(wP.umg_widget_event_hover_loop_stop));
+  const y = "intro" === r && l,
+    C = !("intro" === r || "inProgress" === r),
+    { play: I } = Ze(),
+    w = (0, cr.useRef)(!1),
+    j = () => {
+      w.current && ((w.current = !1), I(wP.umg_widget_event_hover_loop_stop));
     };
-  Va(w);
-  const j = (0, cr.useRef)(new Map()),
-    { containerRef: N, tooltipProps: k } = YS({
+  Va(j);
+  const N = (0, cr.useRef)(new Map()),
+    { containerRef: k, tooltipProps: S } = YS({
       args: { key: e },
       resId: bT.read((e) => e.user_missions.hangarWidget.Events("resId")),
       contentId: bT.read((e) => e.user_missions.hangarWidget.EventMainInfoTip("resId")),
+      disabled: !1 === x,
     }),
-    { backgroundContrast: S, maskPosition: P } = dE({ id: e }),
-    { contentStyles: E, sizeTransition: A } = (function (e, t) {
+    { backgroundContrast: P, maskPosition: E } = dE({ id: e }),
+    { contentStyles: A, sizeTransition: M } = (function (e, t) {
       const [a, s] = ee(() => GM);
       return (
         (0, cr.useEffect)(() => {
@@ -15684,33 +15686,33 @@ function vT({
   return (
     fT({ bannerState: r, id: e }),
     (0, $r.jsxs)(FP, {
-      ...k,
+      ...S,
       id: e,
       groupId: Cn.events,
       onMouseEnter: (e) => {
-        (C("mouse-enter"),
-          (I.current = !0),
-          C(wP.umg_widget_event_hover_loop),
-          k.onMouseEnter(e),
-          j.current.forEach((e) => e.play()));
+        (I("mouse-enter"),
+          (w.current = !0),
+          I(wP.umg_widget_event_hover_loop),
+          S.onMouseEnter(e),
+          N.current.forEach((e) => e.play()));
       },
       onMouseLeave: () => {
-        (w(), k.onMouseLeave(), j.current.forEach((e) => e.stop()));
+        (j(), S.onMouseLeave(), N.current.forEach((e) => e.stop()));
       },
       position: m,
-      ref: N,
+      ref: k,
       className: gT.base,
       onClick: () => {
-        (w(), f());
+        (j(), f());
       },
       children: [
         (0, $r.jsx)(H.div, {
-          style: { maskPosition: P.val.to((e) => iE(-e)), filter: S.val.to(aE) },
+          style: { maskPosition: E.val.to((e) => iE(-e)), filter: P.val.to(aE) },
           className: gT.backgroundLayer,
           children: (0, $r.jsx)(H.div, {
-            style: { maskPosition: P.val.to(iE) },
+            style: { maskPosition: E.val.to(iE) },
             className: gT.backgroundContainer,
-            children: A((t, a) =>
+            children: M((t, a) =>
               (0, $r.jsx)(H.div, {
                 style: t,
                 className: gT.backgroundWrapper,
@@ -15724,12 +15726,12 @@ function vT({
                     {
                       ref: (e) =>
                         ((e, t) => {
-                          t ? j.current.set(e, t) : j.current.delete(e);
+                          t ? N.current.set(e, t) : N.current.delete(e);
                         })(a, e),
                       name: e,
                       size: a,
                       bannerState: r,
-                      isDisabled: y,
+                      isDisabled: C,
                       iconsPath: i,
                       videosPath: o,
                       isSmall: _,
@@ -15743,7 +15745,7 @@ function vT({
           }),
         }),
         (0, $r.jsxs)(H.div, {
-          style: E,
+          style: A,
           className: (0, Vd.default)(gT.container, gT[`container__${p}`]),
           children: [
             (0, $r.jsx)(hT, {
@@ -15756,7 +15758,7 @@ function vT({
               eventEndDate: d,
               eventStartDate: u,
               isMode: t,
-              isDisabled: y,
+              isDisabled: C,
               hasRewards: h,
               isSmall: _,
               size: p,
@@ -15767,7 +15769,7 @@ function vT({
             (0, $r.jsx)("div", { className: gT.hoverOverlay }),
           ],
         }),
-        x &&
+        y &&
           (0, $r.jsxs)($r.Fragment, {
             children: [
               (0, $r.jsxs)("div", {
@@ -15782,7 +15784,7 @@ function vT({
                 ],
               }),
               (0, $r.jsx)(H.div, {
-                style: { opacity: E.opacity.to((e) => Math.floor(e)) },
+                style: { opacity: A.opacity.to((e) => Math.floor(e)) },
                 children: (0, $r.jsx)(JP, { id: e, size: p, className: gT.layer }),
               }),
             ],

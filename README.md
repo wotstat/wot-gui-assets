@@ -1,4 +1,4 @@
-# wot-gui-assets • wot-cn • 2.4.2.1 #1013
+# wot-gui-assets • wot-cn • 2.4.2.2 #1019
 
 [![wot-eu status](https://img.shields.io/endpoint?url=https%3A%2F%2Fwotstat.github.io%2Fgame-unpack-pipeline%2Fbadges%2Fwot-eu.json)](https://github.com/wotstat/wot-gui-assets/tree/wot-eu)
 [![wot-na status](https://img.shields.io/endpoint?url=https%3A%2F%2Fwotstat.github.io%2Fgame-unpack-pipeline%2Fbadges%2Fwot-na.json)](https://github.com/wotstat/wot-gui-assets/tree/wot-na)
@@ -56,9 +56,9 @@ locales/<LANG>/<RESOURCE_ROOT>/gui/
 
 - Target: `wot-cn`
 - Ветка: `wot-cn`
-- Версия: `2.4.2.5542`
+- Версия: `2.4.2.5555`
 - Publisher: `qihoo`
-- GameSnapshot: `sha256:56d63ae618905995d9277c2c2483ecfdde06809b9d986c332819ec4402a31058`
+- GameSnapshot: `sha256:e61f4b388340bd5e6981d19ced4ffbea8f9a6a340b5d30ec9e227484a881c939`
 
 Машиночитаемые метаданные и контрольные идентификаторы находятся в `.publication.json`.
 

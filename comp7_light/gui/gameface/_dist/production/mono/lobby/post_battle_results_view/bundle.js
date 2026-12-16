@@ -1,138 +1,138 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
-  $ as a,
-  $n as t,
-  An as s,
-  At as r,
-  Bo as n,
-  Br as i,
-  C as l,
-  Ca as o,
-  Cn as c,
-  Di as d,
-  Ea as u,
-  Fn as m,
-  Ft as _,
-  Gi as p,
-  Gn as f,
-  Gr as b,
-  Hn as h,
-  Ho as v,
-  Hr as g,
-  Ia as y,
-  Ii as x,
-  In as N,
-  Kn as I,
-  Kr as j,
-  Kt as w,
-  La as A,
-  Ln as C,
-  Lo as B,
-  M as P,
-  Mi as S,
-  Mn as T,
-  Oi as k,
-  On as E,
-  P as H,
-  Pt as D,
-  Q as O,
-  Qi as V,
-  Ri as z,
-  Rn as W,
-  Ro as M,
-  S as G,
-  Si as F,
-  Sn as U,
-  Ti as L,
-  Ua as X,
-  Ui as $,
-  Uo as K,
-  Va as q,
-  Vn as Q,
-  Vo as Y,
-  Xn as Z,
-  Ya as J,
-  Yr as ee,
-  Yt as ae,
-  Zn as te,
-  Zr as se,
-  _ as re,
-  _i as ne,
-  _o as ie,
-  aa as le,
-  ai as oe,
-  b as ce,
-  ba as de,
-  bn as ue,
-  bo as me,
-  c as _e,
-  ca as pe,
-  cn as fe,
-  cr as be,
-  ct as he,
-  d as ve,
-  di as ge,
-  dn as ye,
-  ea as xe,
-  ei as Ne,
-  f as Ie,
-  fa as je,
-  fi as we,
-  fn as Ae,
-  fo as Ce,
-  g as Be,
-  gi as Pe,
-  h as Se,
-  ho as Te,
-  io as Re,
-  j as ke,
-  jn as Ee,
-  ki as He,
-  kn as De,
-  l as Oe,
-  la as Ve,
-  li as ze,
-  ln as We,
-  m as Me,
-  mi as Ge,
-  mr as Fe,
-  mt as Ue,
-  ni as Le,
-  o as Xe,
-  oa as $e,
-  p as Ke,
-  pa as qe,
-  pi as Qe,
-  po as Ye,
-  qa as Ze,
-  qi as Je,
-  qn as ea,
-  qr as aa,
-  s as ta,
-  sn as sa,
-  so as ra,
-  ta as na,
-  to as ia,
-  u as la,
-  ui as oa,
-  v as ca,
-  vi as da,
-  vt as ua,
-  wa as ma,
-  wi as _a,
-  x as pa,
-  xa as fa,
-  xi as ba,
+  Bo as a,
+  Br as t,
+  C as s,
+  Ca as r,
+  Di as n,
+  Dn as i,
+  Ea as l,
+  Fn as o,
+  Gi as c,
+  Gr as d,
+  Gt as u,
+  Hn as m,
+  Ho as _,
+  Hr as p,
+  Ia as f,
+  Ii as b,
+  In as h,
+  Jn as v,
+  Jt as g,
+  Kr as y,
+  La as x,
+  Lo as N,
+  M as I,
+  Mi as j,
+  Mn as w,
+  Nn as A,
+  Nt as C,
+  Oi as B,
+  On as P,
+  P as S,
+  Pn as T,
+  Pt as k,
+  Q as E,
+  Qi as H,
+  Ri as D,
+  Rn as O,
+  Ro as V,
+  S as z,
+  Si as W,
+  Sn as M,
+  Ti as G,
+  Ua as F,
+  Ui as U,
+  Un as X,
+  Uo as L,
+  Va as $,
+  Vo as K,
+  Wn as q,
+  Xn as Q,
+  Ya as Y,
+  Yr as Z,
+  Z as J,
+  Zr as ee,
+  _ as ae,
+  _i as te,
+  _o as se,
+  _t as re,
+  aa as ne,
+  ai as ie,
+  ar as le,
+  b as oe,
+  ba as ce,
+  bo as de,
+  c as ue,
+  ca as me,
+  cn as _e,
+  d as pe,
+  di as fe,
+  dn as be,
+  dr as he,
+  ea as ve,
+  ei as ge,
+  f as ye,
+  fa as xe,
+  fi as Ne,
+  fo as Ie,
+  g as je,
+  gi as we,
+  h as Ae,
+  ho as Ce,
+  hr as Be,
+  io as Pe,
+  j as Se,
+  ki as Te,
+  kn as Re,
+  kt as ke,
+  l as Ee,
+  la as He,
+  li as De,
+  m as Oe,
+  mi as Ve,
+  mr as ze,
+  ni as We,
+  o as Me,
+  oa as Ge,
+  on as Fe,
+  p as Ue,
+  pa as Xe,
+  pi as Le,
+  po as $e,
+  pt as Ke,
+  qa as qe,
+  qi as Qe,
+  qn as Ye,
+  qr as Ze,
+  s as Je,
+  sn as ea,
+  so as aa,
+  st as ta,
+  ta as sa,
+  to as ra,
+  u as na,
+  ui as ia,
+  un as la,
+  v as oa,
+  vi as ca,
+  vt as da,
+  wa as ua,
+  wi as ma,
+  x as _a,
+  xa as pa,
+  xi as fa,
+  xn as ba,
   xr as ha,
   y as va,
-  yt as ga,
+  yn as ga,
   zn as ya,
 } from "../chunks/lib.js";
 import "../chunks/globals.js";
 import { a as xa, t as Na } from "../chunks/vendor.js";
 import { a as Ia, i as ja, n as wa, o as Aa, r as Ca, s as Ba, t as Pa } from "../chunks/common.js";
 import { t as Sa } from "../chunks/schedule_model.js";
-var Ta = e(n()),
+var Ta = e(a()),
   Ra = "BattleInfo_6333ab61",
   ka = "BattleInfo_group_161b6f97",
   Ea = "BattleInfo_textString_835b074b",
@@ -142,7 +142,7 @@ var Ta = e(n()),
   Va = "BattleInfo_commendations_731c9f38",
   za = "BattleInfo_commendations_counter_aef426",
   Wa = "BattleInfo_commendations_icon_55a703a8",
-  Ma = e($e()),
+  Ma = e(Ge()),
   Ga = [1, 19],
   Fa = [1, 10],
   Ua = ({ className: e, finishReasonKey: a, status: t, modeName: s, arenaType: r, ...n }) => {
@@ -153,33 +153,33 @@ var Ta = e(n()),
       upgradeLegacy: !0,
       path: "battle_results.common.arena.fullName",
       params: { 0: (0, Ma.jsx)(ha, { path: l }), 1: (0, Ma.jsx)(ha, { path: i }) },
-      className: M(ka, e),
+      className: V(ka, e),
     });
   };
-var La = K.resolve("strings");
-var Xa = (0, Ta.forwardRef)(function (e, a) {
+var Xa = L.resolve("strings");
+var La = (0, Ta.forwardRef)(function (e, a) {
   return (0, Ma.jsx)("div", {
     ...e,
     "data-name": "BattleInfo",
     ref: a,
-    className: M(Ra, e.className),
+    className: V(Ra, e.className),
   });
 });
-((Xa.Arena = function ({ arenaName: e, className: a, ...t }) {
+((La.Arena = function ({ arenaName: e, className: a, ...t }) {
   return (0, Ma.jsx)(ha, {
-    className: M(ka, a),
+    className: V(ka, a),
     path: "battle_results.common.arena.nameAndMode",
     params: { 0: e, 1: (0, Ma.jsx)(Ua, { ...t }) },
   });
 }),
-  (Xa.StartTime = ({ startTime: e, className: a, ...t }) =>
+  (La.StartTime = ({ startTime: e, className: a, ...t }) =>
     (0, Ma.jsx)(ha, {
       ...t,
-      className: M(ka, a),
+      className: V(ka, a),
       path: "battle_results.common.startTime",
-      params: { 0: Y.formatDateTime(v.ShortDate, e), 1: Y.formatDateTime(v.ShortTime, e) },
+      params: { 0: K.formatDateTime(_.ShortDate, e), 1: K.formatDateTime(_.ShortTime, e) },
     })),
-  (Xa.Player = function ({
+  (La.Player = function ({
     className: e,
     vehicleLevel: a,
     vehicleType: t,
@@ -187,14 +187,14 @@ var Xa = (0, Ta.forwardRef)(function (e, a) {
     userName: r,
     clan: n,
     teamKiller: i,
-    vehicleTypeSize: l = w.sizes.x24x24,
+    vehicleTypeSize: l = u.sizes.x24x24,
     classNames: o,
     ...c
   }) {
     return (0, Ma.jsx)(ha, {
       ...c,
       upgradeLegacy: !0,
-      className: M(ka, i && Ha, e),
+      className: V(ka, i && Ha, e),
       path: "battle_results.common.arena.fullName",
       params: {
         0: n
@@ -205,17 +205,17 @@ var Xa = (0, Ta.forwardRef)(function (e, a) {
             })
           : (0, Ma.jsx)("span", { className: Da, children: r }),
         1: (0, Ma.jsxs)("div", {
-          className: M(Oa, o?.vehicleName),
+          className: V(Oa, o?.vehicleName),
           children: [
-            (0, Ma.jsx)(ae, { value: a, className: M(Ea, o?.vehicleLevel) }),
-            (0, Ma.jsx)(w, { className: o?.vehicleType, type: t, size: l }),
+            (0, Ma.jsx)(g, { value: a, className: V(Ea, o?.vehicleLevel) }),
+            (0, Ma.jsx)(u, { className: o?.vehicleType, type: t, size: l }),
             s,
           ],
         }),
       },
     });
   }),
-  (Xa.PlayerStatus = function ({
+  (La.PlayerStatus = function ({
     className: e,
     deathReasonKey: a,
     killer: t,
@@ -230,13 +230,13 @@ var Xa = (0, Ta.forwardRef)(function (e, a) {
       !s &&
       -1 !== a &&
       (function (e) {
-        return Boolean(La.read(`battle_results.common.vehicleState.${e}_with_killername`));
+        return Boolean(Xa.read(`battle_results.common.vehicleState.${e}_with_killername`));
       })(n)
     ) {
       const a = t.anonymizer ? t.fakeUsername : t.username;
       return (0, Ma.jsx)(ha, {
         ...r,
-        className: M(ka, t.teamKiller && Ha, e),
+        className: V(ka, t.teamKiller && Ha, e),
         path: `battle_results.common.vehicleState.${n}_with_killername`,
         params: {
           killername: t.clanAbbreviation
@@ -251,25 +251,25 @@ var Xa = (0, Ta.forwardRef)(function (e, a) {
     }
     return (0, Ma.jsx)(ha, {
       ...r,
-      className: M(ka, e),
+      className: V(ka, e),
       path: `battle_results.common.vehicleState.${n}`,
     });
   }),
-  (Xa.CommendationScore = function ({ commendationsReceived: e }) {
+  (La.CommendationScore = function ({ commendationsReceived: e }) {
     const a = e > 0,
-      t = K.resolve("strings"),
+      t = L.resolve("strings"),
       s =
         1 === e
           ? "battle_results.comms.likes.pbs.tooltip.bodySingle"
           : "battle_results.comms.likes.pbs.tooltip.body",
-      r = we({
+      r = Ne({
         header: t.readOrEmpty("battle_results.comms.likes.pbs.tooltip.header"),
         body: t.readOrEmpty(s).replace("{{var}}", e.toString()),
       });
     return a
       ? (0, Ma.jsxs)("div", {
           ...r,
-          className: M(ka, Va),
+          className: V(ka, Va),
           children: [
             (0, Ma.jsx)("div", { className: za, children: e }),
             (0, Ma.jsx)("div", { className: Wa }),
@@ -279,7 +279,7 @@ var Xa = (0, Ta.forwardRef)(function (e, a) {
   }));
 var $a = "AnimatedValue_d9f4b2f0",
   Ka = "AnimatedValue_animatedValue_4c490d83",
-  qa = B.cubicBezier(0.33, 0, 0.25, 1);
+  qa = N.cubicBezier(0.33, 0, 0.25, 1);
 function Qa(e) {
   return {
     enterElements: document.querySelectorAll(`.js-animated-value-${e}-enter`),
@@ -288,7 +288,7 @@ function Qa(e) {
 }
 function Ya({ value: e, transition: a, children: t, className: s, classNames: r }) {
   const n = (0, Ta.useMemo)(Aa, []),
-    i = k(e, {
+    i = B(e, {
       ...a,
       initial: { opacity: 1, y: "0rem", ...a?.initial },
       from: { opacity: 0, y: "-5rem", ...a?.from },
@@ -330,11 +330,11 @@ function Ya({ value: e, transition: a, children: t, className: s, classNames: r 
       }),
     });
   return (0, Ma.jsx)("div", {
-    className: M($a, s),
+    className: V($a, s),
     children: i((a, s) => {
       const i = 0 === a.opacity.get() && !1 === a.opacity.isAnimating;
-      return (0, Ma.jsx)(F.div, {
-        className: M(Ka, `js-animated-value-${n}-${e === s ? "enter" : "leave"}`, r?.animatedValue),
+      return (0, Ma.jsx)(W.div, {
+        className: V(Ka, `js-animated-value-${n}-${e === s ? "enter" : "leave"}`, r?.animatedValue),
         style: { ...a, position: i ? "absolute" : "relative" },
         children: t(s),
       });
@@ -374,25 +374,25 @@ var tt = {
     blink: "Bubble_blink_fdf0621f",
     slideUpIn: "Bubble_slideUpIn_fdf0621f",
   },
-  st = B.cubicBezier(0.75, 0, 0.67, 1),
-  rt = B.cubicBezier(0.33, 0, 0.25, 1);
+  st = N.cubicBezier(0.75, 0, 0.67, 1),
+  rt = N.cubicBezier(0.33, 0, 0.25, 1);
 function nt(e, a) {
   return "number" == typeof e
     ? (function (e, a) {
         return e > a
           ? (0, Ma.jsx)(ha, {
               path: "common.valuePlus",
-              params: { value: Y.formatNumber("integral", a) },
+              params: { value: K.formatNumber("integral", a) },
             })
-          : Y.formatNumber("integral", e);
+          : K.formatNumber("integral", e);
       })(e, a)
     : e;
 }
 var it = (0, Ta.memo)(function ({ size: e, className: a, classNames: t, target: s, ...r }) {
     const { state: n, items: i } = at(),
-      l = oe(),
+      l = ie(),
       o = n.value === Za.progress || (n.value === Za.waiting && !1 === n.read),
-      c = xe({ value: pa.small }, { medium: { value: pa.medium } }),
+      c = ve({ value: _a.small }, { medium: { value: _a.medium } }),
       d = (0, Ta.useMemo)(
         () => ({
           ...r?.rootTransition,
@@ -443,9 +443,9 @@ var it = (0, Ta.memo)(function ({ size: e, className: a, classNames: t, target: 
       className: a,
       children: (a) =>
         a &&
-        (0, Ma.jsx)(ce.Root, {
+        (0, Ma.jsx)(oe.Root, {
           children: (0, Ma.jsx)("div", {
-            className: M(
+            className: V(
               tt.valueContainer,
               tt[`valueContainer__${e ?? c.value}`],
               t?.valueContainer,
@@ -455,7 +455,7 @@ var it = (0, Ta.memo)(function ({ size: e, className: a, classNames: t, target: 
               transition: u,
               children: (a) =>
                 (0, Ma.jsx)("div", {
-                  className: M(tt.value, tt[`value__${e ?? c.value}`], t?.value),
+                  className: V(tt.value, tt[`value__${e ?? c.value}`], t?.value),
                   children: nt(a, 99),
                 }),
             }),
@@ -466,13 +466,13 @@ var it = (0, Ta.memo)(function ({ size: e, className: a, classNames: t, target: 
   lt = "Items_9477a756",
   ot = "Items_animatedValue_c7d2e119",
   ct = "Items_plug_a7a8cadf",
-  dt = B.cubicBezier(0.75, 0, 0.67, 1),
-  ut = B.cubicBezier(0.1, 0, 0.9, 1),
-  mt = B.cubicBezier(0.33, 0, 0.25, 1),
-  _t = g("NotificationItem", lt),
+  dt = N.cubicBezier(0.75, 0, 0.67, 1),
+  ut = N.cubicBezier(0.1, 0, 0.9, 1),
+  mt = N.cubicBezier(0.33, 0, 0.25, 1),
+  _t = p("NotificationItem", lt),
   pt = (0, Ta.memo)(function ({ transition: e, ...a }) {
     const { items: t, state: s } = at(),
-      r = k(s.currentNotification, {
+      r = B(s.currentNotification, {
         ...e,
         key: s.currentNotification,
         initial: { opacity: 0, y: "-5rem", x: "-50%", ...e?.initial },
@@ -498,7 +498,7 @@ var it = (0, Ta.memo)(function ({ size: e, className: a, classNames: t, target: 
           className: ct,
           children: s.currentNotification || t[t.length - 1]?.item,
         }),
-        r((e, a) => (0, Ma.jsx)(F.div, { className: ot, style: e, children: a })),
+        r((e, a) => (0, Ma.jsx)(W.div, { className: ot, style: e, children: a })),
       ],
     });
   }),
@@ -518,7 +518,7 @@ var it = (0, Ta.memo)(function ({ size: e, className: a, classNames: t, target: 
           () => e.some(({ id: e }) => !1 === t.shownNotifications.has(e)),
           [e, t.shownNotifications],
         );
-      z(
+      D(
         () => {
           s((a) => {
             const t = e.find(({ id: e }) => !1 === a.shownNotifications.has(e));
@@ -527,7 +527,7 @@ var it = (0, Ta.memo)(function ({ size: e, className: a, classNames: t, target: 
               read: !1,
               currentNotification: t?.item,
               shownNotifications:
-                void 0 !== t ? de(a.shownNotifications, t.id) : a.shownNotifications,
+                void 0 !== t ? ce(a.shownNotifications, t.id) : a.shownNotifications,
               bubbleCounter: void 0 !== t ? a.bubbleCounter + 1 : a.bubbleCounter,
             };
           });
@@ -545,7 +545,7 @@ var it = (0, Ta.memo)(function ({ size: e, className: a, classNames: t, target: 
                 read: !1,
                 currentNotification: t?.item,
                 shownNotifications:
-                  void 0 !== t ? de(a.shownNotifications, t.id) : a.shownNotifications,
+                  void 0 !== t ? ce(a.shownNotifications, t.id) : a.shownNotifications,
                 value: Za.progress,
                 bubbleCounter: et({
                   notification: t,
@@ -597,7 +597,7 @@ var it = (0, Ta.memo)(function ({ size: e, className: a, classNames: t, target: 
     fifth: "fifth",
     immediate: "immediate",
   },
-  ht = B.cubicBezier(0.33, 0, 0.25, 1),
+  ht = N.cubicBezier(0.33, 0, 0.25, 1),
   vt = (0, Ta.createContext)(null);
 function gt() {
   const e = (0, Ta.useContext)(vt);
@@ -612,18 +612,18 @@ function yt({ children: e }) {
     [s, r] = (0, Ta.useState)(new Set()),
     [n, i] = (0, Ta.useState)(!1),
     [l, o] = (0, Ta.useState)(!1),
-    c = Pe(),
-    d = oe(),
-    { active: u } = H(),
-    m = L(),
-    _ = L(),
-    p = L(),
-    f = L(),
-    b = L(),
-    h = L(),
-    v = L(),
-    g = L(),
-    y = L(),
+    c = we(),
+    d = ie(),
+    { active: u } = S(),
+    m = G(),
+    _ = G(),
+    p = G(),
+    f = G(),
+    b = G(),
+    h = G(),
+    v = G(),
+    g = G(),
+    y = G(),
     x = (0, Ta.useCallback)(
       function (e) {
         t(e);
@@ -658,7 +658,7 @@ function yt({ children: e }) {
             opacity: 1,
             config: { duration: 400, easing: ht },
             onRest: () => {
-              (t(bt.battleStatus), r((e) => de(e, bt.navigation)));
+              (t(bt.battleStatus), r((e) => ce(e, bt.navigation)));
             },
           });
         case bt.battleStatus:
@@ -667,18 +667,18 @@ function yt({ children: e }) {
             y: "0",
             config: { duration: 800, easing: ht },
             onRest: () => {
-              (t(bt.first), r((e) => de(e, bt.battleStatus)));
+              (t(bt.first), r((e) => ce(e, bt.battleStatus)));
             },
           });
         case bt.first:
-          return (t(bt.second), void r((e) => de(e, bt.first)));
+          return (t(bt.second), void r((e) => ce(e, bt.first)));
         case bt.second:
           return (
             p.start({
               maskSize: "100% 100%",
               config: { duration: 400, easing: ht },
               onRest: () => {
-                r((e) => de(e, bt.second));
+                r((e) => ce(e, bt.second));
               },
             }),
             void c.run(() => {
@@ -693,7 +693,7 @@ function yt({ children: e }) {
               opacity: 1,
               config: { duration: 400, easing: ht },
               onRest: () => {
-                r((e) => de(e, bt.third));
+                r((e) => ce(e, bt.third));
               },
             }),
             void c.run(() => {
@@ -706,7 +706,7 @@ function yt({ children: e }) {
               maskSize: "100% 100%",
               config: { duration: 400, easing: ht },
               onRest: () => {
-                r((e) => de(e, bt.fourth));
+                r((e) => ce(e, bt.fourth));
               },
             }),
             void c.run(() => {
@@ -719,7 +719,7 @@ function yt({ children: e }) {
               opacity: 1,
               config: { duration: 400, easing: ht },
               onRest: () => {
-                r((e) => de(e, bt.fifth));
+                r((e) => ce(e, bt.fifth));
               },
             }));
           break;
@@ -753,8 +753,8 @@ function yt({ children: e }) {
 var xt = "Divider_80a19f4b";
 function Nt({ classNames: e }) {
   return (0, Ma.jsx)("div", {
-    className: M(xt, e?.base),
-    children: (0, Ma.jsx)(E, {
+    className: V(xt, e?.base),
+    children: (0, Ma.jsx)(i, {
       className: e?.image,
       width: "100%",
       height: "100%",
@@ -767,24 +767,24 @@ var It = "Header_content_b9e0be90",
   jt = "Header_title_91e5448a",
   wt = "Header_divider_eb019c6",
   At = "Header_dividerImage_19f6e11",
-  Ct = g("Header", "Header_70aa1da5"),
+  Ct = p("Header", "Header_70aa1da5"),
   Bt = (0, Ta.forwardRef)(({ title: e, children: a, classNames: t, ...s }, r) => {
-    const n = K.resolve("strings");
+    const n = L.resolve("strings");
     return (0, Ma.jsxs)(Ct, {
       ...s,
       ref: r,
       children: [
         (0, Ma.jsxs)("div", {
-          className: M(It, t?.content),
+          className: V(It, t?.content),
           children: [
             (0, Ma.jsx)("div", {
-              className: M(jt, t?.title),
-              children: Y.toUpperCase(n.readOrEmpty(e)),
+              className: V(jt, t?.title),
+              children: K.toUpperCase(n.readOrEmpty(e)),
             }),
             a,
           ],
         }),
-        (0, Ma.jsx)(Nt, { classNames: { base: M(wt, t?.divider), image: At } }),
+        (0, Ma.jsx)(Nt, { classNames: { base: V(wt, t?.divider), image: At } }),
       ],
     });
   }),
@@ -824,21 +824,21 @@ var It = "Header_content_b9e0be90",
   kt = "IncomeStatement_scrollWrapper_ce2dde41",
   Et = "IncomeStatement_scrollContent_31153602",
   Ht = "IncomeStatement_scrollContent__initialized_ce1144d0",
-  Dt = g("CreditsIncomeStatement"),
+  Dt = p("CreditsIncomeStatement"),
   Ot = ({ children: e }) => {
-    const a = St(Ae().api);
-    return (0, Ma.jsx)(fe, { classNames: { wrapper: kt, content: M(Et, a && Ht) }, children: e });
+    const a = St(be().api);
+    return (0, Ma.jsx)(ea, { classNames: { wrapper: kt, content: V(Et, a && Ht) }, children: e });
   },
   Vt = (0, Ta.forwardRef)(({ children: e, className: a, scrollable: t, ...s }, r) =>
     (0, Ma.jsx)(Dt, {
-      className: M(Tt, a),
+      className: V(Tt, a),
       ...s,
       ref: r,
       children: t
-        ? (0, Ma.jsxs)(sa, {
+        ? (0, Ma.jsxs)(Fe, {
             children: [
               (0, Ma.jsx)(Ot, { children: e }),
-              (0, Ma.jsx)(ye, { classNames: { base: Rt } }),
+              (0, Ma.jsx)(la, { classNames: { base: Rt } }),
             ],
           })
         : e,
@@ -877,8 +877,8 @@ var It = "Header_content_b9e0be90",
   Gt = "freeXP",
   Ft = "credits",
   Ut = "gold",
-  Lt = "originalCrystals",
-  Xt = "eventCrystals",
+  Xt = "originalCrystals",
+  Lt = "eventCrystals",
   $t = "autoEquipCrystals",
   Kt = "totalCrystals",
   qt = "originalXP",
@@ -931,8 +931,8 @@ var It = "Header_content_b9e0be90",
   Gs = "autoLoadCredits",
   Fs = "autoEquipCredits",
   Us = "intermediateTotalCredits",
-  Ls = "totalCredits",
-  Xs = "goldEventPayments",
+  Xs = "totalCredits",
+  Ls = "goldEventPayments",
   $s = "goldPiggyBank",
   Ks = "intermediateTotalGold",
   qs = "totalGold",
@@ -961,8 +961,8 @@ var It = "Header_content_b9e0be90",
     [ds]: Is,
     [us]: js,
   },
-  rr = { [ks]: Xs, [Us]: Ks, [Ws]: $s, [Ls]: qs },
-  nr = [Lt, Xt, $t, Kt],
+  rr = { [ks]: Ls, [Us]: Ks, [Ws]: $s, [Xs]: qs },
+  nr = [Xt, Lt, $t, Kt],
   ir = [
     qt,
     _s,
@@ -1009,7 +1009,7 @@ var It = "Header_content_b9e0be90",
     Ts,
     Rs,
     ks,
-    Xs,
+    Ls,
     Es,
     Hs,
     Ds,
@@ -1025,13 +1025,13 @@ var It = "Header_content_b9e0be90",
     Ms,
     Gs,
     Fs,
-    Ls,
+    Xs,
     qs,
     Ws,
     $s,
   ],
-  or = new Set([Kt, qt, _s, ms, As, Cs, Us, Ks, Ms, Gs, Fs, Ls, qs, Ws, $s]),
-  cr = new Set([Ls, qs, Ks, Us]),
+  or = new Set([Kt, qt, _s, ms, As, Cs, Us, Ks, Ms, Gs, Fs, Xs, qs, Ws, $s]),
+  cr = new Set([Xs, qs, Ks, Us]),
   dr = "multiplier",
   ur = "firstWinMultiplier",
   mr = "fractionalMultiplier",
@@ -1078,7 +1078,7 @@ var xr = { [qt]: vr, [_s]: vr, [ms]: vr, [As]: vr, [Qs]: gr, [ds]: yr, [Is]: yr 
     [Ms]: vr,
     [Gs]: vr,
     [Fs]: vr,
-    [Ls]: vr,
+    [Xs]: vr,
     [qs]: vr,
     [Qs]: gr,
     [Ds]: yr,
@@ -1087,7 +1087,7 @@ var xr = { [qt]: vr, [_s]: vr, [ms]: vr, [As]: vr, [Qs]: gr, [ds]: yr, [Is]: yr 
 function Ir(e) {
   return !1 !== cr.has(e.paramName) && 0 === e.standard.gold && 0 === e.premium.gold;
 }
-var jr = { [Us]: (e) => !1 === Ir(e), [Ls]: (e) => !1 === Ir(e), [Ws]: (e, a) => a },
+var jr = { [Us]: (e) => !1 === Ir(e), [Xs]: (e) => !1 === Ir(e), [Ws]: (e, a) => a },
   wr = { xp: "library.xp", [Gt]: "library.freeXp", [Ft]: "library.credits", [Ut]: "library.gold" },
   Ar = [Qs, Ys, Zs, Js];
 function Cr(e) {
@@ -1121,7 +1121,7 @@ function kr(e) {
     currencyType: e.currencyType,
     baseValue: e.baseValue,
     premiumValue: e.premiumValue,
-    recordsItemsDetails: Ze(
+    recordsItemsDetails: qe(
       e.detailedItemRecords,
       (e, a) => ((e[a.itemName] = a.itemValue), e),
       {},
@@ -1135,9 +1135,9 @@ function Er(e, a) {
   return [t, s];
 }
 function Hr(e, a) {
-  const t = X(e.earned, kr),
-    s = X(e.expenses, kr),
-    r = X(e.total, kr),
+  const t = F(e.earned, kr),
+    s = F(e.expenses, kr),
+    r = F(e.total, kr),
     n = [Us, Ks],
     i = [Ws, $s, ws],
     [l, o] = Er(r, (e) => n.includes(e.paramName)),
@@ -1156,7 +1156,7 @@ function Hr(e, a) {
 var Dr = (e) => e in fr;
 function Or({ xp: e, freeXp: a }) {
   const t = e?.paramName || a?.paramName;
-  ma("string" == typeof t, "xp or freeXp paramName is not provided");
+  ua("string" == typeof t, "xp or freeXp paramName is not provided");
   const s = Dr(t) ? fr[t] : void 0,
     r =
       void 0 !== e?.recordsItemsDetails && Object.keys(e.recordsItemsDetails).length > 0
@@ -1173,7 +1173,7 @@ function Or({ xp: e, freeXp: a }) {
 }
 function Vr({ credits: e, gold: a }) {
   const t = e?.paramName || a?.paramName;
-  ma("string" == typeof t, "credits or gold paramName is not provided");
+  ua("string" == typeof t, "credits or gold paramName is not provided");
   const s = Dr(t) ? fr[t] : void 0,
     r =
       void 0 !== e?.recordsItemsDetails && Object.keys(e.recordsItemsDetails).length > 0
@@ -1190,25 +1190,25 @@ function Vr({ credits: e, gold: a }) {
 function zr(e, a) {
   const t = e.paramName;
   return (
-    ma(((e) => e in sr)(t), `No analogue for ${t} in free xp parameter names`),
+    ua(((e) => e in sr)(t), `No analogue for ${t} in free xp parameter names`),
     a.find((e) => sr[t] === e.paramName)
   );
 }
 function Wr(e, a) {
   const t = e.paramName;
   return (
-    ma(((e) => e in rr)(t), `No analogue for ${t} in gold parameter names`),
+    ua(((e) => e in rr)(t), `No analogue for ${t} in gold parameter names`),
     a.find((e) => rr[t] === e.paramName)
   );
 }
 function Mr(e, a) {
   return ((t = (function (e, a) {
-    const t = y(
+    const t = f(
         a,
         (e) => ar.has(e.paramName),
         (e) => Or({ freeXp: e }),
       ),
-      s = X(e, (e) => (er.has(e.paramName) ? Or({ xp: e }) : Or({ xp: e, freeXp: zr(e, a) })));
+      s = F(e, (e) => (er.has(e.paramName) ? Or({ xp: e }) : Or({ xp: e, freeXp: zr(e, a) })));
     return [...t, ...s];
   })(e, a)),
   t.filter((e) => {
@@ -1221,7 +1221,7 @@ function Mr(e, a) {
 }
 function Gr(e, a) {
   return ((t = (function (e, a) {
-    return X(e, (e) =>
+    return F(e, (e) =>
       tr.has(e.paramName) ? Vr({ credits: e }) : Vr({ credits: e, gold: Wr(e, a) }),
     );
   })(e, a)),
@@ -1250,7 +1250,7 @@ function Ur({ xp: e, freeXp: a }) {
     Hr({ earned: a.earned, expenses: a.expenses, total: a.total }),
   );
 }
-function Lr({ credits: e, gold: a }) {
+function Xr({ credits: e, gold: a }) {
   return (function (e, a) {
     return { records: Gr(e.records, a.records), total: Gr(e.total, a.total) };
   })(
@@ -1258,11 +1258,11 @@ function Lr({ credits: e, gold: a }) {
     Hr({ earned: a.earned, expenses: a.expenses, total: a.total }),
   );
 }
-var Xr = (e) => e.wotPlusType !== Mt.None,
-  [$r, Kr] = se()(({ observableModel: e }) => {
+var Lr = (e) => e.wotPlusType !== Mt.None,
+  [$r, Kr] = ee()(({ observableModel: e }) => {
     const a = {
         ...e.primitives(["hasAnyPremium", "wotPlusType", "hasPenalties"], "additionalBonus"),
-        hasWotPlus: e.transform(Xr, "additionalBonus"),
+        hasWotPlus: e.transform(Lr, "additionalBonus"),
         xp: {
           earned: e.arrayClone("financialReport.xp.earned"),
           expenses: e.arrayClone("financialReport.xp.expenses"),
@@ -1289,7 +1289,7 @@ var Xr = (e) => e.wotPlusType !== Mt.None,
           total: e.arrayClone("financialReport.crystals.total"),
         },
       },
-      t = ee.model(() =>
+      t = Z.model(() =>
         Ur({
           xp: { earned: a.xp.earned.get(), expenses: a.xp.expenses.get(), total: a.xp.total.get() },
           freeXp: {
@@ -1299,8 +1299,8 @@ var Xr = (e) => e.wotPlusType !== Mt.None,
           },
         }),
       ),
-      s = ee.model(() =>
-        Lr({
+      s = Z.model(() =>
+        Xr({
           credits: {
             earned: a.credits.earned.get(),
             expenses: a.credits.expenses.get(),
@@ -1313,7 +1313,7 @@ var Xr = (e) => e.wotPlusType !== Mt.None,
           },
         }),
       ),
-      r = ee.model(() =>
+      r = Z.model(() =>
         (function ({ earned: e, expenses: a, total: t }) {
           const s = Hr({ earned: e, expenses: a, total: t });
           return { records: Fr(s.records), total: Fr(s.total) };
@@ -1324,28 +1324,28 @@ var Xr = (e) => e.wotPlusType !== Mt.None,
         }),
       );
     return { ...a, computes: { experience: t, credits: s, crystals: r } };
-  }, ra),
+  }, aa),
   qr = "ListItem_received_ffdc3010",
   Qr = "ListItem_separator_71797768",
   Yr = "ListItem_label_4ab3c391",
   Zr = "ListItem_label__withIcon_c2381aa",
   Jr = "ListItem_labelIcon_acb0da4",
-  en = g("ListItem", "ListItem_bcdaabbd"),
+  en = p("ListItem", "ListItem_bcdaabbd"),
   an = (0, Ta.forwardRef)(
     ({ labelKey: e, children: a, classNames: t, params: s, labelIconPath: r, ...n }, i) => {
-      const l = K.resolve("images");
+      const l = L.resolve("images");
       return (0, Ma.jsxs)(en, {
         ...n,
         ref: i,
         "data-test-id": `${e}`,
         children: [
           (0, Ma.jsxs)("div", {
-            className: M(Yr, void 0 !== r && Zr, t?.label),
+            className: V(Yr, void 0 !== r && Zr, t?.label),
             children: [
               void 0 !== r &&
                 (0, Ma.jsx)("div", {
                   style: { backgroundImage: `url(${l.readOrEmpty(r)})` },
-                  className: M(Jr, t?.icon),
+                  className: V(Jr, t?.icon),
                 }),
               (0, Ma.jsx)(ha, { upgradeLegacy: !0, path: e, params: s }),
             ],
@@ -1363,12 +1363,12 @@ var Xr = (e) => e.wotPlusType !== Mt.None,
   rn = "Record_value__decreasing_8cff45fa",
   nn = ({ formatter: e, value: a, modifier: t, currency: s, classNames: r, iconPath: n }) => {
     if (void 0 === a) return null;
-    const i = t === mr || a < 0;
+    const l = t === mr || a < 0;
     return (0, Ma.jsxs)("div", {
-      className: M(tn, r?.base),
+      className: V(tn, r?.base),
       children: [
         (0, Ma.jsxs)("div", {
-          className: M(sn, i && rn, r?.value),
+          className: V(sn, l && rn, r?.value),
           "data-test-id": `${s}`,
           children: [
             Na(t)
@@ -1381,7 +1381,7 @@ var Xr = (e) => e.wotPlusType !== Mt.None,
             t === _r && (0, Ma.jsx)(ha, { path: "common.common.percent" }),
           ],
         }),
-        n && (0, Ma.jsx)(E, { width: 24, height: 24, path: n }),
+        n && (0, Ma.jsx)(i, { width: 24, height: 24, path: n }),
       ],
     });
   },
@@ -1425,18 +1425,18 @@ var gn = ({
     function o(a) {
       switch (e) {
         case Zt:
-          return Y.formatReal("woZeroDigits", a);
+          return K.formatReal("woZeroDigits", a);
         case Qs:
-          return Y.formatReal("fractional", a);
+          return K.formatReal("fractional", a);
         default:
-          return Y.formatNumber("integral", a);
+          return K.formatNumber("integral", a);
       }
     }
     return (0, Ma.jsxs)("div", {
-      className: M(ln, r && on),
+      className: V(ln, r && on),
       children: [
         (0, Ma.jsx)("div", {
-          className: M(
+          className: V(
             cn,
             un,
             vn({ wotPlusActive: l, paramName: e, value: a, hasPenalties: n }) && dn,
@@ -1446,20 +1446,20 @@ var gn = ({
             currency: "xp",
             modifier: hn(e, a) ? s : void 0,
             formatter: o,
-            classNames: { value: M(pn, i && fn) },
+            classNames: { value: V(pn, i && fn) },
             iconPath: Pr("xp", e),
           }),
         }),
         void 0 !== t &&
           (0, Ma.jsx)("div", { className: mn, children: (0, Ma.jsx)("div", { className: _n }) }),
         (0, Ma.jsx)("div", {
-          className: M(cn, vn({ wotPlusActive: l, paramName: e, value: t, hasPenalties: n }) && dn),
+          className: V(cn, vn({ wotPlusActive: l, paramName: e, value: t, hasPenalties: n }) && dn),
           children: (0, Ma.jsx)(nn, {
             value: t,
             currency: Gt,
             modifier: hn(e, t) ? s : void 0,
             formatter: o,
-            classNames: { value: M(pn, bn, i && fn) },
+            classNames: { value: V(pn, bn, i && fn) },
             iconPath: Pr(Gt, e),
           }),
         }),
@@ -1523,7 +1523,7 @@ var gn = ({
       className: Nn,
       children: (0, Ma.jsx)(ha, { path: "battle_results.details.calculations.maximum" }),
     }),
-  Sn = s(
+  Sn = Re(
     ({
       record: { paramName: e, premium: a, standard: t, modifier: s, recordsItemsDetails: r },
       total: n,
@@ -1549,7 +1549,7 @@ var gn = ({
           ...(f && { bonusFactor: hr(f) }),
           ...(m && { maximum: (0, Ma.jsx)(Pn, {}) }),
         },
-        classNames: { label: M(xn, Bn.has(e) && In) },
+        classNames: { label: V(xn, Bn.has(e) && In) },
         children: (0, Ma.jsxs)("div", {
           className: yn,
           children: [
@@ -1579,24 +1579,24 @@ var gn = ({
   Tn = "IncomeStatement_560dd244",
   Rn = "IncomeStatement_base__scroll_fb9f1475",
   kn = "IncomeStatement_item_48b34a63",
-  En = s(
+  En = Re(
     (0, Ta.forwardRef)(({ className: e, scrollable: a, ...t }, s) => {
       const { model: r } = Kr(),
         n = r.computes.experience();
       return (0, Ma.jsx)(Vt, {
         ...t,
         ref: s,
-        className: M(Tn, a && Rn, e),
+        className: V(Tn, a && Rn, e),
         scrollable: a,
-        children: X(n.records, (e) => (0, Ma.jsx)(Sn, { record: e, className: kn }, e.paramName)),
+        children: F(n.records, (e) => (0, Ma.jsx)(Sn, { record: e, className: kn }, e.paramName)),
       });
     }),
   ),
   Hn = "Total_item_a8580361",
   Dn = "Total_divider_1de1ca28",
   On = "Total_dividerImage_ab06168d",
-  Vn = g("ExperienceTotal", "Total_19236d49"),
-  zn = s(
+  Vn = p("ExperienceTotal", "Total_19236d49"),
+  zn = Re(
     (0, Ta.forwardRef)((e, a) => {
       const { model: t } = Kr(),
         s = t.computes.experience();
@@ -1612,39 +1612,39 @@ var gn = ({
   ),
   Wn = "Experience_a014c8c",
   Mn = "Experience_base__scroll_f75d07c6",
-  Gn = g("Experience"),
+  Gn = p("Experience"),
   Fn = (0, Ta.forwardRef)(({ scrollable: e, className: a, ...t }, s) =>
-    (0, Ma.jsx)(Gn, { ...t, ref: s, className: M(Wn, e && Mn, a) }),
+    (0, Ma.jsx)(Gn, { ...t, ref: s, className: V(Wn, e && Mn, a) }),
   );
 ((Fn.Header = Pt), (Fn.Item = Sn), (Fn.Total = zn), (Fn.IncomeStatement = En));
 var Un = "Header_cbd845ec",
-  Ln = "Header_content_a63fb46c",
-  Xn = "Header_title_7b852a7",
+  Xn = "Header_content_a63fb46c",
+  Ln = "Header_title_7b852a7",
   $n = "Header_title__active_e5dd0f77",
   Kn = "Header_title__premium_2c23921f",
   qn = "Header_icon_3b4dc587",
-  Qn = s(
+  Qn = Re(
     (0, Ta.forwardRef)(({ className: e, ...a }, t) => {
       const { model: s } = Kr(),
         r = s.hasAnyPremium.get();
       return (0, Ma.jsx)(Bt, {
         ...a,
         ref: t,
-        className: M(Un, e),
+        className: V(Un, e),
         title: "battle_results.details.credits",
         children: (0, Ma.jsxs)("div", {
-          className: Ln,
+          className: Xn,
           children: [
             (0, Ma.jsx)("div", {
-              className: M(Xn, !r && $n),
+              className: V(Ln, !r && $n),
               children: (0, Ma.jsx)(ha, { path: "battle_results.common.details.noPremTitle" }),
             }),
             (0, Ma.jsxs)("div", {
-              className: M(Xn, r && $n, Kn),
+              className: V(Ln, r && $n, Kn),
               children: [
                 (0, Ma.jsx)("div", {
                   className: qn,
-                  children: (0, Ma.jsx)(E, {
+                  children: (0, Ma.jsx)(i, {
                     width: 32,
                     height: 32,
                     path: "post_battle.wot_premium_32x32",
@@ -1689,32 +1689,32 @@ var oi = ({
   }) => {
     function l(e, a) {
       return "aogasFactor" === n
-        ? Y.formatReal("fractional", e)
-        : Y.formatNumber("gold" === a ? "gold" : "integral", e);
+        ? K.formatReal("fractional", e)
+        : K.formatNumber("gold" === a ? "gold" : "integral", e);
     }
     return (0, Ma.jsxs)("div", {
-      className: M(Yn, s && Zn),
+      className: V(Yn, s && Zn),
       children: [
         (0, Ma.jsx)("div", {
-          className: M(Jn, ai, li({ paramName: n, wotPlusActive: i, value: e }) && ei),
+          className: V(Jn, ai, li({ paramName: n, wotPlusActive: i, value: e }) && ei),
           children: (0, Ma.jsx)(nn, {
             formatter: l,
             value: e,
             currency: Ft,
             modifier: t,
-            classNames: { value: M(ri, r && ni) },
+            classNames: { value: V(ri, r && ni) },
             iconPath: Pr(Ft, n),
           }),
         }),
         void 0 !== a &&
           (0, Ma.jsx)("div", { className: ti, children: (0, Ma.jsx)("div", { className: si }) }),
         (0, Ma.jsx)("div", {
-          className: M(Jn, 0 === a && ei),
+          className: V(Jn, 0 === a && ei),
           children: (0, Ma.jsx)(nn, {
             value: a,
             currency: Ut,
             modifier: t,
-            classNames: { value: M(ri, ii, r && ni) },
+            classNames: { value: V(ri, ii, r && ni) },
             formatter: l,
             iconPath: Pr(Ut, n),
           }),
@@ -1733,7 +1733,7 @@ var oi = ({
     [Rs]: "battlePayments",
     [ks]: "event",
     [Hs]: "holidayOps",
-    [Xs]: "event",
+    [Ls]: "event",
     [Es]: "referralBonus.fullLabel",
     [Ds]: "wotPlusBonus",
     [Os]: "wotPlusProBoost",
@@ -1748,7 +1748,7 @@ var oi = ({
     [Ms]: "autoRepair",
     [Gs]: "autoLoad",
     [Fs]: "autoEquip",
-    [Ls]: "total",
+    [Xs]: "total",
     [qs]: "total",
     [Ws]: "piggyBankInfo",
     [$s]: "piggyBankInfo",
@@ -1758,7 +1758,7 @@ var oi = ({
   pi = { [Ds]: "subscription.wot_plus_32x32" },
   fi = { [Mt.None]: void 0, [Mt.Core]: pi, [Mt.Pro]: _i },
   bi = [Ds, Os],
-  hi = s(({ record: e, total: a, ...t }) => {
+  hi = Re(({ record: e, total: a, ...t }) => {
     const { model: s } = Kr(),
       r = s.hasAnyPremium.get(),
       n = s.hasWotPlus.get(),
@@ -1767,13 +1767,13 @@ var oi = ({
     const u = d?.referralFactor,
       m = d?.bonusFactor,
       _ = mi[i],
-      p = jr[Ls](e, n),
+      p = jr[Xs](e, n),
       f = fi[s.wotPlusType.get()]?.[i];
     return (0, Ma.jsx)(an, {
       ...t,
       labelIconPath: f,
       labelKey: `battle_results.details.calculations.${_}`,
-      classNames: { label: M(di, bi.includes(i) && ui) },
+      classNames: { label: V(di, bi.includes(i) && ui) },
       params: { ...(u && { bonusFactor: br(u) }), ...(m && { bonusFactor: hr(m) }) },
       children: (0, Ma.jsxs)("div", {
         className: ci,
@@ -1803,24 +1803,24 @@ var oi = ({
   vi = "IncomeStatement_560dd244",
   gi = "IncomeStatement_base__scroll_fb9f1475",
   yi = "IncomeStatement_item_48b34a63",
-  xi = s(
+  xi = Re(
     (0, Ta.forwardRef)(({ className: e, scrollable: a, ...t }, s) => {
       const { model: r } = Kr(),
         n = r.computes.credits();
       return (0, Ma.jsx)(Vt, {
         ...t,
         ref: s,
-        className: M(vi, a && gi, e),
+        className: V(vi, a && gi, e),
         scrollable: a,
-        children: X(n.records, (e) => (0, Ma.jsx)(hi, { record: e, className: yi }, e.paramName)),
+        children: F(n.records, (e) => (0, Ma.jsx)(hi, { record: e, className: yi }, e.paramName)),
       });
     }),
   ),
   Ni = "Total_item_de53c8b0",
   Ii = "Total_divider_1de1ca28",
   ji = "Total_dividerImage_ab06168d",
-  wi = g("CreditsTotal", "Total_19236d49"),
-  Ai = s(
+  wi = p("CreditsTotal", "Total_19236d49"),
+  Ai = Re(
     (0, Ta.forwardRef)((e, a) => {
       const { model: t } = Kr(),
         s = t.computes.credits();
@@ -1836,9 +1836,9 @@ var oi = ({
   ),
   Ci = "Credits_68f91d81",
   Bi = "Credits_base__scroll_759f08f3",
-  Pi = g("Credits"),
+  Pi = p("Credits"),
   Si = (0, Ta.forwardRef)(({ scrollable: e, className: a, ...t }, s) =>
-    (0, Ma.jsx)(Pi, { ...t, ref: s, className: M(Ci, e && Bi, a) }),
+    (0, Ma.jsx)(Pi, { ...t, ref: s, className: V(Ci, e && Bi, a) }),
   );
 ((Si.Header = Qn), (Si.Item = hi), (Si.Total = Ai), (Si.IncomeStatement = xi));
 var Ti = "Item_currencyValue_81f5b9fb",
@@ -1846,33 +1846,33 @@ var Ti = "Item_currencyValue_81f5b9fb",
   ki = "Item_currencyValue__negative_5e98369f",
   Ei = "Item_label_5d6964d6",
   Hi = {
-    [Lt]: "battle_results.details.calculations.crystal.total",
-    [Xt]: "battle_results.details.calculations.crystal.events",
+    [Xt]: "battle_results.details.calculations.crystal.total",
+    [Lt]: "battle_results.details.calculations.crystal.events",
     [$t]: "battle_results.details.calculations.autoBoosters",
     [Kt]: "battle_results.details.calculations.total",
   },
   Di = ({ record: e, total: a, ...t }) => {
-    const { paramName: s, baseValue: n } = e;
+    const { paramName: s, baseValue: r } = e;
     return ((e) => e in Hi)(s)
       ? (0, Ma.jsx)(an, {
           ...t,
           labelKey: Hi[s],
           classNames: { label: Ei, ...t.classNames },
-          children: (0, Ma.jsx)(r, {
+          children: (0, Ma.jsx)(ke, {
             reverse: !0,
             type: "crystal",
-            size: D.small,
+            size: C.small,
             children: (0, Ma.jsx)("div", {
-              className: M(Ti, n < 0 && ki, a && Ri),
-              children: Y.formatNumber("integral", n),
+              className: V(Ti, r < 0 && ki, a && Ri),
+              children: K.formatNumber("integral", r),
             }),
           }),
         })
       : (console.error(`Parameter name "${s} is not valid for bonds`), null);
   },
   Oi = "IncomeStatement_item_48b34a63",
-  Vi = g("BondsIncomeStatement"),
-  zi = s(
+  Vi = p("BondsIncomeStatement"),
+  zi = Re(
     (0, Ta.forwardRef)((e, a) => {
       const { model: t } = Kr(),
         s = t.computes.crystals();
@@ -1887,8 +1887,8 @@ var Ti = "Item_currencyValue_81f5b9fb",
   Mi = "Total_item__extinguished_4be8343f",
   Gi = "Total_divider_1de1ca28",
   Fi = "Total_dividerImage_ab06168d",
-  Ui = g("BondsTotal", "Total_120fb0c4"),
-  Li = s(
+  Ui = p("BondsTotal", "Total_120fb0c4"),
+  Xi = Re(
     (0, Ta.forwardRef)((e, a) => {
       const { model: t } = Kr(),
         s = t.computes.crystals();
@@ -1900,7 +1900,7 @@ var Ti = "Item_currencyValue_81f5b9fb",
           s.total.map((e) =>
             (0, Ma.jsx)(
               Di,
-              { total: !0, record: e, className: M(Wi, (!e.baseValue || 0 === e.baseValue) && Mi) },
+              { total: !0, record: e, className: V(Wi, (!e.baseValue || 0 === e.baseValue) && Mi) },
               e.paramName,
             ),
           ),
@@ -1908,11 +1908,11 @@ var Ti = "Item_currencyValue_81f5b9fb",
       });
     }),
   ),
-  Xi = (0, Ta.forwardRef)((e, a) =>
+  Li = (0, Ta.forwardRef)((e, a) =>
     (0, Ma.jsx)(Bt, { ...e, title: "battle_results.details.crystal", ref: a }),
   ),
-  $i = g("Bonds");
-(($i.Header = Xi), ($i.Item = Di), ($i.Total = Li), ($i.IncomeStatement = zi));
+  $i = p("Bonds");
+(($i.Header = Li), ($i.Item = Di), ($i.Total = Xi), ($i.IncomeStatement = zi));
 var Ki = "FinancialReport_content_99bf970f",
   qi = "FinancialReport_leftContent_75c21204",
   Qi = "FinancialReport_bonds_cc81cbc0",
@@ -1921,18 +1921,18 @@ var Ki = "FinancialReport_content_99bf970f",
   Ji = "FinancialReport_credits_7712b0c",
   el = "FinancialReport_header_d56ebc61",
   al = "FinancialReport_total_bdf3e42b",
-  tl = g("FinancialReport", "FinancialReport_c3cc562a"),
+  tl = p("FinancialReport", "FinancialReport_c3cc562a"),
   sl = ({ className: e }) => {
     const [a, t] = (0, Ta.useState)({ credits: !1, experience: !1 }),
       s = (0, Ta.useRef)(null),
       r = (0, Ta.useRef)(null),
       n = (0, Ta.useRef)(null),
-      i = na(
+      i = sa(
         { margin: 18 },
         { medium: { margin: 19 }, large: { margin: 16 }, extraLarge: { margin: 30 } },
       );
     return (
-      $(
+      U(
         s,
         (0, Ta.useCallback)(() => {
           if (!s.current || !r.current || !n.current) return;
@@ -2002,59 +2002,59 @@ var Ki = "FinancialReport_content_99bf970f",
   rl = (function (e) {
     return ((e.Done = "done"), (e.Locked = "notAvailable"), (e.Active = ""), e);
   })({}),
-  nl = I({
-    index: f(),
-    name: te(),
-    value: te(),
-    isCompensation: C(),
-    tooltipId: te(),
-    tooltipContentId: te(),
-    label: te(),
-    probability: f(),
-    item: ea(te()),
-    icon: ea(te()),
-    iconBig: ea(te()),
-    iconSmall: ea(te()),
+  nl = X({
+    index: m(),
+    name: v(),
+    value: v(),
+    isCompensation: T(),
+    tooltipId: v(),
+    tooltipContentId: v(),
+    label: v(),
+    probability: m(),
+    item: q(v()),
+    icon: q(v()),
+    iconBig: q(v()),
+    iconSmall: q(v()),
   }),
-  il = I({ conditionType: te() }),
-  ll = I({
+  il = X({ conditionType: v() }),
+  ll = X({
     ...il.entries,
-    titleData: te(),
-    descrData: te(),
-    iconKey: te(),
-    current: f(),
-    total: f(),
-    earned: f(),
-    progressType: te(),
-    sortKey: te(),
+    titleData: v(),
+    descrData: v(),
+    iconKey: v(),
+    current: m(),
+    total: m(),
+    earned: m(),
+    progressType: v(),
+    sortKey: v(),
   }),
-  ol = I({ ...il.entries, items: N(t([ll, Q(() => ol)])) }),
-  cl = I({
-    id: te(),
-    groupId: te(),
-    type: f(),
-    title: te(),
-    description: te(),
-    decoration: f(),
-    status: ya(rl),
+  ol = X({ ...il.entries, items: A(Q([ll, O(() => ol)])) }),
+  cl = X({
+    id: v(),
+    groupId: v(),
+    type: m(),
+    title: v(),
+    description: v(),
+    decoration: m(),
+    status: h(rl),
   }),
   dl =
-    (I({
+    (X({
       ...cl.entries,
-      bonuses: N(nl),
+      bonuses: A(nl),
       preBattleCondition: ol,
       bonusCondition: ol,
       postBattleCondition: ol,
     }),
-    I({
-      animated: ea(C()),
-      completed: ea(C()),
-      component: W((e) => va(e)),
-      categoryOrder: f(),
-      notifications: ea(N(I({ id: te(), item: W((e) => (0, Ta.isValidElement)(e)) }))),
+    X({
+      animated: q(T()),
+      completed: q(T()),
+      component: o((e) => va(e)),
+      categoryOrder: m(),
+      notifications: q(A(X({ id: v(), item: o((e) => (0, Ta.isValidElement)(e)) }))),
     })),
-  ul = t([I({ status: h("loaded"), result: dl }), I({ status: h("loading") })]),
-  ml = K.resolve("strings"),
+  ul = Q([X({ status: ya("loaded"), result: dl }), X({ status: ya("loading") })]),
+  ml = L.resolve("strings"),
   _l = ["huntsman", "medalGore", "medalStark"],
   pl = "markOfMastery",
   fl = "marksOnGun",
@@ -2081,7 +2081,7 @@ function Nl(e) {
                 yl);
 }
 function Il(e) {
-  return J(e, (e, a) => {
+  return Y(e, (e, a) => {
     const t = Nl(e),
       s = Nl(a),
       r = xl.indexOf(t),
@@ -2142,8 +2142,8 @@ var Vl = "premiumInfo",
   Gl = "requiredRecentBattleAndVehicle",
   Fl = "invalidBattleType",
   Ul = "noVehicle",
-  Ll = "fasterEducationCrewNotActive",
-  Xl = "fasterEducationCrewActive",
+  Xl = "fasterEducationCrewNotActive",
+  Ll = "fasterEducationCrewActive",
   $l = "noCrew",
   Kl = "premiumEarnings",
   ql = "creditsAdvertising",
@@ -2155,7 +2155,7 @@ var Vl = "premiumInfo",
   ao = "plusEarnings",
   to = "plusYouRock",
   so = { credits: ql, premium: Ql, squad: Yl, bonus: Zl, quests: Jl },
-  ro = m(N(t(Object.values(so).map((e) => h(e))))),
+  ro = w(A(Q(Object.values(so).map((e) => ya(e))))),
   no = [so.credits, so.premium, so.squad, so.bonus, so.quests];
 var io = {
     [zt.IsApplied]: Wl,
@@ -2163,8 +2163,8 @@ var io = {
     [zt.IsNotVictory]: Ml,
     [zt.InvalidBattleType]: Fl,
     [zt.NoVehicle]: Ul,
-    [zt.FasterEducationCrewActive]: Xl,
-    [zt.FasterEducationCrewNotActive]: Ll,
+    [zt.FasterEducationCrewActive]: Ll,
+    [zt.FasterEducationCrewNotActive]: Xl,
     [zt.NoCrew]: $l,
   },
   lo = {
@@ -2174,7 +2174,7 @@ var io = {
       define: ({ supportedAdvertisements: e, usedAdvertisements: a }) => {
         const t = e.filter((e) => !1 === a.includes(e))[0] ?? e[0];
         return (
-          ma(
+          ua(
             void 0 !== t,
             "advertisingState is not recognized. Check please supportedAdvertisements state. It is not possible to have empty supportedAdvertisements array in case if the widget in the premiumAdvertising state",
           ),
@@ -2283,7 +2283,7 @@ function fo(e) {
   };
 }
 function bo(e) {
-  return { labelKey: e.labelKey, paramValueType: e.paramValueType, value: X(e.value, (e) => e) };
+  return { labelKey: e.labelKey, paramValueType: e.paramValueType, value: F(e.value, (e) => e) };
 }
 function ho(e) {
   return {
@@ -2291,25 +2291,25 @@ function ho(e) {
       label: e.label,
       labelKey: e.labelKey,
       paramValueType: e.paramValueType,
-      value: X(e.value, (e) => e),
+      value: F(e.value, (e) => e),
     }),
-    details: X(e.details, (e) => bo(e)),
+    details: F(e.details, (e) => bo(e)),
   };
 }
 function vo(e) {
-  const a = A(e.detailedStatistics, (e) => e.labelKey === co.TeamHitsDamage)?.value,
-    t = void 0 !== a ? q(a, 0) : 0,
+  const a = x(e.detailedStatistics, (e) => e.labelKey === co.TeamHitsDamage)?.value,
+    t = void 0 !== a ? $(a, 0) : 0,
     s = e.efficiencyValues.kills - (t ?? 0);
   return {
     personal: e.isPersonal,
     squadIndex: e.squadIndex,
-    achievements: X(e.achievements, fo),
-    account: he(e.userNames),
+    achievements: F(e.achievements, fo),
+    account: ta(e.userNames),
     userStatus: ((n = e.userStatus), { abandonBattle: n.isLeftBattle, deathReason: n.deathReason }),
-    killer: he(e.userStatus.killer),
+    killer: ta(e.userStatus.killer),
     vehicle: Ca(e.vehicle.vehicleCD, e.vehicle.techName)
       ? void 0
-      : { ...be(e.vehicle), longName: e.vehicle.longName },
+      : { ...le(e.vehicle), longName: e.vehicle.longName },
     efficiencyValues: {
       substractedAlliesKills: s,
       ...((r = e.efficiencyValues),
@@ -2320,7 +2320,7 @@ function vo(e) {
         prestigePoints: r.prestigePoints,
       }),
     },
-    detailedStatistics: X(e.detailedStatistics, ho),
+    detailedStatistics: F(e.detailedStatistics, ho),
     databaseId: e.databaseID,
   };
   var r, n;
@@ -2346,7 +2346,7 @@ function Ao(e, a, t) {
 function Co({ anonymizer: e, personal: a, platoonType: t }) {
   return !(a || !e) && (t === wo || null === t);
 }
-var [Bo, Po] = se()(
+var [Bo, Po] = ee()(
     (e) => {
       const { observableModel: a, cleanup: t } = e,
         s = {
@@ -2368,37 +2368,37 @@ var [Bo, Po] = se()(
         r = {
           battleInfo: a.transform(uo, "battleInfo"),
           additionalBonus: a.transform(po, "additionalBonus"),
-          allPlayersDictionary: V.box({}),
+          allPlayersDictionary: H.box({}),
           personalEfficiency: {
-            opened: V.box(!1),
-            achievements: a.transform((e) => Il(X(e, fo)), "achievements"),
+            opened: H.box(!1),
+            achievements: a.transform((e) => Il(F(e, fo)), "achievements"),
             statistics: {
-              details: V.box([]),
-              capturePoints: V.box(0),
-              droppedCapturePoints: V.box(0),
+              details: H.box([]),
+              capturePoints: H.box(0),
+              droppedCapturePoints: H.box(0),
             },
           },
           teamsStatistic: {
-            allies: V.box([]),
-            enemies: V.box([]),
-            sorting: V.box({ column: El.Vehicle, sortDirection: Hl.Desc }),
-            selectedRow: V.box(),
+            allies: H.box([]),
+            enemies: H.box([]),
+            sorting: H.box({ column: El.Vehicle, sortDirection: Hl.Desc }),
+            selectedRow: H.box(),
           },
-          user: { names: V.box(), status: V.box() },
+          user: { names: H.box(), status: H.box() },
           pathToPlugins: a.dict("pathToPlugins"),
-          notificationList: V.box([]),
+          notificationList: H.box([]),
           ...a.primitives(["warningType"]),
         };
       (wa(t)(() => {
         const e = {};
         (r.teamsStatistic.allies.set(
-          X(s.teamsStatistic.allies.get(), (a) => {
+          F(s.teamsStatistic.allies.get(), (a) => {
             const t = vo(a);
             return ((e[t.account.username] = t), t);
           }),
         ),
           r.teamsStatistic.enemies.set(
-            X(s.teamsStatistic.enemies.get(), (a) => {
+            F(s.teamsStatistic.enemies.get(), (a) => {
               const t = vo(a);
               return ((e[t.account.username] = t), t);
             }),
@@ -2422,12 +2422,12 @@ var [Bo, Po] = se()(
               s.personalEffiency.droppedCapturePoints.get(),
             ));
         }));
-      const n = ee.structural(() =>
+      const n = Z.structural(() =>
           (function ({ anyPremium: e, credits: a, crystals: t, gold: s, xp: r }) {
-            const n = A(a, (e) => e.paramName === Us),
-              i = A(s, (e) => e.paramName === qs),
-              l = A(r, (e) => e.paramName === ms),
-              o = A(t, (e) => e.paramName === Kt),
+            const n = x(a, (e) => e.paramName === Us),
+              i = x(s, (e) => e.paramName === qs),
+              l = x(r, (e) => e.paramName === ms),
+              o = x(t, (e) => e.paramName === Kt),
               c = [];
             return (
               n && c.push(_o(n, e)),
@@ -2444,31 +2444,31 @@ var [Bo, Po] = se()(
             xp: s.xp.total.get(),
           }),
         ),
-        i = ee.structural(() => r.pathToPlugins.values().map((e) => ({ url: e.get() }))),
-        l = ee.shallow(() => {
-          const e = A(r.teamsStatistic.allies.get(), (e) => e.personal);
+        i = Z.structural(() => r.pathToPlugins.values().map((e) => ({ url: e.get() }))),
+        l = Z.shallow(() => {
+          const e = x(r.teamsStatistic.allies.get(), (e) => e.personal);
           return (
-            ma(void 0 !== e, "Personal info is not found"),
-            ma(ja(e), "There is no vehicle data in the personal info"),
+            ua(void 0 !== e, "Personal info is not found"),
+            ua(ja(e), "There is no vehicle data in the personal info"),
             e
           );
         }),
-        o = ee.shallow(() => {
+        o = Z.shallow(() => {
           const e = r.teamsStatistic.selectedRow.get();
           if (void 0 === e) return;
           const a = (e.team === yo ? r.teamsStatistic.allies : r.teamsStatistic.enemies).get();
-          return A(a, (a) => a.account.username === e.username);
+          return x(a, (a) => a.account.username === e.username);
         }),
-        c = ee.shallow(() => {
+        c = Z.shallow(() => {
           const e = r.allPlayersDictionary.get();
           return {
             assault: r.personalEfficiency.statistics.capturePoints.get(),
             defend: r.personalEfficiency.statistics.droppedCapturePoints.get(),
-            rows: Ze(
+            rows: qe(
               s.personalEffiency.details.get(),
               (a, t) => {
                 const s = (function (e) {
-                  return Ze(
+                  return qe(
                     e.personalEfficiencyItems,
                     (e, a) => {
                       switch (a.paramType) {
@@ -2510,13 +2510,13 @@ var [Bo, Po] = se()(
                 })(t);
                 if (
                   (function (e) {
-                    return je.structural(e, go);
+                    return xe.structural(e, go);
                   })(s)
                 )
                   return a;
                 const r = e[t.userName];
                 return (
-                  ma(void 0 !== r, `Such enemy ${t.userName} is not found`),
+                  ua(void 0 !== r, `Such enemy ${t.userName} is not found`),
                   a.push({
                     ...s,
                     account: r.account,
@@ -2531,14 +2531,14 @@ var [Bo, Po] = se()(
             ),
           };
         }),
-        d = ee.shallow(() => {
-          const e = A(s.xp.total.get(), (e) => "totalXP" === e.paramName);
-          ma(void 0 !== e, "totalXP record is not found in the financial report");
-          const a = A(s.credits.total.get(), (e) => "totalCredits" === e.paramName),
-            t = A(s.credits.total.get(), (e) => "intermediateTotalCredits" === e.paramName);
+        d = Z.shallow(() => {
+          const e = x(s.xp.total.get(), (e) => "totalXP" === e.paramName);
+          ua(void 0 !== e, "totalXP record is not found in the financial report");
+          const a = x(s.credits.total.get(), (e) => "totalCredits" === e.paramName),
+            t = x(s.credits.total.get(), (e) => "intermediateTotalCredits" === e.paramName);
           return (
-            ma(void 0 !== a, "totalCredits record is not found in the financial report"),
-            ma(
+            ua(void 0 !== a, "totalCredits record is not found in the financial report"),
+            ua(
               void 0 !== t,
               "intermediateTotalCredits record is not found in the financial report",
             ),
@@ -2552,7 +2552,7 @@ var [Bo, Po] = se()(
             }
           );
         }),
-        u = ee.primitive(() => {
+        u = Z.primitive(() => {
           const { status: e, leave: a } = r.battleInfo.get();
           return "win" === e && !a;
         });
@@ -2586,20 +2586,20 @@ var [Bo, Po] = se()(
             : { localStorage: JSON.stringify([...t, e]) };
         }, "additionalBonus.onLocalStorageUpdated"),
         teamEfficiency: {
-          sort: Je((e) => {
+          sort: Qe((e) => {
             (a.teamsStatistic.sorting.set(e), t(e));
           }),
-          selectRow: Je((e) => {
+          selectRow: Qe((e) => {
             const t = a.teamsStatistic.selectedRow.get();
             t?.team !== e?.team || t?.username !== e?.username
               ? a.teamsStatistic.selectedRow.set(e)
               : a.teamsStatistic.selectedRow.set(void 0);
           }),
         },
-        setNotifications: Je((e) => {
+        setNotifications: Qe((e) => {
           a.notificationList.set(e);
         }),
-        pushNotifications: Je((e) => {
+        pushNotifications: Qe((e) => {
           0 !== e.length && a.notificationList.set([...a.notificationList.get(), ...e]);
         }),
       };
@@ -2609,7 +2609,7 @@ var [Bo, Po] = se()(
   To = "NoProgress_header_fd4fa20b",
   Ro = "NoProgress_description_965e21c0",
   ko = xa(function () {
-    const e = K.resolve("strings"),
+    const e = L.resolve("strings"),
       { controls: a } = Po();
     return (0, Ma.jsxs)("div", {
       className: So,
@@ -2622,8 +2622,8 @@ var [Bo, Po] = se()(
           className: Ro,
           children: e.readOrEmpty("battle_results.common.missions.noProgress.description"),
         }),
-        (0, Ma.jsx)(i, {
-          theme: i.themes.secondary,
+        (0, Ma.jsx)(t, {
+          theme: t.themes.secondary,
           onClick: a.openMissions,
           children: e.readOrEmpty("battle_results.common.missions.noProgress.button"),
         }),
@@ -2633,46 +2633,46 @@ var [Bo, Po] = se()(
 var Eo = "MissionsProgress_ca7ca547",
   Ho = "MissionsProgress_content_b1e9d53b",
   Do = "MissionsProgress_verticalBar_a9f04f7f",
-  Oo = B.cubicBezier(0.23, 0, 0.57, 1),
-  Vo = g("MissionsProgress", Eo);
+  Oo = N.cubicBezier(0.23, 0, 0.57, 1),
+  Vo = p("MissionsProgress", Eo);
 function zo(e) {
   return e.reduce((e, a) => (a.result.notifications && e.push(...a.result.notifications), e), []);
 }
 function Wo(e) {
-  return y(
+  return f(
     e,
     (e) => Boolean(e.result.animated),
     (e, a) => a,
   );
 }
 var Mo = xa(function ({ className: e }) {
-    const { model: t, controls: s } = Po(),
-      { active: r } = H(),
+    const { model: a, controls: t } = Po(),
+      { active: r } = S(),
       [n, i] = (0, Ta.useState)(!1),
-      [o, c] = (0, Ta.useState)(!1),
-      [d, u] = (0, Ta.useState)(-1),
-      m = (function (e) {
+      [l, o] = (0, Ta.useState)(!1),
+      [c, d] = (0, Ta.useState)(-1),
+      u = (function (e) {
         const [a, t] = (0, Ta.useState)({}),
-          s = (0, Ta.useRef)({}),
-          r = (0, Ta.useRef)({});
+          r = (0, Ta.useRef)({}),
+          n = (0, Ta.useRef)({});
         return (
           (0, Ta.useEffect)(() => {
-            const n = [],
-              i = r.current,
-              o = s.current;
+            const i = [],
+              l = n.current,
+              o = r.current;
             function c(e, a) {
-              (e.destroy(), delete o[a], delete i[a]);
+              (e.destroy(), delete o[a], delete l[a]);
             }
             return (
               (async function () {
-                const s = await Promise.allSettled(
-                  y(
+                const r = await Promise.allSettled(
+                  f(
                     e,
-                    (e) => !(e.url in a || e.url in i),
+                    (e) => !(e.url in a || e.url in l),
                     async (e) => {
-                      ((i[e.url] = !0), t((a) => ({ ...a, [e.url]: { status: "loading" } })));
-                      const a = await l(e.url);
-                      return n.includes(e.url)
+                      ((l[e.url] = !0), t((a) => ({ ...a, [e.url]: { status: "loading" } })));
+                      const a = await s(e.url);
+                      return i.includes(e.url)
                         ? (c(a, e.url), { type: "rejected" })
                         : ((o[e.url] = a),
                           a
@@ -2691,14 +2691,14 @@ var Mo = xa(function ({ className: e }) {
                     {},
                   ),
                 );
-                t((e) => ({ ...e, ...s }));
-                for (const e in s) delete i[e];
+                t((e) => ({ ...e, ...r }));
+                for (const e in r) delete l[e];
               })(),
               () => {
                 Object.keys(o)
                   .filter((a) => !e.some((e) => a === e.url))
                   .forEach((e) => {
-                    if (e in i) return void n.push(e);
+                    if (e in l) return void i.push(e);
                     const a = o[e];
                     if (!a) return console.error(`Can't destroy plugin with url ${e}`);
                     c(a, e);
@@ -2708,13 +2708,13 @@ var Mo = xa(function ({ className: e }) {
           }, [e]),
           a
         );
-      })(t.computes.pathToPlugins()),
-      _ = (0, Ta.useMemo)(() => {
+      })(a.computes.pathToPlugins()),
+      m = (0, Ta.useMemo)(() => {
         return (
-          (e = m),
+          (e = u),
           Object.entries(e)
             .map(([e, a]) => {
-              const t = Z(ul, a);
+              const t = Ye(ul, a);
               return t.success
                 ? t.output
                 : (console.error(`Failure to load plugin: ${e}`, t.issues), { status: "failure" });
@@ -2728,54 +2728,54 @@ var Mo = xa(function ({ className: e }) {
             })
         );
         var e;
-      }, [m]),
-      { notifications: p, animatablePluginIndexes: f } = (0, Ta.useMemo)(
-        () => ({ notifications: zo(_), animatablePluginIndexes: Wo(_) }),
-        [_],
+      }, [u]),
+      { notifications: _, animatablePluginIndexes: p } = (0, Ta.useMemo)(
+        () => ({ notifications: zo(m), animatablePluginIndexes: Wo(m) }),
+        [m],
       );
-    z(() => u((e) => e + 1), d > -1 && d < f.length ? 600 : void 0);
-    const [b, h] = _a(() => ({
+    D(() => d((e) => e + 1), c > -1 && c < p.length ? 600 : void 0);
+    const [b, h] = ma(() => ({
       from: { opacity: 0 },
       config: { duration: 660, easing: Oo },
-      onRest: () => u(0),
+      onRest: () => d(0),
     }));
     return (
       (0, Ta.useEffect)(() => {
         r === Ba.progression &&
-          (h.start({ to: { opacity: 1 } }), f.length > 0 && !1 === o && c(!0));
-      }, [o, r, h, _, f]),
+          (h.start({ to: { opacity: 1 } }), p.length > 0 && !1 === l && o(!0));
+      }, [l, r, h, m, p]),
       (0, Ta.useEffect)(() => {
-        p.length > 0 && s.setNotifications(p);
-      }, [s, p]),
+        _.length > 0 && t.setNotifications(_);
+      }, [t, _]),
       (0, Ta.useEffect)(() => {
-        o && r !== Ba.progression && i(!0);
-      }, [o, r]),
+        l && r !== Ba.progression && i(!0);
+      }, [l, r]),
       (0, Ma.jsx)(Vo, {
         className: e,
-        children: (0, Ma.jsx)(F.div, {
+        children: (0, Ma.jsx)(W.div, {
           style: b,
           className: Ho,
-          children: a(m)
+          children: E(u)
             ? (0, Ma.jsx)(ko, {})
-            : (0, Ma.jsxs)(sa, {
+            : (0, Ma.jsxs)(Fe, {
                 children: [
-                  (0, Ma.jsx)(We, {
-                    children: X(Object.entries(_), ([e, a], t) => {
+                  (0, Ma.jsx)(_e, {
+                    children: F(Object.entries(m), ([e, a], s) => {
                       const r = a.result.component;
                       return (0, Ma.jsx)(
-                        ga,
+                        da,
                         {
                           children: (0, Ma.jsx)(r, {
-                            animation: t <= (f[d] ?? -1),
+                            animation: s <= (p[c] ?? -1),
                             immediateAnimation: n,
-                            pushNotifications: s.pushNotifications,
+                            pushNotifications: t.pushNotifications,
                           }),
                         },
                         e,
                       );
                     }),
                   }),
-                  (0, Ma.jsx)(ye, { classNames: { base: Do } }),
+                  (0, Ma.jsx)(la, { classNames: { base: Do } }),
                 ],
               }),
         }),
@@ -2790,26 +2790,26 @@ function Fo() {
   return e;
 }
 var Uo = { x: 50, y: -30, scale: 1.2, opacity: 0 };
-function Lo({ children: e, achievements: a, springsProps: t, vehicleNation: s }) {
-  const [r, n] = (0, Ta.useState)(new Set()),
-    [i, l] = (0, Ta.useState)(void 0),
-    [o, c] = d(a.length, () => ({ from: { ...Uo, ...t?.from }, ...t }), [a.length, t]),
+function Xo({ children: e, achievements: a, springsProps: t, vehicleNation: s }) {
+  const [r, i] = (0, Ta.useState)(new Set()),
+    [l, o] = (0, Ta.useState)(void 0),
+    [c, d] = n(a.length, () => ({ from: { ...Uo, ...t?.from }, ...t }), [a.length, t]),
     u = (0, Ta.useMemo)(
       () => ({
-        api: c,
-        springs: o,
+        api: d,
+        springs: c,
         vehicleNation: s,
         achievements: a,
-        hoverIndex: i,
-        setHoverIndex: l,
+        hoverIndex: l,
+        setHoverIndex: o,
         completedAnimationIndexes: r,
-        setCompletedAnimationIndexes: n,
+        setCompletedAnimationIndexes: i,
       }),
-      [c, o, s, a, i, l, r, n],
+      [d, c, s, a, l, o, r, i],
     );
   return (0, Ma.jsx)(Go.Provider, { value: u, children: e });
 }
-var Xo = {
+var Lo = {
     base: "Achievements_ee9c0189",
     animatedAchievement: "Achievements_animatedAchievement_4c71d33",
     achievement: "Achievements_achievement_b41909e2",
@@ -2834,45 +2834,45 @@ var Xo = {
     { achievement: e, index: a, width: t, height: s, classNames: r },
     n,
   ) {
-    const i = oa({
+    const l = ia({
         args: (0, Ta.useMemo)(
           () => ({ tooltipId: e.tooltipId, tooltipArgs: e.tooltipArgs }),
           [e.tooltipId, e.tooltipArgs],
         ),
       }),
-      l = oe(),
-      { hoverIndex: o, setHoverIndex: c, vehicleNation: d } = Fo();
+      o = ie(),
+      { hoverIndex: c, setHoverIndex: d, vehicleNation: u } = Fo();
     return (0, Ma.jsx)("div", {
-      ...i,
+      ...l,
       ref: n,
-      className: M(Xo.achievement, Xo[`achievement__${Cl(a, o)}`], r?.achievement),
+      className: V(Lo.achievement, Lo[`achievement__${Cl(a, c)}`], r?.achievement),
       onMouseEnter: function (e) {
-        (l.play("mouse-enter", { original: e, target: "achievements:achievement" }),
-          i.onMouseEnter(e),
-          c(a));
+        (o.play("mouse-enter", { original: e, target: "achievements:achievement" }),
+          l.onMouseEnter(e),
+          d(a));
       },
       onMouseLeave: () => {
-        (i.onMouseLeave(), c(void 0));
+        (l.onMouseLeave(), d(void 0));
       },
       children: (0, Ma.jsx)(
-        E,
+        i,
         {
           width: t,
           height: s,
-          path: Pl({ groupID: e.groupID, iconName: e.iconName, vehicleNation: d }),
-          className: M(Xo.achievementIcon, r?.icon),
+          path: Pl({ groupID: e.groupID, iconName: e.iconName, vehicleNation: u }),
+          className: V(Lo.achievementIcon, r?.icon),
         },
         e.iconName,
       ),
     });
   }),
-  Ko = g("Rewards", Xo.base),
+  Ko = p("Rewards", Lo.base),
   qo =
     ((0, Ta.memo)(function ({ width: e, height: a, classNames: t, className: s }) {
       const { achievements: r } = Fo();
       return (0, Ma.jsx)(Ko, {
         className: s,
-        children: X(r, (s, r) =>
+        children: F(r, (s, r) =>
           (0, Ma.jsx)($o, { width: e, height: a, index: r, achievement: s, classNames: t }, s.name),
         ),
       });
@@ -2919,26 +2919,26 @@ var Xo = {
     const c = (0, Ta.useRef)(null),
       { springs: d, achievements: u, completedAnimationIndexes: m, hoverIndex: _ } = Fo();
     return (
-      He(() => {
+      Te(() => {
         if (null === c.current) return;
         const a = c.current.offsetWidth + Math.floor((t / e.length) * 2),
-          r = Ye(i);
+          r = $e(i);
         o(s, a < r ? Math.floor((r - a) / 2) : 0);
       }, [e.length, r, i, o]),
       (0, Ma.jsx)("div", {
         style: { paddingLeft: t, paddingRight: t },
-        className: M(qo[`${s}Group`], l && qo[`${s}Group__indent`]),
-        children: X(e, (t, s) => {
+        className: V(qo[`${s}Group`], l && qo[`${s}Group__indent`]),
+        children: F(e, (t, s) => {
           const i = u.length - a - s - 1;
           return (0, Ma.jsx)(
-            F.div,
+            W.div,
             {
               ref: 0 === s ? c : void 0,
               className: qo.animatedAchievement,
               style: { ...d[i], zIndex: a + s === _ ? e.length + 1 : e.length - s },
               children: (0, Ma.jsx)($o, {
                 classNames: {
-                  achievement: M(qo.achievement, !1 === m.has(i) && qo.achievement__notInteractive),
+                  achievement: V(qo.achievement, !1 === m.has(i) && qo.achievement__notInteractive),
                 },
                 achievement: t,
                 width: r,
@@ -2964,20 +2964,20 @@ var Zo = (0, Ta.memo)(function ({
   }) {
     const { springs: n, achievements: i, completedAnimationIndexes: l, hoverIndex: o } = Fo();
     return (0, Ma.jsx)("div", {
-      className: M(
+      className: V(
         qo.marksGroup,
         Yo({ hasSiblingGroups: r, marksOnGun: e.some((e) => "marksOnGun" === e.name) }),
       ),
-      children: X(e, (r, c) => {
+      children: F(e, (r, c) => {
         const d = i.length - a - c - 1;
         return (0, Ma.jsx)(
-          F.div,
+          W.div,
           {
             className: qo.animatedAchievement,
             style: { ...n[d], zIndex: a + c === o ? e.length + 1 : e.length - c },
             children: (0, Ma.jsx)($o, {
               classNames: {
-                achievement: M(qo.achievement, !1 === l.has(d) && qo.achievement__notInteractive),
+                achievement: V(qo.achievement, !1 === l.has(d) && qo.achievement__notInteractive),
               },
               achievement: r,
               width: t,
@@ -2991,7 +2991,7 @@ var Zo = (0, Ta.memo)(function ({
     });
   }),
   Jo = (0, Ta.memo)(function ({ className: e }) {
-    const a = na(
+    const a = sa(
         {
           epicAndHeroic: { width: "120rem", height: "120rem", maxContainerWidth: 120 },
           others: { width: "100rem", height: "100rem", maxContainerWidth: 80 },
@@ -3011,7 +3011,7 @@ var Zo = (0, Ta.memo)(function ({
       s = (0, Ta.useMemo)(
         () =>
           (function (e) {
-            return Ze(
+            return qe(
               e,
               (e, a) => {
                 switch (Nl(a)) {
@@ -3051,7 +3051,7 @@ var Zo = (0, Ta.memo)(function ({
     return 0 === t.length
       ? null
       : (0, Ma.jsxs)("div", {
-          className: M(
+          className: V(
             qo.base,
             void 0 !== r.epicAndHeroic && void 0 !== r.others && qo.base__visible,
             e,
@@ -3061,7 +3061,7 @@ var Zo = (0, Ta.memo)(function ({
               (0, Ma.jsx)(Zo, {
                 medalWidth: a.epicAndHeroic.width,
                 medalHeight: a.epicAndHeroic.height,
-                achievements: U(s.marks),
+                achievements: ba(s.marks),
                 startIndex: 0,
                 hasSiblingGroups: s.epicAndHeroic.length + s.others.length > 0,
               }),
@@ -3071,7 +3071,7 @@ var Zo = (0, Ta.memo)(function ({
                 medalWidth: a.epicAndHeroic.width,
                 medalHeight: a.epicAndHeroic.height,
                 maxContainerWidth: a.epicAndHeroic.maxContainerWidth,
-                achievements: U(s.epicAndHeroic),
+                achievements: ba(s.epicAndHeroic),
                 startIndex: s.marks.length,
                 updateGroupIndent: i,
                 indent: r.epicAndHeroic,
@@ -3083,7 +3083,7 @@ var Zo = (0, Ta.memo)(function ({
                 medalWidth: a.others.width,
                 medalHeight: a.others.height,
                 maxContainerWidth: a.others.maxContainerWidth,
-                achievements: U(s.others),
+                achievements: ba(s.others),
                 startIndex: s.marks.length + s.epicAndHeroic.length,
                 updateGroupIndent: i,
                 indent: r.others,
@@ -3109,7 +3109,7 @@ function tc({
 }) {
   const l = (0, Ta.useMemo)(
     () => (
-      ma(
+      ua(
         (function (e) {
           return Ol.includes(e);
         })(a),
@@ -3146,19 +3146,19 @@ var sc = {
   blink: "Currency_blink_271064ec",
   slideUpIn: "Currency_slideUpIn_271064ec",
 };
-function rc({ size: e, type: a, classNames: t, withoutPlus: s = !1, value: n }) {
-  const i = "gold" === a ? "gold" : "integral";
-  return (0, Ma.jsx)(r, {
+function rc({ size: e, type: a, classNames: t, withoutPlus: s = !1, value: r }) {
+  const n = "gold" === a ? "gold" : "integral";
+  return (0, Ma.jsx)(ke, {
     reverse: !0,
     size: e,
     type: a,
-    className: M(sc.currency, t?.currency),
+    className: V(sc.currency, t?.currency),
     children: s
-      ? (0, Ma.jsx)("div", { className: M(sc.value, t?.value), children: Y.formatNumber(i, n) })
+      ? (0, Ma.jsx)("div", { className: V(sc.value, t?.value), children: K.formatNumber(n, r) })
       : (0, Ma.jsx)(ha, {
-          className: M(sc.value, t?.value),
+          className: V(sc.value, t?.value),
           path: "common.plusValueWithSpace",
-          params: { value: Y.formatNumber(i, n) },
+          params: { value: K.formatNumber(n, r) },
         }),
   });
 }
@@ -3176,7 +3176,7 @@ function dc() {
     creditsThreshold: r,
     handleAdvertisement: n,
   } = ac();
-  x(() => {
+  b(() => {
     void 0 !== a &&
       (!1 !==
       (function (e, a) {
@@ -3191,7 +3191,7 @@ function dc() {
             `The state in the component should be on of the followings ${a.join(", ")}`,
           ));
   });
-  const i = K.resolve("strings");
+  const i = L.resolve("strings");
   switch (e) {
     case ql:
       return (0, Ma.jsx)(ha, {
@@ -3201,7 +3201,7 @@ function dc() {
           bonusCredits: (0, Ma.jsx)(rc, {
             withoutPlus: !0,
             type: "credits",
-            size: D.small,
+            size: C.small,
             value: r,
             classNames: { currency: oc, value: cc },
           }),
@@ -3209,24 +3209,24 @@ function dc() {
         },
       });
     case Ql:
-      return (0, Ma.jsx)(O, {
-        className: M(nc, lc),
+      return (0, Ma.jsx)(J, {
+        className: V(nc, lc),
         text: i.readOrEmpty("battle_results.common.details.premiumPlus.premium"),
       });
     case Yl:
-      return (0, Ma.jsx)(O, {
-        className: M(nc, ic),
+      return (0, Ma.jsx)(J, {
+        className: V(nc, ic),
         text: i.readOrEmpty("battle_results.common.details.premiumPlus.squad"),
       });
     case Zl:
-      return (0, Ma.jsx)(O, {
-        className: M(nc, lc),
+      return (0, Ma.jsx)(J, {
+        className: V(nc, lc),
         text: i.readOrEmpty("battle_results.common.details.premiumAdvertising.bonus"),
         params: { multiplier: t },
       });
     case Jl:
-      return (0, Ma.jsx)(O, {
-        className: M(nc, ic),
+      return (0, Ma.jsx)(J, {
+        className: V(nc, ic),
         text: i.readOrEmpty("battle_results.common.details.premiumPlus.quests"),
       });
     default:
@@ -3239,7 +3239,7 @@ function _c({ count: e }) {
   return (0, Ma.jsx)(ha, {
     upgradeLegacy: !0,
     params: {
-      count: (0, Ma.jsx)("span", { className: mc, children: Y.formatNumber("integral", e) }),
+      count: (0, Ma.jsx)("span", { className: mc, children: K.formatNumber("integral", e) }),
     },
     path: "battle_results.common.premiumBonus.bonusLeft",
     className: uc,
@@ -3269,7 +3269,7 @@ function fc({ text: e, displayType: a = "single", withAttemts: t = !0 }) {
   return (0, Ma.jsxs)("div", {
     className: pc.base,
     children: [
-      (0, Ma.jsx)(O, { text: e, className: M(pc.text, pc[`text__${a}`]) }),
+      (0, Ma.jsx)(J, { text: e, className: V(pc.text, pc[`text__${a}`]) }),
       t && (0, Ma.jsx)(_c, { count: s }),
     ],
   });
@@ -3283,13 +3283,13 @@ var bc = "PremiumEarnings_d4b9118e",
   Nc = "PremiumEarnings_currency_3f1396eb",
   Ic = "PremiumEarnings_value_cbe7ec27";
 function jc() {
-  const e = K.resolve("strings"),
+  const e = L.resolve("strings"),
     { premiumAndStandartEarnings: a } = ac();
   return (0, Ma.jsxs)("div", {
     className: bc,
     children: [
       (0, Ma.jsxs)("div", {
-        className: M(hc, vc),
+        className: V(hc, vc),
         children: [
           (0, Ma.jsx)("div", {
             className: gc,
@@ -3300,14 +3300,14 @@ function jc() {
             children: [
               (0, Ma.jsx)(rc, {
                 withoutPlus: !0,
-                size: D.small,
+                size: C.small,
                 type: "credits",
                 classNames: { currency: Nc, value: Ic },
                 value: a.baseCredits,
               }),
               (0, Ma.jsx)(rc, {
                 withoutPlus: !0,
-                size: D.small,
+                size: C.small,
                 type: "tankXP",
                 classNames: { currency: Nc, value: Ic },
                 value: a.baseVehicleXP,
@@ -3320,7 +3320,7 @@ function jc() {
         className: hc,
         children: [
           (0, Ma.jsx)("div", {
-            className: M(gc, yc),
+            className: V(gc, yc),
             children: e.readOrEmpty("battle_results.common.details.premTitle"),
           }),
           (0, Ma.jsxs)("div", {
@@ -3328,14 +3328,14 @@ function jc() {
             children: [
               (0, Ma.jsx)(rc, {
                 withoutPlus: !0,
-                size: D.small,
+                size: C.small,
                 type: "credits",
                 classNames: { currency: Nc, value: Ic },
                 value: a.premiumCredits,
               }),
               (0, Ma.jsx)(rc, {
                 withoutPlus: !0,
-                size: D.small,
+                size: C.small,
                 type: "tankXP",
                 classNames: { currency: Nc, value: Ic },
                 value: a.premiumVehicleXP,
@@ -3349,9 +3349,9 @@ function jc() {
 }
 var wc = "PremiumInfoCurrencies_value_5b83491e",
   Ac = "PremiumInfoCurrencies_currency_6908b9d9",
-  Cc = g("PremiumInfoCurrencies", "PremiumInfoCurrencies_8b21f7ee");
+  Cc = p("PremiumInfoCurrencies", "PremiumInfoCurrencies_8b21f7ee");
 function Bc() {
-  const e = na({ size: D.small }, { medium: { size: D.large } }),
+  const e = sa({ size: C.small }, { medium: { size: C.large } }),
     { premiumAndStandartEarnings: a } = ac();
   return (0, Ma.jsxs)(Cc, {
     children: [
@@ -3370,10 +3370,10 @@ function Bc() {
     ],
   });
 }
-var Pc = g("Content"),
+var Pc = p("Content"),
   Sc = (0, Ta.forwardRef)(function (e, a) {
     const { state: t } = ac(),
-      s = K.resolve("strings");
+      s = L.resolve("strings");
     return (0, Ma.jsx)(Pc, {
       ...e,
       ref: a,
@@ -3384,8 +3384,8 @@ var Pc = g("Content"),
           case zl:
           case Wl:
           case Ul:
-          case Xl:
           case Ll:
+          case Xl:
           case $l:
           case ao:
           case to:
@@ -3444,21 +3444,21 @@ var Ec = "ApplyButton_fa337b96",
   Hc = "ApplyButton_button_a471284",
   Dc = "ApplyButton_value_c22167ea";
 function Oc() {
-  const e = K.resolve("strings"),
-    { bonusXpDiff: a, applyBonus: t } = ac(),
-    s = na(
-      { iconSize: D.small, buttonSize: i.sizes.small },
-      { large: { iconSize: D.large }, extraLarge: { buttonSize: i.sizes.medium } },
+  const e = L.resolve("strings"),
+    { bonusXpDiff: a, applyBonus: s } = ac(),
+    r = sa(
+      { iconSize: C.small, buttonSize: t.sizes.small },
+      { large: { iconSize: C.large }, extraLarge: { buttonSize: t.sizes.medium } },
     );
   return (0, Ma.jsxs)("div", {
     className: Ec,
     children: [
-      (0, Ma.jsx)(rc, { type: "tankXP", size: s.iconSize, value: a, classNames: { value: Dc } }),
-      (0, Ma.jsx)(i, {
-        size: s.buttonSize,
-        theme: i.themes.primary,
+      (0, Ma.jsx)(rc, { type: "tankXP", size: r.iconSize, value: a, classNames: { value: Dc } }),
+      (0, Ma.jsx)(t, {
+        size: r.buttonSize,
+        theme: t.themes.primary,
         className: Hc,
-        onClick: t,
+        onClick: s,
         soundTarget: "managable-bonus:apply-button",
         children: e.readOrEmpty("battle_results.common.premiumBonus.applyBonusBtn"),
       }),
@@ -3472,13 +3472,13 @@ var Vc = "PlusEarnings_505f274c",
   Gc = "PlusEarnings_value_fe187db9",
   Fc = "withWotPlus",
   Uc = "withWotPremium";
-var Lc = {
+var Xc = {
   [Fc]: "battle_results.common.plusBonus.wotPlus",
   [Uc]: "battle_results.common.plusBonus.wotPremium",
 };
-function Xc({ onClick: e }) {
-  const a = K.resolve("strings"),
-    t = le().breakpoint,
+function Lc({ onClick: e }) {
+  const a = L.resolve("strings"),
+    t = ne().breakpoint,
     { wotPlusType: s, wotPremium: r, bonusXpDiff: n } = ac(),
     i = s === Mt.Core || s === Mt.Pro,
     l = (function (e, a) {
@@ -3492,12 +3492,12 @@ function Xc({ onClick: e }) {
           className: zc,
           children: [
             a.readOrEmpty("battle_results.common.plusBonus.bonusLeftAdditionalText"),
-            (0, Ma.jsx)("span", { className: Wc, onClick: e, children: a.readOrEmpty(Lc[l]) }),
+            (0, Ma.jsx)("span", { className: Wc, onClick: e, children: a.readOrEmpty(Xc[l]) }),
           ],
         }),
         (0, Ma.jsx)(rc, {
           type: "tankXP",
-          size: t.weight >= Ve.medium.weight ? D.large : D.small,
+          size: t.weight >= He.medium.weight ? C.large : C.small,
           value: n,
           classNames: { currency: Mc, value: Gc },
         }),
@@ -3513,8 +3513,8 @@ var $c = "PlusYouRock_a108dad8",
   Qc = "PlusYouRock_currency_73dcb93a",
   Yc = "PlusYouRock_value_daab6eb6";
 function Zc() {
-  const e = K.resolve("strings"),
-    a = le().breakpoint,
+  const e = L.resolve("strings"),
+    a = ne().breakpoint,
     { dailyAppliedAdditionalXP: t } = ac();
   return (0, Ma.jsxs)("div", {
     className: $c,
@@ -3532,7 +3532,7 @@ function Zc() {
       }),
       (0, Ma.jsx)(rc, {
         type: "tankXP",
-        size: a.weight >= Ve.medium.weight ? D.large : D.small,
+        size: a.weight >= He.medium.weight ? C.large : C.small,
         value: t,
         classNames: { currency: Qc, value: Yc },
       }),
@@ -3559,24 +3559,24 @@ var Jc = {
   slideUpIn: "PremiumInfoButton_slideUpIn_30b191d",
 };
 function ed({ onClick: e, withLabel: a = !1 }) {
-  const t = K.resolve("strings"),
-    { breakpoint: s } = le(),
-    r = s.weight > Ve.large.weight ? i.sizes.medium : i.sizes.small;
+  const s = L.resolve("strings"),
+    { breakpoint: r } = ne(),
+    n = r.weight > He.large.weight ? t.sizes.medium : t.sizes.small;
   return (0, Ma.jsxs)("div", {
-    className: M(Jc.base, a && Jc.base__withLabel),
+    className: V(Jc.base, a && Jc.base__withLabel),
     children: [
       a &&
         (0, Ma.jsx)("div", {
           className: Jc.buttonHint,
-          children: t.readOrEmpty("battle_results.common.premiumBonus.earnMore"),
+          children: s.readOrEmpty("battle_results.common.premiumBonus.earnMore"),
         }),
-      (0, Ma.jsx)(i, {
+      (0, Ma.jsx)(t, {
         className: Jc.button,
-        size: a ? i.sizes.small : r,
-        theme: i.themes.primary,
+        size: a ? t.sizes.small : n,
+        theme: t.themes.primary,
         onClick: e,
         soundTarget: "managable-bonus:premium-info-button",
-        children: t.readOrEmpty("battle_results.common.details.getPremBtn"),
+        children: s.readOrEmpty("battle_results.common.details.getPremBtn"),
       }),
     ],
   });
@@ -3586,7 +3586,7 @@ var ad = "Restriction_8b730e49",
   sd = "Restriction_icon_ef5c0819",
   rd = "Restriction_formattedText_b2d2b647";
 function nd({ path: e, tooltipParams: a }) {
-  const t = we(a);
+  const t = Ne(a);
   return (0, Ma.jsx)("div", {
     className: ad,
     children: (0, Ma.jsx)(ha, {
@@ -3596,16 +3596,16 @@ function nd({ path: e, tooltipParams: a }) {
         info: (0, Ma.jsx)("span", {
           ...t,
           className: td,
-          children: (0, Ma.jsx)(De, { path: "post_battle.info", className: sd }),
+          children: (0, Ma.jsx)(P, { path: "post_battle.info", className: sd }),
         }),
       },
     }),
   });
 }
-var id = g("Footer"),
+var id = p("Footer"),
   ld = (0, Ta.forwardRef)(function (e, a) {
     const { state: t, showBonusDetails: s } = ac(),
-      r = K.resolve("strings");
+      r = L.resolve("strings");
     return (0, Ma.jsx)(id, {
       ...e,
       ref: a,
@@ -3627,14 +3627,14 @@ var id = g("Footer"),
                 body: r.readOrEmpty("tooltips.battleResults.premiumBonus.tankStateChanged.body"),
               },
             });
-          case Xl:
+          case Ll:
             return (0, Ma.jsx)(nd, {
               path: "battle_results.common.premiumBonus.isXPToTmenEnabledWithInfo",
               tooltipParams: {
                 body: r.readOrEmpty("tooltips.battleResults.premiumBonus.xpToTmenChanged.body"),
               },
             });
-          case Ll:
+          case Xl:
             return (0, Ma.jsx)(nd, {
               path: "battle_results.common.premiumBonus.isXPToTmenDisabledWithInfo",
               tooltipParams: {
@@ -3654,7 +3654,7 @@ var id = g("Footer"),
           case eo:
             return (0, Ma.jsx)(ed, { onClick: s });
           case ao:
-            return (0, Ma.jsx)(Xc, { onClick: s });
+            return (0, Ma.jsx)(Lc, { onClick: s });
           case to:
             return (0, Ma.jsx)(Zc, {});
           case ql:
@@ -3708,30 +3708,30 @@ var id = g("Footer"),
     blink: "Header_blink_65f475ba",
     slideUpIn: "Header_slideUpIn_65f475ba",
   },
-  cd = g("Header"),
+  cd = p("Header"),
   dd = (0, Ta.forwardRef)(function ({ className: e, classNames: a, ...t }, s) {
     const { state: r, bonusMultiplier: n } = ac(),
-      i = K.resolve("strings")
+      i = L.resolve("strings")
         .readOrEmpty("battle_results.common.premiumBonus.bonusMultiplier")
         .replace("{{value}}", n.toString());
     return (0, Ma.jsx)(cd, {
       ref: s,
-      className: M(od[`base__${r}`], e),
+      className: V(od[`base__${r}`], e),
       ...t,
       children: (0, Ma.jsx)("div", {
-        className: M(od.icon, a?.icon),
-        children: (0, Ma.jsx)(ca, {
+        className: V(od.icon, a?.icon),
+        children: (0, Ma.jsx)(oa, {
           classNames: {
             base: od.bonusMultiplier,
             text: od.text,
-            textOverlay: M(od.text, od.text__textOverlay),
+            textOverlay: V(od.text, od.text__textOverlay),
           },
           children: i,
         }),
       }),
     });
   }),
-  ud = g("ManagableBonus", "ManagableBonus_55c8d52d"),
+  ud = p("ManagableBonus", "ManagableBonus_55c8d52d"),
   md = (0, Ta.memo)(ud);
 ((md.Header = dd), (md.Content = Sc), (md.Footer = ld));
 var _d = {
@@ -3776,7 +3776,7 @@ function pd({ className: e }) {
   const { state: a } = ac(),
     { completedSteps: t } = gt();
   return (0, Ma.jsxs)(md, {
-    className: M(_d.bonus, _d[`bonus__${a}`], !1 === t.has(bt.third) && _d.bonus__disabled, e),
+    className: V(_d.bonus, _d[`bonus__${a}`], !1 === t.has(bt.third) && _d.bonus__disabled, e),
     children: [
       (0, Ma.jsx)(md.Header, {}),
       (0, Ma.jsx)(md.Content, { className: _d.content }),
@@ -3788,38 +3788,38 @@ var fd = "AnimatedNumber_958fc84e",
   bd = "AnimatedNumber_slotMachineDigit_a9587a5a",
   hd = "AnimatedNumber_plugChar_c66678",
   vd = "AnimatedNumber_digitsList_2065427d",
-  gd = B.cubicBezier(0.33, 0, 0.25, 1);
-function yd({ immediate: e, symbol: a, step: t, delay: s, first: r, handleFirstRest: n }) {
-  const [i, l] = (0, Ta.useState)(!1),
-    [c, d] = _a(() => ({ from: { y: 0, opacity: 0 } })),
+  gd = N.cubicBezier(0.33, 0, 0.25, 1);
+function yd({ immediate: e, symbol: a, step: t, delay: s, first: n, handleFirstRest: i }) {
+  const [l, o] = (0, Ta.useState)(!1),
+    [c, d] = ma(() => ({ from: { y: 0, opacity: 0 } })),
     u = /^\d$/.test(a);
   const m = u ? parseInt(a) : 1;
   return (
     (0, Ta.useEffect)(() => {
-      i && r && n();
-    }, [i, r, n]),
+      l && n && i();
+    }, [l, n, i]),
     (0, Ta.useEffect)(() => {
       t > 0 &&
-        (e && l(!0),
+        (e && o(!0),
         d.start({
-          delay: i ? 0 : s,
+          delay: l ? 0 : s,
           from: { y: e ? -m * t : t, opacity: 1 },
           to: { y: -m * t, opacity: 1 },
           config: { duration: 600, easing: gd },
-          immediate: e || i,
+          immediate: e || l,
           onRest() {
-            l(!0);
+            o(!0);
           },
         }));
-    }, [t, d, i, s, m, e]),
+    }, [t, d, l, s, m, e]),
     (0, Ma.jsxs)("div", {
       className: bd,
       children: [
         (0, Ma.jsx)("div", { className: hd, children: a }),
-        (0, Ma.jsx)(F.div, {
+        (0, Ma.jsx)(W.div, {
           style: c,
           className: vd,
-          children: o(0, m + 1, (e) =>
+          children: r(0, m + 1, (e) =>
             u
               ? (0, Ma.jsx)("div", { children: e }, e)
               : (0, Ma.jsx)("div", { style: { height: t }, children: e > 0 ? a : null }, e),
@@ -3837,12 +3837,12 @@ var xd = (0, Ta.memo)(function ({
     handleAnimationFinished: r,
     type: n,
   }) {
-    const [i, l] = re(),
+    const [i, l] = ae(),
       o = (0, Ta.useMemo)(() => a.split(""), [a]),
       c = (0, Ta.useCallback)(() => r(n), [r, n]);
     return (0, Ma.jsx)("div", {
       ref: i,
-      className: M(fd, s),
+      className: V(fd, s),
       children: o.map((s, r) =>
         (0, Ma.jsx)(
           yd,
@@ -3852,7 +3852,7 @@ var xd = (0, Ta.memo)(function ({
             immediate: e,
             delay: 200 * (o.length - r),
             symbol: s,
-            step: l.type === Be.measured && t ? l.size.height : 0,
+            step: l.type === je.measured && t ? l.size.height : 0,
           },
           `${a}-${r}`,
         ),
@@ -3870,70 +3870,70 @@ function Bd({
   type: a,
   value: t,
   size: s,
-  visibleIfZero: n,
-  readyToAnimate: i,
-  handleAnimationFinished: l,
+  visibleIfZero: r,
+  readyToAnimate: n,
+  handleAnimationFinished: i,
 }) {
   return ((e) => Cd.includes(e))(a)
-    ? 0 !== t || n
-      ? (0, Ma.jsx)(r, {
+    ? 0 !== t || r
+      ? (0, Ma.jsx)(ke, {
           reverse: !0,
           type: Ad[a],
           size: s,
           className: Nd,
-          classNames: { icon: M(Id, (i || e) && jd) },
+          classNames: { icon: V(Id, (n || e) && jd) },
           children: (0, Ma.jsx)(xd, {
             className: wd,
             immediate: e,
-            readyToAnimate: i,
+            readyToAnimate: n,
             type: a,
-            handleAnimationFinished: l,
-            value: Y.formatNumber(a === _.gold ? "gold" : "integral", t),
+            handleAnimationFinished: i,
+            value: K.formatNumber(a === k.gold ? "gold" : "integral", t),
           }),
         })
       : null
     : (console.error(`There is no such currency in the template literal: ${a}`), null);
 }
-var Pd = g("Currencies", "Currencies_5b11a533"),
+var Pd = p("Currencies", "Currencies_5b11a533"),
   Sd = xa(function ({ className: e }) {
     const [a, t] = (0, Ta.useState)(!1),
       [s, r] = (0, Ta.useState)(new Set()),
       [n, i] = (0, Ta.useState)(!1),
       { model: l } = Po(),
       o = l.computes.earnedCurrencies(),
-      c = l.additionalBonus.get(),
-      d = p(o),
-      u = oe(),
-      { step: m, setAllCurrenciesAniamted: _ } = gt(),
-      f = na({ value: D.medium }, { medium: { value: D.large }, large: { value: D.extraLarge } });
+      d = l.additionalBonus.get(),
+      u = c(o),
+      m = ie(),
+      { step: _, setAllCurrenciesAniamted: p } = gt(),
+      f = sa({ value: C.medium }, { medium: { value: C.large }, large: { value: C.extraLarge } });
     ((0, Ta.useEffect)(() => {
-      void 0 !== d && d !== o && u.play("startRolling", { target: "overview:currencies" });
-    }, [o, d, u, m]),
+      void 0 !== u && u !== o && m.play("startRolling", { target: "overview:currencies" });
+    }, [o, u, m, _]),
       (0, Ta.useEffect)(() => {
-        (m !== bt.third && m !== bt.immediate) ||
-          (m === bt.third && u.play("startRolling", { target: "overview:currencies" }), t(!0));
-      }, [m, u]),
+        (_ !== bt.third && _ !== bt.immediate) ||
+          (_ === bt.third && m.play("startRolling", { target: "overview:currencies" }), t(!0));
+      }, [_, m]),
       (0, Ta.useEffect)(() => {
         s.size === o.filter(({ value: e, visibleIfZero: a }) => e > 0 || a).length &&
-          (m !== bt.immediate && u.play("stopRolling", { target: "overview:currencies" }),
-          _(!0),
-          c.bonusState === Wt.PremiumBonus &&
-            c.restriction === zt.NoRestriction &&
-            (r((e) => fa(e, "xp")), i(!0)));
-      }, [m, s, o, u, c.bonusState, c.restriction, _]));
+          (_ !== bt.immediate && m.play("stopRolling", { target: "overview:currencies" }),
+          p(!0),
+          d.bonusState === Wt.PremiumBonus &&
+            d.restriction === zt.NoRestriction &&
+            (r((e) => pa(e, "xp")), i(!0)));
+      }, [_, s, o, m, d.bonusState, d.restriction, p]));
     const b = (0, Ta.useCallback)(function (e) {
-      r((a) => de(a, e));
+      r((a) => ce(a, e));
     }, []);
     return (0, Ma.jsx)(Pd, {
       className: e,
-      children: X(o, (e) =>
+      children: F(o, (e) =>
         (0, Ma.jsx)(
           Bd,
           {
             readyToAnimate: a,
             size: f.value,
             handleAnimationFinished: b,
-            immediate: m === bt.immediate && !1 === n,
+            immediate: _ === bt.immediate && !1 === n,
             ...e,
           },
           e.type,
@@ -3955,14 +3955,14 @@ var Pd = g("Currencies", "Currencies_5b11a533"),
   Gd = "Overview_dividerImage_2a8a0c0e",
   Fd = "Overview_rewards_77ba059e",
   Ud = "Overview_rewards__long_2a861c93",
-  Ld = "Overview_currencies_5c3cba28",
-  Xd = "Overview_achievements_6ffbee5a",
+  Xd = "Overview_currencies_5c3cba28",
+  Ld = "Overview_achievements_6ffbee5a",
   $d = "Overview_rewardsDivider_c99dce3b",
   Kd = "Overview_bonus_30af9d4",
   qd = xa(function () {
     const { model: e } = Po(),
-      { active: a } = H(),
-      [{ x: t }, s] = _a(() => ({ x: 0 })),
+      { active: a } = S(),
+      [{ x: t }, s] = ma(() => ({ x: 0 })),
       r = e.computes.isWin()
         ? R.images.comp7_light.gui.maps.icons.backgrounds.no_epic_victory_flare()
         : R.images.comp7_light.gui.maps.icons.backgrounds.no_epic_draw_defeat_flare(),
@@ -3970,13 +3970,13 @@ var Pd = g("Currencies", "Currencies_5b11a533"),
     return (
       (0, Ta.useEffect)(() => {
         if (a === Ba.overview)
-          return me.move(function ([e]) {
-            const a = ie().width,
+          return de.move(function ([e]) {
+            const a = se().width,
               t = 2 * (e.clientX / a - 0.5);
             s.start({ x: 3 * t });
           });
       }),
-      (0, Ma.jsx)(F.div, {
+      (0, Ma.jsx)(W.div, {
         ref: n,
         className: Td,
         style: {
@@ -3997,11 +3997,11 @@ function Yd() {
 }
 function Zd({ children: e, visible: a, changeVisible: t, closedPosition: s, animationProps: r }) {
   const [n, i] = (0, Ta.useState)(a ?? !1),
-    [l, o] = _a(() => ({
+    [l, o] = ma(() => ({
       from: { ...r, y: n ? "0" : s, backgroundColor: n ? "rgba(18, 19, 22, 0.8)" : "transparent" },
     })),
-    [c, d] = _a(() => ({ from: { opacity: n ? 1 : 0 } })),
-    [u, m] = _a(() => ({ from: { x: "-50%", y: "0", rotate: 180, opacity: 1 } }));
+    [c, d] = ma(() => ({ from: { opacity: n ? 1 : 0 } })),
+    [u, m] = ma(() => ({ from: { x: "-50%", y: "0", rotate: 180, opacity: 1 } }));
   ((0, Ta.useLayoutEffect)(() => {
     void 0 !== a && i(a);
   }, [a]),
@@ -4031,7 +4031,7 @@ var Jd = "HintKey_keyButton_e4149405",
   tu = "HintKey_content_63ecef8",
   su = "HintKey_triangle_fb0bc682",
   ru = "HintKey_triangleNoise_6e72dfca",
-  nu = g("PersoanlEfficiencyHintKey", "HintKey_2efc42a0");
+  nu = p("PersoanlEfficiencyHintKey", "HintKey_2efc42a0");
 var iu = {
     base: "OverlayDivider_fcc0c30",
     divider: "OverlayDivider_divider_1acaec30",
@@ -4057,18 +4057,18 @@ var iu = {
     const { opened: s } = Yd();
     return (0, Ma.jsxs)("div", {
       ref: t,
-      className: M(iu.base, !s && iu.base__closed, a?.base, e),
+      className: V(iu.base, !s && iu.base__closed, a?.base, e),
       children: [
         (0, Ma.jsx)(Nt, {
           classNames: {
-            base: M(iu.divider, iu.divider__left, a?.divider?.base),
-            image: M(iu.dividerImageElement, a?.divider?.image),
+            base: V(iu.divider, iu.divider__left, a?.divider?.base),
+            image: V(iu.dividerImageElement, a?.divider?.image),
           },
         }),
         (0, Ma.jsx)(Nt, {
           classNames: {
-            base: M(iu.divider, iu.divider__right, a?.divider?.base, a?.rightDivider?.base),
-            image: M(iu.dividerImageElement, a?.divider?.image, a?.rightDivider?.image),
+            base: V(iu.divider, iu.divider__right, a?.divider?.base, a?.rightDivider?.base),
+            image: V(iu.dividerImageElement, a?.divider?.image, a?.rightDivider?.image),
           },
         }),
       ],
@@ -4079,7 +4079,7 @@ var iu = {
   du = "ExpandableOverlay_shadow_644e64b8",
   uu = (0, Ta.forwardRef)(function ({ children: e }, a) {
     const { opened: t, handleOpen: s, overlayStyles: r, shadowStyles: n } = Yd(),
-      i = oe();
+      i = ie();
     return (
       (0, Ta.useEffect)(() => {
         function e(e) {
@@ -4090,10 +4090,10 @@ var iu = {
           () => document.removeEventListener("click", e)
         );
       }, [t, i, s]),
-      (0, Ma.jsxs)(F.div, {
+      (0, Ma.jsxs)(W.div, {
         ref: a,
         "data-name": "ExpandableOverlay",
-        className: M(ou, t && cu),
+        className: V(ou, t && cu),
         style: r,
         onClick: function (e) {
           (e.stopPropagation(),
@@ -4102,7 +4102,7 @@ var iu = {
               i.play("openOverlay", { original: e, target: "expandable-overlay" }),
               s(!0)));
         },
-        children: [(0, Ma.jsx)(F.div, { className: du, style: n }), e],
+        children: [(0, Ma.jsx)(W.div, { className: du, style: n }), e],
       })
     );
   });
@@ -4110,18 +4110,18 @@ var iu = {
   disabled: e,
   throttleDelay: a = 600,
   classNames: t,
-  keyCode: s = ia.SPACE,
+  keyCode: s = ra.SPACE,
   triangleNoisePath: r = "post_battle.noise",
 }) {
-  const { handleOpen: n, arrowStyles: i } = Yd(),
-    l = oe(),
-    o = ne(
+  const { handleOpen: n, arrowStyles: l } = Yd(),
+    o = ie(),
+    c = te(
       (a) => {
         e ||
-          (l.play("click", { original: a, target: "expandable-overlay:hint-key" }),
+          (o.play("click", { original: a, target: "expandable-overlay:hint-key" }),
           n(
             (e) => (
-              l.play(e ? "closeOverlay" : "openOverlay", {
+              o.play(e ? "closeOverlay" : "openOverlay", {
                 original: a,
                 target: "expandable-overlay:hint-key",
               }),
@@ -4129,7 +4129,7 @@ var iu = {
             ),
           ));
       },
-      [e, n, l],
+      [e, n, o],
       a,
     );
   return (0, Ma.jsx)(Ma.Fragment, {
@@ -4139,7 +4139,7 @@ var iu = {
         (e.stopPropagation(),
           n(
             (a) => (
-              l.play(a ? "closeOverlay" : "openOverlay", {
+              o.play(a ? "closeOverlay" : "openOverlay", {
                 original: e,
                 target: "expandable-overlay:hint-key",
               }),
@@ -4148,22 +4148,22 @@ var iu = {
           ));
       },
       children: [
-        (0, Ma.jsx)(Ue, {
+        (0, Ma.jsx)(Ke, {
           keyCode: s,
           classNames: {
-            base: M(Jd, t?.keyButton),
-            background: M(eu, t?.keyButton?.background),
-            content: M(tu, t?.keyButton?.content),
-            border: M(au, t?.keyButton?.border),
+            base: V(Jd, t?.keyButton),
+            background: V(eu, t?.keyButton?.background),
+            content: V(tu, t?.keyButton?.content),
+            border: V(au, t?.keyButton?.border),
           },
           soundTarget: "expandable-overlay:hint-key",
-          onActive: o,
-          children: (0, Ma.jsx)(Ue.Code, {}),
+          onActive: c,
+          children: (0, Ma.jsx)(Ke.Code, {}),
         }),
-        (0, Ma.jsx)(F.div, {
-          className: M(su, t?.triangle),
-          style: i,
-          children: (0, Ma.jsx)(E, { fit: "cover", path: r, className: M(ru, t?.triangleNoise) }),
+        (0, Ma.jsx)(W.div, {
+          className: V(su, t?.triangle),
+          style: l,
+          children: (0, Ma.jsx)(i, { fit: "cover", path: r, className: V(ru, t?.triangleNoise) }),
         }),
       ],
     }),
@@ -4188,19 +4188,19 @@ var mu = "account",
     [gu]: "library.eyebrow",
     [yu]: "library.gear_with_gap",
   };
-var Nu = { behaviour: ve.contentResponsive, minSize: "0rem", maxSize: "1000rem" },
+var Nu = { behaviour: pe.contentResponsive, minSize: "0rem", maxSize: "1000rem" },
   Iu = {
     [mu]: {
-      [pe.extraSmall]: { behaviour: ve.static, size: "200rem" },
-      [pe.medium]: { behaviour: ve.static, size: "200rem" },
-      [pe.large]: { behaviour: ve.static, size: "200rem" },
-      [pe.extraLarge]: { behaviour: ve.static, size: "229rem" },
+      [me.extraSmall]: { behaviour: pe.static, size: "200rem" },
+      [me.medium]: { behaviour: pe.static, size: "200rem" },
+      [me.large]: { behaviour: pe.static, size: "200rem" },
+      [me.extraLarge]: { behaviour: pe.static, size: "229rem" },
     },
     [_u]: {
-      [pe.extraSmall]: { behaviour: ve.static, size: "182rem" },
-      [pe.medium]: { behaviour: ve.static, size: "186rem" },
-      [pe.large]: { behaviour: ve.static, size: "216rem" },
-      [pe.extraLarge]: { behaviour: ve.static, size: "239rem" },
+      [me.extraSmall]: { behaviour: pe.static, size: "182rem" },
+      [me.medium]: { behaviour: pe.static, size: "186rem" },
+      [me.large]: { behaviour: pe.static, size: "216rem" },
+      [me.extraLarge]: { behaviour: pe.static, size: "239rem" },
     },
   },
   ju = {
@@ -4224,46 +4224,46 @@ var Nu = { behaviour: ve.contentResponsive, minSize: "0rem", maxSize: "1000rem" 
     slideUpIn: "BaseCapture_slideUpIn_8bdb9b9c",
   };
 function wu({ assault: e, defend: a, classNames: t, className: s }) {
-  const r = K.resolve("strings"),
-    n = K.resolve("views"),
-    i = Ge({
+  const r = L.resolve("strings"),
+    n = L.resolve("views"),
+    l = Ve({
       contentId: n.read((e) => e.lobby.tooltips.BattleResultsStatsTooltipView("resId")),
       args: { paramType: "capturePoints" },
     }),
-    l = Ge({
+    o = Ve({
       contentId: n.read((e) => e.lobby.tooltips.BattleResultsStatsTooltipView("resId")),
       args: { paramType: "droppedCapturePoints" },
     });
   return (0, Ma.jsxs)("div", {
-    className: M(ju.base, s),
+    className: V(ju.base, s),
     children: [
       (0, Ma.jsx)("div", {
-        className: M(ju.label, t?.label),
+        className: V(ju.label, t?.label),
         children: r.readOrEmpty("battle_results.common.battleEfficiency.baseCapture"),
-      }),
-      (0, Ma.jsxs)("div", {
-        ...i,
-        className: ju.wrapper,
-        children: [
-          (0, Ma.jsx)("div", { className: M(ju.value, t?.value), children: e }),
-          (0, Ma.jsx)(E, {
-            path: "post_battle.assault",
-            width: "32rem",
-            height: "32rem",
-            className: M(ju.icon, t?.icon),
-          }),
-        ],
       }),
       (0, Ma.jsxs)("div", {
         ...l,
         className: ju.wrapper,
         children: [
-          (0, Ma.jsx)("div", { className: M(ju.value, t?.value), children: a }),
-          (0, Ma.jsx)(E, {
+          (0, Ma.jsx)("div", { className: V(ju.value, t?.value), children: e }),
+          (0, Ma.jsx)(i, {
+            path: "post_battle.assault",
+            width: "32rem",
+            height: "32rem",
+            className: V(ju.icon, t?.icon),
+          }),
+        ],
+      }),
+      (0, Ma.jsxs)("div", {
+        ...o,
+        className: ju.wrapper,
+        children: [
+          (0, Ma.jsx)("div", { className: V(ju.value, t?.value), children: a }),
+          (0, Ma.jsx)(i, {
             path: "post_battle.defend",
             width: "32rem",
             height: "32rem",
-            className: M(ju.icon, t?.icon),
+            className: V(ju.icon, t?.icon),
           }),
         ],
       }),
@@ -4286,24 +4286,24 @@ function Bu({ iconsConfig: e, children: a }) {
 var Pu = "IconCell_99b0caec",
   Su = (0, Ta.memo)(function ({ value: e, name: a, userName: t, className: s }) {
     const { iconsConfig: r } = Cu(),
-      n = Ge({
-        contentId: K.resolve("views").read((e) =>
+      n = Ve({
+        contentId: L.resolve("views").read((e) =>
           e.lobby.tooltips.BattleResultsStatsTooltipView("resId"),
         ),
         args: (0, Ta.useMemo)(() => ({ userName: t, paramType: a }), [a, t]),
       });
     if (0 === e) return null;
-    const i = r[a] ?? "";
+    const l = r[a] ?? "";
     return (0, Ma.jsx)("div", {
       ...n,
-      className: M(Pu, s),
-      children: (0, Ma.jsx)(E, { width: "32rem", height: "32rem", path: i }),
+      className: V(Pu, s),
+      children: (0, Ma.jsx)(i, { width: "32rem", height: "32rem", path: l }),
     });
   }),
   Tu = "NumberCell_c62bf499",
   Ru = (0, Ta.memo)(function ({ value: e, userName: a, name: t, className: s }) {
-    const r = Ge({
-      contentId: K.resolve("views").read((e) =>
+    const r = Ve({
+      contentId: L.resolve("views").read((e) =>
         t === yu
           ? e.mono.post_battle.tooltips.critical_damage("resId")
           : e.lobby.tooltips.BattleResultsStatsTooltipView("resId"),
@@ -4312,7 +4312,7 @@ var Pu = "IconCell_99b0caec",
     });
     return 0 === e
       ? null
-      : (0, Ma.jsx)("div", { ...r, className: M(Tu, s), children: Y.formatNumber("integral", e) });
+      : (0, Ma.jsx)("div", { ...r, className: V(Tu, s), children: K.formatNumber("integral", e) });
   }),
   ku = {
     base: "NumberWithCounterCell_f729c44",
@@ -4336,7 +4336,7 @@ var Pu = "IconCell_99b0caec",
     slideUpIn: "NumberWithCounterCell_slideUpIn_f75bc9d5",
   };
 function Eu({ count: e }) {
-  const a = we({ body: e.toString() }),
+  const a = Ne({ body: e.toString() }),
     t = (function (e, a) {
       return e < a ? e : Math.floor(e / 1e3);
     })(e, 1e3);
@@ -4350,30 +4350,30 @@ function Eu({ count: e }) {
             className: ku.roundedCount,
             children: (0, Ma.jsx)(ha, {
               path: "common.numberAbbrev",
-              params: { value: Y.formatNumber("integral", Math.min(t, 99)) },
+              params: { value: K.formatNumber("integral", Math.min(t, 99)) },
             }),
           }),
   });
 }
 var Hu = (0, Ta.memo)(function ({ value: e, count: a, name: t, userName: s, className: r }) {
     const { iconsConfig: n } = Cu(),
-      i = Ge({
-        contentId: K.resolve("views").read((e) =>
+      l = Ve({
+        contentId: L.resolve("views").read((e) =>
           e.lobby.tooltips.BattleResultsStatsTooltipView("resId"),
         ),
         args: (0, Ta.useMemo)(() => ({ userName: s, paramType: t }), [t, s]),
       });
     if (0 === e && 0 === a) return null;
-    const l = n[t] ?? "";
+    const o = n[t] ?? "";
     return (0, Ma.jsxs)("div", {
-      ...i,
-      className: M(ku.base, r),
+      ...l,
+      className: V(ku.base, r),
       children: [
-        e > 0 && Y.formatNumber("integral", e),
+        e > 0 && K.formatNumber("integral", e),
         (0, Ma.jsxs)("div", {
-          className: M(ku.counter, 0 === a && ku.counter__hidden),
+          className: V(ku.counter, 0 === a && ku.counter__hidden),
           children: [
-            (0, Ma.jsx)(E, { className: ku.icon, width: "32rem", height: "32rem", path: l }),
+            (0, Ma.jsx)(i, { className: ku.icon, width: "32rem", height: "32rem", path: o }),
             a >= 2 && (0, Ma.jsx)(Eu, { count: a }),
           ],
         }),
@@ -4393,69 +4393,69 @@ function Gu({ vehicle: e }) {
     children: [
       (0, Ma.jsx)("div", {
         className: Ou,
-        children: (0, Ma.jsx)(ua, { size: ua.size.x120x96, name: a ? "tank_empty" : e.techName }),
+        children: (0, Ma.jsx)(re, { size: re.size.x120x96, name: a ? "tank_empty" : e.techName }),
       }),
       !1 === a &&
         (0, Ma.jsxs)(Ma.Fragment, {
           children: [
-            (0, Ma.jsx)(ae, { value: e.tier, className: zu }),
+            (0, Ma.jsx)(g, { value: e.tier, className: zu }),
             (0, Ma.jsx)("div", {
               className: Vu,
-              children: (0, Ma.jsx)(w, { size: "x24x24", type: e.type }),
+              children: (0, Ma.jsx)(u, { size: "x24x24", type: e.type }),
             }),
           ],
         }),
       (0, Ma.jsx)("div", {
-        className: M(Wu, a && Mu),
+        className: V(Wu, a && Mu),
         children: a
           ? (0, Ma.jsx)(ha, { path: "ingame_gui.players_panel.unknown_vehicle" })
-          : (0, Ma.jsx)(c, { text: e.name }),
+          : (0, Ma.jsx)(M, { text: e.name }),
       }),
     ],
   });
 }
 var Fu = "AccountInfoCell_accountInfo_4ab27ccb",
   Uu = "AccountInfoCell_accountName_3a2352e5",
-  Lu = "AccountInfoCell_clanAbbreviation_99f1cc86",
-  Xu = "AccountInfoCell_gap_4a30913b",
+  Xu = "AccountInfoCell_clanAbbreviation_99f1cc86",
+  Lu = "AccountInfoCell_gap_4a30913b",
   $u = "AccountInfoCell_anonymizerIcon_f71ac22",
   Ku = "AccountInfoCell_badge_711d01c5";
 function qu({ account: e }) {
-  return (0, Ma.jsxs)(ta, {
+  return (0, Ma.jsxs)(Je, {
     className: Fu,
     children: [
       "" !== e.badge &&
         (0, Ma.jsx)("div", {
-          className: M(Ku, Xu),
-          children: (0, Ma.jsx)(ta.Badge, {
-            size: ta.Badge.sizes.x24x24,
+          className: V(Ku, Lu),
+          children: (0, Ma.jsx)(Je.Badge, {
+            size: Je.Badge.sizes.x24x24,
             badgeId: e.badge,
-            className: Xu,
+            className: Lu,
           }),
         }),
-      (0, Ma.jsx)(ta.Name, {
-        className: M(Uu, Xu),
-        children: (0, Ma.jsx)(c, { text: e.anonymizer ? e.fakeUsername : e.username }),
+      (0, Ma.jsx)(Je.Name, {
+        className: V(Uu, Lu),
+        children: (0, Ma.jsx)(M, { text: e.anonymizer ? e.fakeUsername : e.username }),
       }),
       "" !== e.clanAbbreviation &&
         !e.anonymizer &&
-        (0, Ma.jsx)(ta.ClanTag, {
-          className: M(Lu, Xu),
+        (0, Ma.jsx)(Je.ClanTag, {
+          className: V(Xu, Lu),
           children: (0, Ma.jsx)(ha, {
             path: "common.clanTag",
             params: { abbrev: e.clanAbbreviation },
             brackets: { start: "{", end: "}" },
           }),
         }),
-      0 !== e.igrType && (0, Ma.jsx)(ta.IgrIcon, { size: ta.IgrIcon.sizes.x34x16, className: Xu }),
+      0 !== e.igrType && (0, Ma.jsx)(Je.IgrIcon, { size: Je.IgrIcon.sizes.x34x16, className: Lu }),
       "" !== e.suffixBadge &&
-        (0, Ma.jsx)(ta.Stripe, {
-          size: ta.Stripe.sizes.default,
+        (0, Ma.jsx)(Je.Stripe, {
+          size: Je.Stripe.sizes.default,
           badgeId: e.suffixBadge,
-          className: Xu,
+          className: Lu,
         }),
       e.anonymizer &&
-        (0, Ma.jsx)(ta.AnonymizerIcon, { size: ta.AnonymizerIcon.sizes.x24x24, className: $u }),
+        (0, Ma.jsx)(Je.AnonymizerIcon, { size: Je.AnonymizerIcon.sizes.x24x24, className: $u }),
     ],
   });
 }
@@ -4469,41 +4469,41 @@ var Qu = "HeaderCell_cellWithValue_78949e6d",
   sm = "HeaderCell_text_35220206";
 function rm({ info: e, name: a, className: t }) {
   const { iconsConfig: s } = Cu(),
-    r = Ge({
-      contentId: K.resolve("views").read((e) =>
+    r = Ve({
+      contentId: L.resolve("views").read((e) =>
         a === yu
           ? e.mono.post_battle.tooltips.critical_damage("resId")
           : e.lobby.tooltips.BattleResultsStatsTooltipView("resId"),
       ),
       args: { paramType: a },
     }),
-    n = Ze(
+    n = qe(
       e.table.getRowModel().rows,
       (e, t) => {
         const s = t.getValue(a),
-          r = qe(s) ? s : s.value;
+          r = Xe(s) ? s : s.value;
         return e + (a === gu && r > 0 ? 1 : r);
       },
       0,
     ),
-    i = s[a] ?? "";
+    l = s[a] ?? "";
   return (0, Ma.jsx)("div", {
-    className: M(Qu, t),
+    className: V(Qu, t),
     children: (0, Ma.jsxs)("div", {
       ...r,
       className: Ju,
       children: [
-        (0, Ma.jsx)("div", { className: am, children: Y.formatNumber("integral", n) }),
+        (0, Ma.jsx)("div", { className: am, children: K.formatNumber("integral", n) }),
         (0, Ma.jsx)("div", {
           className: em,
-          children: (0, Ma.jsx)(E, { width: "100%", height: "100%", path: i }),
+          children: (0, Ma.jsx)(i, { width: "100%", height: "100%", path: l }),
         }),
       ],
     }),
   });
 }
 function nm({ name: e, info: a, className: t }) {
-  const s = K.resolve("strings");
+  const s = L.resolve("strings");
   switch (e) {
     case pu:
     case fu:
@@ -4530,50 +4530,50 @@ var im = "Index_align_5032d1bf",
   om = "Index_align__left_7938cc",
   cm = "Index_offsetCell_c4e68915",
   dm = "Index_offsetCell__number_2c760167",
-  um = Me();
+  um = Oe();
 function mm() {
   return [
     um.accessor("killed", {
       id: pu,
-      header: (e) => (0, Ma.jsx)(nm, { info: e, name: pu, className: M(Yu, Zu) }),
+      header: (e) => (0, Ma.jsx)(nm, { info: e, name: pu, className: V(Yu, Zu) }),
       enableSorting: !1,
-      meta: { column: Nu, className: M(im, lm) },
+      meta: { column: Nu, className: V(im, lm) },
     }),
     um.accessor("damageDealt", {
       id: fu,
       header: (e) => (0, Ma.jsx)(nm, { info: e, name: fu, className: Yu }),
       enableSorting: !1,
-      meta: { className: M(im, lm), column: Nu },
+      meta: { className: V(im, lm), column: Nu },
     }),
     um.accessor("damageBlockedByArmor", {
       id: bu,
       header: (e) => (0, Ma.jsx)(nm, { info: e, name: bu, className: Yu }),
       enableSorting: !1,
-      meta: { className: M(im, lm), column: Nu },
+      meta: { className: V(im, lm), column: Nu },
     }),
     um.accessor("damageAssisted", {
       id: hu,
       header: (e) => (0, Ma.jsx)(nm, { info: e, name: hu, className: Yu }),
       enableSorting: !1,
-      meta: { className: M(im, lm), column: Nu },
+      meta: { className: V(im, lm), column: Nu },
     }),
     um.accessor("damageAssistedStun", {
       id: vu,
       header: (e) => (0, Ma.jsx)(nm, { info: e, name: vu, className: Yu }),
       enableSorting: !1,
-      meta: { className: M(im, lm), column: Nu },
+      meta: { className: V(im, lm), column: Nu },
     }),
     um.accessor("spotted", {
       id: gu,
       header: (e) => (0, Ma.jsx)(nm, { info: e, name: gu, className: Yu }),
       enableSorting: !1,
-      meta: { className: M(im, lm), column: Nu },
+      meta: { className: V(im, lm), column: Nu },
     }),
     um.accessor("criticalDamage", {
       id: yu,
       header: (e) => (0, Ma.jsx)(nm, { info: e, name: yu, className: Yu }),
       enableSorting: !1,
-      meta: { className: M(im, lm), column: Nu },
+      meta: { className: V(im, lm), column: Nu },
     }),
   ];
 }
@@ -4581,28 +4581,28 @@ var _m = "BodyRow_b47fe37f",
   pm = "BodyRow_rowDivider_eb49c679",
   fm = "BodyRow_rowDividerImage_d852c3da";
 function bm({ classNames: e, row: a, rowIndex: t }) {
-  const s = Le({
+  const s = We({
     args: (0, Ta.useMemo)(
       () => ({ vehicleCD: a.original.vehicle?.vehicleCD, databaseID: a.original.databaseId }),
       [a.original.databaseId, a.original.vehicle?.vehicleCD],
     ),
   });
   return (0, Ta.createElement)(
-    _e.Row,
-    { ...(void 0 !== a.original.databaseId && s), key: a.id, className: M(_m, e?.row) },
-    X(a.getVisibleCells(), (a, s) =>
+    ue.Row,
+    { ...(void 0 !== a.original.databaseId && s), key: a.id, className: V(_m, e?.row) },
+    F(a.getVisibleCells(), (a, s) =>
       (0, Ma.jsx)(
-        _e.Cell,
+        ue.Cell,
         {
           className: e?.cell,
-          cell: { ...a, rowIndex: t, index: s, tablePart: Ie.body },
-          children: Ke(a.column.columnDef.cell, a.getContext()),
+          cell: { ...a, rowIndex: t, index: s, tablePart: ye.body },
+          children: Ue(a.column.columnDef.cell, a.getContext()),
         },
         a.id,
       ),
     ),
     (0, Ma.jsx)(Nt, {
-      classNames: { base: M(pm, e?.divider?.base), image: M(fm, e?.divider?.image) },
+      classNames: { base: V(pm, e?.divider?.base), image: V(fm, e?.divider?.image) },
     }),
   );
 }
@@ -4629,16 +4629,16 @@ var hm = {
     slideUpIn: "TableBody_slideUpIn_8ec5ac18",
   },
   vm = (0, Ta.memo)(function ({ classNames: e, children: a }) {
-    const { table: t } = la(),
-      s = da(),
-      { api: r } = Ae();
-    (S(ia.ARROW_UP, () => {
-      r.applyStepTo(ue.Next);
+    const { table: t } = na(),
+      s = ca(),
+      { api: r } = be();
+    (j(ra.ARROW_UP, () => {
+      r.applyStepTo(ga.Next);
     }),
-      S(ia.ARROW_DOWN, () => {
-        r.applyStepTo(ue.Prev);
+      j(ra.ARROW_DOWN, () => {
+        r.applyStepTo(ga.Prev);
       }));
-    const [n, i] = _a(() => ({ from: { maskSize: "100% 100%" } }));
+    const [n, i] = ma(() => ({ from: { maskSize: "100% 100%" } }));
     return (
       (0, Ta.useEffect)(() => {
         function e() {
@@ -4664,27 +4664,27 @@ var hm = {
           }
         );
       }, [r, s, i]),
-      (0, Ma.jsxs)(_e.Body, {
-        className: M(hm.base, e?.base),
+      (0, Ma.jsxs)(ue.Body, {
+        className: V(hm.base, e?.base),
         children: [
-          (0, Ma.jsxs)(F.div, {
+          (0, Ma.jsxs)(W.div, {
             className: hm.mask,
             style: n,
             children: [
               (0, Ma.jsx)(Nt, {
                 classNames: {
-                  base: M(hm.rowDivider, e?.divider?.base),
-                  image: M(hm.rowDividerImage, e?.divider?.image),
+                  base: V(hm.rowDivider, e?.divider?.base),
+                  image: V(hm.rowDividerImage, e?.divider?.image),
                 },
               }),
-              (0, Ma.jsxs)(fe, {
+              (0, Ma.jsxs)(ea, {
                 classNames: {
                   ...e?.scroll?.area,
                   wrapper: hm.scrollWrapper,
-                  content: M(hm.scrollAreaContent, e?.scroll?.area?.content),
+                  content: V(hm.scrollAreaContent, e?.scroll?.area?.content),
                 },
                 children: [
-                  X(t.getRowModel().rows, (a, t) =>
+                  F(t.getRowModel().rows, (a, t) =>
                     (0, Ma.jsx)(
                       bm,
                       {
@@ -4700,8 +4700,8 @@ var hm = {
               }),
             ],
           }),
-          (0, Ma.jsx)(ye, {
-            classNames: { ...e?.scroll?.bar, base: M(hm.scrollBar, e?.scroll?.bar?.base) },
+          (0, Ma.jsx)(la, {
+            classNames: { ...e?.scroll?.bar, base: V(hm.scrollBar, e?.scroll?.bar?.base) },
           }),
         ],
       })
@@ -4710,22 +4710,22 @@ var hm = {
   gm = "TableFooter_40e98711",
   ym = "TableFooter_row_41aedfc2",
   xm = (0, Ta.memo)(function ({ classNames: e }) {
-    const { table: a } = la();
-    return (0, Ma.jsx)(_e.Footer, {
-      className: M(gm, e?.base),
-      children: X(a.getFooterGroups(), (a, t) =>
+    const { table: a } = na();
+    return (0, Ma.jsx)(ue.Footer, {
+      className: V(gm, e?.base),
+      children: F(a.getFooterGroups(), (a, t) =>
         (0, Ma.jsx)(
-          _e.Row,
+          ue.Row,
           {
-            className: M(ym, e?.row),
-            children: X(a.headers, (a, s) =>
+            className: V(ym, e?.row),
+            children: F(a.headers, (a, s) =>
               (0, Ma.jsx)(
-                _e.Cell,
+                ue.Cell,
                 {
                   onClick: a.column.getToggleSortingHandler(),
                   className: e?.cell,
-                  cell: { ...a, rowIndex: t, index: s, tablePart: Ie.footer },
-                  children: !a.isPlaceholder && Ke(a.column.columnDef.footer, a.getContext()),
+                  cell: { ...a, rowIndex: t, index: s, tablePart: ye.footer },
+                  children: !a.isPlaceholder && Ue(a.column.columnDef.footer, a.getContext()),
                 },
                 a.id,
               ),
@@ -4738,22 +4738,22 @@ var hm = {
   }),
   Nm = "TableHeader_row_a81d3e65",
   Im = (0, Ta.memo)(function ({ classNames: e }) {
-    const { table: a } = la();
-    return (0, Ma.jsx)(_e.Header, {
+    const { table: a } = na();
+    return (0, Ma.jsx)(ue.Header, {
       className: e?.base,
-      children: X(a.getHeaderGroups(), (a, t) =>
+      children: F(a.getHeaderGroups(), (a, t) =>
         (0, Ma.jsx)(
-          _e.Row,
+          ue.Row,
           {
-            className: M(Nm, e?.row),
-            children: X(a.headers, (a, s) =>
+            className: V(Nm, e?.row),
+            children: F(a.headers, (a, s) =>
               (0, Ma.jsx)(
-                _e.Cell,
+                ue.Cell,
                 {
                   onClick: a.column.getToggleSortingHandler(),
                   className: e?.cell,
-                  cell: { ...a, rowIndex: t, index: s, tablePart: Ie.header },
-                  children: !a.isPlaceholder && Ke(a.column.columnDef.header, a.getContext()),
+                  cell: { ...a, rowIndex: t, index: s, tablePart: ye.header },
+                  children: !a.isPlaceholder && Ue(a.column.columnDef.header, a.getContext()),
                 },
                 a.id,
               ),
@@ -4773,19 +4773,19 @@ var hm = {
     config: n,
     iconsConfig: i,
   }) {
-    const l = le(),
+    const l = ne(),
       o = (0, Ta.useMemo)(() => ({ columnOrder: s, columnVisibility: r }), [s, r]);
     return (0, Ma.jsx)(Bu, {
       iconsConfig: i,
-      children: (0, Ma.jsx)(Oe, {
+      children: (0, Ma.jsx)(Ee, {
         columns: n,
         data: e.rows,
         enableMultiRowSelection: !1,
         getRowId: (e) => e.account.username,
         initialState: o,
         children: (0, Ma.jsx)(
-          _e,
-          { className: a, children: (0, Ma.jsx)(sa, { children: t }) },
+          ue,
+          { className: a, children: (0, Ma.jsx)(Fe, { children: t }) },
           l.breakpoint.name,
         ),
       }),
@@ -4795,7 +4795,7 @@ var hm = {
 var wm = "PrestigePointsCell_image_8a64c7b9";
 function Am({ value: e, className: a }) {
   return (0, Ma.jsx)("div", {
-    ...ge(
+    ...fe(
       "type",
       (0, Ta.useMemo)(
         () => ({
@@ -4804,11 +4804,11 @@ function Am({ value: e, className: a }) {
         [],
       ),
     ),
-    className: M(Qu, Yu, a),
+    className: V(Qu, Yu, a),
     children: (0, Ma.jsxs)("div", {
       className: Ju,
       children: [
-        (0, Ma.jsx)("div", { className: am, children: Y.formatNumber("integral", e) }),
+        (0, Ma.jsx)("div", { className: am, children: K.formatNumber("integral", e) }),
         (0, Ma.jsx)("div", { className: em, children: (0, Ma.jsx)("div", { className: wm }) }),
       ],
     }),
@@ -4823,19 +4823,19 @@ var Cm = function ({
   config: n,
   iconsConfig: i,
 }) {
-  const l = le(),
+  const l = ne(),
     o = (0, Ta.useMemo)(() => ({ columnOrder: s, columnVisibility: r }), [s, r]);
   return (0, Ma.jsx)(Bu, {
     iconsConfig: i,
-    children: (0, Ma.jsx)(Oe, {
+    children: (0, Ma.jsx)(Ee, {
       columns: n,
       data: e.rows,
       enableMultiRowSelection: !1,
       getRowId: (e) => e.account.username,
       initialState: o,
       children: (0, Ma.jsx)(
-        _e,
-        { className: a, children: (0, Ma.jsx)(sa, { children: t }) },
+        ue,
+        { className: a, children: (0, Ma.jsx)(Fe, { children: t }) },
         l.breakpoint.name,
       ),
     }),
@@ -4859,26 +4859,26 @@ var Bm = "PersonalEfficiency_table_1104dbe8",
   Gm = "PersonalEfficiency_overlayDivider_52284c35",
   Fm = "PersonalEfficiency_overlayDivider__closed_6b67c790",
   Um = "PersonalEfficiency_clarificationWrapper_5f3072b1",
-  Lm = "PersonalEfficiency_personalEfficiencyDivider_e6df5f06",
-  Xm = "PersonalEfficiency_prestigePointsCell_b7d89bd2",
+  Xm = "PersonalEfficiency_personalEfficiencyDivider_e6df5f06",
+  Lm = "PersonalEfficiency_prestigePointsCell_b7d89bd2",
   $m = { row: "PersonalEfficiency_headerRow_6acaa215" };
 function Km() {
   const { opened: e } = Yd(),
-    { api: a } = Ae();
+    { api: a } = be();
   return (
     (0, Ta.useLayoutEffect)(() => {
       e && a.applyScroll(0, { immediate: !0 });
     }, [e, a]),
     (0, Ma.jsxs)(Ma.Fragment, {
       children: [
-        (0, Ma.jsx)("div", { className: M(Dm, !e && Om), onWheel: a.handleMouseWheel }),
+        (0, Ma.jsx)("div", { className: V(Dm, !e && Om), onWheel: a.handleMouseWheel }),
         (0, Ma.jsx)(Cm.Header, { classNames: $m }),
         (0, Ma.jsx)(Cm.Body, { children: (0, Ma.jsx)(Cm.Footer, {}) }),
       ],
     })
   );
 }
-var qm = B.cubicBezier(0.33, 0, 0.25, 1),
+var qm = N.cubicBezier(0.33, 0, 0.25, 1),
   Qm = "first",
   Ym = "second",
   Zm = "closedArrowInLoop",
@@ -4887,13 +4887,13 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
     const { model: t } = Po(),
       s = t.computes.personalEffiency(),
       { closedPosition: r, overlayApi: n, shadowApi: i, arrowStylesApi: l } = Yd(),
-      { breakpoint: o } = le(),
+      { breakpoint: o } = ne(),
       [c, d] = (0, Ta.useState)(Zm),
-      [u, m] = _a(() => ({ opacity: 0 })),
+      [u, m] = ma(() => ({ opacity: 0 })),
       _ = (0, Ta.useMemo)(
         () =>
           (function ({ breakpointName: e, assault: a, defend: t }) {
-            const s = "small" === e ? pe.extraSmall : e;
+            const s = "small" === e ? me.extraSmall : e;
             return [
               um.accessor("account", {
                 id: mu,
@@ -4901,7 +4901,7 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
                 footer: () => (0, Ma.jsx)(wu, { assault: a, defend: t }),
                 enableSorting: !1,
                 cell: (e) => (0, Ma.jsx)(qu, { account: e.getValue() }),
-                meta: { className: M(im, om), column: Iu[mu][s] },
+                meta: { className: V(im, om), column: Iu[mu][s] },
               }),
               um.accessor("vehicle", {
                 id: _u,
@@ -4921,7 +4921,7 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
                     userName: e.row.original.account.username,
                     className: cm,
                   }),
-                meta: { column: Nu, className: M(im, lm) },
+                meta: { column: Nu, className: V(im, lm) },
               }),
               um.accessor("damageDealt", {
                 id: fu,
@@ -4934,7 +4934,7 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
                     userName: e.row.original.account.username,
                     className: cm,
                   }),
-                meta: { className: M(im, lm), column: Nu },
+                meta: { className: V(im, lm), column: Nu },
               }),
               um.accessor("damageBlockedByArmor", {
                 id: bu,
@@ -4947,7 +4947,7 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
                     userName: e.row.original.account.username,
                     className: cm,
                   }),
-                meta: { className: M(im, lm), column: Nu },
+                meta: { className: V(im, lm), column: Nu },
               }),
               um.accessor("damageAssisted", {
                 id: hu,
@@ -4960,7 +4960,7 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
                     userName: e.row.original.account.username,
                     className: dm,
                   }),
-                meta: { className: M(im, lm), column: Nu },
+                meta: { className: V(im, lm), column: Nu },
               }),
               um.accessor("damageAssistedStun", {
                 id: vu,
@@ -4973,7 +4973,7 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
                     userName: e.row.original.account.username,
                     className: cm,
                   }),
-                meta: { className: M(im, lm), column: Nu },
+                meta: { className: V(im, lm), column: Nu },
               }),
               um.accessor("spotted", {
                 id: gu,
@@ -4986,7 +4986,7 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
                     userName: e.row.original.account.username,
                     className: cm,
                   }),
-                meta: { className: M(im, lm), column: Nu },
+                meta: { className: V(im, lm), column: Nu },
               }),
               um.accessor("criticalDamage", {
                 id: yu,
@@ -4999,7 +4999,7 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
                     userName: e.row.original.account.username,
                     className: dm,
                   }),
-                meta: { className: M(im, lm), column: Nu },
+                meta: { className: V(im, lm), column: Nu },
               }),
             ];
           })({ breakpointName: o.name, assault: s.assault, defend: s.defend }),
@@ -5060,13 +5060,13 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
               d(e ? Jm : Qm));
             break;
           case Jm: {
-            const e = o.weight > Ve.large.weight ? "53rem" : "40rem";
+            const e = o.weight > He.large.weight ? "53rem" : "40rem";
             l.start({
               from: { x: "-50%", y: e, rotate: 0, opacity: 1 },
               to: [
                 {
                   x: "-50%",
-                  y: o.weight > Ve.large.weight ? "58rem" : "45rem",
+                  y: o.weight > He.large.weight ? "58rem" : "45rem",
                   rotate: 0,
                   opacity: 0,
                   config: { duration: 1e3 },
@@ -5084,13 +5084,13 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
       (0, Ta.useLayoutEffect)(() => {
         !1 === e && c === Zm && n.start({ to: { y: r }, immediate: !0 });
       }, [r, e, c, n]),
-      (0, Ma.jsx)(F.div, {
+      (0, Ma.jsx)(W.div, {
         className: Mm,
         style: u,
         children: (0, Ma.jsx)(Cm, {
           config: _,
           data: s,
-          className: M(Bm, !e && Pm),
+          className: V(Bm, !e && Pm),
           children: (0, Ma.jsx)(Km, {}),
         }),
       })
@@ -5101,36 +5101,36 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
       a = e.computes.personalEffiency(),
       t = e.computes.personalInfo().efficiencyValues.prestigePoints,
       s = e.battleInfo.get().finishReasonClarification,
-      r = K.resolve("strings"),
-      n = oe(),
+      r = L.resolve("strings"),
+      n = ie(),
       { hintKeyRef: i, overlayDividerRef: l, personalEfficiencyRef: o, completedSteps: c } = gt(),
       d = !1 === c.has(bt.fifth),
-      [u] = _a(() => ({ from: { opacity: 0 }, ref: i })),
-      [m] = _a(() => ({ from: { maskSize: "0% 100%" }, ref: l })),
-      [_] = _a(() => ({ from: { opacity: 0 }, ref: o })),
-      p = na(
+      [u] = ma(() => ({ from: { opacity: 0 }, ref: i })),
+      [m] = ma(() => ({ from: { maskSize: "0% 100%" }, ref: l })),
+      [_] = ma(() => ({ from: { opacity: 0 }, ref: o })),
+      p = sa(
         { value: 159 },
         { medium: { value: 187 }, large: { value: 199 }, extraLarge: { value: 267 } },
       ),
-      { active: f } = H(),
+      { active: f } = S(),
       b = (0, Ta.useRef)(null),
       [h, v] = (0, Ta.useState)(0),
       [g, y] = (0, Ta.useState)(!1),
-      [x, N] = _a(() => ({ opacity: g ? 0 : 1 }));
+      [x, N] = ma(() => ({ opacity: g ? 0 : 1 }));
     ((0, Ta.useEffect)(() => {
       f !== Ba.overview && y(!1);
     }, [f]),
-      $(
+      U(
         b,
         (0, Ta.useCallback)(() => {
           const e = b.current?.getBoundingClientRect().height || 0;
           e > 0 && v(Math.round(e));
         }, [v]),
       ));
-    const I = (0, Ta.useMemo)(() => (h > 0 ? Ce(h) - p.value + "rem" : "150%"), [h, p]),
+    const I = (0, Ta.useMemo)(() => (h > 0 ? Ie(h) - p.value + "rem" : "150%"), [h, p]),
       j = (0, Ta.useMemo)(mm, []);
     if (0 === a.assault && 0 === a.defend && 0 === a.rows.length)
-      return (0, Ma.jsxs)(F.div, {
+      return (0, Ma.jsxs)(W.div, {
         style: _,
         className: Tm,
         children: [
@@ -5152,17 +5152,17 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
           visible: g,
           changeVisible: y,
           children: (0, Ma.jsx)("div", {
-            className: M(km, 0 === h && Em, d && Hm),
+            className: V(km, 0 === h && Em, d && Hm),
             children: (0, Ma.jsxs)(uu, {
               ref: b,
               children: [
-                (0, Ma.jsx)(F.div, {
-                  className: M(Gm, !1 === g && Fm),
+                (0, Ma.jsx)(W.div, {
+                  className: V(Gm, !1 === g && Fm),
                   style: m,
                   children: (0, Ma.jsx)(uu.OverlayDivider, {}),
                 }),
                 (0, Ma.jsx)(e_, { visible: g, totalEfficiencyStylesApi: N }),
-                (0, Ma.jsx)(F.div, {
+                (0, Ma.jsx)(W.div, {
                   className: Sm,
                   style: u,
                   children: (0, Ma.jsx)(uu.HintKey, { disabled: f !== Ba.overview }),
@@ -5171,16 +5171,16 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
             }),
           }),
         }),
-        (0, Ma.jsx)(F.div, {
+        (0, Ma.jsx)(W.div, {
           style: x,
-          className: M(Vm, (g || d) && zm),
+          className: V(Vm, (g || d) && zm),
           onClick: function (e) {
             (e.stopPropagation(),
               y(!0),
               n.play("click", { original: e, target: "overview:total-personal-efficiency" }),
               n.play("openOverlay", { original: e, target: "overview:total-personal-efficiency" }));
           },
-          children: (0, Ma.jsxs)(F.div, {
+          children: (0, Ma.jsxs)(W.div, {
             style: _,
             children: [
               "" !== s &&
@@ -5198,8 +5198,8 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
                 className: Wm,
                 children: [
                   (0, Ma.jsx)(jm.Header, {}),
-                  (0, Ma.jsx)("div", { className: Lm }),
-                  (0, Ma.jsx)(Am, { value: t, className: Xm }),
+                  (0, Ma.jsx)("div", { className: Xm }),
+                  (0, Ma.jsx)(Am, { value: t, className: Lm }),
                 ],
               }),
             ],
@@ -5221,104 +5221,104 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
       }),
     });
   }),
-  s_ = g("Overview", kd),
+  s_ = p("Overview", kd),
   r_ = xa(function ({ className: e }) {
-    const a = oe(),
+    const a = ie(),
       { model: t, controls: s } = Po(),
-      r = t.additionalBonus.get(),
-      n = t.personalEfficiency.achievements.get(),
+      n = t.additionalBonus.get(),
+      i = t.personalEfficiency.achievements.get(),
       {
-        step: i,
-        battleStatusRef: l,
+        step: l,
+        battleStatusRef: o,
         dividerRef: c,
         earnedCurrenciesRef: d,
         bonusRef: u,
         setAllMedalsAnimated: m,
       } = gt(),
-      [_] = _a(() => ({ from: { opacity: 0, y: "-10rem" }, ref: l })),
-      [p] = _a(() => ({ from: { maskSize: "0% 100%" }, ref: c })),
-      [f] = _a(() => ({ from: { opacity: 0, y: "-10rem" }, ref: d })),
-      [b] = _a(() => ({ from: { opacity: 0, y: "10rem" }, ref: u })),
+      [_] = ma(() => ({ from: { opacity: 0, y: "-10rem" }, ref: o })),
+      [p] = ma(() => ({ from: { maskSize: "0% 100%" }, ref: c })),
+      [f] = ma(() => ({ from: { opacity: 0, y: "-10rem" }, ref: d })),
+      [b] = ma(() => ({ from: { opacity: 0, y: "10rem" }, ref: u })),
       { api: h, setCompletedAnimationIndexes: v } = Fo(),
       g = t.computes.premiumAndStandartEarnings(),
-      y = n.length > 0;
+      y = i.length > 0;
     return (
       (0, Ta.useEffect)(() => {
-        0 === n.length && m(!0);
-      }, [n.length, m]),
+        0 === i.length && m(!0);
+      }, [i.length, m]),
       (0, Ta.useEffect)(() => {
-        if (i === bt.immediate)
+        if (l === bt.immediate)
           return (
             h.start(() => ({ x: 0, y: 0, scale: 1, opacity: 1, immediate: !0 })),
             m(!0),
-            void v(new Set(o(n.length, (e) => e)))
+            void v(new Set(r(i.length, (e) => e)))
           );
-        if (i === bt.first) {
-          const e = 500 * Math.log(n.length),
-            t = 150 * Math.log(n.length);
+        if (l === bt.first) {
+          const e = 500 * Math.log(i.length),
+            t = 150 * Math.log(i.length);
           (h.start((s) => {
-            const r = e - 500 * Math.log(n.length - s),
-              i = t - 150 * Math.log(n.length - s);
+            const r = e - 500 * Math.log(i.length - s),
+              n = t - 150 * Math.log(i.length - s);
             return {
               x: 0,
               y: 0,
               scale: 1,
               delay: 200 * s + r,
-              config: { duration: 400 + i, easing: B.cubicBezier(1, 0, 0.95, 1) },
+              config: { duration: 400 + n, easing: N.cubicBezier(1, 0, 0.95, 1) },
               onRest() {
                 (a.play("achievementAppeared", { target: "overview" }),
-                  s === n.length - 1 && m(!0),
-                  v((e) => de(e, s)));
+                  s === i.length - 1 && m(!0),
+                  v((e) => ce(e, s)));
               },
             };
           }),
             h.start((a) => ({
               opacity: 1,
-              delay: 150 + 200 * a + (e - 500 * Math.log(n.length - a)),
+              delay: 150 + 200 * a + (e - 500 * Math.log(i.length - a)),
               config: {
-                duration: 250 + (t - 150 * Math.log(n.length - a)),
-                easing: B.cubicBezier(0.33, 0, 0.25, 1),
+                duration: 250 + (t - 150 * Math.log(i.length - a)),
+                easing: N.cubicBezier(0.33, 0, 0.25, 1),
               },
             })));
         }
-      }, [i, h, v, a, n.length, m]),
+      }, [l, h, v, a, i.length, m]),
       (0, Ma.jsxs)(s_, {
-        className: M(zd, e),
+        className: V(zd, e),
         children: [
           (0, Ma.jsx)("div", { className: Rd }),
           (0, Ma.jsx)(qd, {}),
           (0, Ma.jsxs)("div", {
             className: Dd,
             children: [
-              (0, Ma.jsx)(F.div, {
+              (0, Ma.jsx)(W.div, {
                 style: _,
                 className: Od,
                 children: (0, Ma.jsx)("div", { className: Wd, children: (0, Ma.jsx)(t_, {}) }),
               }),
               (0, Ma.jsxs)("div", {
-                className: M(
+                className: V(
                   Fd,
                   y && t.computes.earnedCurrencies().filter(({ value: e }) => e).length >= 4 && Ud,
                 ),
                 children: [
-                  (0, Ma.jsx)(F.div, { style: f, children: (0, Ma.jsx)(Sd, { className: Ld }) }),
+                  (0, Ma.jsx)(W.div, { style: f, children: (0, Ma.jsx)(Sd, { className: Xd }) }),
                   y && (0, Ma.jsx)("div", { className: $d }),
-                  (0, Ma.jsx)(Jo, { className: Xd }),
+                  (0, Ma.jsx)(Jo, { className: Ld }),
                 ],
               }),
-              (0, Ma.jsx)(F.div, {
+              (0, Ma.jsx)(W.div, {
                 style: p,
                 className: Vd,
                 children: (0, Ma.jsx)(Nt, { classNames: { base: Md, image: Gd } }),
               }),
               (0, Ma.jsx)(tc, {
-                ...r,
+                ...n,
                 premiumAndStandartEarnings: g,
                 applyBonus: s.applyBonus,
                 handleAdvertisement: (e) => s.useAdvertisement(e),
                 supportedAdvertisements: no,
                 showBonusDetails: s.showBonusDetails,
-                children: (0, Ma.jsx)(F.div, {
+                children: (0, Ma.jsx)(W.div, {
                   style: b,
                   children: (0, Ma.jsx)(pd, { className: Kd }),
                 }),
@@ -5334,7 +5334,7 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
     const { model: a } = Po(),
       t = a.personalEfficiency.achievements.get(),
       s = a.computes.personalInfo().vehicle.nation;
-    return (0, Ma.jsx)(Lo, {
+    return (0, Ma.jsx)(Xo, {
       achievements: t,
       vehicleNation: s,
       children: (0, Ma.jsx)(r_, { ...e }),
@@ -5345,8 +5345,8 @@ var qm = B.cubicBezier(0.33, 0, 0.25, 1),
     return (0, Ma.jsx)("div", {
       ...t,
       ref: s,
-      className: M(i_, e?.base, a),
-      children: (0, Ma.jsx)(E, {
+      className: V(i_, e?.base, a),
+      children: (0, Ma.jsx)(i, {
         className: e?.image,
         width: "100%",
         height: "100%",
@@ -5399,34 +5399,34 @@ function c_(e, a) {
 }
 var d_ = (0, Ta.forwardRef)(function (
   { achievement: e, achievementsLength: a, index: t, hoverIndex: s, setHoverIndex: r, ...n },
-  i,
+  l,
 ) {
-  const l = oe(),
-    o = Qe(
+  const o = ie(),
+    c = Le(
       e.tooltipId,
       (0, Ta.useMemo)(() => JSON.parse(e.tooltipArgs), [e.tooltipArgs]),
     ),
-    c = na(
+    d = sa(
       { width: "48rem", height: "48rem", path: `achievement.c_48x48.${e.iconName}` },
       { medium: { width: "67rem", height: "71rem", path: `achievement.${e.iconName}` } },
     );
   return (0, Ma.jsx)("div", {
     ...n,
-    ...o,
-    className: M(o_.achievement, o_[`achievement__${c_(t, s)}`]),
+    ...c,
+    className: V(o_.achievement, o_[`achievement__${c_(t, s)}`]),
     style: { zIndex: t === s ? a + 1 : a - t },
     onMouseEnter: function (e) {
-      (o.onMouseEnter(e),
+      (c.onMouseEnter(e),
         r(t),
-        l.play("mouse-enter", {
+        o.play("mouse-enter", {
           original: e,
           target: "team-efficiency:efficiency-details:achievement",
         }));
     },
     onMouseLeave: () => {
-      (o.onMouseLeave(), r(void 0));
+      (c.onMouseLeave(), r(void 0));
     },
-    children: (0, Ma.jsx)(E, { ref: i, className: o_.achievementIcon, ...c }, e.iconName),
+    children: (0, Ma.jsx)(i, { ref: l, className: o_.achievementIcon, ...d }, e.iconName),
   });
 });
 function u_({ vehicleStatusKey: e, anonymized: a, personal: t, clanAbbrev: s, abbondonBattle: r }) {
@@ -5448,16 +5448,16 @@ var m_ = xa(function ({
     userStatus: i,
     killer: l,
   }) {
-    const o = K.resolve("strings"),
-      [d, u] = (0, Ta.useState)(void 0),
+    const o = L.resolve("strings"),
+      [c, d] = (0, Ta.useState)(void 0),
       { model: m } = Po(),
       _ = m.computes.personalInfo(),
-      p = na(
+      p = sa(
         { width: "230rem", height: "184rem" },
         { medium: { width: "290rem", height: "232rem" } },
       ),
       f = Co({ personal: n, platoonType: Ao(e, _.squadIndex, r), anonymizer: a.anonymizer }),
-      b = we({
+      b = Ne({
         header: o
           .readOrEmpty("tooltips.anonymizer.teamStats.header")
           .replace("%(name)s", f ? a.username : a.fakeUsername),
@@ -5465,15 +5465,15 @@ var m_ = xa(function ({
       }),
       h = -1 === (v = i.deathReason) ? "alive" : `dead${v}`;
     var v;
-    const g = f ? l.fakeUsername : l.username,
-      y = void 0 === t;
+    const y = f ? l.fakeUsername : l.username,
+      x = void 0 === t;
     return (0, Ma.jsxs)("div", {
       className: o_.header,
       children: [
         (0, Ma.jsx)("div", {
           className: o_.vehicleImageWrapper,
-          children: (0, Ma.jsx)(ua, {
-            name: y ? "tank_empty" : t.techName,
+          children: (0, Ma.jsx)(re, {
+            name: x ? "tank_empty" : t.techName,
             width: p.width,
             height: p.height,
           }),
@@ -5481,27 +5481,27 @@ var m_ = xa(function ({
         (0, Ma.jsxs)("div", {
           className: o_.info,
           children: [
-            (0, Ma.jsxs)(ta, {
-              className: M(o_.accountInfo, o_.accountInfo__simplified),
+            (0, Ma.jsxs)(Je, {
+              className: V(o_.accountInfo, o_.accountInfo__simplified),
               children: [
                 "" !== a.badge &&
-                  (0, Ma.jsx)(ta.Badge, {
+                  (0, Ma.jsx)(Je.Badge, {
                     className: o_.accountInfoGap,
-                    size: ta.Badge.sizes.x48x48,
+                    size: Je.Badge.sizes.x48x48,
                     badgeId: a.badge,
                   }),
-                (0, Ma.jsx)(ta.Name, {
-                  className: M(
+                (0, Ma.jsx)(Je.Name, {
+                  className: V(
                     o_.accountName,
                     o_.accountInfoGap,
                     a.teamKiller && o_.accountName__teamKiller,
                   ),
-                  children: (0, Ma.jsx)(c, { text: f ? a.fakeUsername : a.username }),
+                  children: (0, Ma.jsx)(M, { text: f ? a.fakeUsername : a.username }),
                 }),
                 "" !== a.clanAbbreviation &&
                   !f &&
-                  (0, Ma.jsx)(ta.ClanTag, {
-                    className: M(
+                  (0, Ma.jsx)(Je.ClanTag, {
+                    className: V(
                       o_.clanAbbreviation,
                       a.teamKiller && o_.clanAbbreviation__teamKiller,
                     ),
@@ -5512,38 +5512,38 @@ var m_ = xa(function ({
                     }),
                   }),
                 0 !== a.igrType &&
-                  (0, Ma.jsx)(ta.IgrIcon, {
-                    size: ta.IgrIcon.sizes.x64x28,
+                  (0, Ma.jsx)(Je.IgrIcon, {
+                    size: Je.IgrIcon.sizes.x64x28,
                     className: o_.accountInfoGap,
                   }),
                 "" !== a.suffixBadge &&
-                  (0, Ma.jsx)(ta.Stripe, {
-                    size: ta.Stripe.sizes.regular,
+                  (0, Ma.jsx)(Je.Stripe, {
+                    size: Je.Stripe.sizes.regular,
                     badgeId: a.suffixBadge,
                     className: o_.accountInfoGap,
                   }),
                 a.anonymizer &&
-                  (0, Ma.jsx)(ta.AnonymizerIcon, {
+                  (0, Ma.jsx)(Je.AnonymizerIcon, {
                     ...b,
-                    size: ta.AnonymizerIcon.sizes.x32x32,
+                    size: Je.AnonymizerIcon.sizes.x32x32,
                     className: o_.anonymizerIcon,
                   }),
               ],
             }),
             (0, Ma.jsx)("div", {
-              className: M(o_.vehicle, a.teamKiller && o_.vehicle__teamKiller),
-              children: y
+              className: V(o_.vehicle, a.teamKiller && o_.vehicle__teamKiller),
+              children: x
                 ? (0, Ma.jsx)(ha, { path: "ingame_gui.players_panel.unknown_vehicle" })
                 : (0, Ma.jsxs)(Ma.Fragment, {
                     children: [
-                      (0, Ma.jsx)(ae, {
+                      (0, Ma.jsx)(g, {
                         value: t.tier,
-                        className: M(o_.vehicleLevel, o_.vehicleGap),
+                        className: V(o_.vehicleLevel, o_.vehicleGap),
                       }),
-                      (0, Ma.jsx)(w, {
+                      (0, Ma.jsx)(u, {
                         type: t.type,
                         size: "x24x24",
-                        className: M(o_.vehicleType, o_.vehicleGap),
+                        className: V(o_.vehicleType, o_.vehicleGap),
                       }),
                       (0, Ma.jsx)("div", { className: o_.vehicleName, children: t.longName }),
                     ],
@@ -5560,22 +5560,22 @@ var m_ = xa(function ({
                   abbondonBattle: i.abandonBattle,
                 }),
                 params: {
-                  killername: g,
+                  killername: y,
                   clanTag: l.clanAbbreviation,
-                  killerClass: M(o_.killerAccount, l.teamKiller && o_.killerAccount__teamKiller),
+                  killerClass: V(o_.killerAccount, l.teamKiller && o_.killerAccount__teamKiller),
                 },
               }),
             }),
             0 !== s.length &&
               (0, Ma.jsx)("div", {
                 className: o_.achievements,
-                children: X(Il(s), (e, a) =>
+                children: F(Il(s), (e, a) =>
                   (0, Ma.jsx)(
                     d_,
                     {
                       index: a,
-                      hoverIndex: d,
-                      setHoverIndex: u,
+                      hoverIndex: c,
+                      setHoverIndex: d,
                       achievement: e,
                       achievementsLength: s.length,
                     },
@@ -5588,25 +5588,25 @@ var m_ = xa(function ({
       ],
     });
   }),
-  __ = g("StatisticsLabel"),
-  p_ = K.resolve("strings"),
+  __ = p("StatisticsLabel"),
+  p_ = L.resolve("strings"),
   f_ = (0, Ta.forwardRef)(function ({ labelKey: e, ...a }, t) {
     return (0, Ma.jsx)(__, { ...a, ref: t, children: p_.readOrEmpty(e) });
   }),
   b_ = "Value_798a6cdd",
   h_ = "Value_separator_798a6cdd",
-  v_ = K.resolve("strings");
+  v_ = L.resolve("strings");
 function g_(e, a) {
   switch (e) {
     case oo.Integer:
-      return Y.formatNumber("integral", a);
+      return K.formatNumber("integral", a);
     case oo.Float:
-      return Y.formatReal("fractional", a);
+      return K.formatReal("fractional", a);
     default:
       return a;
   }
 }
-var y_ = g("StatisticsValue", b_),
+var y_ = p("StatisticsValue", b_),
   x_ = (0, Ta.forwardRef)(function (
     {
       labelKey: e,
@@ -5622,19 +5622,19 @@ var y_ = g("StatisticsValue", b_),
     return (0, Ma.jsx)(y_, {
       ...i,
       ref: l,
-      className: M(n?.base, r),
-      children: X(a, (r, i) =>
+      className: V(n?.base, r),
+      children: F(a, (r, i) =>
         (0, Ma.jsxs)(
           Ta.Fragment,
           {
             children: [
               (0, Ma.jsx)("div", {
-                className: M(0 === r && n?.zeroValue, r < 0 && n?.negativeValue),
+                className: V(0 === r && n?.zeroValue, r < 0 && n?.negativeValue),
                 children: g_(t, r),
               }),
               i < a.length - 1 &&
                 (0, Ma.jsxs)("div", {
-                  className: M(h_, n?.separator),
+                  className: V(h_, n?.separator),
                   children: [" ", v_.readOrEmpty(s), " "],
                 }),
             ],
@@ -5648,19 +5648,19 @@ var y_ = g("StatisticsValue", b_),
   I_ = "Index_scrollAreaContent__initialized_b2629fde",
   j_ = "Index_item_6b7cdfb0",
   w_ = "Index_separator_add04e19",
-  A_ = g("Statistics", "Index_statistics_638478ff"),
-  C_ = g("StatisticsItem", j_),
-  B_ = g("StatisticsItemSeparator", w_);
+  A_ = p("Statistics", "Index_statistics_638478ff"),
+  C_ = p("StatisticsItem", j_),
+  B_ = p("StatisticsItemSeparator", w_);
 function P_({ children: e, scrollbarProps: a, scrollAreaProps: t }) {
-  const s = St(Ae().api);
+  const s = St(be().api);
   return (0, Ma.jsxs)(Ma.Fragment, {
     children: [
-      (0, Ma.jsx)(fe, {
+      (0, Ma.jsx)(ea, {
         ...t,
-        classNames: { ...t?.classNames, content: M(N_, s && I_, t?.classNames?.content) },
+        classNames: { ...t?.classNames, content: V(N_, s && I_, t?.classNames?.content) },
         children: e,
       }),
-      (0, Ma.jsx)(ye, { ...a }),
+      (0, Ma.jsx)(la, { ...a }),
     ],
   });
 }
@@ -5668,7 +5668,7 @@ var S_ = (0, Ta.forwardRef)(function ({ scrollbarProps: e, scrollAreaProps: a, .
   return (0, Ma.jsx)(A_, {
     ...t,
     ref: s,
-    children: (0, Ma.jsx)(sa, {
+    children: (0, Ma.jsx)(Fe, {
       children: (0, Ma.jsx)(P_, { ...t, scrollbarProps: e, scrollAreaProps: a }),
     }),
   });
@@ -5689,17 +5689,17 @@ function G_({ squareSize: e = 1, spacing: a = 2, backgroundColor: t = "#d9d9d9" 
   const s = (0, Ta.useRef)(null),
     [r, n] = (0, Ta.useState)(0),
     i = e + a,
-    l = (0, Ta.useCallback)(() => {
+    o = (0, Ta.useCallback)(() => {
       const e = s.current;
       if (null !== e) {
         const a = e.getBoundingClientRect().width,
-          t = Ce(a);
+          t = Ie(a);
         n(Math.floor(t / i));
       }
     }, [i]);
   return (
-    ba(l, [s.current, i, l]),
-    (0, Ta.useEffect)(() => u(l), [l]),
+    fa(o, [s.current, i, o]),
+    (0, Ta.useEffect)(() => l(o), [o]),
     (0, Ma.jsx)("div", {
       ref: s,
       className: W_,
@@ -5720,7 +5720,7 @@ function F_({ list: e }) {
   return (0, Ma.jsx)(S_, {
     scrollbarProps: { classNames: { base: T_ } },
     scrollAreaProps: { classNames: { content: R_ } },
-    children: X(e, (e) =>
+    children: F(e, (e) =>
       (0, Ma.jsxs)(
         Ta.Fragment,
         {
@@ -5742,11 +5742,11 @@ function F_({ list: e }) {
               ],
             }),
             void 0 !== e.details &&
-              X(e.details, (e) =>
+              F(e.details, (e) =>
                 (0, Ma.jsxs)(
                   S_.Item,
                   {
-                    className: M(E_, z_),
+                    className: V(E_, z_),
                     children: [
                       (0, Ma.jsx)(S_.Label, {
                         className: H_,
@@ -5772,26 +5772,26 @@ function F_({ list: e }) {
   });
 }
 var U_ = "EfficiencyDetails_efficiencyDetails__allies_20b1febc",
-  L_ = "EfficiencyDetails_efficiencyDetails__enemies_23a29af",
-  X_ = "EfficiencyDetails_divider_85b11efd",
+  X_ = "EfficiencyDetails_efficiencyDetails__enemies_23a29af",
+  L_ = "EfficiencyDetails_divider_85b11efd",
   $_ = "EfficiencyDetails_dividerImage_5b9d06d2",
   K_ = "EfficiencyDetails_closeIcon_8d81da90",
   q_ = "EfficiencyDetails_statistics_30a81815",
-  Q_ = g("EfficiencyDetails", "EfficiencyDetails_efficiencyDetails_1f97f967", {
-    variants: { team: { [yo]: U_, [xo]: L_ } },
+  Q_ = p("EfficiencyDetails", "EfficiencyDetails_efficiencyDetails_1f97f967", {
+    variants: { team: { [yo]: U_, [xo]: X_ } },
   }),
   Y_ = xa(function ({ team: e, className: a }) {
     const { model: t, controls: s } = Po(),
       r = t.computes.efficiencyDetails(),
-      n = oe(),
-      i = (0, Ta.useRef)(null);
+      n = ie(),
+      l = (0, Ta.useRef)(null);
     return (
       (0, Ta.useEffect)(() => {
-        const e = me.down(([, e]) => {
+        const e = de.down(([, e]) => {
             "outside" === e && s.teamEfficiency.selectRow(void 0);
           }),
-          a = Re(window, "click", (e) => {
-            i.current && !i.current.contains(e.target) && s.teamEfficiency.selectRow(void 0);
+          a = Pe(window, "click", (e) => {
+            l.current && !l.current.contains(e.target) && s.teamEfficiency.selectRow(void 0);
           });
         return () => {
           (a(), e());
@@ -5802,7 +5802,7 @@ var U_ = "EfficiencyDetails_efficiencyDetails__allies_20b1febc",
         : (0, Ma.jsxs)(Q_, {
             team: e,
             className: a,
-            ref: i,
+            ref: l,
             onClick: (e) => {
               e.stopPropagation();
             },
@@ -5821,8 +5821,8 @@ var U_ = "EfficiencyDetails_efficiencyDetails__allies_20b1febc",
                 className: q_,
                 children: (0, Ma.jsx)(F_, { list: r.detailedStatistics }),
               }),
-              (0, Ma.jsx)(l_, { classNames: { base: X_, image: $_ } }),
-              (0, Ma.jsx)(E, {
+              (0, Ma.jsx)(l_, { classNames: { base: L_, image: $_ } }),
+              (0, Ma.jsx)(i, {
                 className: K_,
                 width: "24rem",
                 height: "24rem",
@@ -5865,24 +5865,24 @@ var U_ = "EfficiencyDetails_efficiencyDetails__allies_20b1febc",
         platoonType: Ao(a, l.squadIndex, t),
         anonymizer: e.anonymizer,
       });
-    return (0, Ma.jsxs)(ta, {
+    return (0, Ma.jsxs)(Je, {
       ...n,
-      className: M(ip, s),
+      className: V(ip, s),
       children: [
         "" !== e.badge &&
-          (0, Ma.jsx)(ta.Badge, {
-            size: ta.Badge.sizes.x24x24,
+          (0, Ma.jsx)(Je.Badge, {
+            size: Je.Badge.sizes.x24x24,
             badgeId: e.badge,
-            className: M(cp, r?.badge),
+            className: V(cp, r?.badge),
           }),
-        (0, Ma.jsx)(ta.Name, {
-          className: M(lp, r?.username),
-          children: (0, Ma.jsx)(c, { text: o ? e.fakeUsername : e.username }),
+        (0, Ma.jsx)(Je.Name, {
+          className: V(lp, r?.username),
+          children: (0, Ma.jsx)(M, { text: o ? e.fakeUsername : e.username }),
         }),
         "" !== e.clanAbbreviation &&
           !o &&
-          (0, Ma.jsx)(ta.ClanTag, {
-            className: M(op, r?.clanAbbreviation),
+          (0, Ma.jsx)(Je.ClanTag, {
+            className: V(op, r?.clanAbbreviation),
             children: (0, Ma.jsx)(ha, {
               path: "common.clanTag",
               params: { abbrev: e.clanAbbreviation },
@@ -5890,18 +5890,18 @@ var U_ = "EfficiencyDetails_efficiencyDetails__allies_20b1febc",
             }),
           }),
         0 !== e.igrType &&
-          (0, Ma.jsx)(ta.IgrIcon, { size: ta.IgrIcon.sizes.x34x16, className: M(up, r?.igrIcon) }),
+          (0, Ma.jsx)(Je.IgrIcon, { size: Je.IgrIcon.sizes.x34x16, className: V(up, r?.igrIcon) }),
         "" !== e.suffixBadge &&
-          (0, Ma.jsx)(ta.Stripe, {
-            size: ta.Stripe.sizes.default,
+          (0, Ma.jsx)(Je.Stripe, {
+            size: Je.Stripe.sizes.default,
             badgeId: e.suffixBadge,
             className: mp,
             classNames: r?.suffixBadge,
           }),
         e.anonymizer &&
-          (0, Ma.jsx)(ta.AnonymizerIcon, {
-            size: ta.AnonymizerIcon.sizes.x24x24,
-            className: M(dp, r?.anonymizerIcon),
+          (0, Ma.jsx)(Je.AnonymizerIcon, {
+            size: Je.AnonymizerIcon.sizes.x24x24,
+            className: V(dp, r?.anonymizerIcon),
           }),
       ],
     });
@@ -5909,8 +5909,8 @@ var U_ = "EfficiencyDetails_efficiencyDetails__allies_20b1febc",
   pp = "AchievementsCell_achievementCell_e9bf973c",
   fp = "AchievementsCell_achievementsAmount_349c209a";
 function bp({ achievements: e }) {
-  const a = K.resolve("strings"),
-    t = we({ body: X(Il(e), (e) => a.readOrEmpty(`achievements.${e.name}`)).join("\n") }),
+  const a = L.resolve("strings"),
+    t = Ne({ body: F(Il(e), (e) => a.readOrEmpty(`achievements.${e.name}`)).join("\n") }),
     s = e.length;
   return 0 === s
     ? null
@@ -5918,31 +5918,31 @@ function bp({ achievements: e }) {
         ...t,
         className: pp,
         children: [
-          (0, Ma.jsx)(E, { path: "library.medal", width: "32rem", height: "32rem" }),
-          (0, Ma.jsx)("div", { className: fp, children: Y.formatNumber("integral", s) }),
+          (0, Ma.jsx)(i, { path: "library.medal", width: "32rem", height: "32rem" }),
+          (0, Ma.jsx)("div", { className: fp, children: K.formatNumber("integral", s) }),
         ],
       });
 }
-var hp = { behaviour: ve.static, size: "32rem" },
-  vp = { behaviour: ve.static, size: "138rem" },
-  gp = { behaviour: ve.static, size: "212rem" },
-  yp = { behaviour: ve.static, size: "240rem" },
-  xp = { behaviour: ve.static, size: "180rem" },
-  Np = { behaviour: ve.static, size: "236rem" },
-  Ip = { behaviour: ve.static, size: "292rem" },
-  jp = { behaviour: ve.static, size: "56rem" },
-  wp = { behaviour: ve.static, size: "60rem" },
-  Ap = { behaviour: ve.static, size: "80rem" },
-  Cp = { behaviour: ve.static, size: "40rem" },
-  Bp = { behaviour: ve.static, size: "60rem" },
-  Pp = { behaviour: ve.static, size: "60rem" },
-  Sp = { behaviour: ve.static, size: "56rem" },
-  Tp = { behaviour: ve.static, size: "60rem" },
-  Rp = { behaviour: ve.static, size: "80rem" },
-  kp = { behaviour: ve.static, size: "40rem" },
-  Ep = { behaviour: ve.static, size: "56rem" },
-  Hp = { behaviour: ve.static, size: "60rem" },
-  Dp = { behaviour: ve.static, size: "80rem" };
+var hp = { behaviour: pe.static, size: "32rem" },
+  vp = { behaviour: pe.static, size: "138rem" },
+  gp = { behaviour: pe.static, size: "212rem" },
+  yp = { behaviour: pe.static, size: "240rem" },
+  xp = { behaviour: pe.static, size: "180rem" },
+  Np = { behaviour: pe.static, size: "236rem" },
+  Ip = { behaviour: pe.static, size: "292rem" },
+  jp = { behaviour: pe.static, size: "56rem" },
+  wp = { behaviour: pe.static, size: "60rem" },
+  Ap = { behaviour: pe.static, size: "80rem" },
+  Cp = { behaviour: pe.static, size: "40rem" },
+  Bp = { behaviour: pe.static, size: "60rem" },
+  Pp = { behaviour: pe.static, size: "60rem" },
+  Sp = { behaviour: pe.static, size: "56rem" },
+  Tp = { behaviour: pe.static, size: "60rem" },
+  Rp = { behaviour: pe.static, size: "80rem" },
+  kp = { behaviour: pe.static, size: "40rem" },
+  Ep = { behaviour: pe.static, size: "56rem" },
+  Hp = { behaviour: pe.static, size: "60rem" },
+  Dp = { behaviour: pe.static, size: "80rem" };
 var Op = {
     headerCell__asc: "HeaderCell_headerCell__asc_204e6a44",
     headerCell__desc: "HeaderCell_headerCell__desc_dc5a7202",
@@ -5984,33 +5984,33 @@ var Op = {
     [np]: "prestigePoints",
   },
   Wp = (0, Ta.forwardRef)(function ({ name: e, team: a, column: t, className: s, ...r }, n) {
-    const i = t.getIsSorted(),
-      l = K.resolve("strings"),
-      o = we({
-        header: l.readOrEmpty(`battle_results.team.${zp[e]}.header`),
-        body: l.readOrEmpty(`battle_results.team.${zp[e]}.body`),
+    const l = t.getIsSorted(),
+      o = L.resolve("strings"),
+      c = Ne({
+        header: o.readOrEmpty(`battle_results.team.${zp[e]}.header`),
+        body: o.readOrEmpty(`battle_results.team.${zp[e]}.body`),
       }),
-      c = e === J_;
+      d = e === J_;
     return (0, Ma.jsx)("div", {
       ...r,
-      ...o,
+      ...c,
       ref: n,
-      className: M(
+      className: V(
         Op.headerCell,
-        c ? Op.headerCell__text : Op.headerCell__icon,
-        i && Op[`headerCell__${i}`],
+        d ? Op.headerCell__text : Op.headerCell__icon,
+        l && Op[`headerCell__${l}`],
         s,
       ),
-      children: c
-        ? l.readOrEmpty(`battle_results.team.stats.${a}`)
-        : (0, Ma.jsx)(E, { width: "32rem", height: "32rem", path: Vp[e] }),
+      children: d
+        ? o.readOrEmpty(`battle_results.team.stats.${a}`)
+        : (0, Ma.jsx)(i, { width: "32rem", height: "32rem", path: Vp[e] }),
     });
   }),
   Mp = "NumberValueCell_numberValueCell_8840a07";
 function Gp({ value: e, className: a, showZero: t = !0 }) {
   return !1 === t && 0 === e
     ? null
-    : (0, Ma.jsx)("div", { className: M(Mp, a), children: Y.formatNumber("integral", e) });
+    : (0, Ma.jsx)("div", { className: V(Mp, a), children: K.formatNumber("integral", e) });
 }
 var Fp = {
     platoon: "PlatoonCell_platoon_5fe0374b",
@@ -6037,7 +6037,7 @@ var Fp = {
     [wo]: () => "library.platoon_indicator_gray",
     [jo]: () => "library.platoon_indicator_orange",
   },
-  Lp = xa(function ({ squadIndex: e, team: a }) {
+  Xp = xa(function ({ squadIndex: e, team: a }) {
     const { model: t } = Po(),
       s = Ao(a, t.computes.personalInfo().squadIndex, e);
     if (null === s) return null;
@@ -6045,16 +6045,16 @@ var Fp = {
     return (0, Ma.jsxs)("div", {
       className: Fp.platoon,
       children: [
-        (0, Ma.jsx)(E, { path: r(a), width: "32rem", height: "32rem" }),
+        (0, Ma.jsx)(i, { path: r(a), width: "32rem", height: "32rem" }),
         s !== Io &&
           (0, Ma.jsx)("div", {
-            className: M(Fp.platoonText, Fp[`platoonText__${s}`]),
+            className: V(Fp.platoonText, Fp[`platoonText__${s}`]),
             children: e,
           }),
       ],
     });
   }),
-  Xp = "VehicleCell_vehicle_386f696d",
+  Lp = "VehicleCell_vehicle_386f696d",
   $p = "VehicleCell_vehicleImageWrapper_aa1c27bd",
   Kp = "VehicleCell_vehicleTypeWrapper_3f1f3f6d",
   qp = "VehicleCell_vehicleLevel_1a4134b1",
@@ -6063,12 +6063,12 @@ var Fp = {
 function Zp({ vehicle: e, classNames: a, className: t }) {
   const s = void 0 === e;
   return (0, Ma.jsxs)("div", {
-    className: M(Xp, t),
+    className: V(Lp, t),
     children: [
       (0, Ma.jsx)("div", {
-        className: M($p, a?.imageWrapper),
-        children: (0, Ma.jsx)(ua, {
-          size: ua.size.x120x96,
+        className: V($p, a?.imageWrapper),
+        children: (0, Ma.jsx)(re, {
+          size: re.size.x120x96,
           name: s ? "tank_empty" : e.techName,
           className: a?.image,
         }),
@@ -6076,18 +6076,18 @@ function Zp({ vehicle: e, classNames: a, className: t }) {
       !1 === s &&
         (0, Ma.jsxs)(Ma.Fragment, {
           children: [
-            (0, Ma.jsx)(ae, { value: e.tier, className: M(qp, a?.level) }),
+            (0, Ma.jsx)(g, { value: e.tier, className: V(qp, a?.level) }),
             (0, Ma.jsx)("div", {
-              className: M(Kp, a?.typeWrapper),
-              children: (0, Ma.jsx)(w, { size: "x24x24", type: e.type, className: a?.type }),
+              className: V(Kp, a?.typeWrapper),
+              children: (0, Ma.jsx)(u, { size: "x24x24", type: e.type, className: a?.type }),
             }),
           ],
         }),
       (0, Ma.jsx)("div", {
-        className: M(Qp, s && Yp, a?.name),
+        className: V(Qp, s && Yp, a?.name),
         children: s
           ? (0, Ma.jsx)(ha, { path: "ingame_gui.players_panel.unknown_vehicle" })
-          : (0, Ma.jsx)(c, { text: e.name }),
+          : (0, Ma.jsx)(M, { text: e.name }),
       }),
     ],
   });
@@ -6158,7 +6158,7 @@ var Jp = {
     blink: "TableBodyRow_blink_5ecfc9f2",
     slideUpIn: "TableBodyRow_slideUpIn_5ecfc9f2",
   },
-  af = Me();
+  af = Oe();
 function tf(e, a, t) {
   const s = e.getValue("account"),
     r = e.getValue("squadIndex");
@@ -6174,11 +6174,11 @@ function sf(e, a) {
   return e.getValue("damageDealt").damageDealt - a.getValue("damageDealt").damageDealt;
 }
 var rf = {
-  [Fe.heavyTank]: 5,
-  [Fe.mediumTank]: 4,
-  [Fe["AT-SPG"]]: 3,
-  [Fe.lightTank]: 2,
-  [Fe.SPG]: 1,
+  [he.heavyTank]: 5,
+  [he.mediumTank]: 4,
+  [he["AT-SPG"]]: 3,
+  [he.lightTank]: 2,
+  [he.SPG]: 1,
 };
 function nf({ team: e, personalInfo: a, breakpointName: t }) {
   const s = (t, s) =>
@@ -6187,16 +6187,16 @@ function nf({ team: e, personalInfo: a, breakpointName: t }) {
           n = tf(a, t, s);
         return r.localeCompare(n);
       })(t, s, a, e),
-    r = "small" === t ? pe.extraSmall : t,
+    r = "small" === t ? me.extraSmall : t,
     n = {
-      [Z_]: { [pe.extraSmall]: hp, [pe.medium]: hp, [pe.large]: hp, [pe.extraLarge]: hp },
-      [J_]: { [pe.extraSmall]: vp, [pe.medium]: gp, [pe.large]: gp, [pe.extraLarge]: yp },
-      [ep]: { [pe.extraSmall]: xp, [pe.medium]: Np, [pe.large]: Np, [pe.extraLarge]: Ip },
-      [tp]: { [pe.extraSmall]: jp, [pe.medium]: wp, [pe.large]: wp, [pe.extraLarge]: Ap },
-      [sp]: { [pe.extraSmall]: Cp, [pe.medium]: Bp, [pe.large]: Bp, [pe.extraLarge]: Pp },
-      [rp]: { [pe.extraSmall]: Sp, [pe.medium]: Tp, [pe.large]: Tp, [pe.extraLarge]: Rp },
-      [ap]: { [pe.extraSmall]: kp, [pe.medium]: kp, [pe.large]: kp, [pe.extraLarge]: kp },
-      [np]: { [pe.extraSmall]: Ep, [pe.medium]: Hp, [pe.large]: Hp, [pe.extraLarge]: Dp },
+      [Z_]: { [me.extraSmall]: hp, [me.medium]: hp, [me.large]: hp, [me.extraLarge]: hp },
+      [J_]: { [me.extraSmall]: vp, [me.medium]: gp, [me.large]: gp, [me.extraLarge]: yp },
+      [ep]: { [me.extraSmall]: xp, [me.medium]: Np, [me.large]: Np, [me.extraLarge]: Ip },
+      [tp]: { [me.extraSmall]: jp, [me.medium]: wp, [me.large]: wp, [me.extraLarge]: Ap },
+      [sp]: { [me.extraSmall]: Cp, [me.medium]: Bp, [me.large]: Bp, [me.extraLarge]: Pp },
+      [rp]: { [me.extraSmall]: Sp, [me.medium]: Tp, [me.large]: Tp, [me.extraLarge]: Rp },
+      [ap]: { [me.extraSmall]: kp, [me.medium]: kp, [me.large]: kp, [me.extraLarge]: kp },
+      [np]: { [me.extraSmall]: Ep, [me.medium]: Hp, [me.large]: Hp, [me.extraLarge]: Dp },
     };
   return [
     af.accessor("squadIndex", {
@@ -6206,7 +6206,7 @@ function nf({ team: e, personalInfo: a, breakpointName: t }) {
         const t = a.getValue("squadIndex") - e.getValue("squadIndex");
         return 0 !== t ? t : s(e, a);
       },
-      cell: (a) => (0, Ma.jsx)(Lp, { team: e, squadIndex: a.cell.getValue() }),
+      cell: (a) => (0, Ma.jsx)(Xp, { team: e, squadIndex: a.cell.getValue() }),
       meta: { column: n[Z_][r] },
     }),
     af.accessor("account", {
@@ -6257,7 +6257,7 @@ function nf({ team: e, personalInfo: a, breakpointName: t }) {
       cell: (e) =>
         (0, Ma.jsx)(Gp, {
           value: e.getValue().damageDealt,
-          className: M(ef.numberValue, ef.numberValue__alignRight),
+          className: V(ef.numberValue, ef.numberValue__alignRight),
         }),
       meta: { column: n[tp][r], className: Jp.alignRight },
     }),
@@ -6326,20 +6326,20 @@ var lf = "Header_row_e61ae0d9",
   cf = "Header_rowDividerImage_19f6e11",
   df = "Header_cell_70aa1da5";
 function uf({ className: e }) {
-  const { table: a } = la(),
-    t = oe();
-  return (0, Ma.jsxs)(_e.Header, {
+  const { table: a } = na(),
+    t = ie();
+  return (0, Ma.jsxs)(ue.Header, {
     className: e,
     children: [
       (0, Ma.jsx)(l_, { classNames: { base: of, image: cf } }),
-      X(a.getHeaderGroups(), (e, a) =>
+      F(a.getHeaderGroups(), (e, a) =>
         (0, Ma.jsx)(
-          _e.Row,
+          ue.Row,
           {
             className: lf,
-            children: X(e.headers, (e, s) => {
+            children: F(e.headers, (e, s) => {
               return (0, Ma.jsx)(
-                _e.Cell,
+                ue.Cell,
                 {
                   onClick:
                     ((r = e.column.getToggleSortingHandler()),
@@ -6355,9 +6355,9 @@ function uf({ className: e }) {
                       target: "team-efficiency:efficiency-table:header:cell",
                       original: e,
                     }),
-                  cell: { ...e, rowIndex: a, index: s, tablePart: Ie.header },
+                  cell: { ...e, rowIndex: a, index: s, tablePart: ye.header },
                   className: df,
-                  children: !e.isPlaceholder && Ke(e.column.columnDef.header, e.getContext()),
+                  children: !e.isPlaceholder && Ue(e.column.columnDef.header, e.getContext()),
                 },
                 e.id,
               );
@@ -6379,10 +6379,10 @@ var mf = "SelectedRowTail_selectedRowTail_8abda9c8",
   vf = "SelectedRowTail_rowDividerImage_d11f29d5";
 function gf({ className: e, short: a }) {
   return (0, Ma.jsxs)("div", {
-    className: M(mf, !a && _f, e),
+    className: V(mf, !a && _f, e),
     children: [
       (0, Ma.jsx)(l_, { classNames: { base: bf, image: vf } }),
-      (0, Ma.jsx)(l_, { classNames: { base: M(bf, hf), image: vf } }),
+      (0, Ma.jsx)(l_, { classNames: { base: V(bf, hf), image: vf } }),
       (0, Ma.jsx)("div", { className: pf }),
       (0, Ma.jsx)("div", { className: ff }),
     ],
@@ -6393,8 +6393,8 @@ var yf = "personal",
   Nf = "none",
   If = xa(function ({ row: e, team: a, rowIndex: t, scrollbarVisible: s }) {
     const { model: r, controls: n } = Po(),
-      i = oe(),
-      l = ne(
+      i = ie(),
+      l = te(
         (t) => {
           (t.stopPropagation(),
             i.play("click", { original: t, target: "team-efficiency:efficiency-table:body:row" }),
@@ -6414,14 +6414,14 @@ var yf = "personal",
       u = e.original.account.teamKiller,
       m = e.original.account.killed,
       _ = o?.team === a && o.username === e.original.account.username,
-      p = Le({
+      p = We({
         args: { vehicleCD: e.original.vehicle?.vehicleCD, databaseID: e.original.databaseId },
       });
-    return (0, Ma.jsxs)(_e.Row, {
+    return (0, Ma.jsxs)(ue.Row, {
       ...(d !== yf && p),
       onMouseEnter: (e) =>
         i.play("mouse-enter", { target: "team-efficiency:efficiency-table:body:row", original: e }),
-      className: M(
+      className: V(
         ef.tableBodyRow,
         _ && ef.tableBodyRow__selected,
         d !== Nf && ef[`tableBodyRow__${d}`],
@@ -6438,23 +6438,23 @@ var yf = "personal",
             }),
             (0, Ma.jsx)(l_, {
               classNames: {
-                base: M(ef.selectedOverlayDivider, ef.selectedOverlayDivider__bottom),
+                base: V(ef.selectedOverlayDivider, ef.selectedOverlayDivider__bottom),
                 image: ef.selectedOverlayImage,
               },
             }),
             (0, Ma.jsx)(gf, {
               short: s && a === yo,
-              className: M(ef.selectedRowTail, ef[`selectedRowTail__${a}`]),
+              className: V(ef.selectedRowTail, ef[`selectedRowTail__${a}`]),
             }),
           ],
         }),
         (0, Ma.jsx)(l_, { classNames: { base: ef.rowDivider, image: ef.rowDividerImage } }),
-        X(e.getVisibleCells(), (e, a) =>
+        F(e.getVisibleCells(), (e, a) =>
           (0, Ma.jsx)(
-            _e.Cell,
+            ue.Cell,
             {
-              cell: { ...e, rowIndex: t, index: a, tablePart: Ie.body },
-              children: Ke(e.column.columnDef.cell, e.getContext()),
+              cell: { ...e, rowIndex: t, index: a, tablePart: ye.body },
+              children: Ue(e.column.columnDef.cell, e.getContext()),
             },
             e.id,
           ),
@@ -6464,12 +6464,12 @@ var yf = "personal",
     });
   });
 function jf({ team: e }) {
-  const { table: a } = la(),
-    { api: t } = Ae(),
-    s = da(),
+  const { table: a } = na(),
+    { api: t } = be(),
+    s = ca(),
     r = (0, Ta.useRef)(null),
     [n, i] = (0, Ta.useState)(!1),
-    [l, o] = _a(() => ({ from: { maskSize: "100% 100%" } }));
+    [l, o] = ma(() => ({ from: { maskSize: "100% 100%" } }));
   return (
     (0, Ta.useEffect)(() => {
       function e() {
@@ -6499,29 +6499,29 @@ function jf({ team: e }) {
         }
       );
     }, [t, s, o]),
-    (0, Ma.jsxs)(_e.Body, {
+    (0, Ma.jsxs)(ue.Body, {
       className: Jp.tableBody,
       children: [
-        (0, Ma.jsx)(F.div, {
+        (0, Ma.jsx)(W.div, {
           className: Jp.mask,
           style: l,
-          children: (0, Ma.jsx)(fe, {
+          children: (0, Ma.jsx)(ea, {
             classNames: { content: Jp.scrollAreaContent },
             children: (0, Ma.jsx)("div", {
               ref: r,
               className: Jp.rowsWrapper,
-              children: X(a.getRowModel().rows, (a, t) =>
+              children: F(a.getRowModel().rows, (a, t) =>
                 (0, Ma.jsx)(If, { row: a, rowIndex: t, team: e, scrollbarVisible: n }, a.id),
               ),
             }),
           }),
         }),
-        (0, Ma.jsx)(ye, { classNames: { base: Jp.scrollBar } }),
+        (0, Ma.jsx)(la, { classNames: { base: Jp.scrollBar } }),
       ],
     })
   );
 }
-var wf = g("TeamEfficiencyTable", Jp.efficiencyTable, {
+var wf = p("TeamEfficiencyTable", Jp.efficiencyTable, {
     variants: { team: { [yo]: Jp.efficiencyTable__allies, [xo]: Jp.efficiencyTable__enemies } },
   }),
   Af = {
@@ -6542,7 +6542,7 @@ var wf = g("TeamEfficiencyTable", Jp.efficiencyTable, {
         () => [{ id: Af[i.column], desc: i.sortDirection === Hl.Desc }],
         [i.column, i.sortDirection],
       ),
-      o = le().breakpoint.name,
+      o = ne().breakpoint.name,
       c = (0, Ta.useCallback)(
         (e) => {
           const a = (e instanceof Function ? e(l) : e)[0] ?? { id: ep, desc: !0 };
@@ -6555,8 +6555,8 @@ var wf = g("TeamEfficiencyTable", Jp.efficiencyTable, {
       ),
       d = (0, Ta.useMemo)(() => nf({ team: e, personalInfo: n, breakpointName: o }), [e, o, n]);
     return (
-      ma(Xe(o), `Such breakpoint ${o} is not supported`),
-      (0, Ma.jsx)(Oe, {
+      ua(Me(o), `Such breakpoint ${o} is not supported`),
+      (0, Ma.jsx)(Ee, {
         columns: d,
         data: a,
         enableMultiRowSelection: !1,
@@ -6564,7 +6564,7 @@ var wf = g("TeamEfficiencyTable", Jp.efficiencyTable, {
         sorting: l,
         onSortingChange: c,
         getRowId: (e) => e.account.username,
-        getFilteredRowModel: Se(),
+        getFilteredRowModel: Ae(),
         globalFilterFn: (e) => 65281 !== e.original.vehicle?.vehicleCD,
         enableSorting: !0,
         initialState: { globalFilter: !0 },
@@ -6572,12 +6572,12 @@ var wf = g("TeamEfficiencyTable", Jp.efficiencyTable, {
           team: e,
           className: t,
           children: (0, Ma.jsxs)(
-            _e,
+            ue,
             {
               className: Jp.table,
               children: [
                 (0, Ma.jsx)(uf, { className: Jp.header }),
-                (0, Ma.jsx)(sa, { children: (0, Ma.jsx)(jf, { team: e }) }),
+                (0, Ma.jsx)(Fe, { children: (0, Ma.jsx)(jf, { team: e }) }),
               ],
             },
             o,
@@ -6608,34 +6608,34 @@ var wf = g("TeamEfficiencyTable", Jp.efficiencyTable, {
     blink: "TeamEfficiency_blink_f795cecf",
     slideUpIn: "TeamEfficiency_slideUpIn_f795cecf",
   },
-  Pf = g("TeamEfficiency", Bf.base),
+  Pf = p("TeamEfficiency", Bf.base),
   Sf = xa(function ({ className: e }) {
     const { model: a } = Po(),
       t = a.teamsStatistic.allies.get(),
       s = a.teamsStatistic.enemies.get(),
       r = a.teamsStatistic.selectedRow.get();
     return (0, Ma.jsx)(Pf, {
-      className: M(Bf[`base__${r?.team}`], e),
+      className: V(Bf[`base__${r?.team}`], e),
       children: (0, Ma.jsxs)("div", {
         className: Bf.wrapper,
         children: [
           (0, Ma.jsx)(Y_, {
             team: xo,
-            className: M(Bf.details, r?.team === xo && Bf.details__visible),
+            className: V(Bf.details, r?.team === xo && Bf.details__visible),
           }),
           (0, Ma.jsx)(Cf, {
             data: t,
             team: yo,
-            className: M(Bf.table, r?.team === xo && Bf.table__hidden),
+            className: V(Bf.table, r?.team === xo && Bf.table__hidden),
           }),
           (0, Ma.jsx)(Y_, {
             team: yo,
-            className: M(Bf.details, r?.team === yo && Bf.details__visible),
+            className: V(Bf.details, r?.team === yo && Bf.details__visible),
           }),
           (0, Ma.jsx)(Cf, {
             data: s,
             team: xo,
-            className: M(Bf.table, r?.team === yo && Bf.table__hidden),
+            className: V(Bf.table, r?.team === yo && Bf.table__hidden),
           }),
         ],
       }),
@@ -6676,24 +6676,24 @@ var wf = g("TeamEfficiencyTable", Jp.efficiencyTable, {
     blink: "App_blink_0",
     slideUpIn: "App_slideUpIn_0",
   },
-  Rf = g("PostBattle", Tf.base),
-  kf = g("PostBattleNavigation", Tf.navigation);
+  Rf = p("PostBattle", Tf.base),
+  kf = p("PostBattleNavigation", Tf.navigation);
 function Ef() {
-  const { active: e } = H();
+  const { active: e } = S();
   return (0, Ma.jsxs)("div", {
-    className: M(Tf.content, Tf[`content__${e}`]),
+    className: V(Tf.content, Tf[`content__${e}`]),
     children: [
-      (0, Ma.jsx)(n_, { className: M(Tf.tab, Tf.tab__overview) }),
-      (0, Ma.jsx)(Sf, { className: M(Tf.tab, Tf.tab__teamScore) }),
-      (0, Ma.jsx)(Mo, { className: M(Tf.tab, Tf.tab__missionProgress) }),
-      (0, Ma.jsx)(sl, { className: M(Tf.tab, Tf.tab__financialReport) }),
+      (0, Ma.jsx)(n_, { className: V(Tf.tab, Tf.tab__overview) }),
+      (0, Ma.jsx)(Sf, { className: V(Tf.tab, Tf.tab__teamScore) }),
+      (0, Ma.jsx)(Mo, { className: V(Tf.tab, Tf.tab__missionProgress) }),
+      (0, Ma.jsx)(sl, { className: V(Tf.tab, Tf.tab__financialReport) }),
     ],
   });
 }
 var Hf = xa(function () {
-    const e = K.resolve("strings"),
-      a = oe(),
-      t = Ne(),
+    const e = L.resolve("strings"),
+      a = ie(),
+      t = ge(),
       {
         battleInfoRef: s,
         navigationRef: r,
@@ -6702,17 +6702,17 @@ var Hf = xa(function () {
         readyForNotifications: l,
       } = gt(),
       o = at(),
-      [c] = _a(() => ({ from: { opacity: 0, y: "-10rem" }, ref: r })),
-      [d] = _a(() => ({ from: { opacity: 0 }, ref: s })),
+      [c] = ma(() => ({ from: { opacity: 0, y: "-10rem" }, ref: r })),
+      [d] = ma(() => ({ from: { opacity: 0 }, ref: s })),
       { model: u, controls: m } = Po(),
       _ = u.computes.personalInfo(),
       p = u.battleInfo.get(),
-      { active: f } = H();
+      { active: f } = S();
     return (
-      S(ia.ESCAPE, m.close),
-      x(() => {
+      j(ra.ESCAPE, m.close),
+      b(() => {
         function e(e) {
-          e.altKey || e.shiftKey || e.ctrlKey || Te.tooltip.hideAll();
+          e.altKey || e.shiftKey || e.ctrlKey || Ce.tooltip.hideAll();
         }
         return (
           document.addEventListener("keydown", e),
@@ -6732,44 +6732,44 @@ var Hf = xa(function () {
         i === bt.fourth && a.play("exitResult", { target: "post-battle" });
       }, [i, a]),
       (0, Ma.jsxs)(Rf, {
-        className: M(Tf.base, Tf[`base__${f}`]),
+        className: V(Tf.base, Tf[`base__${f}`]),
         style: { width: `${t}rem` },
         children: [
           f !== Ba.overview && (0, Ma.jsx)("div", { className: Tf.vignette }),
           (0, Ma.jsx)(Ef, {}),
-          (0, Ma.jsx)(F.div, {
+          (0, Ma.jsx)(W.div, {
             style: c,
             children: (0, Ma.jsx)(kf, {
               className: !1 === n.has(bt.navigation) && Tf.navigation__disabled,
-              children: (0, Ma.jsxs)(ke.Switcher, {
+              children: (0, Ma.jsxs)(Se.Switcher, {
                 className: Tf.switcher,
                 classNames: { mainBorder: Tf.mainBorderSwitcher },
                 children: [
-                  (0, Ma.jsx)(ke.Tab, {
+                  (0, Ma.jsx)(Se.Tab, {
                     tabId: Ba.overview,
-                    children: Y.toUpperCase(
+                    children: K.toUpperCase(
                       e.readOrEmpty("battle_results.battleResult.navigation.battleResults"),
                     ),
                   }),
-                  (0, Ma.jsx)(ke.Tab, {
+                  (0, Ma.jsx)(Se.Tab, {
                     tabId: Ba.teamsStatistics,
-                    children: Y.toUpperCase(
+                    children: K.toUpperCase(
                       e.readOrEmpty("battle_results.battleResult.navigation.teamEfficiency"),
                     ),
                   }),
-                  (0, Ma.jsxs)(ke.Tab, {
+                  (0, Ma.jsxs)(Se.Tab, {
                     tabId: Ba.progression,
                     children: [
-                      Y.toUpperCase(
+                      K.toUpperCase(
                         e.readOrEmpty("battle_results.battleResult.navigation.missionsProgress"),
                       ),
                       (0, Ma.jsx)(ft.Bubble, { className: Tf.notificationBubble }),
                       (0, Ma.jsx)(ft.Items, { className: Tf.progressionNotificationItems }),
                     ],
                   }),
-                  (0, Ma.jsx)(ke.Tab, {
+                  (0, Ma.jsx)(Se.Tab, {
                     tabId: Ba.financialReport,
-                    children: Y.toUpperCase(
+                    children: K.toUpperCase(
                       e.readOrEmpty("battle_results.battleResult.navigation.financialReport"),
                     ),
                   }),
@@ -6778,20 +6778,20 @@ var Hf = xa(function () {
             }),
           }),
           p &&
-            (0, Ma.jsx)(F.div, {
+            (0, Ma.jsx)(W.div, {
               className: Tf.info,
               style: d,
-              children: (0, Ma.jsxs)(Xa, {
+              children: (0, Ma.jsxs)(La, {
                 children: [
-                  (0, Ma.jsx)(Xa.Arena, {
+                  (0, Ma.jsx)(La.Arena, {
                     arenaName: p.arenaName,
                     arenaType: p.arenaType,
                     finishReasonKey: p.finishReasonKey,
                     status: p.status,
                     modeName: p.modeName,
                   }),
-                  (0, Ma.jsx)(Xa.StartTime, { startTime: p.startTime }),
-                  (0, Ma.jsx)(Xa.Player, {
+                  (0, Ma.jsx)(La.StartTime, { startTime: p.startTime }),
+                  (0, Ma.jsx)(La.Player, {
                     vehicleName: _.vehicle.name,
                     vehicleLevel: _.vehicle.tier,
                     vehicleType: _.vehicle.type,
@@ -6799,12 +6799,12 @@ var Hf = xa(function () {
                     clan: _.account.clanAbbreviation,
                     teamKiller: _.account.teamKiller,
                   }),
-                  (0, Ma.jsx)(Xa.PlayerStatus, {
+                  (0, Ma.jsx)(La.PlayerStatus, {
                     killer: _.killer,
                     deathReasonKey: _.userStatus.deathReason,
                     abandonBattle: _.userStatus.abandonBattle,
                   }),
-                  (0, Ma.jsx)(Xa.CommendationScore, {
+                  (0, Ma.jsx)(La.CommendationScore, {
                     commendationsReceived: p.commendationsReceived,
                   }),
                 ],
@@ -6815,13 +6815,13 @@ var Hf = xa(function () {
     );
   }),
   Df = xa(function () {
-    const e = T(),
+    const e = Be(),
       { model: a } = Po(),
-      { size: t } = na(
-        { size: P.small },
-        { large: { size: P.medium }, extraLarge: { size: P.large } },
+      { size: t } = sa(
+        { size: I.small },
+        { large: { size: I.medium }, extraLarge: { size: I.large } },
       );
-    return (0, Ma.jsx)(ke, {
+    return (0, Ma.jsx)(Se, {
       theme: "primary",
       size: t,
       active: Pa(e.location),
@@ -6836,7 +6836,7 @@ var Hf = xa(function () {
       }),
     });
   }),
-  Of = ze({
+  Of = De({
     click: {
       "expandable-overlay": "yes",
       "expandable-overlay:hint-key": "yes",
@@ -6865,9 +6865,9 @@ var Hf = xa(function () {
     exitResult: { "post-battle": "ue_06_result_exit" },
     notificationBubbleAppeared: { "mission-progress:bubble": "gui_pbs_notification_bubble" },
   }),
-  Vf = new aa()
+  Vf = new Ze()
     .add(Bo)
-    .addWithProps(b, { soundsOverrides: Of })
-    .addWithProps(Ee, { context: "model.router" })
+    .addWithProps(d, { soundsOverrides: Of })
+    .addWithProps(ze, { context: "model.router" })
     .addWithProps(Sa, { options: { context: "model.scheduleInfo" } });
-(G(), j(Vf.render((0, Ma.jsx)(Df, {})), { fullScreen: !0 }));
+(z(), y(Vf.render((0, Ma.jsx)(Df, {})), { fullScreen: !0 }));
