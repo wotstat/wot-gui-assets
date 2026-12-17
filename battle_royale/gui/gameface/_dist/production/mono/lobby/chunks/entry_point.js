@@ -1,37 +1,37 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
   $r as t,
-  D as s,
+  E as s,
   Fn as o,
   Gt as n,
-  L as r,
-  Lr as a,
-  Mn as i,
-  Nn as c,
-  O as l,
-  Xr as d,
-  Yr as u,
+  Lr as r,
+  Mn as a,
+  Nn as i,
+  T as c,
+  Xr as l,
+  Yr as d,
+  dt as u,
   ei as m,
   ni as p,
   nn as g,
   qr as h,
-  ti as b,
-  ur as f,
+  ti as f,
+  ur as b,
   xt as x,
 } from "./lib.js";
 import { i as y, n as v, t as _ } from "./vendor.js";
-var N = e(u()),
+var N = e(d()),
   w = (function (e) {
     return ((e.Common = "common"), (e.Rare = "rare"), (e.Epic = "epic"), e);
   })({});
-var E = class extends d {
+var E = class extends l {
     root;
     prefix;
     constructor(e, t) {
       (super(), (this.root = e), (this.prefix = t));
     }
     readOr(e, t, s = "silent") {
-      const o = b(this.prefix, e),
+      const o = f(this.prefix, e),
         n = (function (e, t) {
           const s = t.split(".");
           if (window.R && window.R.sounds) {
@@ -57,8 +57,8 @@ var E = class extends d {
   p.register(O, _(() => new E(window.R.sounds)).singleton()));
 var j = p.resolve(I),
   $ = p.resolve("videos"),
-  C = p.resolve(O),
-  P = p.resolve("strings"),
+  P = p.resolve(O),
+  C = p.resolve("strings"),
   M = (e, t) => {
     switch (e) {
       case R.images:
@@ -66,9 +66,9 @@ var j = p.resolve(I),
       case R.videos:
         return $.readOrEmpty(t, "silent");
       case R.sounds:
-        return C.readOrEmpty(t, "silent");
-      case R.strings:
         return P.readOrEmpty(t, "silent");
+      case R.strings:
+        return C.readOrEmpty(t, "silent");
       default:
         return "";
     }
@@ -149,6 +149,12 @@ var j = p.resolve(I),
         hasPanelShadow: !0,
       },
     },
+    retroHo: {
+      HOME_VIEW: {
+        hasIdle: !0,
+        hoverZone: { width: "35%", height: "45%", horizontalOffset: "31%", verticalOffset: "33%" },
+      },
+    },
   },
   L = (e, t) => {
     const s = (e, t) => {
@@ -173,7 +179,7 @@ function S(e, t) {
     );
   return { ...n, ...o };
 }
-var G = (e, t) => {
+var V = (e, t) => {
     let s = e;
     const o = t.split(".");
     for (const n of o) {
@@ -183,7 +189,7 @@ var G = (e, t) => {
     }
     return s;
   },
-  V = ({ type: e, filePath: t, eventName: s }, o = !1) => {
+  G = ({ type: e, filePath: t, eventName: s }, o = !1) => {
     const {
       parent: n,
       path: r,
@@ -215,11 +221,11 @@ var G = (e, t) => {
       }
     })(e, t, s);
     return n
-      ? { eventResource: o ? G(n, r) : M(n, r), defaultResource: o ? G(n, a) : M(n, a) }
+      ? { eventResource: o ? V(n, r) : M(n, r), defaultResource: o ? V(n, a) : M(n, a) }
       : null;
   },
-  D = ({ type: e, filePath: t, eventName: s }) => {
-    const o = V({ type: e, filePath: t, eventName: s });
+  H = ({ type: e, filePath: t, eventName: s }) => {
+    const o = G({ type: e, filePath: t, eventName: s });
     if (!o || (!o.eventResource && !o.defaultResource))
       return (console.info(`Unreachable code: unknown resource (${e} ${s} ${t})`), "");
     const { eventResource: n, defaultResource: r } = o;
@@ -232,12 +238,12 @@ var G = (e, t) => {
         ? ((s[o] = ((e, t, s) =>
             Object.keys(e).reduce((o, n) => {
               const r = e[n];
-              return (void 0 !== r && (o[n] = D({ type: t, filePath: r, eventName: s })), o);
+              return (void 0 !== r && (o[n] = H({ type: t, filePath: r, eventName: s })), o);
             }, {}))(n, o, t)),
           s)
         : s;
     }, {}),
-  H = {
+  D = {
     images: {
       iconEmpty: "entry_point.lootboxEmpty",
       iconGold: "entry_point.lootboxGold",
@@ -251,13 +257,13 @@ var G = (e, t) => {
     },
     sounds: { entryHover: "gui_lb_icon_hover" },
   },
-  Y = (function (e) {
+  W = (function (e) {
     return ((e.Boxes = "boxes"), (e.Empty = "empty"), e);
   })({}),
-  [W, F] = n()(
+  [Y, F] = n()(
     ({ observableModel: e }) => {
       const t = e.object().get().eventName,
-        s = { root: e.object(), style: f.box(S(t, T.EntryPoint)), resources: f.box(z(H, t)) },
+        s = { root: e.object(), style: b.box(S(t, T.EntryPoint)), resources: b.box(z(D, t)) },
         o = v(() => {
           const { boxesCount: e } = s.root.get();
           return e ? "boxes" : "empty";
@@ -267,34 +273,34 @@ var G = (e, t) => {
     ({ externalModel: e }) => ({ showLanding: e.createCallbackNoArgs("onEntryClick") }),
   ),
   U = (e) => !!e && !e.includes("customizable/default"),
-  q = (e, t) => {
+  Z = (e, t) => {
     return ((s = e), U((o = t)) ? o : U(s) ? s : o || s);
     var s, o;
   },
-  X = "video",
-  Z = (w.Common, w.Common, w.Rare, w.Rare, "Glow_2571a3a9"),
+  q = "video",
+  X = "Glow_2571a3a9",
   J = "Glow_base__hover_bba0fce1",
   K = "Glow_video_2d774833",
   Q = "Glow_img_90334d0",
-  ee = c(),
+  ee = i(),
   te = y(function ({ hover: e = !1, className: t }) {
-    const { model: o } = F(),
-      { images: n, videos: r } = o.resources.get(),
-      a = o.style.get(),
-      i = ((e, t) => {
-        const s = q(e, t);
+    const { model: s } = F(),
+      { images: o, videos: n } = s.resources.get(),
+      r = s.style.get(),
+      a = ((e, t) => {
+        const s = Z(e, t);
         return { src: s, type: s.split(":")[0] };
-      })(n.shine, r.glow);
+      })(o.shine, n.glow);
     return (0, ee.jsx)("div", {
-      className: h(Z, e && J, t),
+      className: h(X, e && J, t),
       style: {
-        "--opacity-initial": a.shine.opacity.initial,
-        "--opacity-hover": a.shine.opacity.hover,
+        "--opacity-initial": r.shine.opacity.initial,
+        "--opacity-hover": r.shine.opacity.hover,
       },
       children:
-        i.type === X
-          ? (0, ee.jsx)(s, { loop: !0, autoplay: !0, className: K, src: i.src })
-          : (0, ee.jsx)("div", { className: Q, style: { backgroundImage: `url(${i.src})` } }),
+        a.type === q
+          ? (0, ee.jsx)(c, { loop: !0, autoplay: !0, className: K, src: a.src })
+          : (0, ee.jsx)("div", { className: Q, style: { backgroundImage: `url(${a.src})` } }),
     });
   }),
   se = "Icon_4b931f4c";
@@ -312,7 +318,7 @@ var ne = "Counter_e7ec423c";
 function re({ count: e, text: t, maxText: s, className: o }) {
   return (0, ee.jsx)("div", {
     className: h(ne, o),
-    children: e < 1e3 ? (0, ee.jsx)(r, { text: t, params: { count: e }, upgradeLegacy: !0 }) : s,
+    children: e < 1e3 ? (0, ee.jsx)(u, { text: t, params: { count: e }, upgradeLegacy: !0 }) : s,
   });
 }
 var ae = {
@@ -325,34 +331,34 @@ var ae = {
   },
   ie = y(function ({ className: e }) {
     const { model: t } = F(),
-      { breakpoint: s } = i(),
-      { texts: n } = t.resources.get(),
-      { boxesCount: r, eventExpireTime: a } = t.root.get(),
-      c = t.computes.getState(),
-      d = s.weight > o.small.weight ? l.size.x32x32 : l.size.x24x24,
-      u = 259200 >= a,
-      m = u || c === Y.Empty;
+      { breakpoint: n } = a(),
+      { texts: r } = t.resources.get(),
+      { boxesCount: i, eventExpireTime: c } = t.root.get(),
+      l = t.computes.getState(),
+      d = n.weight > o.small.weight ? s.size.x32x32 : s.size.x24x24,
+      u = 259200 >= c,
+      m = u || l === W.Empty;
     return (0, ee.jsxs)("div", {
       className: h(ae.base, e),
       children: [
         m &&
           (0, ee.jsx)("div", {
-            className: h(ae.additional, c !== Y.Boxes && ae.additional__center),
+            className: h(ae.additional, l !== W.Boxes && ae.additional__center),
             children: u
-              ? (0, ee.jsx)(l, {
+              ? (0, ee.jsx)(s, {
                   className: ae.timer,
                   classNames: { label: ae.timerLabel },
-                  start: a,
+                  start: c,
                   size: d,
                 })
-              : (0, ee.jsx)("div", { className: ae.text, children: n.boxes }),
+              : (0, ee.jsx)("div", { className: ae.text, children: r.boxes }),
           }),
-        c === Y.Boxes &&
+        l === W.Boxes &&
           (0, ee.jsx)(re, {
             className: ae.counter,
-            maxText: n.maxBoxesCount,
-            count: r,
-            text: n.boxesCount,
+            maxText: r.maxBoxesCount,
+            count: i,
+            text: r.boxesCount,
           }),
       ],
     });
@@ -372,14 +378,14 @@ var he = y(function () {
       resId: t.read((e) => e.hangar.shared.LootboxEntryPoint("resId")),
       contentId: s.read((e) => e.mono.lootbox.tooltips.entry_point("resId")),
     }),
-    [n, r] = (0, N.useState)(!1),
+    [n, a] = (0, N.useState)(!1),
     { model: i, controls: c } = F(),
     { isEnabled: l } = i.root.get(),
     d = i.computes.getState(),
-    { images: u, videos: m, sounds: b } = i.resources.get(),
-    f = i.style.get(),
-    x = n ? 1 + f.icon[`${d}IconBrightness`] : 1,
-    y = d === Y.Empty ? u.iconEmpty : u.iconGold;
+    { images: u, videos: m, sounds: f } = i.resources.get(),
+    b = i.style.get(),
+    x = n ? 1 + b.icon[`${d}IconBrightness`] : 1,
+    y = d === W.Empty ? u.iconEmpty : u.iconGold;
   return (0, ee.jsx)("div", {
     className: h(ce, !l && de),
     children: (0, ee.jsx)("div", {
@@ -391,23 +397,23 @@ var he = y(function () {
           (e.play("yes1"), c.showLanding());
         },
         onMouseEnter: function () {
-          (a.sound(b.entryHover), r(!0));
+          (r.sound(f.entryHover), a(!0));
         },
-        onMouseLeave: () => r(!1),
+        onMouseLeave: () => a(!1),
         children: [
           (0, ee.jsx)(ie, { className: pe }),
-          d === Y.Boxes && l && (0, ee.jsx)(te, { className: ue, hover: n }),
+          d === W.Boxes && l && (0, ee.jsx)(te, { className: ue, hover: n }),
           (0, ee.jsx)(oe, { disabled: !l, image: y, brightness: x, className: ge }),
         ],
       }),
     }),
   });
 });
-function be() {
+function fe() {
   const e = p.resolve("aliases").read((e) => e.hangar.shared.LootboxEntryPoint("resId"));
-  return (0, ee.jsx)(W, {
+  return (0, ee.jsx)(Y, {
     options: (0, N.useMemo)(() => ({ rootId: e }), [e]),
     children: (0, ee.jsx)(he, {}),
   });
 }
-export { be as default };
+export { fe as default };

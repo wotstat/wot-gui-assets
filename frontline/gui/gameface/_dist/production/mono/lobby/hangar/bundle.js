@@ -13087,11 +13087,11 @@ var hS = Rs(function ({ className: e }) {
     const { model: t } = nk();
     return t.isPaused.get() ? null : (0, nr.jsx)(CI, { id: TI, className: e });
   }),
-  gS = "IntroOverlay_glow_5fc31c94",
+  gS = "IntroOverlay_glow_58f38046",
   fS = "IntroOverlay_hoverHelper_9cec2539",
   vS = "IntroOverlay_8d89d328",
   bS = "IntroOverlay_base__extraChapter_d35cc3d4",
-  xS = "IntroOverlay_base__holiday_2f0d6d76",
+  xS = "IntroOverlay_base__holiday_2351f6cf",
   yS = "IntroOverlay_hoverHelper__withOverlay_ce4fe777",
   CS = "IntroOverlay_borderNoise_3087bf34",
   jS = Rs(function ({ className: e, withOverlay: t = !0 }) {

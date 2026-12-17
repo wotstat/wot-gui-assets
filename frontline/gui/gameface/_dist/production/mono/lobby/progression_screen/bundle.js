@@ -2,25 +2,25 @@ import { r as e } from "../chunks/rolldown-runtime.js";
 import {
   $t as s,
   Bi as a,
-  Gt as r,
-  H as t,
-  Kr as o,
-  Ri as n,
-  U as i,
+  E as r,
+  Gt as t,
+  H as o,
+  Kr as n,
+  Ri as i,
+  U as c,
   Va as l,
-  W as c,
-  _r as d,
-  bi as m,
-  fo as _,
-  gi as u,
-  h as v,
-  l as f,
+  W as d,
+  _r as m,
+  b as _,
+  bi as u,
+  fo as v,
+  gi as f,
   or as b,
-  u as g,
-  uo as p,
-  ur as x,
-  wn as j,
-  wr as N,
+  uo as g,
+  ur as p,
+  wn as x,
+  wr as j,
+  x as N,
   xa as h,
   xi as S,
   yo as w,
@@ -30,7 +30,7 @@ import { s as k } from "../chunks/vendor.js";
 import { n as B, t as C } from "../chunks/event_banner_state.js";
 import { n as P, r as L, t as R } from "../chunks/level_badge.js";
 import { t as y } from "../chunks/custom_reward.js";
-var [z, T] = x()(
+var [z, T] = p()(
     ({ observableModel: e }) => ({
       ...e.primitives([
         "frontlineState",
@@ -49,7 +49,7 @@ var [z, T] = x()(
       close: e.createCallbackNoArgs("onClose"),
     }),
   ),
-  I = e(_(), 1),
+  I = e(v(), 1),
   E = "Glow_fb7467e0",
   M = "Glow_sparksBgFx_d40a78ff",
   O = "Glow_base__appearing_a44066b8",
@@ -60,11 +60,11 @@ var [z, T] = x()(
   V = w.resolve("videos");
 function W({ isAppearing: e, className: s }) {
   return (0, F.jsxs)("div", {
-    className: p(E, e ? O : G, s),
+    className: g(E, e ? O : G, s),
     children: [
       (0, F.jsx)("div", { className: M }),
       (0, F.jsx)("div", { className: $ }),
-      (0, F.jsx)(i, {
+      (0, F.jsx)(c, {
         className: A,
         src: V.readOrEmpty("flProgressionScreen.sparks_orange"),
         loop: !0,
@@ -83,14 +83,14 @@ var J = "ClaimRewardButton_6a9b8fa0",
   X = "ClaimRewardButton_valueContainer_937dcb63",
   Y = w.resolve("strings");
 function Z({ amount: e, isAppearing: a, size: r, onClick: t }) {
-  const o = N({ body: Y.readOrEmpty("fl_progression_screen.claimRewardsTooltip") }),
-    n = d();
+  const o = j({ body: Y.readOrEmpty("fl_progression_screen.claimRewardsTooltip") }),
+    n = m();
   return (
     (0, I.useEffect)(() => {
       a && n.play("progression_rewards_appearing");
     }, [a, n]),
     (0, F.jsxs)("div", {
-      className: p(J, a ? U : q),
+      className: g(J, a ? U : q),
       children: [
         (0, F.jsx)(W, { isAppearing: a, className: H }),
         (0, F.jsxs)("div", {
@@ -106,10 +106,10 @@ function Z({ amount: e, isAppearing: a, size: r, onClick: t }) {
             }),
             (0, F.jsx)("div", {
               className: Q,
-              children: (0, F.jsx)(f.Root, {
-                children: (0, F.jsx)(f.Value, {
+              children: (0, F.jsx)(_.Root, {
+                children: (0, F.jsx)(_.Value, {
                   value: e,
-                  size: g.medium,
+                  size: N.medium,
                   classNames: { valueContainer: X },
                 }),
               }),
@@ -128,8 +128,8 @@ var ee = "LevelInformation_9271d1b9",
   oe = "LevelInformation_timerIcon_9d27acc0",
   ne = "LevelInformation_maxLevelContainer_9271d1b9",
   ie = "LevelInformation_maxLevelReachedMessage_c2d7a634",
-  le = "LevelInformation_currentPoints_6c13d58c",
-  ce = "LevelInformation_separator_b7f5b33e",
+  ce = "LevelInformation_currentPoints_6c13d58c",
+  le = "LevelInformation_separator_b7f5b33e",
   de = "LevelInformation_needPoints_e8a11fbf",
   me = "LevelInformation_upIcon_efa7dc88",
   _e = w.resolve("strings"),
@@ -145,13 +145,13 @@ function ve({
   countdownSeconds: i,
 }) {
   return (0, F.jsxs)("div", {
-    className: p(ee, t),
+    className: g(ee, t),
     children: [
       (0, F.jsx)(R, { level: e, size: o, showAnimation: s }),
       "finished" === n
         ? (0, F.jsx)("div", {
             className: ae,
-            children: (0, F.jsx)(j, {
+            children: (0, F.jsx)(x, {
               text: _e.readOrEmpty("fl_progression_screen.eventEnded"),
               className: re,
             }),
@@ -171,21 +171,21 @@ function ve({
               className: ae,
               children:
                 "announce" === n
-                  ? (0, F.jsx)(j, {
+                  ? (0, F.jsx)(x, {
                       text: _e.readOrEmpty("fl_progression_screen.eventStarts"),
                       className: re,
                       params: {
-                        left: (0, F.jsx)(c, { classNames: { icon: oe, label: te }, start: i }),
+                        left: (0, F.jsx)(d, { classNames: { icon: oe, label: te }, start: i }),
                       },
                     })
                   : (0, F.jsxs)(F.Fragment, {
                       children: [
                         (0, F.jsx)("div", {
-                          className: le,
+                          className: ce,
                           children: ue.formatNumber("integral", a),
                         }),
                         (0, F.jsx)("div", {
-                          className: ce,
+                          className: le,
                           children: _e.readOrEmpty("common.common.slash"),
                         }),
                         (0, F.jsx)("div", { className: de, children: ue.formatNumber("gold", r) }),
@@ -202,12 +202,12 @@ var fe = "LevelBlock_4febf6d6",
     const { model: a, controls: r } = T(),
       t = a.frontlineState.get(),
       o = a.amountRewardsToClaim.get(),
-      n = u(
+      n = f(
         { buttonSize: s.sizes.small, badgeSize: P.x130 },
         { large: { buttonSize: s.sizes.medium, badgeSize: P.x190 } },
       );
     return (0, F.jsxs)("div", {
-      className: p(fe, e),
+      className: g(fe, e),
       children: [
         (0, F.jsx)(ve, {
           level: "announce" === t ? 0 : a.level.get(),
@@ -238,50 +238,50 @@ var fe = "LevelBlock_4febf6d6",
   we = k(function ({ className: e }) {
     const { model: s } = T(),
       r = s.level.get(),
-      o = s.tiersSections.get(),
-      i = s.currentPoints.get(),
+      t = s.tiersSections.get(),
+      n = s.currentPoints.get(),
       c = s.neededPoints.get(),
       d = (0, I.useMemo)(() => {
-        const e = 100 / o.length;
+        const e = 100 / t.length;
         let s = 0;
         const a = [0];
         return (
-          o.map((s) => {
+          t.map((s) => {
             if (s.start === s.end) a.push(e);
             else {
               const r = s.end - s.start + 1;
-              n(r, () => a.push(e / r));
+              i(r, () => a.push(e / r));
             }
           }),
-          n(r, (e) => {
-            ((s += a[e] || 0), e === r - 1 && a.length > e + 1 && (s += ((a[e + 1] || 0) * i) / c));
+          i(r, (e) => {
+            ((s += a[e] || 0), e === r - 1 && a.length > e + 1 && (s += ((a[e + 1] || 0) * n) / c));
           }),
           s
         );
-      }, [o, r, i, c]),
-      [_, u] = (0, I.useState)(0),
+      }, [t, r, n, c]),
+      [m, _] = (0, I.useState)(0),
       v = (0, I.useRef)(null),
-      { breakpoint: f } = m();
+      { breakpoint: f } = u();
     return (
       (0, I.useEffect)(() => {
         a(() => {
           const e = v.current;
-          e && u(Math.round((l(e.offsetWidth) * d) / 100) - 2);
+          e && _(Math.round((l(e.offsetWidth) * d) / 100) - 2);
         });
       }, [v, d, f]),
       (0, F.jsx)("div", {
-        className: p(pe, e),
+        className: g(pe, e),
         children: (0, F.jsxs)("div", {
           className: xe,
           ref: v,
           children: [
-            (0, F.jsx)(t, {
+            (0, F.jsx)(o, {
               value: d,
               maxValue: 100,
               classNames: { background: je },
               filledClassNames: { pattern: Ne },
             }),
-            (0, F.jsx)("div", { className: Se, style: { left: `${_}rem` } }),
+            (0, F.jsx)("div", { className: Se, style: { left: `${m}rem` } }),
             s.isMaxLevel.get() && (0, F.jsx)("div", { className: he }),
           ],
         }),
@@ -303,21 +303,21 @@ var fe = "LevelBlock_4febf6d6",
   };
 function Be({ state: e, className: s }) {
   return (0, F.jsxs)("div", {
-    className: p(ke.base, ke[`base__${e}`], s),
+    className: g(ke.base, ke[`base__${e}`], s),
     children: [
       e === Ue.Completed &&
         (0, F.jsxs)("div", {
           className: ke.layer,
           children: [
-            (0, F.jsx)("div", { className: p(ke.top, ke.top__black) }),
-            (0, F.jsx)("div", { className: p(ke.bottom, ke.bottom__black) }),
+            (0, F.jsx)("div", { className: g(ke.top, ke.top__black) }),
+            (0, F.jsx)("div", { className: g(ke.bottom, ke.bottom__black) }),
           ],
         }),
       (0, F.jsxs)("div", {
         className: ke.layer,
         children: [
-          (0, F.jsx)("div", { className: p(ke.top, ke.top__white) }),
-          (0, F.jsx)("div", { className: p(ke.bottom, ke.bottom__white) }),
+          (0, F.jsx)("div", { className: g(ke.top, ke.top__white) }),
+          (0, F.jsx)("div", { className: g(ke.bottom, ke.bottom__white) }),
         ],
       }),
     ],
@@ -328,7 +328,7 @@ var Ce = "SectionSeparator_d0aad5ae",
   Le = "SectionSeparator_bottom_ab2fed8e";
 function Re({ className: e }) {
   return (0, F.jsxs)("div", {
-    className: p(Ce, e),
+    className: g(Ce, e),
     children: [(0, F.jsx)("div", { className: Pe }), (0, F.jsx)("div", { className: Le })],
   });
 }
@@ -339,18 +339,18 @@ var ye = "TiersSeparators_be26eda0",
 function Ee({ amount: e, className: s }) {
   const [r, t] = (0, I.useState)(0),
     o = (0, I.useRef)(null),
-    { breakpoint: i } = m();
+    { breakpoint: n } = u();
   return (
     (0, I.useEffect)(() => {
       a(() => {
         const s = o.current;
         s && t(Math.floor(l(s.offsetWidth) / (e + 1)) - 2);
       });
-    }, [o, e, i]),
+    }, [o, e, n]),
     (0, F.jsx)("div", {
-      className: p(ye, s),
+      className: g(ye, s),
       ref: o,
-      children: n(e, (e) =>
+      children: i(e, (e) =>
         (0, F.jsxs)(
           "div",
           {
@@ -382,45 +382,45 @@ function qe({
   start: e,
   end: s,
   rewards: a,
-  currentLevel: r,
-  withSeparator: t = !1,
-  frontlineState: o,
+  currentLevel: t,
+  withSeparator: o = !1,
+  frontlineState: n,
 }) {
-  const n = e !== s,
-    i = n ? `${e}-${s}` : e,
+  const i = e !== s,
+    c = i ? `${e}-${s}` : e,
     l = (0, I.useMemo)(
-      () => (r < e - 1 ? "locked" : r >= s ? "completed" : "inProgress"),
-      [r, e, s],
+      () => (t < e - 1 ? "locked" : t >= s ? "completed" : "inProgress"),
+      [t, e, s],
     ),
-    c = "locked" === l,
-    d = o === C,
-    m = u({ rewardSize: v.Small }, { medium: { rewardSize: v.Big } });
+    d = "locked" === l,
+    m = n === C,
+    _ = f({ rewardSize: r.Small }, { medium: { rewardSize: r.Big } });
   return (0, F.jsxs)("div", {
     className: Me,
     children: [
-      !c && !d && (0, F.jsx)(Be, { className: Oe, state: l }),
+      !d && !m && (0, F.jsx)(Be, { className: Oe, state: l }),
       (0, F.jsxs)("div", {
         className: We,
         children: [
           "completed" === l && (0, F.jsx)("div", { className: $e }),
           (0, F.jsxs)("div", {
-            className: p(Ge, (c || d) && Fe),
-            children: ["inProgress" === l && !d && (0, F.jsx)("div", { className: Ae }), i],
+            className: g(Ge, (d || m) && Fe),
+            children: ["inProgress" === l && !m && (0, F.jsx)("div", { className: Ae }), c],
           }),
-          n && (0, F.jsx)(Ee, { amount: s - e, className: Ve }),
+          i && (0, F.jsx)(Ee, { amount: s - e, className: Ve }),
           (0, F.jsx)("div", {
             className: Je,
             children: h(a, (e, s) =>
               (0, F.jsx)(
                 I.Fragment,
-                { children: (0, F.jsx)(y, { ...e, rewardSize: m.rewardSize, className: He }) },
+                { children: (0, F.jsx)(y, { ...e, rewardSize: _.rewardSize, className: He }) },
                 s,
               ),
             ),
           }),
         ],
       }),
-      t && (0, F.jsx)(Re, { className: Ke }),
+      o && (0, F.jsx)(Re, { className: Ke }),
     ],
   });
 }
@@ -431,7 +431,7 @@ var De = "ProgressBlock_22f7d395",
       a = s.level.get(),
       r = s.tiersSections.get();
     return (0, F.jsxs)("div", {
-      className: p(De, e),
+      className: g(De, e),
       children: [
         h(r, (e, r) =>
           (0, F.jsx)(
@@ -458,7 +458,7 @@ var De = "ProgressBlock_22f7d395",
   as = k(() => {
     const { controls: e } = T();
     return (
-      o(e.close),
+      n(e.close),
       (0, F.jsx)("div", {
         className: Ye,
         children: (0, F.jsxs)("div", {
@@ -469,6 +469,6 @@ var De = "ProgressBlock_22f7d395",
     );
   });
 b(
-  (0, F.jsx)(r, { soundsOverrides: L, children: (0, F.jsx)(z, { children: (0, F.jsx)(as, {}) }) }),
+  (0, F.jsx)(t, { soundsOverrides: L, children: (0, F.jsx)(z, { children: (0, F.jsx)(as, {}) }) }),
   { fullScreen: !0 },
 );

@@ -3,8 +3,8 @@ import { $i as o, cn as r, in as i, ir as s, ln as e, ri as n, sn as a } from ".
 import "../../chunks/global.js";
 import { n as l } from "../../chunks/string-utils.js";
 import { x as d } from "../../chunks/vendor.js";
-import { t as c } from "../../chunks/reward_notification_decorator.js";
-import { t as g } from "../../chunks/huge_reward.js";
+import { t as c } from "../../chunks/huge_reward.js";
+import { t as g } from "../../chunks/reward_notification_decorator.js";
 o();
 var [u, p] = r("HoPiggyBankSingleRewardModel")(
     ({ observableModel: t }) => {
@@ -30,14 +30,14 @@ var h = d(function () {
   const { model: t, controls: o } = p(),
     { isPopUp: r, isButtonDisabled: i, isStyle: s } = t.root.get(),
     e = t.computed.getHugeReward();
-  return (0, m.jsx)(c, {
+  return (0, m.jsx)(g, {
     isPopUp: r,
     buttonAction: () => {
       s ? o.stylePreview(e?.intCD ?? -1) : r || o.goToFriends();
     },
     title: l(R.strings.holiday_ops.notification.piggyBank.title.single(), { reward: e?.label }),
     buttonText: b(s, r),
-    rareReward: (0, m.jsx)(g, { rewardModel: e, hasLabel: !1 }),
+    rareReward: (0, m.jsx)(c, { rewardModel: e, hasLabel: !1 }),
     isButtonDisabled: i,
   });
 });

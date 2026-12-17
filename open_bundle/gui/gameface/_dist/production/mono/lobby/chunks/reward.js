@@ -5,13 +5,13 @@ import {
   K as a,
   Y as i,
   _t as r,
-  b as n,
-  c as m,
-  et as o,
-  ht as c,
-  q as u,
-  s as l,
-  u as g,
+  a as n,
+  b as m,
+  c as o,
+  et as c,
+  ht as u,
+  o as l,
+  q as g,
   xt as d,
 } from "./lib.js";
 import { t as h } from "./base.js";
@@ -168,7 +168,7 @@ function _({ size: e, name: s, special: t }) {
     "s360x270" === e && (a = "s400x300"),
     s === x.attachment
       ? h.readOrEmpty(`customization.rarity.glowWithSign.${e}.${t}`)
-      : h.readOrEmpty(`quests.bonuses.${a}.${g(t)}_overlay`)
+      : h.readOrEmpty(`quests.bonuses.${a}.${o(t)}_overlay`)
   );
 }
 var $ = ["gold", "credits", "freeXP", "crystal", "equipCoin", "bptaler"],
@@ -307,7 +307,7 @@ function v(e) {
 }
 var N = e(r()),
   f = "Highlight_e258b804",
-  k = u(),
+  k = g(),
   w = d.resolve("images");
 var B = {
   base: "Image_f3f63595",
@@ -325,15 +325,15 @@ var T = "LoupeButton_5495857f",
   }),
   j = ({ reward: e, style: s, className: i = "" }) => {
     const { breakpoint: r } = a(),
-      { level: n, type: m, isElite: u, vehicleShortName: l } = e;
+      { level: n, type: m, isElite: o, vehicleShortName: l } = e;
     return (0, k.jsxs)("div", {
-      className: c(C.base, i),
+      className: u(C.base, i),
       style: { fontSize: s.nameHeight },
       children: [
-        void 0 !== n && (0, k.jsx)("div", { className: C.level, children: o(n) }),
+        void 0 !== n && (0, k.jsx)("div", { className: C.level, children: c(n) }),
         void 0 !== m &&
-          void 0 !== u &&
-          (0, k.jsx)("div", { className: C.type, style: I(m, u, r.width >= t.Medium) }),
+          void 0 !== o &&
+          (0, k.jsx)("div", { className: C.type, style: I(m, o, r.width >= t.Medium) }),
         (0, k.jsx)("div", { children: l }),
       ],
     });
@@ -364,7 +364,7 @@ var X = "Reward_bfa36689",
     { reward: e, template: t, tooltipDisabled: a = !1, className: i = "", ...r },
     n,
   ) {
-    const { width: m, height: o, padding: u } = v(t),
+    const { width: m, height: o, padding: c } = v(t),
       { tooltipContentId: l, tooltipId: g } = e;
     return (0, k.jsx)("div", {
       ref: n,
@@ -374,15 +374,15 @@ var X = "Reward_bfa36689",
           [a, l, g],
         ),
       ),
-      className: c(X, i),
-      style: { width: m, height: o, padding: u },
+      className: u(X, i),
+      style: { width: m, height: o, padding: c },
       children: r.children,
     });
   });
 ((A.Highlight = function ({ size: e, special: s, className: t }) {
-  const a = m(e, s);
+  const a = l(e, s);
   return (0, k.jsx)("div", {
-    className: c(f, t),
+    className: u(f, t),
     style: {
       backgroundImage: `url(${w.readOrEmpty(`quests.bonuses.${e}.${a}_highlight`, "silent")})`,
     },
@@ -395,17 +395,17 @@ var X = "Reward_bfa36689",
     image: a,
     currencySize: i,
     className: r = "",
-    ...m
+    ...n
   }) {
-    const { assetWidth: o, assetHeight: u } = v(e),
+    const { assetWidth: o, assetHeight: c } = v(e),
       l = e.charAt(0).toLowerCase();
     return (0, k.jsx)("div", {
-      className: c(B.base, B[`base__${l}`], r),
-      style: { backgroundImage: `url(${a})`, width: o, height: u },
-      ...m,
+      className: u(B.base, B[`base__${l}`], r),
+      style: { backgroundImage: `url(${a})`, width: o, height: c },
+      ...n,
       children:
         s &&
-        (0, k.jsx)(n, {
+        (0, k.jsx)(m, {
           style: { fontSize: i },
           text: R.strings.open_bundle_lobby_default.main.multi(),
           className: B.count,
@@ -421,16 +421,16 @@ var X = "Reward_bfa36689",
     template: i,
     className: r = "",
   }) {
-    const { name: n, label: m } = e,
-      o = c(F.text, F[`text__${i}`], r);
+    const { name: m, label: o } = e,
+      c = u(F.text, F[`text__${i}`], r);
     return (0, k.jsx)(k.Fragment, {
       children:
-        n === x.vehicles
-          ? (0, k.jsx)(j, { reward: e, style: { nameHeight: t }, className: o })
-          : (0, k.jsx)(l, {
-              className: o,
+        m === x.vehicles
+          ? (0, k.jsx)(j, { reward: e, style: { nameHeight: t }, className: c })
+          : (0, k.jsx)(n, {
+              className: c,
               classNames: { text: F.innerText },
-              text: P(m),
+              text: P(o),
               styleBase: { fontSize: a, maxHeight: s },
               tooltipDisabled: !0,
             }),
@@ -438,15 +438,15 @@ var X = "Reward_bfa36689",
   }),
   (A.Overlay = function ({ size: e, name: s, special: t, className: a }) {
     const i = _({ size: e, name: s, special: t });
-    return (0, k.jsx)("div", { className: c(H, a), style: { backgroundImage: `url(${i})` } });
+    return (0, k.jsx)("div", { className: u(H, a), style: { backgroundImage: `url(${i})` } });
   }),
   (A.LoupeButton = ({ onClick: e, onMouseEnter: s, icon: t, className: a = "" }) =>
     (0, k.jsx)("div", {
-      className: c(T, a),
+      className: u(T, a),
       onClick: e,
       onMouseEnter: s,
       children: (0, k.jsx)("div", {
-        className: c(q, t.className),
+        className: u(q, t.className),
         style: { backgroundImage: `url(${t.img})` },
       }),
     })));

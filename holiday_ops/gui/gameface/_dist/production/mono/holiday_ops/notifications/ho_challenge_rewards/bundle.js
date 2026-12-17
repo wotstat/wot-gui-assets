@@ -15,9 +15,9 @@ import {
 } from "../../chunks/lib.js";
 import "../../chunks/global.js";
 import { x as g } from "../../chunks/vendor.js";
-import { t as u } from "../../chunks/reward_notification_decorator.js";
-import { t as h } from "../../chunks/Reward2.js";
-import { n as w, t as j } from "../../chunks/huge_reward.js";
+import { t as u } from "../../chunks/Reward2.js";
+import { n as h, t as w } from "../../chunks/huge_reward.js";
+import { t as j } from "../../chunks/reward_notification_decorator.js";
 s();
 var [R, f] = r("HoChallengeRewardsModel")(({ observableModel: e }) => {
     const s = {
@@ -39,7 +39,7 @@ var [R, f] = r("HoChallengeRewardsModel")(({ observableModel: e }) => {
       { isPopUp: s, completedQuestsQuantity: a, totalQuestsQuantity: r } = e.root.get(),
       o = e.computed.getHugeReward(),
       i = o?.name === p.TmanToken;
-    return (0, _.jsx)(u, {
+    return (0, _.jsx)(j, {
       isPopUp: s,
       title:
         a === r
@@ -50,7 +50,7 @@ var [R, f] = r("HoChallengeRewardsModel")(({ observableModel: e }) => {
               split: !0,
               className: b,
             }),
-      rareReward: (0, _.jsx)(j, {
+      rareReward: (0, _.jsx)(w, {
         rewardModel: o,
         withDescription: !e.computed.getRewards().length,
       }),
@@ -58,7 +58,7 @@ var [R, f] = r("HoChallengeRewardsModel")(({ observableModel: e }) => {
       additionalRewards: l(e.computed.getAdditionalRewards(), (e, s) =>
         (0, _.jsx)(
           "div",
-          { className: x, children: (0, _.jsx)(h, { isFlexable: !0, bonusModel: e, options: w }) },
+          { className: x, children: (0, _.jsx)(u, { isFlexable: !0, bonusModel: e, options: h }) },
           s,
         ),
       ),

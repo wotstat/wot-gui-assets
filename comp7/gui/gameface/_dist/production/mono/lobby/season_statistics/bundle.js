@@ -5,22 +5,22 @@ import {
   Fa as i,
   Gi as t,
   Ji as n,
-  L as r,
-  Ma as c,
-  Na as o,
-  Oo as l,
-  Q as d,
-  Sr as _,
-  Ta as m,
-  Zt as p,
-  _i as h,
-  fi as f,
-  gi as b,
-  pr as u,
-  so as g,
-  to as x,
-  tt as S,
-  yo as v,
+  Ma as r,
+  Na as c,
+  Oo as o,
+  Q as l,
+  Sr as d,
+  Ta as _,
+  Zt as m,
+  _i as p,
+  fi as h,
+  gi as f,
+  pr as b,
+  so as u,
+  to as g,
+  tt as x,
+  yo as S,
+  z as v,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
 import { a as y, i as j } from "../chunks/vendor.js";
@@ -68,7 +68,7 @@ var $ = e(s(), 1),
     { step: "end", delay: 0 },
   ],
   M = (e) =>
-    l(
+    o(
       e,
       (a, s, i) => {
         const t = e[i + 1] ?? s;
@@ -76,17 +76,17 @@ var $ = e(s(), 1),
       },
       {},
     ),
-  [F, z] = h()(
+  [z, F] = p()(
     ({ observableModel: e }) => {
       const s = { root: e.object() },
         i = e.array("summaryStatistics"),
         t = e.array("vehicleStatistics"),
-        n = ((e = L) => ({ animationState: m.box(), config: M(e) }))(),
+        n = ((e = L) => ({ animationState: _.box(), config: M(e) }))(),
         r = ((e) => ({
-          isStepActive: b((a) => e.config[e.animationState.get()].order >= e.config[a].order),
-          stepDelay: b((a) => e.config[a].delay),
-          getAnimationStepStyles: b((a, s = "base") =>
-            l(
+          isStepActive: f((a) => e.config[e.animationState.get()].order >= e.config[a].order),
+          stepDelay: f((a) => e.config[a].delay),
+          getAnimationStepStyles: f((a, s = "base") =>
+            o(
               Object.entries(e.config),
               (i, [t, n]) => {
                 const r = a[`${s}__${t}`];
@@ -96,26 +96,26 @@ var $ = e(s(), 1),
             ),
           ),
         }))(n),
-        c = b(() => s.root.get().leaderboardPosition < 3),
-        o = b(() => i.get().length),
-        d = b(
+        c = f(() => s.root.get().leaderboardPosition < 3),
+        l = f(() => i.get().length),
+        d = f(
           (e) => {
-            const a = v(i.get(), e);
+            const a = S(i.get(), e);
             if (!a) throw new Error(`summaryStatistic with index ${e} was not found`);
             return a;
           },
           { equals: a },
         ),
-        _ = b((e) => v(t.get(), e), { equals: a }),
-        p = b((e) => (0 === o() ? 0 : e / o()));
+        m = f((e) => S(t.get(), e), { equals: a }),
+        p = f((e) => (0 === l() ? 0 : e / l()));
       return {
         ...s,
         animation: { model: n, computes: r },
         computes: {
           hasPositionIcon: c,
-          summaryStatisticsLength: o,
+          summaryStatisticsLength: l,
           summaryStatistic: d,
-          vehicleStatistic: _,
+          vehicleStatistic: m,
           summaryItemDelay: p,
         },
       };
@@ -124,7 +124,7 @@ var $ = e(s(), 1),
       const i = ((e, a) => {
         let s = 0;
         a(() => window.clearTimeout(s));
-        const { setAnimationState: i } = g({
+        const { setAnimationState: i } = u({
             setAnimationState: (a) => {
               e.animationState.set(a);
             },
@@ -136,7 +136,7 @@ var $ = e(s(), 1),
               t(n.nextStep);
             }, n.delay);
           };
-        return g({
+        return u({
           start: () => {
             t("idle");
           },
@@ -145,7 +145,7 @@ var $ = e(s(), 1),
       return (i.start(), { animation: i, close: e.createCallbackNoArgs("onClose") });
     },
   ),
-  E = () => z().model.animation,
+  E = () => F().model.animation,
   B = {
     base: "Header_abbd0f2b",
     season: "Header_season_a2462352",
@@ -174,26 +174,26 @@ var $ = e(s(), 1),
     blink: "Header_blink_65f475ba",
     slideUpIn: "Header_slideUpIn_65f475ba",
   },
-  q = e(o(), 1),
+  q = e(c(), 1),
   G = ["first", "second", "third"],
   J = y(({ className: e }) => {
-    const { model: a } = z(),
+    const { model: a } = F(),
       s = E(),
       {
         season: i,
         leaderboardPosition: t,
         clanTagColor: n,
-        userName: c,
-        clanTag: o,
+        userName: r,
+        clanTag: c,
       } = a.root.get(),
-      l = a.computes.hasPositionIcon();
+      o = a.computes.hasPositionIcon();
     return (0, q.jsxs)("div", {
       className: (0, O.default)(B.base, e, s.computes.getAnimationStepStyles(B)),
       style: { "--clanTagColor": n },
       children: [
         (0, q.jsx)("div", {
           className: B.season,
-          children: (0, q.jsx)(d, {
+          children: (0, q.jsx)(l, {
             text: R.strings.comp7_ext.seasonStatistics.description.season(),
             binding: {
               seasonNameUpper: `${R.strings.comp7_ext.seasonStatistics.seasonNameUpper.$dyn(i)}`,
@@ -202,12 +202,12 @@ var $ = e(s(), 1),
         }),
         (0, q.jsx)("div", {
           className: B.title,
-          children: (0, q.jsx)(d, {
+          children: (0, q.jsx)(l, {
             text: R.strings.comp7_ext.seasonStatistics.title(),
             binding: {
-              name: (0, q.jsx)(r, {
-                userName: c,
-                clanAbbrev: o,
+              name: (0, q.jsx)(v, {
+                userName: r,
+                clanAbbrev: c,
                 clanTagClassName: (0, O.default)(n && B.clanTag),
               }),
             },
@@ -217,12 +217,12 @@ var $ = e(s(), 1),
           className: B.position,
           children:
             -1 !== t &&
-            (0, q.jsx)(d, {
+            (0, q.jsx)(l, {
               text: R.strings.comp7_ext.seasonStatistics.description.leaderboardPosition(),
               binding: {
                 position: (0, q.jsx)("div", {
-                  className: (0, O.default)(B.order, l && B.order__icon, l && B[`order__${G[t]}`]),
-                  children: !l && t + 1,
+                  className: (0, O.default)(B.order, o && B.order__icon, o && B[`order__${G[t]}`]),
+                  children: !o && t + 1,
                 }),
               },
             }),
@@ -249,17 +249,17 @@ var $ = e(s(), 1),
   },
   K = (e) => (e >= i.Medium ? C.x48 : C.x32),
   X = y(({ pointIndex: e, className: a }) => {
-    const { model: s } = z(),
+    const { model: s } = F(),
       { season: i, achievedSeasonPoints: t } = s.root.get(),
-      { mediaSize: n } = c(),
-      r = e + 1 <= t ? "achieved" : "notAchieved";
-    return (0, q.jsx)(p, {
+      { mediaSize: n } = r(),
+      c = e + 1 <= t ? "achieved" : "notAchieved";
+    return (0, q.jsx)(m, {
       contentId: R.views.comp7.mono.lobby.tooltips.season_point_tooltip("resId"),
-      args: { state: r },
+      args: { state: c },
       ignoreShowDelay: !0,
       children: (0, q.jsx)("div", {
         className: a,
-        children: (0, q.jsx)(U, { state: r, season: i, className: Z[`base__${r}`], size: K(n) }),
+        children: (0, q.jsx)(U, { state: c, season: i, className: Z[`base__${c}`], size: K(n) }),
       }),
     });
   }),
@@ -298,14 +298,14 @@ var $ = e(s(), 1),
     slideUpIn: "Rating_slideUpIn_bece95f1",
   },
   ee = y(({ className: e }) => {
-    const { model: a } = z(),
-      { mediaSize: s } = c(),
+    const { model: a } = F(),
+      { mediaSize: s } = r(),
       t = E(),
       {
         rank: n,
-        division: r,
+        division: c,
         score: o,
-        season: l,
+        season: d,
         achievedSeasonPoints: _,
         seasonPointsLimit: m,
       } = a.root.get(),
@@ -318,13 +318,13 @@ var $ = e(s(), 1),
         (0, q.jsx)("div", { className: Y.title, children: H(n) }),
         (0, q.jsx)("div", {
           className: (0, O.default)(Y.subTitle, !A(n) && Y.subTitle__hide),
-          children: k(r),
+          children: k(c),
         }),
         (0, q.jsxs)("div", {
           className: Y.rankEmblemContainer,
           children: [
             (0, q.jsx)(P, { className: Y.glowContainer, classNames: { glow: Y.glow } }),
-            (0, q.jsx)(I, { seasonName: l, rank: n, division: r, size: p, className: Y.rank }),
+            (0, q.jsx)(I, { seasonName: d, rank: n, division: c, size: p, className: Y.rank }),
           ],
         }),
         (0, q.jsxs)("div", {
@@ -338,9 +338,9 @@ var $ = e(s(), 1),
             (0, q.jsx)(D, { className: Y.laceDivider }),
             (0, q.jsx)("div", {
               className: Y.seasonPoints,
-              children: x(m, (e) => (0, q.jsx)(X, { pointIndex: e, className: Y.point }, e)),
+              children: g(m, (e) => (0, q.jsx)(X, { pointIndex: e, className: Y.point }, e)),
             }),
-            (0, q.jsx)(d, {
+            (0, q.jsx)(l, {
               text: R.strings.comp7_ext.seasonStatistics.description.seasonPoint(_),
               binding: { points: _ },
               classMix: Y.pointDescription,
@@ -408,10 +408,10 @@ var $ = e(s(), 1),
     }
   },
   ye = y(({ index: e, className: a }) => {
-    const { model: s } = z(),
+    const { model: s } = F(),
       i = E(),
       { type: r, main: c, additional: o } = s.computes.summaryStatistic(e),
-      l = R.strings.comp7_ext.seasonStatistics.section.statistics.$dyn(r),
+      d = R.strings.comp7_ext.seasonStatistics.section.statistics.$dyn(r),
       _ = n({
         from: { opacity: 0 },
         to: { opacity: 1 },
@@ -426,11 +426,11 @@ var $ = e(s(), 1),
           className: be,
           style: { backgroundImage: `url(${R.images.comp7.gui.maps.icons.statistics.$dyn(r)})` },
         }),
-        (0, q.jsx)("div", { className: ue, children: (0, q.jsx)(S, { value: c }) }),
-        (0, q.jsx)(d, { text: l.$dyn("main"), classMix: ge }),
+        (0, q.jsx)("div", { className: ue, children: (0, q.jsx)(x, { value: c }) }),
+        (0, q.jsx)(l, { text: d.$dyn("main"), classMix: ge }),
         (0, q.jsx)(he, { className: xe }),
-        (0, q.jsx)(d, {
-          text: String(l.$dyn("additional")),
+        (0, q.jsx)(l, {
+          text: String(d.$dyn("additional")),
           classMix: Se,
           binding: { additional: ve(r, o) },
         }),
@@ -462,7 +462,7 @@ var $ = e(s(), 1),
     slideUpIn: "Summary_slideUpIn_e35a9ef7",
   },
   Ne = y(({ className: e }) => {
-    const { model: a } = z(),
+    const { model: a } = F(),
       s = E();
     return (0, q.jsxs)("div", {
       className: (0, O.default)(je.base, e, s.computes.getAnimationStepStyles(je)),
@@ -474,7 +474,7 @@ var $ = e(s(), 1),
         (0, q.jsxs)("div", {
           className: je.cards,
           children: [
-            x(a.computes.summaryStatisticsLength(), (e) =>
+            g(a.computes.summaryStatisticsLength(), (e) =>
               (0, q.jsxs)(
                 $.Fragment,
                 {
@@ -502,9 +502,9 @@ var $ = e(s(), 1),
   Pe = "VehicleCard_value_60e6abc7",
   Te = "VehicleCard_icon_22839420",
   Ce = y(({ index: e }) => {
-    const { model: a } = z(),
-      { mediaSize: s } = c(),
-      r = E(),
+    const { model: a } = F(),
+      { mediaSize: s } = r(),
+      c = E(),
       o = a.computes.vehicleStatistic(e),
       l = o
         ? ((e) =>
@@ -518,8 +518,8 @@ var $ = e(s(), 1),
       d = n({
         from: { opacity: 0 },
         to: { opacity: 1 },
-        delay: (r.computes.stepDelay(Q.ShowVehicles) / 3) * e,
-        pause: !r.computes.isStepActive(Q.ShowVehicles),
+        delay: (c.computes.stepDelay(Q.ShowVehicles) / 3) * e,
+        pause: !c.computes.isStepActive(Q.ShowVehicles),
       });
     return (0, q.jsxs)(t.div, {
       className: we,
@@ -609,7 +609,7 @@ var $ = e(s(), 1),
         }),
         (0, q.jsx)("div", {
           className: Ue.cards,
-          children: x(3, (e) => (0, q.jsx)(Ce, { index: e }, e)),
+          children: g(3, (e) => (0, q.jsx)(Ce, { index: e }, e)),
         }),
         (0, q.jsx)("div", { className: Ue.vehiclePlace }),
       ],
@@ -643,8 +643,8 @@ var $ = e(s(), 1),
     slideUpIn: "App_slideUpIn_0",
   },
   $e = y(() => {
-    const { controls: e, model: a } = z(),
-      { mediaSize: s } = c(),
+    const { controls: e, model: a } = F(),
+      { mediaSize: s } = r(),
       i = E(),
       { rank: t, season: n } = a.root.get();
     return (0, q.jsxs)("div", {
@@ -667,8 +667,8 @@ var $ = e(s(), 1),
         }),
         (0, q.jsx)("div", {
           className: We.buttonWrapper,
-          children: (0, q.jsx)(u, {
-            theme: u.themes.primary,
+          children: (0, q.jsx)(b, {
+            theme: b.themes.primary,
             size: V(s),
             onClick: e.close,
             className: We.button,
@@ -679,4 +679,4 @@ var $ = e(s(), 1),
       ],
     });
   });
-f((0, q.jsx)(_, { children: (0, q.jsx)(F, { children: (0, q.jsx)($e, {}) }) }));
+h((0, q.jsx)(d, { children: (0, q.jsx)(z, { children: (0, q.jsx)($e, {}) }) }));

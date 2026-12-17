@@ -26,26 +26,26 @@ import {
   a as I,
   aa as B,
   ao as j,
-  br as w,
-  co as P,
-  go as L,
-  i as A,
-  ji as N,
-  jr as S,
-  ka as y,
-  mn as V,
-  oa as Q,
-  pn as U,
-  r as W,
-  sa as E,
-  so as H,
-  to as O,
-  vi as F,
-  vn as z,
-  vr as $,
-  wi as G,
-  wr as M,
-  xn as D,
+  bn as w,
+  br as P,
+  co as L,
+  fn as A,
+  gn as N,
+  go as S,
+  i as y,
+  ji as V,
+  jr as Q,
+  ka as U,
+  oa as W,
+  pn as E,
+  r as H,
+  sa as O,
+  so as F,
+  to as z,
+  vi as $,
+  vr as G,
+  wi as M,
+  wr as D,
   yr as q,
   z as K,
   zr as X,
@@ -122,7 +122,7 @@ var re = e(a(), 1),
     hide: "Progression_hide_61efd8f5",
     show: "Progression_show_61efd8f5",
   },
-  pe = e(Q(), 1),
+  pe = e(W(), 1),
   fe = ({
     currentValue: e,
     maxValue: a,
@@ -208,7 +208,7 @@ var re = e(a(), 1),
       (0, pe.jsxs)("div", {
         className: (0, ne.default)(me.base, me[`base__${a}`]),
         children: [
-          (0, pe.jsx)(M, {
+          (0, pe.jsx)(D, {
             text: `${ue.$dyn(_e(e))}`,
             classMix: (0, ne.default)(me.text, me[`text__${a}`]),
             binding: { ...e },
@@ -303,7 +303,7 @@ var re = e(a(), 1),
     const [r, o] = (0, re.useState)(ke.inProgress),
       { parsedRewards: n } = Y(s, X.Small),
       { mediaSize: i } = B(),
-      d = i >= E.Large ? 2 : 1;
+      d = i >= O.Large ? 2 : 1;
     return (0, pe.jsxs)("div", {
       className: (0, ne.default)(ve.base, ve[`base__${r}`]),
       children: [
@@ -402,7 +402,7 @@ var re = e(a(), 1),
           { equals: oe },
         ),
         o = k((e) =>
-          P(0, s.pointsForLevel.get(), s.curProgressPoints.get() - e * s.pointsForLevel.get()),
+          L(0, s.pointsForLevel.get(), s.curProgressPoints.get() - e * s.pointsForLevel.get()),
         ),
         n = k(
           () =>
@@ -478,7 +478,7 @@ var re = e(a(), 1),
       };
     },
     ({ externalModel: e, model: s }) => ({
-      ...y({
+      ...U({
         finishScrolling: () => s.progressAnimationState.set(1),
         finishProgressionChange: () => s.progressAnimationState.set(2),
         finishHighlightCard: () => s.progressAnimationState.set(3),
@@ -518,7 +518,7 @@ var re = e(a(), 1),
     blink: "Timer_blink_6ee5dd6c",
     slideUpIn: "Timer_slideUpIn_6ee5dd6c",
   },
-  Le = Z(function ({ size: e = w.x24x24 }) {
+  Le = Z(function ({ size: e = P.x24x24 }) {
     const { model: s } = Ie(),
       a = s.scheduleInfo.endTimestamp.get(),
       t = s.scheduleInfo.serverTimestamp.get(),
@@ -531,7 +531,7 @@ var re = e(a(), 1),
         (0, pe.jsx)("div", { className: (0, ne.default)(Pe.icon, Pe[`icon__${e}`]) }),
         (0, pe.jsx)("div", {
           className: (0, ne.default)(Pe.label, Pe[`label__${e}`]),
-          children: (0, pe.jsx)($, { size: e, preFormatted: x(o(i), q.default) }),
+          children: (0, pe.jsx)(G, { size: e, preFormatted: x(o(i), q.default) }),
         }),
       ],
     });
@@ -574,7 +574,7 @@ var re = e(a(), 1),
               className: Ae.timerBlock,
               children: [
                 Ne.completed.text(),
-                (0, pe.jsx)(Le, { size: s >= E.Large ? w.x48x48 : w.x32x32 }),
+                (0, pe.jsx)(Le, { size: s >= O.Large ? P.x48x48 : P.x32x32 }),
               ],
             }),
           ],
@@ -657,7 +657,7 @@ var re = e(a(), 1),
       children: [
         (0, pe.jsx)("div", {
           className: We,
-          children: (0, pe.jsx)(M, {
+          children: (0, pe.jsx)(D, {
             text: s ? Oe.subTitle.completed() : Oe.subTitle.inProgress(),
             classMix: Ue,
             binding: {
@@ -738,7 +738,7 @@ var re = e(a(), 1),
       a && !l && _ && n(Ye);
     }, [a, l, _]);
     const p = (0, re.useCallback)(() => {
-      L.sound("pr_progress_tick");
+      S.sound("pr_progress_tick");
     }, []);
     return (
       (0, re.useEffect)(() => {
@@ -796,7 +796,7 @@ var re = e(a(), 1),
     const { parsedRewards: t, imageSize: r } = Y(a);
     return (0, pe.jsx)("div", {
       className: (0, ne.default)(ns, r === X.Small && t.length > 2 && ds, e && !s && is),
-      children: b(t, (e) => (0, pe.jsx)(S, { className: ls, ...e }, e.name)),
+      children: b(t, (e) => (0, pe.jsx)(Q, { className: ls, ...e }, e.name)),
     });
   }),
   cs = "RewardCard_3d33baf7",
@@ -827,7 +827,7 @@ var re = e(a(), 1),
           children: (0, pe.jsxs)("div", {
             className: gs,
             children: [
-              (0, pe.jsx)(M, {
+              (0, pe.jsx)(D, {
                 classMix: hs,
                 text: R.strings.comp7_light.progressionView.card.points(),
                 binding: { current: (0, pe.jsx)("div", { className: bs, children: a }), total: s },
@@ -906,7 +906,7 @@ var re = e(a(), 1),
       n = a.prevProgressPoints.get(),
       i = a.curProgressPoints.get(),
       d = a.pointsForLevel.get(),
-      _ = (0, re.useRef)(A());
+      _ = (0, re.useRef)(y());
     e.current.moveProgressBars = (0, re.useCallback)((e) => {
       _.current.update(e);
     }, []);
@@ -920,7 +920,7 @@ var re = e(a(), 1),
         const s = 0 === e.progressionSize ? n : e.progressionSize;
         return { maxPoints: o.levels().length * d, previousEarnedPoints: s, progressionSize: i };
       }),
-        n !== i && L.sound("pr_progress_bar"));
+        n !== i && S.sound("pr_progress_bar"));
     }, [n, d, i, o]);
     const h = (0, re.useMemo)(
       () => ({
@@ -945,7 +945,7 @@ var re = e(a(), 1),
           (0, pe.jsx)("div", { className: js.bg }),
           (0, pe.jsx)("div", {
             className: Bs(js, r, "progressWrapper"),
-            children: (0, pe.jsx)(W, {
+            children: (0, pe.jsx)(H, {
               animationSettings: h,
               deltaFrom: c,
               value: f,
@@ -966,16 +966,16 @@ var re = e(a(), 1),
   Ss = { base: "Content_horizontalBar_e925daa8" },
   ys = Z(function () {
     const { model: e } = Ie(),
-      { api: s } = D(),
+      { api: s } = w(),
       [a, t] = (0, re.useState)(!1),
       o = e.progressAnimationState.get(),
       n = e.curProgressPoints.get(),
       { computes: d } = e,
-      l = (0, re.useRef)({ moveProgressBars: H }),
+      l = (0, re.useRef)({ moveProgressBars: F }),
       _ = (0, re.useRef)(null),
       c = (0, re.useRef)(null),
-      p = F(),
-      f = V(s, s.settings.animationConfig),
+      p = $(),
+      f = E(s, s.settings.animationConfig),
       m = (0, re.useCallback)(() => {
         const e = s.contentRef.current,
           a = d.levels().length;
@@ -985,7 +985,7 @@ var re = e(a(), 1),
             n = r / a,
             i = d.currentLevel() * n,
             l = (o - e.offsetLeft - n) / 2;
-          (s.applyScroll(P(0, r - o, i - l)), t(o > r));
+          (s.applyScroll(L(0, r - o, i - l)), t(o > r));
         }
       }, [d, s]);
     return (
@@ -1020,7 +1020,7 @@ var re = e(a(), 1),
         className: (0, ne.default)(Ps, a && Ls),
         ref: _,
         children: [
-          (0, pe.jsxs)(C, {
+          (0, pe.jsxs)(N, {
             classNames: Ns,
             children: [
               (0, pe.jsx)(os, { ref: c }),
@@ -1028,7 +1028,7 @@ var re = e(a(), 1),
               (0, pe.jsx)(Is, {}),
             ],
           }),
-          (0, pe.jsx)(z, { classNames: Ss }),
+          (0, pe.jsx)(C, { classNames: Ss }),
         ],
       })
     );
@@ -1063,7 +1063,7 @@ var re = e(a(), 1),
       [n, i] = (0, re.useState)(!0),
       d = s.computes.isProgressionCompleted(),
       l = s.computes.wasProgressionCompletedBeforeStart(),
-      { api: _ } = D();
+      { api: _ } = w();
     return (
       (0, re.useEffect)(() => {
         const e = (e) => {
@@ -1126,9 +1126,9 @@ var re = e(a(), 1),
   $s = "App_progression_23dc5ff6",
   Gs = Z(function () {
     const { controls: e } = Ie(),
-      s = G(ee);
+      s = M(ee);
     return (
-      N(O.ESCAPE, e.onClose),
+      V(z.ESCAPE, e.onClose),
       (0, pe.jsxs)("div", {
         className: Rs,
         children: [
@@ -1150,7 +1150,7 @@ var re = e(a(), 1),
             style: s,
             children: [
               (0, pe.jsx)(Fe, {}),
-              (0, pe.jsx)(U, { children: (0, pe.jsx)(Qs, { className: $s }) }),
+              (0, pe.jsx)(A, { children: (0, pe.jsx)(Qs, { className: $s }) }),
             ],
           }),
         ],

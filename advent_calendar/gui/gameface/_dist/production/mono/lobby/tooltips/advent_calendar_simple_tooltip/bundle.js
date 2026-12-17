@@ -2,8 +2,8 @@ import { r as s } from "../../chunks/rolldown-runtime.js";
 import {
   Ct as a,
   D as e,
-  X as r,
-  _ as t,
+  T as r,
+  X as t,
   at as l,
   et as o,
   ft as i,
@@ -14,13 +14,13 @@ import "../../chunks/_wg-global-styles.js";
 a();
 var [c, d] = p()(({ externalModel: s, readByPath: a }) => {
     const e = () => JSON.parse(a("payload")),
-      t = { tooltipArgs: o.box(e()) };
+      r = { tooltipArgs: o.box(e()) };
     return (
       s.subscribe(
-        r(() => t.tooltipArgs.set(e())),
+        t(() => r.tooltipArgs.set(e())),
         "payload",
       ),
-      { ...t }
+      { ...r }
     );
   }, i),
   m = "App_39cb063c",
@@ -29,21 +29,21 @@ var [c, d] = p()(({ externalModel: s, readByPath: a }) => {
   h = s(l(), 1),
   j = () => {
     const { model: s } = d(),
-      { header: a, body: e, bindings: r } = s.tooltipArgs.get();
+      { header: a, body: e, bindings: t } = s.tooltipArgs.get();
     return a || e
       ? (0, h.jsx)(n, {
           children: (0, h.jsx)(n.Decorator, {
             children: (0, h.jsxs)("div", {
               className: m,
               children: [
-                a && (0, h.jsx)(t, { className: g, text: a, params: r, upgradeLegacy: !0 }),
+                a && (0, h.jsx)(r, { className: g, text: a, params: t, upgradeLegacy: !0 }),
                 e &&
                   e
                     .split("\n")
                     .map((s, a) =>
                       (0, h.jsx)(
-                        t,
-                        { className: x, text: s, params: r, split: !0, upgradeLegacy: !0 },
+                        r,
+                        { className: x, text: s, params: t, split: !0, upgradeLegacy: !0 },
                         a,
                       ),
                     ),
