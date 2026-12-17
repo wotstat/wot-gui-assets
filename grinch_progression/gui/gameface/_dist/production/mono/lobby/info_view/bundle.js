@@ -3,8 +3,8 @@ import {
   f as s,
   I as a,
   N as o,
-  W as i,
-  X as n,
+  S as i,
+  W as n,
   y as c,
   c as t,
   r,
@@ -85,12 +85,12 @@ const A = "VideoCover_dae1b165",
   M = "App_descriptionContent_2e82dcf6",
   T = "App_descriptionBlockInner_a641c905",
   P = "App_descriptionBlockInner__stretch_790cf5a6",
-  O = "App_buttons_feb2e7f9",
-  S = "App_button_ee59debf",
+  S = "App_buttons_feb2e7f9",
+  O = "App_button_ee59debf",
   Q = "App_linkIcon_af1728b8",
   U = ["giftCoins", "eventProgress", "moreCoins"],
   W = R.strings.grinch_progression.infoView,
-  X = h(function () {
+  q = h(function () {
     const { model: e, controls: s } = u(),
       { eventStartDate: o, eventEndDate: i } = e.root.get(),
       { realm: r, language: l } = e.region.get();
@@ -121,19 +121,19 @@ const A = "VideoCover_dae1b165",
                     }),
                   }),
                   p.jsxs("div", {
-                    className: O,
+                    className: S,
                     children: [
                       p.jsx(t, {
                         theme: t.themes.primary,
                         size: t.sizes.small,
-                        className: S,
+                        className: O,
                         onClick: s.close,
                         children: W.continueButton(),
                       }),
                       p.jsxs(t, {
                         theme: t.themes.secondary,
                         size: t.sizes.small,
-                        className: S,
+                        className: O,
                         onClick: s.showAboutEvent,
                         children: [W.toPortal(), p.jsx("div", { className: Q })],
                       }),
@@ -155,6 +155,6 @@ const A = "VideoCover_dae1b165",
       })
     );
   });
-r(p.jsx(v, { children: p.jsx(l, { children: p.jsx(X, {}) }) }))
+r(p.jsx(v, { children: p.jsx(l, { children: p.jsx(q, {}) }) }))
   .then(() => d(document.getElementById("root")))
   .then(() => m());

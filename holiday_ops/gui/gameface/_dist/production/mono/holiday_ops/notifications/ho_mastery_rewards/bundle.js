@@ -10,8 +10,8 @@ import {
 } from "../../chunks/lib.js";
 import "../../chunks/global.js";
 import { x as d } from "../../chunks/vendor.js";
-import { t as c } from "../../chunks/reward_notification_decorator.js";
-import { t as u } from "../../chunks/huge_reward.js";
+import { t as c } from "../../chunks/huge_reward.js";
+import { t as u } from "../../chunks/reward_notification_decorator.js";
 var [l, m] = s("ReceivingRewardsModel")(({ observableModel: e }) => {
     const r = { root: e.object(), hugeRewards: e.arrayClone("hugeRewards.items") },
       s = n(() => i(r.hugeRewards.get(), (e) => e)[0]);
@@ -23,10 +23,10 @@ var [l, m] = s("ReceivingRewardsModel")(({ observableModel: e }) => {
     const { model: e } = m(),
       { isPopUp: r } = e.root.get(),
       s = e.computed.getHugeReward();
-    return (0, g.jsx)(c, {
+    return (0, g.jsx)(u, {
       isPopUp: r,
       title: h.readOrEmpty("R.strings.holiday_ops.notifications.mastery.title"),
-      rareReward: (0, g.jsx)(u, { rewardModel: s }),
+      rareReward: (0, g.jsx)(c, { rewardModel: s }),
     });
   });
 t((0, g.jsx)(l, { children: (0, g.jsx)(e, { children: (0, g.jsx)(p, {}) }) }), { withMedia: !1 });

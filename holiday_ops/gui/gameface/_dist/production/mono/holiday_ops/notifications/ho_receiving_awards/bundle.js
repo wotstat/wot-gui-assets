@@ -18,9 +18,9 @@ import "../../chunks/global.js";
 import { n as h } from "../../chunks/ho_constants.js";
 import { n as g } from "../../chunks/string-utils.js";
 import { x as w } from "../../chunks/vendor.js";
-import { t as R } from "../../chunks/reward_notification_decorator.js";
-import { t as j } from "../../chunks/Reward2.js";
-import { t as b } from "../../chunks/huge_reward.js";
+import { t as R } from "../../chunks/Reward2.js";
+import { t as j } from "../../chunks/huge_reward.js";
+import { t as b } from "../../chunks/reward_notification_decorator.js";
 s();
 var [k, f] = i("ReceivingRewardsModel")(
     ({ observableModel: e }) => {
@@ -59,7 +59,7 @@ var [k, f] = i("ReceivingRewardsModel")(
               amount: p,
             })
           : y.readOrEmpty(`R.strings.holiday_ops.levelUpView.actionButton.${i}`);
-    return (0, _.jsx)(R, {
+    return (0, _.jsx)(b, {
       isPopUp: t,
       buttonAction: s.onClick,
       buttonText: w,
@@ -71,7 +71,7 @@ var [k, f] = i("ReceivingRewardsModel")(
       }),
       rareReward:
         d &&
-        (0, _.jsx)(b, {
+        (0, _.jsx)(j, {
           rewardModel: d,
           hasLabel: d?.name !== u.Vehicles,
           withDescription: !e.computed.getAdditionalRewards().length,
@@ -81,7 +81,7 @@ var [k, f] = i("ReceivingRewardsModel")(
       additionalRewards: c(e.computed.getAdditionalRewards(), (e, s) =>
         (0, _.jsx)(
           "div",
-          { className: x, children: (0, _.jsx)(j, { isFlexable: !0, bonusModel: e }) },
+          { className: x, children: (0, _.jsx)(R, { isFlexable: !0, bonusModel: e }) },
           s,
         ),
       ),

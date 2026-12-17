@@ -3,42 +3,42 @@ import {
   C as s,
   Gt as e,
   Nn as r,
-  T as n,
-  Ut as t,
+  Ut as n,
+  _ as t,
   jr as i,
   ni as m,
   t as o,
-  y as c,
+  x as c,
   zt as d,
 } from "../../chunks/lib.js";
 import "../../chunks/globals.js";
 import { i as p } from "../../chunks/vendor.js";
-var [l, j] = e()((a) => {
+var [l, _] = e()((a) => {
   const s = a.observableModel.primitives(["params", "type"]);
   return {
     type: s.type,
     computes: {
-      params: t.primitive(function (a) {
+      params: n.primitive(function (a) {
         return a(s.params.get());
       }),
     },
   };
 }, i);
-var _,
+var j,
   f = "App_11090d07",
   v = "App_headerContainer_c897879f",
   h = "App_icon_961e61e2",
   u = "App_specialtyName_1072bf2a",
-  N = "App_commanderName_d9ad769f",
-  x = "App_separator_f627df4c",
+  x = "App_commanderName_d9ad769f",
+  N = "App_separator_f627df4c",
   y = "App_description_1072bf2a",
   b = r(),
   A = m.resolve("strings"),
-  k = s({ commanderNation: n() }),
+  k = c({ commanderNation: s() }),
   g =
-    ((_ = c(k)),
+    ((j = t(k)),
     function () {
-      return j().model.computes.params(_);
+      return _().model.computes.params(j);
     }),
   E = p(function () {
     const { commanderNation: a } = g();
@@ -58,10 +58,10 @@ var _,
               ],
             }),
             (0, b.jsx)("div", {
-              className: N,
+              className: x,
               children: A.readOrEmpty(`battle_royale.commanderInfo.fullName.${a}`),
             }),
-            (0, b.jsx)("div", { className: x }),
+            (0, b.jsx)("div", { className: N }),
             (0, b.jsx)("div", {
               className: y,
               children: A.readOrEmpty(`battle_royale.commanderInfo.description.${a}`),

@@ -13,8 +13,8 @@ import {
 import "../../chunks/global.js";
 import { x as c } from "../../chunks/vendor.js";
 import { t as u } from "../../chunks/reward.js";
-import { t as g } from "../../chunks/reward_notification_decorator.js";
-import { t as p } from "../../chunks/huge_reward.js";
+import { t as g } from "../../chunks/huge_reward.js";
+import { t as p } from "../../chunks/reward_notification_decorator.js";
 e();
 var [m, w] = o("HoPiggyBankMultipleRewardsModel")(
     ({ observableModel: t }) => {
@@ -46,14 +46,14 @@ var j = c(function () {
   const { model: t, controls: e } = w(),
     { isPopUp: o, isButtonDisabled: i, isStyle: r } = t.root.get(),
     s = t.computed.getHugeReward();
-  return (0, h.jsx)(g, {
+  return (0, h.jsx)(p, {
     isPopUp: o,
     buttonAction: () => {
       r ? e.stylePreview(s?.intCD ?? -1) : o || e.goToFriends();
     },
     title: R.strings.holiday_ops.notification.piggyBank.title.multiple(),
     buttonText: y(r, o),
-    rareReward: (0, h.jsx)(p, { rewardModel: s }),
+    rareReward: (0, h.jsx)(g, { rewardModel: s }),
     isButtonDisabled: i,
     additionalRewards: n(t.computed.getAdditionalRewards(), (t, e) =>
       (0, h.jsx)(

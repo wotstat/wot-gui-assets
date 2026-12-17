@@ -1,21 +1,21 @@
 import { r as s } from "./rolldown-runtime.js";
 import {
   $ as e,
-  B as a,
-  Cs as t,
-  Na as o,
-  Q as n,
-  Ts as r,
-  cs as i,
-  ls as m,
-  us as d,
-  z as l,
+  Cs as a,
+  I as t,
+  L as o,
+  Na as n,
+  Q as r,
+  Ts as i,
+  cs as m,
+  ls as d,
+  us as l,
 } from "./lib.js";
 import { a as c, i as x } from "./vendor.js";
 import { n as p } from "./schedule_model.js";
 import { t as g } from "./use_server_time_polling.js";
 import { t as j } from "./get_season_name.js";
-t();
+a();
 var f = (s) => {
     const e = Math.floor(s);
     return {
@@ -26,10 +26,10 @@ var f = (s) => {
       totalDays: Math.floor(e / 86400),
     };
   },
-  h = s(o()),
-  u = (s, e, t = r.ShortDate) => ({
-    startDate: (0, h.jsx)(a, { datetime: s, format: t }),
-    endDate: (0, h.jsx)(a, { datetime: e, format: t }),
+  h = s(n()),
+  u = (s, e, a = i.ShortDate) => ({
+    startDate: (0, h.jsx)(o, { datetime: s, format: a }),
+    endDate: (0, h.jsx)(o, { datetime: e, format: a }),
   }),
   _ = (s, a, t) => {
     const o = a - t,
@@ -54,19 +54,19 @@ var f = (s) => {
     startTimestamp: s,
     endTimestamp: e,
     currentTimestamp: a,
-    seasonName: t,
-    tooltipId: o = "",
-    hasSeasonName: n = !0,
-    classNames: r,
+    seasonName: o,
+    tooltipId: n = "",
+    hasSeasonName: r = !0,
+    classNames: i,
   }) =>
-    (0, h.jsx)(l, {
-      args: { tooltipId: o },
-      isEnabled: Boolean(o),
+    (0, h.jsx)(t, {
+      args: { tooltipId: n },
+      isEnabled: Boolean(n),
       children: (0, h.jsxs)("div", {
         className: N,
         children: [
-          (0, h.jsx)("div", { className: (0, v.default)(S, r?.calendarIcon) }),
-          n && (0, h.jsxs)(h.Fragment, { children: [j(t), (0, h.jsx)("div", { className: b })] }),
+          (0, h.jsx)("div", { className: (0, v.default)(S, i?.calendarIcon) }),
+          r && (0, h.jsxs)(h.Fragment, { children: [j(o), (0, h.jsx)("div", { className: b })] }),
           _(s, e, a),
         ],
       }),
@@ -74,7 +74,7 @@ var f = (s) => {
   I = "ScheduleSubheading_6a634a68",
   L = c(({ className: s, classNames: e, hasSeasonName: a = !0 }) => {
     const { model: t, controls: o } = p(),
-      r = t.season.startTimestamp.get(),
+      n = t.season.startTimestamp.get(),
       i = t.season.endTimestamp.get(),
       m = t.season.serverTimestamp.get(),
       d = t.season.name.get();
@@ -87,7 +87,7 @@ var f = (s) => {
             ? (0, h.jsx)("div", {
                 className: e?.activeSeasonState,
                 children: (0, h.jsx)(T, {
-                  startTimestamp: r,
+                  startTimestamp: n,
                   endTimestamp: i,
                   currentTimestamp: m,
                   seasonName: d,
@@ -96,7 +96,7 @@ var f = (s) => {
                   classNames: e?.scheduleClassNames,
                 }),
               })
-            : (0, h.jsx)(n, {
+            : (0, h.jsx)(r, {
                 text: R.strings.comp7_ext.season.over(),
                 binding: { seasonName: j(d) },
               }),

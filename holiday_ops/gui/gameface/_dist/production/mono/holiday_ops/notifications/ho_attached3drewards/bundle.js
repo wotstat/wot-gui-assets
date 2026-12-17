@@ -13,8 +13,8 @@ import "../../chunks/global.js";
 import { n as d } from "../../chunks/string-utils.js";
 import { S as l, x as u } from "../../chunks/vendor.js";
 import { t as g } from "../../chunks/attachment_reward.js";
-import { t as p } from "../../chunks/reward_notification_decorator.js";
-import { n as h } from "../../chunks/types2.js";
+import { n as p } from "../../chunks/types2.js";
+import { t as h } from "../../chunks/reward_notification_decorator.js";
 r();
 var [m, b] = a("HoAttached3DRewardsModel")(
     ({ observableModel: t }) => {
@@ -37,7 +37,7 @@ function x({ rewardModel: t }) {
   return (0, f.jsxs)(f.Fragment, {
     children: [
       (0, f.jsx)("div", { className: (0, _.default)(y.rarityIcon, y[`rarityIcon__${t?.rarity}`]) }),
-      (0, f.jsx)(g, { ...t, size: h.S232x174, withGlowAndSign: !1 }),
+      (0, f.jsx)(g, { ...t, size: p.S232x174, withGlowAndSign: !1 }),
     ],
   });
 }
@@ -56,7 +56,7 @@ var j = "App_title_abdc8596",
           : R.strings.holiday_ops.notification.attached3D.button.toExterior(),
         clickHandler: () => (e ? r.goToGarage() : r.goToExterior()),
       };
-    return (0, f.jsx)(p, {
+    return (0, f.jsx)(h, {
       isPopUp: o,
       buttonAction: n,
       buttonText: s,
