@@ -1,18 +1,53 @@
 import { r as e, t } from "./rolldown-runtime.js";
 import { $ as r, Ct as n, Q as o, St as i, Y as a, Z as u } from "./lib.js";
-var s = e(n());
-if (!s.useState) throw new Error("mobx-react-lite requires React with Hooks support");
+var s = t((e, t) => {
+    !(function () {
+      var e = {}.hasOwnProperty;
+      function r() {
+        for (var e = "", t = 0; t < arguments.length; t++) {
+          var r = arguments[t];
+          r && (e = o(e, n(r)));
+        }
+        return e;
+      }
+      function n(t) {
+        if ("string" == typeof t || "number" == typeof t) return t;
+        if ("object" != typeof t) return "";
+        if (Array.isArray(t)) return r.apply(null, t);
+        if (
+          t.toString !== Object.prototype.toString &&
+          !t.toString.toString().includes("[native code]")
+        )
+          return t.toString();
+        var n = "";
+        for (var i in t) e.call(t, i) && t[i] && (n = o(n, i));
+        return n;
+      }
+      function o(e, t) {
+        return t ? (e ? e + " " + t : e + t) : e;
+      }
+      void 0 !== t && t.exports
+        ? ((r.default = r), (t.exports = r))
+        : "function" == typeof define && "object" == typeof define.amd && define.amd
+          ? define("classnames", [], function () {
+              return r;
+            })
+          : (window.classNames = r);
+    })();
+  }),
+  c = e(n());
+if (!c.useState) throw new Error("mobx-react-lite requires React with Hooks support");
 if (!r) throw new Error("mobx-react-lite@3 requires mobx at least version 6 to be available");
-var c = i();
-function l(e) {
+var l = i();
+function f(e) {
   e();
 }
-function f(e) {
+function p(e) {
   return o(e);
 }
-var p,
-  d,
-  b = (function () {
+var d,
+  b,
+  m = (function () {
     function e(e) {
       var t = this;
       (Object.defineProperty(this, "finalize", {
@@ -83,11 +118,11 @@ var p,
       e
     );
   })(),
-  m = new ("undefined" != typeof FinalizationRegistry ? FinalizationRegistry : b)(function (e) {
+  y = new ("undefined" != typeof FinalizationRegistry ? FinalizationRegistry : m)(function (e) {
     var t;
     (null === (t = e.reaction) || void 0 === t || t.dispose(), (e.reaction = null));
   }),
-  y = t((e) => {
+  v = t((e) => {
     var t = n();
     var r =
         "function" == typeof Object.is
@@ -145,18 +180,18 @@ var p,
           };
     e.useSyncExternalStore = void 0 !== t.useSyncExternalStore ? t.useSyncExternalStore : c;
   }),
-  v = t((e, t) => {
-    t.exports = y();
+  w = t((e, t) => {
+    t.exports = v();
   })();
-function w(e) {
+function g(e) {
   e.reaction = new a("observer".concat(e.name), function () {
     var t;
     ((e.stateVersion = Symbol()), null === (t = e.onStoreChange) || void 0 === t || t.call(e));
   });
 }
-function g(e, t) {
+function h(e, t) {
   void 0 === t && (t = "observed");
-  var r = s.useRef(null);
+  var r = c.useRef(null);
   if (!r.current) {
     var n = {
       reaction: null,
@@ -165,9 +200,9 @@ function g(e, t) {
       name: t,
       subscribe: function (e) {
         return (
-          m.unregister(n),
+          y.unregister(n),
           (n.onStoreChange = e),
-          n.reaction || (w(n), (n.stateVersion = Symbol())),
+          n.reaction || (g(n), (n.stateVersion = Symbol())),
           function () {
             var e;
             ((n.onStoreChange = null),
@@ -186,9 +221,9 @@ function g(e, t) {
     i,
     a = r.current;
   if (
-    (a.reaction || (w(a), m.register(r, a, a)),
-    s.useDebugValue(a.reaction, f),
-    (0, v.useSyncExternalStore)(a.subscribe, a.getSnapshot, a.getSnapshot),
+    (a.reaction || (g(a), y.register(r, a, a)),
+    c.useDebugValue(a.reaction, p),
+    (0, w.useSyncExternalStore)(a.subscribe, a.getSnapshot, a.getSnapshot),
     a.reaction.track(function () {
       try {
         o = e();
@@ -201,97 +236,62 @@ function g(e, t) {
     throw i;
   return o;
 }
-var h = "function" == typeof Symbol && Symbol.for,
-  S =
+var S = "function" == typeof Symbol && Symbol.for,
+  j =
     null !==
-      (d =
-        null === (p = Object.getOwnPropertyDescriptor(function () {}, "name")) || void 0 === p
+      (b =
+        null === (d = Object.getOwnPropertyDescriptor(function () {}, "name")) || void 0 === d
           ? void 0
-          : p.configurable) &&
-    void 0 !== d &&
-    d,
-  j = h
+          : d.configurable) &&
+    void 0 !== b &&
+    b,
+  O = S
     ? Symbol.for("react.forward_ref")
-    : "function" == typeof s.forwardRef &&
-      (0, s.forwardRef)(function (e) {
+    : "function" == typeof c.forwardRef &&
+      (0, c.forwardRef)(function (e) {
         return null;
       }).$$typeof,
-  O = h
+  x = S
     ? Symbol.for("react.memo")
-    : "function" == typeof s.memo &&
-      (0, s.memo)(function (e) {
+    : "function" == typeof c.memo &&
+      (0, c.memo)(function (e) {
         return null;
       }).$$typeof;
-function x(e, t) {
+function E(e, t) {
   var r;
-  if (O && e.$$typeof === O)
+  if (x && e.$$typeof === x)
     throw new Error(
       "[mobx-react-lite] You are trying to use `observer` on a function component wrapped in either another `observer` or `React.memo`. The observer already applies 'React.memo' for you.",
     );
   var n = null !== (r = null == t ? void 0 : t.forwardRef) && void 0 !== r && r,
     o = e,
     i = e.displayName || e.name;
-  if (j && e.$$typeof === j && ((n = !0), "function" != typeof (o = e.render)))
+  if (O && e.$$typeof === O && ((n = !0), "function" != typeof (o = e.render)))
     throw new Error("[mobx-react-lite] `render` property of ForwardRef was not a function");
   var a,
     u,
-    c = function (e, t) {
-      return g(function () {
+    s = function (e, t) {
+      return h(function () {
         return o(e, t);
       }, i);
     };
   return (
-    (c.displayName = e.displayName),
-    S && Object.defineProperty(c, "name", { value: e.name, writable: !0, configurable: !0 }),
-    e.contextTypes && (c.contextTypes = e.contextTypes),
-    n && (c = (0, s.forwardRef)(c)),
-    (c = (0, s.memo)(c)),
+    (s.displayName = e.displayName),
+    j && Object.defineProperty(s, "name", { value: e.name, writable: !0, configurable: !0 }),
+    e.contextTypes && (s.contextTypes = e.contextTypes),
+    n && (s = (0, c.forwardRef)(s)),
+    (s = (0, c.memo)(s)),
     (a = e),
-    (u = c),
+    (u = s),
     Object.keys(a).forEach(function (e) {
-      R[e] || Object.defineProperty(u, e, Object.getOwnPropertyDescriptor(a, e));
+      T[e] || Object.defineProperty(u, e, Object.getOwnPropertyDescriptor(a, e));
     }),
-    c
+    s
   );
 }
-var E,
-  P,
-  R = { $$typeof: !0, render: !0, compare: !0, type: !0, displayName: !0 };
-((P = c.unstable_batchedUpdates) || (P = l), u({ reactionScheduler: P }));
-E = m.finalizeAllImmediately;
-var T = t((e, t) => {
-  !(function () {
-    var e = {}.hasOwnProperty;
-    function r() {
-      for (var e = "", t = 0; t < arguments.length; t++) {
-        var r = arguments[t];
-        r && (e = o(e, n(r)));
-      }
-      return e;
-    }
-    function n(t) {
-      if ("string" == typeof t || "number" == typeof t) return t;
-      if ("object" != typeof t) return "";
-      if (Array.isArray(t)) return r.apply(null, t);
-      if (
-        t.toString !== Object.prototype.toString &&
-        !t.toString.toString().includes("[native code]")
-      )
-        return t.toString();
-      var n = "";
-      for (var i in t) e.call(t, i) && t[i] && (n = o(n, i));
-      return n;
-    }
-    function o(e, t) {
-      return t ? (e ? e + " " + t : e + t) : e;
-    }
-    void 0 !== t && t.exports
-      ? ((r.default = r), (t.exports = r))
-      : "function" == typeof define && "object" == typeof define.amd && define.amd
-        ? define("classnames", [], function () {
-            return r;
-          })
-        : (window.classNames = r);
-  })();
-});
-export { x as n, T as t };
+var P,
+  R,
+  T = { $$typeof: !0, render: !0, compare: !0, type: !0, displayName: !0 };
+((R = l.unstable_batchedUpdates) || (R = f), u({ reactionScheduler: R }));
+P = y.finalizeAllImmediately;
+export { s as n, E as t };

@@ -1,21 +1,21 @@
 import { r as a } from "./rolldown-runtime.js";
 import {
-  C as e,
-  Ct as l,
-  M as r,
-  N as s,
-  S as t,
-  Tt as n,
-  at as d,
-  m as o,
+  Ct as e,
+  M as l,
+  N as r,
+  Tt as s,
+  at as t,
+  d as n,
+  f as d,
+  i as o,
   xt as i,
 } from "./lib.js";
-l();
-var c = a(d(), 1),
-  b = n.resolve("views"),
+e();
+var c = a(t(), 1),
+  b = s.resolve("views"),
   p = ({ children: a, tooltipArgs: e, disabled: l }) =>
     e
-      ? (0, c.jsx)(t, {
+      ? (0, c.jsx)(n, {
           contentId: b.read((a) =>
             a.advent_calendar.mono.lobby.tooltips.advent_calendar_simple_tooltip("resId"),
           ),
@@ -26,29 +26,29 @@ var c = a(d(), 1),
       : a,
   m = "Balance_54b92dbf",
   v = "Balance_currency_6b73737",
-  y = n.resolve("strings");
+  y = s.resolve("strings");
 function u({
   balancePluginPath: a,
-  isWalletAvailable: l,
-  currencyName: t,
-  balanceCurrencyValue: n,
-  currencyTooltipId: d,
+  isWalletAvailable: e,
+  currencyName: s,
+  balanceCurrencyValue: t,
+  currencyTooltipId: n,
   className: b,
 }) {
-  const p = r({
+  const p = l({
       header: y.readOrEmpty("R.strings.advent_calendar.balance.tooltip.unavailable.header"),
       body: y.readOrEmpty("R.strings.advent_calendar.balance.tooltip.unavailable.body"),
     }),
-    u = s(d || void 0);
+    u = r(n || void 0);
   return a
     ? (0, c.jsx)(o, { src: a })
     : (0, c.jsx)("div", {
-        ...(l ? u : p),
+        ...(e ? u : p),
         className: i(m, b),
-        children: (0, c.jsx)(e, {
+        children: (0, c.jsx)(d, {
           className: v,
-          type: t,
-          children: l ? n : y.readOrEmpty("R.strings.advent_calendar.balance.dashes"),
+          type: s,
+          children: e ? t : y.readOrEmpty("R.strings.advent_calendar.balance.dashes"),
         }),
       });
 }

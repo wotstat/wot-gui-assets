@@ -1,42 +1,42 @@
 import { r as a } from "./rolldown-runtime.js";
-import { c as e, f as s, fo as i, h as t, m as o, p as l, uo as r, xi as m } from "./lib.js";
-var c = (function (a) {
+import { C as e, E as s, T as i, fo as t, uo as o, w as l, xi as r, y as m } from "./lib.js";
+var n = (function (a) {
     return ((a.Static = "static"), (a.Claimable = "claimable"), a);
   })({}),
-  n = (i(), "CustomReward_197314c4"),
+  c = (t(), "CustomReward_197314c4"),
   d = "CustomReward_base__disable_51f6e5f1",
   u = "CustomReward_animWrapper_f3d190a6",
   p = "CustomReward_glow_11133e2",
   f = "CustomReward_glowReverse_48fff15c",
-  _ = m();
+  _ = r();
 function v({
   claimState: a,
-  name: i,
-  icon: m,
+  name: t,
+  icon: r,
   rewardSize: v,
   value: w,
-  tooltipId: b,
-  tooltipContentId: C,
+  tooltipId: C,
+  tooltipContentId: b,
   isDisable: j,
   className: x,
   overlayType: g,
 }) {
-  const N = a === c.Claimable;
+  const N = a === n.Claimable;
   return (0, _.jsxs)("div", {
-    className: r(n, j && d, x),
+    className: o(c, j && d, x),
     children: [
       N &&
         (0, _.jsxs)("div", {
           className: u,
           children: [(0, _.jsx)("div", { className: p }), (0, _.jsx)("div", { className: f })],
         }),
-      (0, _.jsx)(e, {
-        name: i,
-        image: s({ name: i, icon: m }, t.Big),
+      (0, _.jsx)(m, {
+        name: t,
+        image: e({ name: t, icon: r }, s.Big),
         size: v,
         value: w.toString(),
-        valueType: o(i),
-        tooltipArgs: l({ tooltipId: b }, Number(C)),
+        valueType: i(t),
+        tooltipArgs: l({ tooltipId: C }, Number(b)),
         special: g,
       }),
     ],

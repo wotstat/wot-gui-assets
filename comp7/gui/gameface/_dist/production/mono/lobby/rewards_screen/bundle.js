@@ -34,7 +34,7 @@ import {
   yo as B,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
-import { a as M, i as Q, n as $ } from "../chunks/vendor.js";
+import { a as M, i as Q, r as $ } from "../chunks/vendor.js";
 /* empty css               */ import { r as H } from "../chunks/enums.js";
 import { a as U, i as V, o as E, t as P } from "../chunks/rank_emblem.js";
 import { n as Y, t as O } from "../chunks/get_division_name.js";

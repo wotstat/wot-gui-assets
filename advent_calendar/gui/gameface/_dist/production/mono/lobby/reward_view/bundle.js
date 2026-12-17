@@ -1,29 +1,29 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
   B as t,
-  Ct as a,
-  D as s,
-  E as n,
-  I as o,
-  O as r,
-  R as i,
-  T as l,
-  U as c,
-  W as d,
-  _ as u,
-  _t as g,
-  a as m,
-  at as y,
-  b as h,
-  bt as b,
-  c as _,
-  d as p,
-  f as x,
-  g as w,
-  h as f,
-  it as v,
-  k as S,
-  l as D,
+  C as a,
+  Ct as s,
+  D as n,
+  E as o,
+  I as r,
+  O as i,
+  R as l,
+  S as c,
+  T as d,
+  U as u,
+  W as g,
+  _ as m,
+  _t as y,
+  a as h,
+  at as b,
+  b as _,
+  bt as p,
+  c as x,
+  h as w,
+  it as f,
+  k as v,
+  l as S,
+  m as D,
   mt as C,
   n as j,
   nt as N,
@@ -31,9 +31,9 @@ import {
   p as E,
   rt as P,
   s as O,
-  u as I,
-  v as k,
-  w as A,
+  v as I,
+  w as k,
+  x as A,
   xt as B,
   y as z,
 } from "../chunks/lib.js";
@@ -49,7 +49,7 @@ import {
   s as Y,
   t as V,
 } from "../chunks/easings.js";
-var G = e(a(), 1),
+var G = e(s(), 1),
   q = (function (e) {
     return (
       (e.RegularDay = "regularDay"),
@@ -66,14 +66,14 @@ var G = e(a(), 1),
       e
     );
   })({}),
-  J = e(y(), 1),
+  J = e(b(), 1),
   K = G.createContext({ on: () => C, once: () => C, off: C, trigger: C }),
   Z = ({ children: e }) => {
     const t = U();
     return (0, J.jsx)(K.Provider, { value: t, children: e });
   },
   ee = () => (0, G.useContext)(K),
-  [te, ae] = S()(
+  [te, ae] = v()(
     ({ observableModel: e }) => {
       const t = {
         bonuses: e.arrayClone("bonuses"),
@@ -91,7 +91,7 @@ var G = e(a(), 1),
       return {
         ...t,
         computes: {
-          readyToClose: r(() =>
+          readyToClose: i(() =>
             [W.OPEN_DOOR_SUCCESS, W.OPEN_DOOR_FAILED].includes(t.openDoorStatus.get()),
           ),
         },
@@ -104,7 +104,7 @@ var G = e(a(), 1),
       setBlur: e.createCallback((e) => ({ setBlur: e }), "onSetBlur"),
     }),
   ),
-  se = e(L(), 1),
+  se = e($(), 1),
   ne = "Spinner_9656c013",
   oe = (e) => (0, J.jsx)("div", { ...e, className: (0, se.default)(ne, e.className) }),
   re = "Footer_13834ef0",
@@ -112,26 +112,26 @@ var G = e(a(), 1),
   le = "Footer_loading_60599415",
   ce = "Footer_loadingText_ec90e893",
   de = R.strings.advent_calendar.rewardView,
-  ue = $(() => {
+  ue = L(() => {
     const { model: e, controls: a } = ae(),
-      { on: s, once: n, trigger: r } = ee(),
-      l = o(),
-      c = P({ buttonSize: A.sizes.medium }, { large: { buttonSize: A.sizes.large } }),
-      [u, g] = t(() => ({ opacity: 0, y: "20rem", visibility: "hidden" })),
+      { on: s, once: n, trigger: o } = ee(),
+      i = r(),
+      c = P({ buttonSize: w.sizes.medium }, { large: { buttonSize: w.sizes.large } }),
+      [d, u] = t(() => ({ opacity: 0, y: "20rem", visibility: "hidden" })),
       [m, y] = t(() => ({ opacity: 0, y: "20rem", visibility: "hidden" }));
     return (
-      d(() =>
+      g(() =>
         s("onHeaderAnimationStart", () => {
-          (l.run(() => {
+          (i.run(() => {
             a.rewardsShown();
           }, 800),
-            g.start({
+            u.start({
               to: { opacity: 1, y: "0rem", visibility: "visible" },
               config: { duration: 200, easing: M },
             }));
         }),
       ),
-      d(() =>
+      g(() =>
         n("onCloseStart", () => {
           y.start({
             to: { opacity: 0, y: "20rem", visibility: "hidden" },
@@ -140,23 +140,23 @@ var G = e(a(), 1),
           });
         }),
       ),
-      d(() =>
+      g(() =>
         N(
           () => e.computes.readyToClose(),
           () => {
-            g.start({
+            u.start({
               to: { opacity: 0, y: "-20rem", visibility: "hidden" },
               onRest: () => {
                 (e.awardDayState.get() !== q.RegularDay &&
                   e.openDoorStatus.get() !== W.OPEN_DOOR_FAILED) ||
-                  r("onCloseStart");
+                  o("onCloseStart");
               },
               config: { duration: 200, easing: X },
             });
           },
         ),
       ),
-      d(() =>
+      g(() =>
         N(
           () => e.openDoorStatus.get() === W.OPEN_DOOR_SUCCESS,
           () => {
@@ -169,9 +169,9 @@ var G = e(a(), 1),
       ),
       (0, J.jsxs)(J.Fragment, {
         children: [
-          (0, J.jsxs)(i.div, {
+          (0, J.jsxs)(l.div, {
             className: le,
-            style: u,
+            style: d,
             children: [
               (0, J.jsx)(oe, {}),
               (0, J.jsx)("span", {
@@ -180,33 +180,33 @@ var G = e(a(), 1),
               }),
             ],
           }),
-          (0, J.jsx)(i.div, {
+          (0, J.jsx)(l.div, {
             className: re,
             style: m,
             children: (() => {
               const t = e.awardDayState.get();
               return t === q.SpecialDay || (t === q.ProgressionQuest && !e.showBoxesButton.get())
-                ? (0, J.jsx)(A, {
-                    theme: A.themes.primary,
+                ? (0, J.jsx)(w, {
+                    theme: w.themes.primary,
                     size: c.buttonSize,
-                    onClick: () => r("onCloseStart"),
+                    onClick: () => o("onCloseStart"),
                     className: ie,
                     children: de.confirm(),
                   })
                 : t === q.ProgressionQuest
                   ? (0, J.jsxs)(J.Fragment, {
                       children: [
-                        (0, J.jsx)(A, {
-                          theme: A.themes.primary,
+                        (0, J.jsx)(w, {
+                          theme: w.themes.primary,
                           size: c.buttonSize,
-                          onClick: () => r("onCloseStart", "boxes"),
+                          onClick: () => o("onCloseStart", "boxes"),
                           className: ie,
                           children: de.goToBoxes(),
                         }),
-                        (0, J.jsx)(A, {
-                          theme: A.themes.secondary,
+                        (0, J.jsx)(w, {
+                          theme: w.themes.secondary,
                           size: c.buttonSize,
-                          onClick: () => r("onCloseStart"),
+                          onClick: () => o("onCloseStart"),
                           className: ie,
                           children: de.confirm(),
                         }),
@@ -229,11 +229,11 @@ var G = e(a(), 1),
   ye = "Header_subTitle_7974beab",
   he = "Header_shadow_93c4efae",
   be = R.strings.advent_calendar.rewardView,
-  _e = $(() => {
+  _e = L(() => {
     const { model: e } = ae(),
       { on: a, once: s, trigger: n } = ee(),
       [o, r] = t(() => ({ opacity: 0, y: "-20rem" }));
-    (d(() =>
+    (g(() =>
       a("onLastRewardAnimationStart", () => {
         r.start({
           to: { opacity: 1, y: "0rem" },
@@ -245,7 +245,7 @@ var G = e(a(), 1),
         });
       }),
     ),
-      d(() =>
+      g(() =>
         s("onCloseStart", () => {
           r.start({
             to: { opacity: 0, y: "-20rem" },
@@ -254,7 +254,7 @@ var G = e(a(), 1),
           });
         }),
       ));
-    const l = (() => {
+    const i = (() => {
       switch (e.awardDayState.get()) {
         case q.RegularDay:
           return null;
@@ -279,17 +279,17 @@ var G = e(a(), 1),
         }
       }
     })();
-    return l
-      ? (0, J.jsxs)(i.div, {
+    return i
+      ? (0, J.jsxs)(l.div, {
           className: ge,
           style: o,
           children: [
             (0, J.jsx)("div", { className: he }),
-            (0, J.jsx)(u, { className: me, text: l.title, params: l.binding, upgradeLegacy: !0 }),
-            (0, J.jsx)(u, {
+            (0, J.jsx)(d, { className: me, text: i.title, params: i.binding, upgradeLegacy: !0 }),
+            (0, J.jsx)(d, {
               className: ye,
-              text: l.subTitle,
-              params: l.binding,
+              text: i.subTitle,
+              params: i.binding,
               upgradeLegacy: !0,
             }),
           ],
@@ -298,11 +298,11 @@ var G = e(a(), 1),
   });
 function pe(e) {
   const t = _(e.name);
-  return [x.MULTI, x.PREMIUM_PLUS].includes(t) ? e.label : m(e.value, t);
+  return [k.MULTI, k.PREMIUM_PLUS].includes(t) ? e.label : m(e.value, t);
 }
-function xe(e, t = D.Small) {
-  return (e.name !== I.LootBox && e.name !== I.BattleToken) || !("icon" in e)
-    ? T(e, t)
+function xe(e, t = A.Small) {
+  return (e.name !== c.LootBox && e.name !== c.BattleToken) || !("icon" in e)
+    ? I(e, t)
     : `R.images.gui.maps.icons.quests.bonuses.${t}.${e.icon}`;
 }
 var we = {
@@ -320,74 +320,74 @@ var we = {
     base__s400x300: "Reward_base__s400x300_21f091ec",
     base__s296x222: "Reward_base__s296x222_21f091ec",
   },
-  fe = $(function ({
+  fe = L(function ({
     bonus: e,
-    dayId: a,
-    index: s,
-    size: n,
-    RewardPlugin: o,
-    RewardInfoPlugin: r,
+    dayId: s,
+    index: n,
+    size: o,
+    RewardPlugin: r,
+    RewardInfoPlugin: i,
   }) {
-    const { model: l } = ae(),
-      { breakpoint: c } = v(),
-      { once: u, trigger: y } = ee(),
-      h = (0, G.useRef)(null),
-      w = (0, G.useRef)(!1),
-      f = l.awardDayState.get() === q.RegularDay,
-      S = l.rewardPlugin.get(),
-      R = l.rewardInfoPlugin.get(),
-      [C, N] = t(() => ({ opacity: 0, scale: 0.25, x: "-50%", y: "-50%" })),
-      [, T] = t(() => ({
+    const { model: c } = ae(),
+      { breakpoint: d } = f(),
+      { once: u, trigger: h } = ee(),
+      b = (0, G.useRef)(null),
+      x = (0, G.useRef)(!1),
+      w = c.awardDayState.get() === q.RegularDay,
+      v = c.rewardPlugin.get(),
+      S = c.rewardInfoPlugin.get(),
+      [R, D] = t(() => ({ opacity: 0, scale: 0.25, x: "-50%", y: "-50%" })),
+      [, C] = t(() => ({
         x: "0rem",
         y: "0rem",
         opacity: 0,
         scale: 0.25,
         brightness: 3,
         onChange: ({ value: { opacity: e, x: t, y: a, scale: s, brightness: n } }) => {
-          const o = h.current;
+          const o = b.current;
           o &&
             ((o.style.opacity = e),
             (o.style.transform = `translateX(${t}) translateY(${a}) scale(${s})`),
             (o.style.filter = `brightness(${n * n})`));
         },
       })),
-      [E, P] = t(() => ({ opacity: 0, y: "2rem" })),
-      I = () => {
+      [N, T] = t(() => ({ opacity: 0, y: "2rem" })),
+      E = () => {
         const e = (() => {
-            switch (n) {
-              case D.S296x222:
+            switch (o) {
+              case A.S296x222:
                 return { width: 296, height: 222 };
-              case D.S400x300:
+              case A.S400x300:
                 return { width: 400, height: 300 };
-              case D.S600x450:
+              case A.S600x450:
                 return { width: 600, height: 450 };
               default:
                 return (
-                  console.error(`[ImageSize] Unknown size! (${n})`),
+                  console.error(`[ImageSize] Unknown size! (${o})`),
                   { width: 296, height: 222 }
                 );
             }
           })(),
           t = viewEnv.remToPx(e.width),
           a = viewEnv.remToPx(e.height),
-          { width: o, height: r } = viewEnv.getClientSizePx();
+          { width: s, height: r } = viewEnv.getClientSizePx();
         return {
           width: t,
           height: a,
           top: r / 2 - a / 2,
-          left: o / 2 - (t * l.bonuses.get().length) / 2 + t * s,
+          left: s / 2 - (t * c.bonuses.get().length) / 2 + t * n,
         };
       },
-      k = () => {
-        const e = H[a],
-          t = viewEnv.remToPx(Y[c.name].widthRatio),
-          s = viewEnv.remToPx(Y[c.name].heightRatio),
-          n = viewEnv.remToPx(Y[c.name].topOffset),
-          { width: o, height: r, top: i, left: d } = I(),
+      P = () => {
+        const e = H[s],
+          t = viewEnv.remToPx(Y[d.name].widthRatio),
+          a = viewEnv.remToPx(Y[d.name].heightRatio),
+          n = viewEnv.remToPx(Y[d.name].topOffset),
+          { width: o, height: r, top: i, left: l } = E(),
           { width: u, height: g } = viewEnv.getClientSizePx(),
-          m = d + o / 2,
+          m = l + o / 2,
           y = i + r / 2;
-        if (!e || l.awardDayState.get() === q.ProgressionQuest)
+        if (!e || c.awardDayState.get() === q.ProgressionQuest)
           return {
             startX: "0rem",
             startY: "100%",
@@ -395,9 +395,9 @@ var we = {
             endY: `${viewEnv.pxToRem(g - y)}rem`,
           };
         const h = u / 2 - ((F[0]?.length || 0) * t) / 2,
-          b = g / 2 - (F.length * s) / 2 + n,
+          b = g / 2 - (F.length * a) / 2 + n,
           _ = h + e.x * t + (e.width * t) / 2,
-          p = b + e.y * s + (e.height * s) / 2;
+          p = b + e.y * a + (e.height * a) / 2;
         return {
           startX: `${viewEnv.pxToRem(_ - m)}rem`,
           startY: `${viewEnv.pxToRem(p - y)}rem`,
@@ -405,36 +405,36 @@ var we = {
           endY: `${viewEnv.pxToRem(g - y)}rem`,
         };
       };
-    d(
+    g(
       () => (
-        l.awardDayState.get() !== q.ProgressionQuest && l.isAnimationEnabled.get()
+        c.awardDayState.get() !== q.ProgressionQuest && c.isAnimationEnabled.get()
           ? (() => {
-              const e = k();
+              const e = P();
               e &&
-                T.start({
+                C.start({
                   from: { x: e.startX, y: e.startY },
                   to: { opacity: 1, scale: 0.35 },
                   config: { duration: 100, easing: X },
-                  delay: 300 * s,
+                  delay: 300 * n,
                   onStart: () => {
-                    (g.sound("adv_reward_icon"),
-                      N.start({
+                    (y.sound("adv_reward_icon"),
+                      D.start({
                         to: { opacity: 1, scale: 1 },
                         config: { duration: Q, easing: X },
                       }));
                   },
                   onRest: () => {
-                    w.current ||
-                      T.start({
+                    x.current ||
+                      C.start({
                         to: { opacity: 1, scale: 1, brightness: 1, x: "0rem", y: "0rem" },
-                        config: { duration: 800, easing: b.easeOutCubic },
+                        config: { duration: 800, easing: p.easeOutCubic },
                         delay: 100,
                         onStart: () => {
-                          l.bonuses.get().length - 1 === s && y("onLastRewardAnimationStart");
+                          c.bonuses.get().length - 1 === n && h("onLastRewardAnimationStart");
                         },
                         onRest: async () => {
-                          w.current ||
-                            P.start({
+                          x.current ||
+                            T.start({
                               to: { opacity: 1, y: "0rem" },
                               config: { duration: 100, easing: X },
                             });
@@ -443,50 +443,50 @@ var we = {
                   },
                 });
             })()
-          : T.start({
+          : C.start({
               from: { opacity: -2, scale: 0.35, brightness: 1, x: "0rem", y: "100%" },
               to: { opacity: 1, scale: 1, brightness: 1, x: "0rem", y: "0rem" },
-              config: { duration: 800, easing: b.easeOutCubic },
+              config: { duration: 800, easing: p.easeOutCubic },
               onStart: () => {
-                (g.sound("adv_reward_icon"),
-                  l.bonuses.get().length - 1 === s && y("onLastRewardAnimationStart"));
+                (y.sound("adv_reward_icon"),
+                  c.bonuses.get().length - 1 === n && h("onLastRewardAnimationStart"));
               },
               onRest: () => {
-                w.current ||
-                  P.start({ to: { opacity: 1, y: "0rem" }, config: { duration: 100, easing: X } });
+                x.current ||
+                  T.start({ to: { opacity: 1, y: "0rem" }, config: { duration: 100, easing: X } });
               },
             }),
         u("onCloseStart", () => {
-          ((w.current = !0),
-            l.isAnimationEnabled.get()
+          ((x.current = !0),
+            c.isAnimationEnabled.get()
               ? (() => {
-                  const e = k();
+                  const e = P();
                   e &&
-                    P.start({
+                    T.start({
                       to: { opacity: -0.1 },
                       config: { duration: 100, easing: M },
-                      delay: 200 * s,
+                      delay: 200 * n,
                       onRest: () => {
-                        T.start({
+                        C.start({
                           to: { opacity: 0, scale: 0.25, x: e.endX, y: e.endY },
                           config: { duration: 800, easing: V },
                           onRest: () => {
-                            l.bonuses.get().length - 1 === s && y("onCloseEnd");
+                            c.bonuses.get().length - 1 === n && h("onCloseEnd");
                           },
                         });
                       },
                     });
                 })()
-              : P.start({
+              : T.start({
                   to: { opacity: -0.1 },
                   config: { duration: 100, easing: M },
-                  delay: 200 * s,
+                  delay: 200 * n,
                   onRest: () => {
-                    T.start({
+                    C.start({
                       to: { opacity: 0, scale: 1, x: "0", y: "100%" },
                       config: { duration: 800, easing: V },
                       onRest: () => {
-                        l.bonuses.get().length - 1 === s && y("onCloseEnd");
+                        c.bonuses.get().length - 1 === n && h("onCloseEnd");
                       },
                     });
                   },
@@ -494,51 +494,51 @@ var we = {
         })
       ),
     );
-    const A = l.awardDayState.get() !== q.RegularDay;
+    const O = c.awardDayState.get() !== q.RegularDay;
     return (0, J.jsxs)("div", {
-      ref: h,
-      className: B(we.base, we[`base__${n}`], f && we.base__highlighted),
-      style: { zIndex: l.bonuses.get().length - s },
+      ref: b,
+      className: B(we.base, we[`base__${o}`], w && we.base__highlighted),
+      style: { zIndex: c.bonuses.get().length - n },
       children: [
-        f && (0, J.jsx)(i.div, { className: we.shadow, style: C }),
-        S
-          ? o
-            ? (0, J.jsx)(o, { bonus: e, size: n, withTooltip: A })
+        w && (0, J.jsx)(l.div, { className: we.shadow, style: R }),
+        v
+          ? r
+            ? (0, J.jsx)(r, { bonus: e, size: o, withTooltip: O })
             : null
           : (0, J.jsx)(j, {
               name: e.name,
-              image: xe(e, n),
-              size: n,
-              tooltipArgs: A ? O({ tooltipId: e.tooltipId }, Number(e.tooltipContentId)) : void 0,
+              image: xe(e, o),
+              size: o,
+              tooltipArgs: O ? z({ tooltipId: e.tooltipId }, Number(e.tooltipContentId)) : void 0,
               special:
                 "overlayType" in e &&
                 e.overlayType &&
                 (($ = e.overlayType),
-                ("string" == typeof $ && Object.values(p).includes($)) ||
+                ("string" == typeof $ && Object.values(a).includes($)) ||
                   (console.warn(`Invalid overlayType value: ${$}`), 0))
                   ? e.overlayType
                   : void 0,
             }),
-        (0, J.jsx)(i.div, {
+        (0, J.jsx)(l.div, {
           className: B(we.info, we[`info__${e.name}`]),
-          style: E,
-          children: R
-            ? r
-              ? (0, J.jsx)(r, { bonus: e, classNames: { counter: we.counter, label: we.label } })
+          style: N,
+          children: S
+            ? i
+              ? (0, J.jsx)(i, { bonus: e, classNames: { counter: we.counter, label: we.label } })
               : null
             : (0, J.jsxs)(J.Fragment, {
                 children: [
                   (0, J.jsx)("div", { className: we.label, children: pe(e) }),
                   (0, J.jsx)("div", {
                     className: we.counter,
-                    children: ((z = e), _(z.name) === x.MULTI ? m(z.value, x.MULTI) : null),
+                    children: ((I = e), _(I.name) === k.MULTI ? m(I.value, k.MULTI) : null),
                   }),
                 ],
               }),
         }),
       ],
     });
-    var z, $;
+    var I, $;
   }),
   ve = "Rewards_4b1e77a4";
 function Se(e) {
@@ -548,21 +548,21 @@ function Se(e) {
   if ("function" != typeof e.result)
     return (console.error("Incorrect plugin result type " + typeof e.result), null);
   const t = e.result;
-  return w(t) ? t : (console.error("Plugin result is not a React component"), null);
+  return T(t) ? t : (console.error("Plugin result is not a React component"), null);
 }
 var Re = {
-    extraSmall: { small: D.S296x222, big: D.S400x300 },
-    small: { small: D.S296x222, big: D.S400x300 },
-    medium: { small: D.S400x300, big: D.S400x300 },
-    large: { small: D.S400x300, big: D.S600x450 },
-    extraLarge: { small: D.S400x300, big: D.S600x450 },
+    extraSmall: { small: A.S296x222, big: A.S400x300 },
+    small: { small: A.S296x222, big: A.S400x300 },
+    medium: { small: A.S400x300, big: A.S400x300 },
+    large: { small: A.S400x300, big: A.S600x450 },
+    extraLarge: { small: A.S400x300, big: A.S600x450 },
   },
-  De = $(() => {
+  De = L(() => {
     const { model: e } = ae(),
       t = e.bonuses.get(),
-      { breakpoint: a } = v(),
-      s = Se(f(e.rewardPlugin.get())),
-      n = Se(f(e.rewardInfoPlugin.get())),
+      { breakpoint: a } = f(),
+      s = Se(h(e.rewardPlugin.get())),
+      n = Se(h(e.rewardInfoPlugin.get())),
       { small: o, big: r } = Re[a.name],
       i = t.length > 1 ? o : r;
     return (0, J.jsx)("div", {
@@ -594,27 +594,27 @@ var Re = {
     height: 400,
     frameCount: 50,
     chunk: { count: 2, rows: 5, columns: 5 },
-    getChunkPath: z("R.images.gui.maps.icons.sequence.sun_shine_big_sprite.sprite_"),
+    getChunkPath: x("R.images.gui.maps.icons.sequence.sun_shine_big_sprite.sprite_"),
   },
-  Ie = $(() => {
+  Ie = L(() => {
     const { model: e } = ae(),
       { on: a, once: s } = ee(),
       n = e.bonuses.get().length,
       [o, r] = t(() => ({ opacity: 0, y: "20rem" }));
     return (
-      d(() =>
+      g(() =>
         a("onHeaderAnimationStart", () => {
           r.start({
             to: { opacity: 1, y: "0rem" },
             config: { duration: 200, easing: X },
             delay: 100,
             onStart: () => {
-              e.awardDayState.get() !== q.RegularDay && g.sound("adv_reward_ribbon");
+              e.awardDayState.get() !== q.RegularDay && y.sound("adv_reward_ribbon");
             },
           });
         }),
       ),
-      d(() =>
+      g(() =>
         s("onCloseStart", () => {
           r.start({
             to: { opacity: 0, y: "20rem" },
@@ -625,7 +625,7 @@ var Re = {
       ),
       e.awardDayState.get() === q.RegularDay
         ? null
-        : (0, J.jsxs)(i.div, {
+        : (0, J.jsxs)(l.div, {
             className: Ce,
             style: o,
             children: [
@@ -635,11 +635,11 @@ var Re = {
                 children: [
                   (1 === n || 3 === n) && (0, J.jsx)("div", { className: Te }),
                   n % 2 == 1 &&
-                    (0, J.jsx)(k, {
+                    (0, J.jsx)(O, {
                       width: Oe.width,
                       height: Oe.height,
                       frameCount: Oe.frameCount,
-                      getImageSource: h(Oe),
+                      getImageSource: S(Oe),
                       frameTime: 50,
                       className: Ee,
                     }),
@@ -653,39 +653,39 @@ var Re = {
   ke = "App_60b35649",
   Ae = "App_background_c855b7f0",
   Be = "App_close_af249285",
-  ze = $(() => {
+  ze = L(() => {
     const { model: e, controls: a } = ae(),
       { on: s, once: n, trigger: o } = ee(),
-      [r, l] = t(() => ({ opacity: 0 })),
-      [u, m] = t(() => ({ opacity: 0, visibility: "hidden" }));
-    function y() {
+      [r, i] = t(() => ({ opacity: 0 })),
+      [c, d] = t(() => ({ opacity: 0, visibility: "hidden" }));
+    function m() {
       e.computes.readyToClose() && o("onCloseStart");
     }
     return (
-      c(y),
-      d(() => {
+      u(m),
+      g(() => {
         if (!e.bonuses.get().length) return a.close();
       }),
-      d(() =>
+      g(() =>
         s("onLastRewardAnimationStart", () => {
           (a.setBlur(!0),
-            l.start({ to: { opacity: 1 }, config: { duration: Q, easing: b.easeOutCubic } }));
+            i.start({ to: { opacity: 1 }, config: { duration: Q, easing: p.easeOutCubic } }));
         }),
       ),
-      d(() => {
+      g(() => {
         const t = [];
         let o = "";
         return (
           t.push(
             n("onCloseStart", (t) => {
               ((o = t),
-                g.sound("adv_whoosh"),
+                y.sound("adv_whoosh"),
                 a.setBlur(!1),
-                l.start({
+                i.start({
                   to: { opacity: 0 },
                   config: { duration: 200 * (e.bonuses.get().length - 1) + 800, easing: M },
                 }),
-                m.start({ immediate: !0, to: { opacity: 0, visibility: "hidden" } }));
+                d.start({ immediate: !0, to: { opacity: 0, visibility: "hidden" } }));
             }),
           ),
           t.push(
@@ -698,13 +698,13 @@ var Re = {
           }
         );
       }),
-      d(() =>
+      g(() =>
         N(
           () => e.computes.readyToClose(),
           () => {
-            m.start({
+            d.start({
               to: { opacity: 1, visibility: "visible" },
-              config: { duration: Q, easing: b.easeOutCubic },
+              config: { duration: Q, easing: p.easeOutCubic },
             });
           },
         ),
@@ -713,9 +713,9 @@ var Re = {
         className: ke,
         lang: R.strings.settings.LANGUAGE_CODE(),
         children: [
-          (0, J.jsx)(i.div, { className: Ae, style: r }),
+          (0, J.jsx)(l.div, { className: Ae, style: r }),
           e.awardDayState.get() !== q.RegularDay &&
-            (0, J.jsx)(i.div, { className: Be, style: u, children: (0, J.jsx)(E, { onClose: y }) }),
+            (0, J.jsx)(l.div, { className: Be, style: c, children: (0, J.jsx)(D, { onClose: m }) }),
           (0, J.jsx)(_e, {}),
           (0, J.jsx)(Ie, {}),
           (0, J.jsx)(De, {}),
@@ -724,9 +724,9 @@ var Re = {
       })
     );
   });
-(n(),
-  s(
-    (0, J.jsx)(l, {
+(E(),
+  n(
+    (0, J.jsx)(o, {
       children: (0, J.jsx)(Z, { children: (0, J.jsx)(te, { children: (0, J.jsx)(ze, {}) }) }),
     }),
   ));

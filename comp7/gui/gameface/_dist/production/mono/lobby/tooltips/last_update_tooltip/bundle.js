@@ -1,9 +1,9 @@
 import { r as s } from "../../chunks/rolldown-runtime.js";
 import {
   $ as t,
-  B as o,
-  Cs as a,
-  Ho as e,
+  Cs as o,
+  Ho as a,
+  L as e,
   Na as i,
   Ts as r,
   _i as l,
@@ -13,14 +13,14 @@ import "../../chunks/_wg-global-styles.js";
 import { a as m, i as n } from "../../chunks/vendor.js";
 /* empty css                  */ import { t as c } from "../../chunks/tooltip_decorator.js";
 import { t as p } from "../../chunks/tooltips.module.js";
-a();
+o();
 var j = s(n(), 1),
-  [h, x] = l()(({ observableModel: s }) => ({ root: s.object() }), e),
+  [h, x] = l()(({ observableModel: s }) => ({ root: s.object() }), a),
   u = "App_formattedText_5a12c957",
   b = s(i(), 1),
   f = m(() => {
     const { model: s } = x(),
-      { leaderboardUpdateTimestamp: a, description: e } = s.root.get();
+      { leaderboardUpdateTimestamp: o, description: a } = s.root.get();
     return (0, b.jsxs)("div", {
       className: p.base,
       children: [
@@ -29,13 +29,13 @@ var j = s(n(), 1),
           binding: {
             date: (0, b.jsx)("span", {
               className: p.highlight,
-              children: (0, b.jsx)(o, { datetime: a, format: r.ShortTime }),
+              children: (0, b.jsx)(e, { datetime: o, format: r.ShortTime }),
             }),
           },
           classMix: (0, j.default)(p.subHeading, u),
         }),
         (0, b.jsx)("div", { className: p.divider }),
-        (0, b.jsx)("div", { className: p.description, children: (0, b.jsx)(t, { text: e }) }),
+        (0, b.jsx)("div", { className: p.description, children: (0, b.jsx)(t, { text: a }) }),
       ],
     });
   });

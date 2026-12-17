@@ -2,26 +2,26 @@ import {
   Bt as s,
   C as a,
   Gt as e,
-  L as t,
-  Nn as r,
-  S as c,
-  T as i,
-  Ut as n,
+  Nn as t,
+  Ut as r,
+  _ as c,
+  b as i,
+  dt as n,
   jr as o,
   ni as p,
   t as l,
-  y as d,
+  x as d,
   zt as m,
 } from "../../chunks/lib.js";
 import "../../chunks/globals.js";
-import { i as j } from "../../chunks/vendor.js";
-import { t as u } from "../../chunks/common.js";
-var [x, _] = e()((s) => {
+import { i as x } from "../../chunks/vendor.js";
+import { t as _ } from "../../chunks/common.js";
+var [j, u] = e()((s) => {
   const a = s.observableModel.primitives(["params", "type"]);
   return {
     type: a.type,
     computes: {
-      params: n.primitive(function (s) {
+      params: r.primitive(function (s) {
         return s(a.params.get());
       }),
     },
@@ -29,26 +29,26 @@ var [x, _] = e()((s) => {
 }, o);
 var h,
   v = "App_21e3a147",
-  g = "App_header_62566856",
-  y = "App_icon_24de08c2",
+  b = "App_header_62566856",
+  g = "App_icon_24de08c2",
   N = "App_headerContainer_b23d7c80",
-  b = "App_title_5ec15df",
-  f = "App_cooldown_1072bf2a",
+  f = "App_title_5ec15df",
+  y = "App_cooldown_1072bf2a",
   A = "App_content_80741629",
   k = "App_container_58b78fd8",
   w = "App_description_fecd9a89",
-  S = r(),
-  L = R.images.gui.maps.icons.battleRoyale.artefact.c_80x80,
-  C =
-    ((h = d(a({ title: i(), iconName: i(), cooldownSeconds: c(), description: i() }))),
+  S = t(),
+  C = R.images.gui.maps.icons.battleRoyale.artefact.c_80x80,
+  L =
+    ((h = c(d({ title: a(), iconName: a(), cooldownSeconds: i(), description: a() }))),
     function () {
-      return _().model.computes.params(h);
+      return u().model.computes.params(h);
     }),
-  T = p.resolve("strings"),
-  $ = j(function () {
-    const { title: s, iconName: a, cooldownSeconds: e, description: r } = C(),
-      c = u(T.readOrEmpty("tooltips.battle_royale.hangar.tankSetupPanel.ability.cooldownTime")),
-      i = u(r);
+  $ = p.resolve("strings"),
+  z = x(function () {
+    const { title: s, iconName: a, cooldownSeconds: e, description: t } = L(),
+      r = _($.readOrEmpty("tooltips.battle_royale.hangar.tankSetupPanel.ability.cooldownTime")),
+      c = _(t);
     return (0, S.jsx)(l, {
       children: (0, S.jsx)(l.Decorator, {
         children: (0, S.jsx)("div", {
@@ -57,24 +57,24 @@ var h,
             className: k,
             children: [
               (0, S.jsxs)("div", {
-                className: g,
+                className: b,
                 children: [
                   (0, S.jsx)("div", {
-                    className: y,
-                    style: { backgroundImage: `url(${L.$dyn(a)})` },
+                    className: g,
+                    style: { backgroundImage: `url(${C.$dyn(a)})` },
                   }),
                   (0, S.jsxs)("div", {
                     className: N,
                     children: [
-                      (0, S.jsx)("div", { className: b, children: s }),
-                      c.map(({ text: s, params: a }) =>
+                      (0, S.jsx)("div", { className: f, children: s }),
+                      r.map(({ text: s, params: a }) =>
                         (0, S.jsx)(
-                          t,
+                          n,
                           {
                             upgradeLegacy: !0,
                             text: s,
                             params: { ...a, cooldown: e },
-                            className: f,
+                            className: y,
                           },
                           s,
                         ),
@@ -85,9 +85,9 @@ var h,
               }),
               (0, S.jsx)("div", {
                 className: A,
-                children: i.map(({ text: s, params: a }) =>
+                children: c.map(({ text: s, params: a }) =>
                   (0, S.jsx)(
-                    t,
+                    n,
                     { upgradeLegacy: !0, text: s, params: { ...a }, className: w, split: !0 },
                     s,
                   ),
@@ -99,4 +99,4 @@ var h,
       }),
     });
   });
-s((0, S.jsxs)(m, { children: [(0, S.jsx)(x, { children: (0, S.jsx)($, {}) }), ","] }));
+s((0, S.jsxs)(m, { children: [(0, S.jsx)(j, { children: (0, S.jsx)(z, {}) }), ","] }));

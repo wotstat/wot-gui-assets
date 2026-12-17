@@ -1,5 +1,5 @@
 import { r as e } from "./rolldown-runtime.js";
-import { An as a, Cs as l, Na as s, Za as i, Zt as _, os as c, z as n } from "./lib.js";
+import { An as a, Cs as l, I as s, Na as i, Za as _, Zt as c, os as n } from "./lib.js";
 import { i as r } from "./vendor.js";
 l();
 var o = e(r()),
@@ -25,23 +25,23 @@ var o = e(r()),
     blink: "VehicleRole_blink_741b56a9",
     slideUpIn: "VehicleRole_slideUpIn_741b56a9",
   },
-  h = e(s()),
+  h = e(i()),
   b = (function (e) {
     return ((e.x16 = "16x16"), (e.x24 = "24x24"), (e.x32 = "32x32"), (e.x48 = "32x32"), e);
   })({});
 function d({ role: e, size: l = "24x24", roleIconFolderPath: s, className: i, classNames: _ }) {
-  const n = (function (e) {
+  const c = (function (e) {
     const a = e.split("_");
     return a[a.length - 1] || "";
-  })(c(e));
+  })(n(e));
   return (0, h.jsx)("div", {
     className: (0, o.default)(t.base, t[`base__${l}`], i),
     children: s
       ? (0, h.jsx)("div", {
           className: (0, o.default)(t.icon, _?.icon),
-          style: { backgroundImage: `url(${s?.$dyn(n)})` },
+          style: { backgroundImage: `url(${s?.$dyn(c)})` },
         })
-      : (0, h.jsx)(a, { roleKey: n, size: `x${l}`, classNames: { base: _?.base } }),
+      : (0, h.jsx)(a, { roleKey: c, size: `x${l}`, classNames: { base: _?.base } }),
   });
 }
 var m = {
@@ -80,7 +80,7 @@ function N({
   name: e,
   tier: a,
   type: l,
-  role: s,
+  role: i,
   vehicleCD: r,
   size: t = "24x24",
   typeIconFolderPath: b = f(t),
@@ -91,19 +91,19 @@ function N({
   roleClassName: v,
   roleClassNames: I,
 }) {
-  const g = c(l),
+  const g = n(l),
     y = x ? `${g}_elite` : g,
     C = `url(${b?.$dyn(y)})`;
   return (0, h.jsxs)("div", {
     className: (0, o.default)(m.base, m[`base__${t}`], x && m.base__elite, N),
     children: [
-      (0, h.jsx)(n, {
+      (0, h.jsx)(s, {
         args: u,
         isEnabled: void 0 !== u,
         children: (0, h.jsxs)("div", {
           className: (0, o.default)(m.nameContainer, V?.nameContainer),
           children: [
-            (0, h.jsx)("div", { className: V?.level, children: i(a) }),
+            (0, h.jsx)("div", { className: V?.level, children: _(a) }),
             (0, h.jsx)("div", {
               className: (0, o.default)(m.vehicleTypeContainer, V?.vehicleTypeContainer),
               children: (0, h.jsx)("div", {
@@ -118,15 +118,15 @@ function N({
           ],
         }),
       }),
-      s &&
-        (0, h.jsx)(_, {
+      i &&
+        (0, h.jsx)(c, {
           contentId: R.views.lobby.ranked.tooltips.RankedBattlesRolesTooltipView("resId"),
           args: { vehicleCD: r },
           ignoreShowDelay: !0,
           isEnabled: void 0 !== r,
           children: (0, h.jsx)("div", {
             className: (0, o.default)(m.roleContainer, I?.roleContainer),
-            children: (0, h.jsx)(d, { role: s, size: p[t], className: v, classNames: I }),
+            children: (0, h.jsx)(d, { role: i, size: p[t], className: v, classNames: I }),
           }),
         }),
     ],
