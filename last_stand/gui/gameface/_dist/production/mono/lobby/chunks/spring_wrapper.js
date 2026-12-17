@@ -1,7 +1,7 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Fr as a, Lr as t, hi as s, ho as n, vo as r } from "./lib.js";
-var i = e(r()),
-  o = s(),
+import { Vr as a, vo as t, xo as s, yi as n, zr as r } from "./lib.js";
+var i = e(s()),
+  o = n(),
   u = { x: 0, y: 0, opacity: 0, transform: "scale(1) rotate(0deg)" },
   c = { x: 0, y: 0, opacity: 1, transform: "scale(1) rotate(0deg)" },
   O = (function (e) {
@@ -17,19 +17,19 @@ var i = e(r()),
     );
   })({}),
   l = {
-    linear: n.linear,
-    easeIn: n.easeInCubic,
-    easeOut: n.easeOutCubic,
-    easeInOut: n.easeInOutCubic,
-    easeOutBack: n.easeOutBack,
+    linear: t.linear,
+    easeIn: t.easeInCubic,
+    easeOut: t.easeOutCubic,
+    easeInOut: t.easeInOutCubic,
+    easeOutBack: t.easeOutBack,
     easeOutQuint: (e) => 1 - Math.pow(1 - e, 5),
     easeOutExpo: (e) => (1 === e ? 1 : 1 - Math.pow(2, -10 * e)),
   };
 function f({
   children: e,
-  from: s = u,
-  to: n = c,
-  config: r,
+  from: t = u,
+  to: s = c,
+  config: n,
   isCanceled: O = !1,
   isDisabled: f = !1,
   duration: m = 250,
@@ -37,33 +37,33 @@ function f({
   transformOrigin: p = "50% 50%",
   easingType: g = "easeInOut",
   onRest: E,
-  onStart: I,
-  trigger: y,
-  className: h,
-  isReverse: x = !1,
+  onStart: y,
+  trigger: I,
+  className: x,
+  isReverse: b = !1,
 }) {
-  const b = l[g],
-    [v, k] = t(() => s),
-    B = O && !f ? n : { ...v, transformOrigin: p };
+  const h = l[g],
+    [v, k] = a(() => t),
+    B = O && !f ? s : { ...v, transformOrigin: p };
   return (
     (0, i.useEffect)(() => {
       k.start({
-        from: s,
-        to: n,
+        from: t,
+        to: s,
         delay: d,
         immediate: O,
-        config: r ? { ...r } : { duration: m, easing: b },
+        config: n ? { ...n } : { duration: m, easing: h },
         cancel: O || f,
-        reverse: x,
+        reverse: b,
         onRest: (e) => {
           !0 === e.finished && E && E();
         },
         onStart: () => {
-          I && I();
+          y && y();
         },
       });
-    }, [k, d, m, b, s, O, E, n, y, f, x, I, r]),
-    (0, o.jsx)(a.div, { className: h, style: B, children: e })
+    }, [k, d, m, h, t, O, E, s, I, f, b, y, n]),
+    (0, o.jsx)(r.div, { className: x, style: B, children: e })
   );
 }
 export { f as n, O as t };

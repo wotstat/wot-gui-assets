@@ -57,8 +57,8 @@ var E = class extends d {
   p.register(O, _(() => new E(window.R.sounds)).singleton()));
 var j = p.resolve(I),
   $ = p.resolve("videos"),
-  C = p.resolve(O),
-  P = p.resolve("strings"),
+  P = p.resolve(O),
+  C = p.resolve("strings"),
   M = (e, t) => {
     switch (e) {
       case R.images:
@@ -66,9 +66,9 @@ var j = p.resolve(I),
       case R.videos:
         return $.readOrEmpty(t, "silent");
       case R.sounds:
-        return C.readOrEmpty(t, "silent");
-      case R.strings:
         return P.readOrEmpty(t, "silent");
+      case R.strings:
+        return C.readOrEmpty(t, "silent");
       default:
         return "";
     }
@@ -272,7 +272,7 @@ var G = (e, t) => {
     var s, o;
   },
   X = "video",
-  Z = (w.Common, w.Common, w.Rare, w.Rare, "Glow_2571a3a9"),
+  Z = "Glow_2571a3a9",
   J = "Glow_base__hover_bba0fce1",
   K = "Glow_video_2d774833",
   Q = "Glow_img_90334d0",

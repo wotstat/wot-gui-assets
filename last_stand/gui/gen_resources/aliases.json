@@ -15,5 +15,6 @@
     {"type": "Layout", "id": "R.aliases.last_stand.shared.BundleCard", "path": "/last_stand/shared/BundleCard", "parameters": {"entrance": "BundleCard", "impl": "virtual"}},
     {"type": "Layout", "id": "R.aliases.last_stand.shared.DailyCard", "path": "/last_stand/shared/DailyCard", "parameters": {"entrance": "DailyCard", "impl": "virtual"}},
     {"type": "Layout", "id": "R.aliases.last_stand.shared.Parallax", "path": "/last_stand/shared/Parallax", "parameters": {"entrance": "Parallax", "impl": "virtual"}},
+    {"type": "Layout", "id": "R.aliases.last_stand.shared.RolePassives", "path": "/last_stand/shared/RolePassives", "parameters": {"entrance": "RolePassives", "impl": "virtual"}},
     {"type": "Layout", "id": "R.aliases.last_stand.shared", "path": "/last_stand/shared", "parameters": {"entrance": "shared", "impl": "virtual"}}
 ]

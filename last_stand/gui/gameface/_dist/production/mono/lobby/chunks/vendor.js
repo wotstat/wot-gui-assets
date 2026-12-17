@@ -1,36 +1,36 @@
 import { r as e, t } from "./rolldown-runtime.js";
 import {
   $i as r,
-  Bi as n,
-  Gi as o,
-  Hi as i,
-  Ji as s,
-  Ki as a,
-  Li as u,
-  Qi as l,
-  Ri as c,
-  Ui as d,
-  Wi as f,
-  Xi as h,
-  Yi as p,
-  Zi as m,
-  _o as g,
-  aa as b,
-  ai as y,
-  ca as v,
-  ea as w,
-  ia as _,
-  na as P,
-  oa as O,
-  oi as j,
+  Hi as n,
+  Ji as o,
+  Ki as i,
+  Qi as s,
+  Ui as a,
+  Vi as u,
+  Wi as l,
+  Xi as c,
+  Yi as d,
+  Zi as f,
+  aa as h,
+  bo as p,
+  ca as m,
+  da as g,
+  di as b,
+  ea as y,
+  fa as v,
+  ia as w,
+  la as _,
+  li as P,
+  na as O,
+  oa as j,
   qi as S,
   ra as x,
-  ri as k,
-  sa as I,
-  si as A,
-  ta as V,
-  vo as E,
-  zi as M,
+  sa as k,
+  si as I,
+  ta as A,
+  ua as V,
+  ui as E,
+  xo as M,
 } from "./lib.js";
 var C = t((e, t) => {
     !(function () {
@@ -67,15 +67,15 @@ var C = t((e, t) => {
           : (window.classNames = r);
     })();
   }),
-  R = e(E());
+  R = e(M());
 if (!R.useState) throw new Error("mobx-react-lite requires React with Hooks support");
-if (!A) throw new Error("mobx-react-lite@3 requires mobx at least version 6 to be available");
-var $ = e(g());
+if (!b) throw new Error("mobx-react-lite@3 requires mobx at least version 6 to be available");
+var $ = e(p());
 function F(e) {
   e();
 }
 function T(e) {
-  return j(e);
+  return E(e);
 }
 var z,
   q,
@@ -155,7 +155,7 @@ var z,
     (null === (t = e.reaction) || void 0 === t || t.dispose(), (e.reaction = null));
   }),
   Q = t((e) => {
-    var t = E();
+    var t = M();
     var r =
         "function" == typeof Object.is
           ? Object.is
@@ -216,7 +216,7 @@ var z,
     t.exports = Q();
   })();
 function L(e) {
-  e.reaction = new k("observer".concat(e.name), function () {
+  e.reaction = new I("observer".concat(e.name), function () {
     var t;
     ((e.stateVersion = Symbol()), null === (t = e.onStoreChange) || void 0 === t || t.call(e));
   });
@@ -324,15 +324,15 @@ function Y(e, t) {
 var H,
   X,
   J = { $$typeof: !0, render: !0, compare: !0, type: !0, displayName: !0 };
-((X = $.unstable_batchedUpdates) || (X = F), y({ reactionScheduler: X }));
+((X = $.unstable_batchedUpdates) || (X = F), P({ reactionScheduler: X }));
 H = D.finalizeAllImmediately;
 if (!R.useState) throw new Error("mobx-react-lite requires React with Hooks support");
-if (!P) throw new Error("mobx-react-lite@3 requires mobx at least version 6 to be available");
+if (!j) throw new Error("mobx-react-lite@3 requires mobx at least version 6 to be available");
 function ee(e) {
   e();
 }
 function te(e) {
-  return a(e);
+  return c(e);
 }
 var re,
   ne,
@@ -412,7 +412,7 @@ var re,
     (null === (t = e.reaction) || void 0 === t || t.dispose(), (e.reaction = null));
   }),
   se = t((e) => {
-    var t = E();
+    var t = M();
     var r =
         "function" == typeof Object.is
           ? Object.is
@@ -473,7 +473,7 @@ var re,
     t.exports = se();
   })();
 function ue(e) {
-  e.reaction = new M("observer".concat(e.name), function () {
+  e.reaction = new a("observer".concat(e.name), function () {
     var t;
     ((e.stateVersion = Symbol()), null === (t = e.onStoreChange) || void 0 === t || t.call(e));
   });
@@ -581,7 +581,7 @@ function pe(e, t) {
 var me,
   ge = { $$typeof: !0, render: !0, compare: !0, type: !0, displayName: !0 };
 !(function (e) {
-  (e || (e = ee), d({ reactionScheduler: e }));
+  (e || (e = ee), S({ reactionScheduler: e }));
 })($.unstable_batchedUpdates);
 me = ie.finalizeAllImmediately;
 var be = Ce(),
@@ -3003,16 +3003,16 @@ function ro(e, t) {
   var r = e;
   return (
     e.then(
-      n("observableFromPromise-resolve", function (e) {
+      l("observableFromPromise-resolve", function (e) {
         ((r.value = e), (r.state = Jn));
       }),
-      n("observableFromPromise-reject", function (e) {
+      l("observableFromPromise-reject", function (e) {
         ((r.value = e), (r.state = eo));
       }),
     ),
     (r.isPromiseBasedObservable = !0),
     (r.case = to),
-    f(
+    o(
       r,
       {
         value: !t || ("fulfilled" !== t.state && "pending" !== t.state) ? void 0 : t.value,
@@ -3025,11 +3025,11 @@ function ro(e, t) {
   );
 }
 !(function (e) {
-  ((e.reject = n("fromPromise.reject", function (t) {
+  ((e.reject = l("fromPromise.reject", function (t) {
     var r = e(Promise.reject(t));
     return ((r.state = eo), (r.value = t), r);
   })),
-    (e.resolve = n("fromPromise.resolve", function (t) {
+    (e.resolve = l("fromPromise.resolve", function (t) {
       void 0 === t && (t = void 0);
       var r = e(Promise.resolve(t));
       return ((r.state = Jn), (r.value = t), r);
@@ -3063,8 +3063,8 @@ var no,
             writable: !0,
             value: void 0,
           }),
-          P(this),
-          I(function () {
+          j(this),
+          g(function () {
             ((r.current = t), (r.subscription = e.subscribe(r)));
           }));
       }
@@ -3100,10 +3100,10 @@ var no,
             ((this.current = e), this.dispose());
           },
         }),
-        oo([x.ref], e.prototype, "current", void 0),
-        oo([n.bound], e.prototype, "next", null),
-        oo([n.bound], e.prototype, "complete", null),
-        oo([n.bound], e.prototype, "error", null));
+        oo([k.ref], e.prototype, "current", void 0),
+        oo([l.bound], e.prototype, "next", null),
+        oo([l.bound], e.prototype, "complete", null),
+        oo([l.bound], e.prototype, "error", null));
     })(),
     function () {
       return (
@@ -3144,13 +3144,13 @@ var no,
             enumerable: !0,
             configurable: !0,
             writable: !0,
-            value: x.map({}),
+            value: k.map({}),
           }),
           Object.defineProperty(this, "localComputedValues", {
             enumerable: !0,
             configurable: !0,
             writable: !0,
-            value: x.map({}),
+            value: k.map({}),
           }),
           Object.defineProperty(this, "isPropertyDirty", {
             enumerable: !0,
@@ -3160,44 +3160,44 @@ var no,
               return t.localValues.has(e);
             },
           }),
-          P(this),
+          j(this),
           Zn(w(e), "createViewModel expects an observable object"));
         var r = Hn(this);
-        Hn(e).forEach(function (s) {
-          var a;
-          if (!r.includes(s) && s !== u && "__mobxDidRunLazyInitializers" !== s) {
+        Hn(e).forEach(function (n) {
+          var o;
+          if (!r.includes(n) && n !== u && "__mobxDidRunLazyInitializers" !== n) {
             if (
               (Zn(
-                -1 === ao.indexOf(s),
-                "The propertyname " + s + " is reserved and cannot be used with viewModels",
+                -1 === ao.indexOf(n),
+                "The propertyname " + n + " is reserved and cannot be used with viewModels",
               ),
-              h(e, s))
+              y(e, n))
             ) {
-              var l = o(e, s),
-                c = l.derivation.bind(t),
-                d = null === (a = l.setter_) || void 0 === a ? void 0 : a.bind(t);
-              t.localComputedValues.set(s, i(c, { set: d }));
+              var s = d(e, n),
+                a = s.derivation.bind(t),
+                c = null === (o = s.setter_) || void 0 === o ? void 0 : o.bind(t);
+              t.localComputedValues.set(n, i(a, { set: c }));
             }
-            var f = Object.getOwnPropertyDescriptor(e, s),
-              p = f ? { enumerable: f.enumerable } : {};
+            var f = Object.getOwnPropertyDescriptor(e, n),
+              h = f ? { enumerable: f.enumerable } : {};
             Object.defineProperty(
               t,
-              s,
-              io(io({}, p), {
+              n,
+              io(io({}, h), {
                 configurable: !0,
                 get: function () {
-                  return h(e, s)
-                    ? t.localComputedValues.get(s).get()
-                    : t.isPropertyDirty(s)
-                      ? t.localValues.get(s)
-                      : t.model[s];
+                  return y(e, n)
+                    ? t.localComputedValues.get(n).get()
+                    : t.isPropertyDirty(n)
+                      ? t.localValues.get(n)
+                      : t.model[n];
                 },
-                set: n(function (r) {
-                  h(e, s)
-                    ? t.localComputedValues.get(s).set(r)
-                    : r !== t.model[s]
-                      ? t.localValues.set(s, r)
-                      : t.localValues.delete(s);
+                set: l(function (r) {
+                  y(e, n)
+                    ? t.localComputedValues.get(n).set(r)
+                    : r !== t.model[n]
+                      ? t.localValues.set(n, r)
+                      : t.localValues.delete(n);
                 }),
               }),
             );
@@ -3224,10 +3224,10 @@ var no,
           writable: !0,
           value: function () {
             var e = this;
-            (V(this.localValues).forEach(function (t) {
+            (h(this.localValues).forEach(function (t) {
               var n = e.localValues.get(t),
                 o = e.model[t];
-              l(o) ? o.replace(n) : r(o) ? (o.clear(), o.merge(n)) : p(n) || (e.model[t] = n);
+              O(o) ? o.replace(n) : x(o) ? (o.clear(), o.merge(n)) : r(n) || (e.model[t] = n);
             }),
               this.localValues.clear());
           },
@@ -3250,9 +3250,9 @@ var no,
         }),
         so([i], e.prototype, "isDirty", null),
         so([i], e.prototype, "changedValues", null),
-        so([n.bound], e.prototype, "submit", null),
-        so([n.bound], e.prototype, "reset", null),
-        so([n.bound], e.prototype, "resetProperty", null));
+        so([l.bound], e.prototype, "submit", null),
+        so([l.bound], e.prototype, "reset", null),
+        so([l.bound], e.prototype, "resetProperty", null));
     })(),
     (no = function (e, t) {
       return (
@@ -3325,7 +3325,7 @@ var no,
           (l._base = t));
         for (var c = 0; c < t.length; c++) l._addItem(t[c]);
         return (
-          (l._disposeBaseObserver = _(l._base, function (e) {
+          (l._disposeBaseObserver = m(l._base, function (e) {
             if ("splice" === e.type)
               v(function () {
                 for (var t = 0, r = e.removed; t < r.length; t++) {
@@ -3392,7 +3392,7 @@ var no,
             var r = e.prototype.get.call(this, t);
             return (
               void 0 === r &&
-                ((r = x([], { name: "GroupArray[" + this._keyToName(t) + "]", deep: !1 })),
+                ((r = k([], { name: "GroupArray[" + this._keyToName(t) + "]", deep: !1 })),
                 e.prototype.set.call(this, t, r)),
               r
             );
@@ -3422,7 +3422,7 @@ var no,
               o = {
                 groupByValue: r,
                 groupArrIndex: n.length,
-                reaction: O(
+                reaction: V(
                   function () {
                     return t._groupBy(e);
                   },
@@ -3454,7 +3454,7 @@ var no,
               delete e[this._ogmInfoKey]);
           },
         }));
-    })(c),
+    })(n),
     (function () {
       function e(e, t, r, n) {
         (Object.defineProperty(this, "base", {
@@ -3653,29 +3653,29 @@ function po(e, t) {
     var c,
       d = a.entry(u);
     if (d.exists()) return d.get().get();
-    if (!o.keepAlive && !m()) {
+    if (!o.keepAlive && !A()) {
       !r &&
-        (null !== (t = o.requiresReaction) && void 0 !== t ? t : S().computedRequiresReaction) &&
+        (null !== (t = o.requiresReaction) && void 0 !== t ? t : f().computedRequiresReaction) &&
         (console.warn(
           "Invoking a computedFn from outside a reactive context won't be memoized and is cleaned up immediately, unless keepAlive is set.",
         ),
         (r = !0));
-      var f = e.apply(this, u);
-      return (o.onCleanup && o.onCleanup.apply(o, ho([f], u)), f);
+      var h = e.apply(this, u);
+      return (o.onCleanup && o.onCleanup.apply(o, ho([h], u)), h);
     }
-    var h = i(
+    var p = i(
       function () {
         return (c = e.apply(s, u));
       },
       fo(fo({}, o), { name: "computedFn(" + (o.name || e.name) + "#" + ++n + ")" }),
     );
     return (
-      d.set(h),
+      d.set(p),
       o.keepAlive ||
-        b(h, function () {
+        _(p, function () {
           (a.entry(u).delete(), o.onCleanup && o.onCleanup.apply(o, ho([c], u)), (c = void 0));
         }),
-      h.get()
+      p.get()
     );
   };
 }

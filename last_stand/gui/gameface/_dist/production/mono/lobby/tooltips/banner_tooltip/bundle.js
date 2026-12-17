@@ -1,14 +1,14 @@
 import { r as e } from "../../chunks/rolldown-runtime.js";
 import {
-  Ia as s,
-  Jn as a,
-  Vn as i,
-  Y as t,
-  Zn as n,
-  c as o,
-  cr as r,
-  hi as l,
-  pr as p,
+  Ba as s,
+  Q as a,
+  _r as t,
+  c as i,
+  fr as n,
+  q as o,
+  tr as r,
+  vn as l,
+  yi as p,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
 import { s as c } from "../../chunks/vendor.js";
@@ -16,7 +16,7 @@ var d = e(c(), 1),
   _ = (function (e) {
     return ((e.LowRisk = "lowRisk"), (e.MediumRisk = "mediumRisk"), (e.HighRisk = "highRisk"), e);
   })({}),
-  [m, b] = p()(({ observableModel: e }) => ({ root: e.object() }), s),
+  [m, b] = t()(({ observableModel: e }) => ({ root: e.object() }), s),
   x = {
     base: "BannerTooltipApp_31617020",
     img: "BannerTooltipApp_img_7d0169ba",
@@ -33,21 +33,21 @@ var d = e(c(), 1),
     dots: "BannerTooltipApp_dots_e63377b7",
     timerStatus: "BannerTooltipApp_timerStatus_aa6d036f",
   },
-  h = l(),
+  h = p(),
   j = R.strings.last_stand_tooltips.bannerTooltip,
   T = () => {
     const { model: e } = b(),
-      { performanceRisk: s, endDate: o, date: r } = e.root.get();
+      { performanceRisk: s, endDate: t, date: i } = e.root.get();
     return (0, h.jsxs)("div", {
       className: (0, d.default)(x.base, x[`base__${s}`]),
       children: [
         (0, h.jsx)("div", { className: x.img }),
         (0, h.jsx)("div", { className: x.header, children: j.header() }),
-        (0, h.jsx)(n, { className: x.description, split: !0, text: j.description() }),
-        (0, h.jsx)(a, {
+        (0, h.jsx)(r, { className: x.description, split: !0, text: j.description() }),
+        (0, h.jsx)(l, {
           classMix: x.callToAction,
           text: R.strings.last_stand_tooltips.bannerTooltip.callToAction(),
-          alignContent: i.Center,
+          alignContent: o.Center,
           binding: {
             mode: (0, h.jsx)("div", {
               className: x.modeLabel,
@@ -65,18 +65,18 @@ var d = e(c(), 1),
             ],
           }),
         (0, h.jsx)("div", { className: x.dots }),
-        (0, h.jsx)(a, {
+        (0, h.jsx)(l, {
           text: R.strings.last_stand_tooltips.bannerTooltip.available(),
           classMix: x.timerStatus,
-          alignContent: i.Center,
-          justifyContent: i.Center,
-          binding: { timer: (0, h.jsx)(t, { size: "x24x24", type: "accent", start: o - r }) },
+          alignContent: o.Center,
+          justifyContent: o.Center,
+          binding: { timer: (0, h.jsx)(a, { size: "x24x24", type: "accent", start: t - i }) },
         }),
       ],
     });
   };
-r(
+n(
   (0, h.jsx)(m, {
-    children: (0, h.jsx)(o, { children: (0, h.jsx)(o.Decorator, { children: (0, h.jsx)(T, {}) }) }),
+    children: (0, h.jsx)(i, { children: (0, h.jsx)(i.Decorator, { children: (0, h.jsx)(T, {}) }) }),
   }),
 );

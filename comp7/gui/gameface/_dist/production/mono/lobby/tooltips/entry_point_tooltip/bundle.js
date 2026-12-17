@@ -1,17 +1,17 @@
 import { r as e } from "../../chunks/rolldown-runtime.js";
-import { Cs as t, Mr as s, Na as a, _i as r, ct as o, fi as i } from "../../chunks/lib.js";
+import { Hr as t, Na as s, _i as a, et as r, fi as o, ws as i } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
 import { a as n, i as p } from "../../chunks/vendor.js";
-/* empty css                  */ import { t as _ } from "../../chunks/get_season_name.js";
+/* empty css                  */ import { t as _ } from "../../chunks/date_range.js";
 import { t as l } from "../../chunks/use_server_time_polling.js";
 import { t as d } from "../../chunks/get_roman_levels.js";
-import { t as m } from "../../chunks/date_range.js";
+import { t as m } from "../../chunks/get_season_name.js";
 import { t as c } from "../../chunks/season_model.js";
 import { t as b } from "../../chunks/tooltip_decorator.js";
 import { t as f } from "../../chunks/tooltips.module.js";
-t();
-var x = e(p(), 1),
-  [g, h] = r()(
+i();
+var x = e(n(), 1),
+  [g, h] = a()(
     ({ observableModel: e }) => ({
       root: e.object(),
       vehicleLevels: e.array("vehicleLevels"),
@@ -22,41 +22,41 @@ var x = e(p(), 1),
     }),
     ({ externalModel: e }) => ({ pollServerTime: e.createCallbackNoArgs("season.pollServerTime") }),
   ),
-  A = e(a(), 1),
-  u = n(() => {
-    const { model: e, controls: t } = h(),
+  A = e(s(), 1),
+  u = p(() => {
+    const { model: e, controls: s } = h(),
       { timeLeftUntilPrimeTime: a } = e.root.get(),
-      r = e.season.startTimestamp.get(),
+      o = e.season.startTimestamp.get(),
       i = e.season.endTimestamp.get(),
       n = e.season.serverTimestamp.get(),
       p = e.season.state.get();
-    switch ((l(n, i, t.pollServerTime), p)) {
+    switch ((l(n, i, s.pollServerTime), p)) {
       case c.NotStarted:
-        return (0, A.jsx)(s, {
+        return (0, A.jsx)(t, {
           text: R.strings.comp7_ext.entryPointTooltip.status.notStarted(),
-          binding: { timer: (0, A.jsx)(m, { startDate: r, endDate: i, format: m.format.full }) },
+          binding: { timer: (0, A.jsx)(_, { startDate: o, endDate: i, format: _.format.full }) },
         });
       case c.Disabled:
-        return (0, A.jsx)(s, {
+        return (0, A.jsx)(t, {
           text: R.strings.comp7_ext.entryPointTooltip.status.ceasefire(),
           binding: {
-            timer: (0, A.jsx)(o, {
+            timer: (0, A.jsx)(r, {
               start: a,
-              format: o.format.default,
-              type: o.type.cooldown,
-              size: o.size.x24x24,
+              format: r.format.default,
+              type: r.type.cooldown,
+              size: r.size.x24x24,
             }),
           },
         });
       default:
-        return (0, A.jsx)(s, {
+        return (0, A.jsx)(t, {
           text: R.strings.comp7_ext.entryPointTooltip.status.active(),
           binding: {
-            timer: (0, A.jsx)(o, {
+            timer: (0, A.jsx)(r, {
               start: i - n,
-              format: o.format.default,
-              type: o.type.accent,
-              size: o.size.x24x24,
+              format: r.format.default,
+              type: r.type.accent,
+              size: r.size.x24x24,
             }),
           },
         });
@@ -103,31 +103,31 @@ var x = e(p(), 1),
     [c.EndSoon]: "endSoon",
     [c.End]: "end",
   },
-  T = n(() => {
+  T = p(() => {
     const { model: e } = h(),
-      t = e.season.name.get(),
+      s = e.season.name.get(),
       a = e.season.state.get(),
       r = d(e.vehicleLevels.get(), R.strings.comp7_ext.listSeparator());
     return (0, A.jsxs)("div", {
-      className: (0, x.default)(v.base, v[`base__${t}`], v[`base__${j[a]}`]),
+      className: (0, x.default)(v.base, v[`base__${s}`], v[`base__${j[a]}`]),
       children: [
         (0, A.jsx)("div", { className: v.topContentBg }),
         (0, A.jsxs)("div", {
           className: v.topContent,
           children: [
             (0, A.jsx)("div", { className: v.title, children: R.strings.comp7_ext.featureName() }),
-            (0, A.jsx)("div", { className: v.subTitle, children: _(t) }),
+            (0, A.jsx)("div", { className: v.subTitle, children: m(s) }),
           ],
         }),
         (0, A.jsxs)("div", {
           className: v.bottomContent,
           children: [
-            (0, A.jsx)(s, {
+            (0, A.jsx)(t, {
               text: R.strings.comp7_ext.entryPointTooltip.description(),
               binding: { levels: r },
               classMix: v.paragraph,
             }),
-            (0, A.jsx)(s, {
+            (0, A.jsx)(t, {
               text: R.strings.comp7_ext.entryPointTooltip.modeDescription(),
               binding: {
                 mode: (0, A.jsx)("div", {
@@ -144,4 +144,4 @@ var x = e(p(), 1),
       ],
     });
   });
-i((0, A.jsx)(g, { children: (0, A.jsx)(b, { children: (0, A.jsx)(T, {}) }) }));
+o((0, A.jsx)(g, { children: (0, A.jsx)(b, { children: (0, A.jsx)(T, {}) }) }));

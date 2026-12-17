@@ -2,14 +2,14 @@ import { r as e } from "../chunks/rolldown-runtime.js";
 import {
   Ai as s,
   Ar as a,
-  Bo as r,
-  Br as t,
-  Ci as i,
-  Gr as n,
-  Kr as o,
-  Or as l,
-  Si as d,
-  Ua as c,
+  Br as r,
+  Ci as t,
+  Gr as i,
+  Kr as n,
+  Or as o,
+  Si as l,
+  Ua as d,
+  Vo as c,
   Zr as b,
   aa as _,
   go as u,
@@ -26,12 +26,12 @@ import {
 import "../chunks/globals.js";
 import { a as x, o as L } from "../chunks/vendor.js";
 import { t as N } from "../chunks/useParseRewards.js";
-var k = e(r()),
+var k = e(c()),
   C = e(L()),
   S = "CloseButton_49a682e7",
-  B = "CloseButton_icon_b31f68a5",
-  I = "CloseButton_iconHover_b5894825",
-  y = "Page_close_401a9518",
+  I = "CloseButton_icon_b31f68a5",
+  y = "CloseButton_iconHover_b5894825",
+  B = "Page_close_401a9518",
   M = e(h()),
   H = ({
     onClick: e,
@@ -46,7 +46,7 @@ var k = e(r()),
   }) => {
     s(e);
     return (0, M.jsxs)("div", {
-      className: (0, C.default)(S, y, a),
+      className: (0, C.default)(S, B, a),
       onMouseEnter: (e) => {
         (t?.(e), u.sound(l));
       },
@@ -61,8 +61,8 @@ var k = e(r()),
       },
       onClick: e,
       children: [
-        (0, M.jsx)("div", { className: (0, C.default)(B, r?.icon) }),
-        (0, M.jsx)("div", { className: (0, C.default)(I, r?.iconHover) }),
+        (0, M.jsx)("div", { className: (0, C.default)(I, r?.icon) }),
+        (0, M.jsx)("div", { className: (0, C.default)(y, r?.iconHover) }),
       ],
     });
   },
@@ -94,7 +94,7 @@ var k = e(r()),
       children: w.isHigh()
         ? (0, M.jsxs)(M.Fragment, {
             children: [
-              (0, M.jsx)(l, {
+              (0, M.jsx)(o, {
                 onAnimationDone: g,
                 width: O.width,
                 height: O.height,
@@ -145,7 +145,7 @@ var k = e(r()),
       children: [
         r === z.Completed && (0, M.jsx)($, { className: q.animatedBg }),
         (0, M.jsx)("div", { className: q.ribbon }),
-        c(a, (e, s) =>
+        d(a, (e, s) =>
           (0, M.jsxs)(
             "div",
             {
@@ -163,16 +163,16 @@ var k = e(r()),
   }),
   G = "Header_bbfb94eb",
   K = "Header_subTitle_ab861848",
-  Z = "Header_title_818ec59a",
-  J = R.strings.comp7_light.battleQuestAwards,
-  V = x(function () {
+  V = "Header_title_818ec59a",
+  Z = R.strings.comp7_light.battleQuestAwards,
+  J = x(function () {
     const { model: e } = U(),
       { battleStatus: s, level: a } = e.root.get();
     return (0, M.jsxs)("div", {
       className: G,
       children: [
-        (0, M.jsx)("span", { className: K, children: J.subTitle() }),
-        (0, M.jsx)(j, { text: `${J.title.$dyn(s)}`, classMix: Z, binding: { level: a } }),
+        (0, M.jsx)("span", { className: K, children: Z.subTitle() }),
+        (0, M.jsx)(j, { text: `${Z.title.$dyn(s)}`, classMix: V, binding: { level: a } }),
       ],
     });
   }),
@@ -184,12 +184,12 @@ var k = e(r()),
   re = x(function () {
     const { controls: e } = U(),
       { mediaSize: a } = _(),
-      r = a >= f.Large ? t.sizes.large : t.sizes.small,
+      i = a >= f.Large ? r.sizes.large : r.sizes.small,
       n = A({
         from: { opacity: 0 },
         to: { opacity: 1 },
         leave: { opacity: 0 },
-        config: i.molasses,
+        config: t.molasses,
       });
     return (
       (0, k.useEffect)(() => {
@@ -198,17 +198,17 @@ var k = e(r()),
       s(e.close),
       (0, M.jsx)("div", {
         className: X,
-        children: (0, M.jsxs)(d.div, {
+        children: (0, M.jsxs)(l.div, {
           className: Y,
           style: { ...n },
           children: [
-            (0, M.jsx)(V, {}),
+            (0, M.jsx)(J, {}),
             (0, M.jsx)("div", { className: ae, children: (0, M.jsx)(F, {}) }),
             (0, M.jsx)("div", {
               className: ee,
-              children: (0, M.jsx)(t, {
-                theme: t.themes.primary,
-                size: r,
+              children: (0, M.jsx)(r, {
+                theme: r.themes.primary,
+                size: i,
                 onClick: e.approve,
                 className: se,
                 children: R.strings.comp7_light.battleQuestAwards.button(),
@@ -220,4 +220,4 @@ var k = e(r()),
       })
     );
   });
-o((0, M.jsx)(n, { children: (0, M.jsx)(P, { children: (0, M.jsx)(re, {}) }) }));
+n((0, M.jsx)(i, { children: (0, M.jsx)(P, { children: (0, M.jsx)(re, {}) }) }));

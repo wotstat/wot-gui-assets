@@ -1,28 +1,28 @@
 import { r as s } from "../../chunks/rolldown-runtime.js";
 import {
-  En as e,
-  G as a,
-  Ia as r,
-  Mn as t,
-  On as n,
-  Pn as o,
-  To as l,
-  a as i,
-  c,
-  cr as d,
-  hi as _,
-  io as m,
-  ir as x,
+  Ba as e,
+  Fn as a,
+  J as r,
+  Ln as t,
+  Mn as n,
+  Oo as o,
+  Pn as l,
+  Sa as i,
+  _r as c,
+  c as d,
+  cr as _,
+  dr as m,
+  fr as x,
   jn as u,
   kn as g,
-  pr as j,
-  sr as p,
-  va as b,
-  vo as v,
+  s as j,
+  so as b,
+  xo as p,
+  yi as N,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
-import { o as N, s as h } from "../../chunks/vendor.js";
-import { n as w, r as f } from "../../chunks/date-time-utils.js";
+import { o as v, s as w } from "../../chunks/vendor.js";
+import { n as f, r as h } from "../../chunks/date-time-utils.js";
 var P = (function (s) {
     return (
       (s.COMMON = "common"),
@@ -32,34 +32,34 @@ var P = (function (s) {
       s
     );
   })({}),
-  k = s(v(), 1),
-  [E, S] = j()(
+  k = s(p(), 1),
+  [E, S] = c()(
     ({ observableModel: s }) => ({
       root: s.object(),
       rewardsCommon: s.array("rewardsCommon"),
       rewardsElite: s.array("rewardsElite"),
     }),
-    r,
+    e,
   ),
-  y = s(h(), 1),
-  C = "IconTextBlock_4710821f",
-  B = "IconTextBlock_icon_753334c6",
+  y = s(w(), 1),
+  B = "IconTextBlock_4710821f",
+  C = "IconTextBlock_icon_753334c6",
   T = "IconTextBlock_text_e1bd5a75",
-  I = _(),
+  I = N(),
   O = (0, k.memo)(function ({ icon: s, text: e, className: a }) {
     const r = (0, k.useMemo)(() => ({ backgroundImage: `url(${s})` }), [s]);
     return (0, I.jsxs)("div", {
-      className: (0, y.default)(C, a),
+      className: (0, y.default)(B, a),
       children: [
-        (0, I.jsx)("div", { className: B, style: r }),
-        (0, I.jsx)(i, { classMix: T, text: e }),
+        (0, I.jsx)("div", { className: C, style: r }),
+        (0, I.jsx)(j, { classMix: T, text: e }),
       ],
     });
   }),
   L = "ClaimInfo_63bb6cbd",
   G = "ClaimInfo_unlock_1bd5fae",
-  U = l.resolve("strings"),
-  D = N(function ({ className: s = "" }) {
+  U = o.resolve("strings"),
+  D = v(function ({ className: s = "" }) {
     const { model: e } = S(),
       { notChosenRewardCount: a } = e.root.get();
     return (0, I.jsx)("div", {
@@ -86,23 +86,23 @@ function H() {
   });
 }
 var $ = "Rewards_69001186";
-function Y({ className: s = "", children: e = null }) {
+function F({ className: s = "", children: e = null }) {
   return (0, I.jsx)("div", { className: (0, y.default)($, s), children: e });
 }
-var F = "Separator_a3ff07";
+var Y = "Separator_a3ff07";
 function z({ className: s = "" }) {
-  return (0, I.jsx)("div", { className: (0, y.default)(F, s) });
+  return (0, I.jsx)("div", { className: (0, y.default)(Y, s) });
 }
 var V = "EndSoon_f7bd83d6",
   X = "EndSoon_content_a59b8e14",
-  W = "EndSoon_timerLight_51f00759",
-  q = "EndSoon_timer_776ec8b",
-  J = "EndSoon_timerIcon_eab8dcfa",
+  J = "EndSoon_timerLight_51f00759",
+  W = "EndSoon_timer_776ec8b",
+  q = "EndSoon_timerIcon_eab8dcfa",
   K = "EndSoon_timerLabel_4d3035fe",
   Q = "EndSoon_timerValue_f7b6b905",
   Z = "EndSoon_hurryUp_442e4698",
   ss = R.strings.battle_pass.tooltips.inProgress,
-  es = N(function ({ className: s }) {
+  es = v(function ({ className: s }) {
     const { model: e } = S(),
       { timeTillEnd: a } = e.root.get();
     return (0, I.jsx)("div", {
@@ -111,10 +111,10 @@ var V = "EndSoon_f7bd83d6",
         className: (0, y.default)(s, X),
         children: [
           (0, I.jsxs)("div", {
-            className: q,
+            className: W,
             children: [
-              (0, I.jsx)("div", { className: W }),
               (0, I.jsx)("div", { className: J }),
+              (0, I.jsx)("div", { className: q }),
               (0, I.jsx)("div", { className: K, children: ss.timeLeft() }),
               (0, I.jsx)("div", { className: Q, children: a }),
             ],
@@ -126,7 +126,7 @@ var V = "EndSoon_f7bd83d6",
   }),
   as = "Level_92373847",
   rs = "Level_label_b141d366",
-  ts = N(function () {
+  ts = v(function () {
     const { model: s } = S(),
       { level: e } = s.root.get();
     return (0, I.jsxs)(I.Fragment, {
@@ -157,45 +157,45 @@ function cs({ currentPoints: s, maxPoints: e, className: a = "" }) {
 var ds = "Progression_af1cb3b",
   _s = "Progression_progressionBar_871f5c5",
   ms = "Progression_points_fa2aa3d9",
-  xs = N(function ({ className: s = "" }) {
+  xs = v(function ({ className: s = "" }) {
     const { model: e } = S(),
-      { currentPoints: r, maxPoints: t } = e.root.get();
+      { currentPoints: a, maxPoints: t } = e.root.get();
     return (0, I.jsxs)("div", {
       className: (0, y.default)(ds, s),
       children: [
-        (0, I.jsx)(a, {
-          value: r,
+        (0, I.jsx)(r, {
+          value: a,
           maxValue: t,
-          size: a.sizes.large,
+          size: r.sizes.large,
           className: _s,
-          children: (0, I.jsx)(a.Fill, {}),
+          children: (0, I.jsx)(r.Fill, {}),
         }),
-        (0, I.jsx)(cs, { maxPoints: t, currentPoints: r, className: ms }),
+        (0, I.jsx)(cs, { maxPoints: t, currentPoints: a, className: ms }),
       ],
     });
   }),
   us = "ExpireTime_d2bc0e02",
   gs = "ExpireTime_light_ff99b79d",
   js = "ExpireTime_icon_8036e60f",
-  ps = "ExpireTime_value_9bb07917",
-  bs = N(function () {
+  bs = "ExpireTime_value_9bb07917",
+  ps = v(function () {
     const { model: s } = S(),
       { expireTime: e } = s.root.get(),
-      a = w(f(e), !1);
+      a = f(h(e), !1);
     return (0, I.jsxs)("div", {
       className: us,
       children: [
         (0, I.jsx)("div", { className: gs }),
         (0, I.jsx)("div", { className: js }),
-        (0, I.jsx)("div", { className: ps, children: a }),
+        (0, I.jsx)("div", { className: bs, children: a }),
       ],
     });
   }),
-  vs = "Header_71860ac",
-  Ns = "Header_chapter_92802c23",
-  hs = "Header_name_b8e323e7",
-  ws = l.resolve("strings"),
-  fs = N(function () {
+  Ns = "Header_71860ac",
+  vs = "Header_chapter_92802c23",
+  ws = "Header_name_b8e323e7",
+  fs = o.resolve("strings"),
+  hs = v(function () {
     const { model: s } = S(),
       { chapter: e, expireTime: a } = s.root.get(),
       r = (() => {
@@ -208,19 +208,19 @@ var ds = "Progression_af1cb3b",
         }
       })();
     return (0, I.jsxs)("div", {
-      className: vs,
+      className: Ns,
       children: [
         (0, I.jsxs)("div", {
-          className: Ns,
+          className: vs,
           children: [
             (0, I.jsx)("div", {
-              className: hs,
-              children: (0, I.jsx)(x, {
+              className: ws,
+              children: (0, I.jsx)(_, {
                 text: R.strings.battle_pass.tooltips.inProgress.chapter(),
-                binding: { name: ws.readOrEmpty(`R.strings.battle_pass.chapter.fullName.c_${e}`) },
+                binding: { name: fs.readOrEmpty(`R.strings.battle_pass.chapter.fullName.c_${e}`) },
               }),
             }),
-            r && (0, I.jsx)(bs, {}),
+            r && (0, I.jsx)(ps, {}),
           ],
         }),
         (0, I.jsx)(ts, {}),
@@ -243,16 +243,16 @@ var ds = "Progression_af1cb3b",
     overlay: "RewardsBlock_overlay_adaa44ea",
   },
   Rs = [
-    o.PROGRESSION_STYLE_UPGRADED_1,
-    o.PROGRESSION_STYLE_UPGRADED_2,
-    o.PROGRESSION_STYLE_UPGRADED_3,
-    o.PROGRESSION_STYLE_UPGRADED_4,
+    t.PROGRESSION_STYLE_UPGRADED_1,
+    t.PROGRESSION_STYLE_UPGRADED_2,
+    t.PROGRESSION_STYLE_UPGRADED_3,
+    t.PROGRESSION_STYLE_UPGRADED_4,
   ];
-function ks({ label: s, isLocked: a = !1, rewards: { items: r } }) {
-  const o = r.length > 1 && r.length % 2 == 1,
-    l = 1 === r.length,
+function ks({ label: s, isLocked: e = !1, rewards: { items: r } }) {
+  const t = r.length > 1 && r.length % 2 == 1,
+    o = 1 === r.length,
     i = 2 === r.length,
-    c = l ? t.S180x135 : t.Small,
+    c = o ? a.S180x135 : a.Small,
     d = r.every(({ value: s }) => {
       const e = Number(s.value);
       return !isNaN(e) && e > 1;
@@ -262,33 +262,33 @@ function ks({ label: s, isLocked: a = !1, rewards: { items: r } }) {
     children: [
       (0, I.jsxs)("div", {
         className: Ps.nextRewards,
-        children: [a && (0, I.jsx)("div", { className: Ps.lockIcon }), s],
+        children: [e && (0, I.jsx)("div", { className: Ps.lockIcon }), s],
       }),
       (0, I.jsx)("div", {
-        className: (0, y.default)(Ps.rewardsList, a && Ps.rewardsList__locked),
-        children: r.map((s, a) => {
-          const r = ((s, e) => ({
+        className: (0, y.default)(Ps.rewardsList, e && Ps.rewardsList__locked),
+        children: r.map((s, e) => {
+          const a = ((s, e) => ({
               name: s.item || s.name,
-              image: g(s, e),
+              image: n(s, e),
               special: s.overlayType,
               value: s.value,
-              valueType: u(s.name),
+              valueType: l(s.name),
             }))(s.value, c),
-            t = null !== n(r.special),
-            _ = r.special && Rs.includes(r.special);
-          return (0, k.createElement)(e, {
-            ...r,
+            r = null !== u(a.special),
+            _ = a.special && Rs.includes(a.special);
+          return (0, k.createElement)(g, {
+            ...a,
             size: c,
-            key: `${r.name}_${a}`,
+            key: `${a.name}_${e}`,
             className: (0, y.default)(
               !i && Ps.reward,
-              a > 0 && Ps.reward__next,
+              e > 0 && Ps.reward__next,
               _ && Ps.reward__styleUpgrade,
-              d && !o && Ps.reward__wide,
-              o && a % 2 == 1 && Ps.reward__shiftUp,
-              l && Ps.reward__single,
+              d && !t && Ps.reward__wide,
+              t && e % 2 == 1 && Ps.reward__shiftUp,
+              o && Ps.reward__single,
             ),
-            classNames: { overlay: (0, y.default)(!t && l && Ps.overlay) },
+            classNames: { overlay: (0, y.default)(!r && o && Ps.overlay) },
           });
         }),
       }),
@@ -298,11 +298,11 @@ function ks({ label: s, isLocked: a = !1, rewards: { items: r } }) {
 var Es = "InProgressContent_a8ca87b2",
   Ss = "InProgressContent_content_524dcedb",
   ys = "InProgressContent_rewards_63eaef96",
-  Cs = "InProgressContent_unlockBattlePass_21685866",
-  Bs = "InProgressContent_claim_3d8980c7",
+  Bs = "InProgressContent_unlockBattlePass_21685866",
+  Cs = "InProgressContent_claim_3d8980c7",
   Ts = "InProgressContent_separatorWrapper_4624de44",
   Is = R.strings.battle_pass.tooltips,
-  Os = N(function () {
+  Os = v(function () {
     const { model: s } = S(),
       { timeTillEnd: e, isBattlePassPurchased: a, notChosenRewardCount: r } = s.root.get(),
       t = s.rewardsCommon.get(),
@@ -315,8 +315,8 @@ var Es = "InProgressContent_a8ca87b2",
         (0, I.jsxs)("div", {
           className: Ss,
           children: [
-            (0, I.jsx)(fs, {}),
-            (0, I.jsxs)(Y, {
+            (0, I.jsx)(hs, {}),
+            (0, I.jsxs)(F, {
               className: ys,
               children: [
                 (0, I.jsx)(ks, { label: Is.inProgress.baseReward(), rewards: t }),
@@ -328,14 +328,14 @@ var Es = "InProgressContent_a8ca87b2",
               (0, I.jsx)(O, {
                 icon: R.images.gui.maps.icons.battlePass.progression.icon_lock_current_small(),
                 text: Is.unlockBattlePass(),
-                className: Cs,
+                className: Bs,
               }),
           ],
         }),
         (0, I.jsx)(H, {}),
         l &&
           (0, I.jsxs)(I.Fragment, {
-            children: [(0, I.jsx)(z, { className: Ts }), (0, I.jsx)(D, { className: Bs })],
+            children: [(0, I.jsx)(z, { className: Ts }), (0, I.jsx)(D, { className: Cs })],
           }),
         o && (0, I.jsx)(es, {}),
       ],
@@ -364,21 +364,21 @@ var Ds = {
   },
   Ms = (s, e) => ({
     name: s.item || s.name,
-    image: g(s, e),
+    image: n(s, e),
     special: s.overlayType,
     value: s.value,
-    valueType: u(s.name),
+    valueType: l(s.name),
   });
-function As({ rewards: { items: s }, className: a = "" }) {
-  const r = s.length < 3 ? t.S180x135 : t.Big;
+function As({ rewards: { items: s }, className: e = "" }) {
+  const r = s.length < 3 ? a.S180x135 : a.Big;
   return (0, I.jsxs)("div", {
-    className: (0, y.default)(Ds.base, a),
+    className: (0, y.default)(Ds.base, e),
     children: [
       (0, I.jsx)("div", { className: Ds.ribbon }),
       (0, I.jsx)("div", {
         className: Ds.rewards,
-        children: b(s, (s, a) =>
-          (0, I.jsx)(e, { ...Ms(s, r), className: Ds[`reward__${r}`], size: r }, `${s.name}_${a}`),
+        children: i(s, (s, e) =>
+          (0, I.jsx)(g, { ...Ms(s, r), className: Ds[`reward__${r}`], size: r }, `${s.name}_${e}`),
         ),
       }),
     ],
@@ -386,13 +386,13 @@ function As({ rewards: { items: s }, className: a = "" }) {
 }
 var Hs = "PostProgressionContent_61673cb3",
   $s = "PostProgressionContent_header_77b88a64",
-  Ys = "PostProgressionContent_content_1f2bfa15",
-  Fs = "PostProgressionContent_rewardsBlock_f655ecd1",
+  Fs = "PostProgressionContent_content_1f2bfa15",
+  Ys = "PostProgressionContent_rewardsBlock_f655ecd1",
   zs = "PostProgressionContent_claim_9123d952",
   Vs = "PostProgressionContent_separatorFirst_83f78bef",
   Xs = "PostProgressionContent_separatorSecond_17c63b4",
-  Ws = "PostProgressionContent_unlockBattlePass_c45d32a9",
-  qs = N(function () {
+  Js = "PostProgressionContent_unlockBattlePass_c45d32a9",
+  Ws = v(function () {
     const { model: s } = S(),
       { isBattlePassPurchased: e, notChosenRewardCount: a } = s.root.get(),
       r = s.rewardsCommon.get(),
@@ -401,11 +401,11 @@ var Hs = "PostProgressionContent_61673cb3",
       className: Hs,
       children: [
         (0, I.jsx)(Us, { className: $s }),
-        (0, I.jsx)(As, { rewards: r, className: Fs }),
+        (0, I.jsx)(As, { rewards: r, className: Ys }),
         (0, I.jsx)(H, {}),
         (t || !e) && (0, I.jsx)(z, { className: Vs }),
         (0, I.jsxs)("div", {
-          className: Ys,
+          className: Fs,
           children: [
             t && (0, I.jsx)(D, { className: (0, y.default)(e && zs) }),
             t && !e && (0, I.jsx)(z, { className: Xs }),
@@ -414,7 +414,7 @@ var Hs = "PostProgressionContent_61673cb3",
                 children: (0, I.jsx)(O, {
                   icon: R.images.gui.maps.icons.battlePass.progression.icon_lock_current_small(),
                   text: R.strings.battle_pass.tooltips.unlockBattlePassForPostProgression(),
-                  className: Ws,
+                  className: Js,
                 }),
               }),
           ],
@@ -422,16 +422,16 @@ var Hs = "PostProgressionContent_61673cb3",
       ],
     });
   }),
-  Js = N(function () {
+  qs = v(function () {
     const { model: s } = S(),
       { chapterType: e } = s.root.get();
-    return e === P.POST_PROGRESSION ? (0, I.jsx)(qs, {}) : (0, I.jsx)(Os, {});
+    return e === P.POST_PROGRESSION ? (0, I.jsx)(Ws, {}) : (0, I.jsx)(Os, {});
   });
-d(
+x(
   (0, I.jsx)(E, {
-    children: (0, I.jsx)(p, {
-      children: (0, I.jsx)(c, {
-        children: (0, I.jsx)(c.Decorator, { children: (0, I.jsx)(Js, {}) }),
+    children: (0, I.jsx)(m, {
+      children: (0, I.jsx)(d, {
+        children: (0, I.jsx)(d.Decorator, { children: (0, I.jsx)(qs, {}) }),
       }),
     }),
   }),

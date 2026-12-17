@@ -32,6 +32,7 @@
     {"type": "String", "id": "R.strings.comp7_core.prebattleTimer.ban.additionalInfo", "path": "comp7_core.comp7_core", "parameters": {"key": "prebattleTimer/ban/additionalInfo"}},
     {"type": "String", "id": "R.strings.comp7_core.prebattleTimer.pick.header", "path": "comp7_core.comp7_core", "parameters": {"key": "prebattleTimer/pick/header"}},
     {"type": "String", "id": "R.strings.comp7_core.battleModifiers.subMode.modifierDescription.night_maps", "path": "comp7_core.comp7_core", "parameters": {"key": "battleModifiers/subMode/modifierDescription/night_maps"}},
+    {"type": "String", "id": "R.strings.comp7_core.playersPanel.poiSummary.captured", "path": "comp7_core.comp7_core", "parameters": {"key": "playersPanel/poiSummary/captured"}},
     {"type": "String", "id": "R.strings.ingame_help.detailsHelp.comp7Core.roleSkills.title", "path": "comp7_core.ingame_help.extend", "parameters": {"key": "detailsHelp/comp7Core/roleSkills/title"}},
     {"type": "String", "id": "R.strings.ingame_help.detailsHelp.comp7Core.roleSkills", "path": "comp7_core.ingame_help.extend", "parameters": {"key": "detailsHelp/comp7Core/roleSkills"}},
     {"type": "String", "id": "R.strings.ingame_help.detailsHelp.comp7Core.poi.title", "path": "comp7_core.ingame_help.extend", "parameters": {"key": "detailsHelp/comp7Core/poi/title"}},

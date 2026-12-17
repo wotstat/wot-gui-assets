@@ -1,0 +1,501 @@
+import {
+  S as e,
+  _ as i,
+  a as r,
+  d as t,
+  f as a,
+  g as s,
+  h as o,
+  i as n,
+  m as d,
+  n as l,
+  o as m,
+  p as c,
+  r as u,
+  t as f,
+  v as _,
+  y as E,
+} from "../../chunks/lib.js";
+import { t as T } from "../../chunks/vendor.js";
+var [D, A] = m("ModifiersTooltipModelProvider")(({ observableModel: e }) => {
+    const i = {
+        ...e.primitives(["modifiersDomain"]),
+        modifiers: e.arrayClone("modifiers"),
+        modifiersGroups: e.arrayClone("modifiersGroups"),
+      },
+      t = r.model((e) => c(i.modifiers.get(), e)),
+      a = r.primitive((e) =>
+        r.model((r) => {
+          const t = c(i.modifiersGroups.get(), e);
+          if (t) return c(t.modifiers, r);
+        }),
+      );
+    return { ...i, computes: { modifiersByIndex: t, modifiersGroupsByIndex: a } };
+  }, o),
+  I = (function (e) {
+    return (
+      (e.FAKE_MODIFIER = "fakeModifier"),
+      (e.VEHICLE_HEALTH = "vehicleHealth"),
+      (e.GRAVITY_FACTOR = "gravityFactor"),
+      (e.DISP_FACTOR_CHASSIS_MOVEMENT = "dispFactorChassisMovement"),
+      (e.DISP_FACTOR_CHASSIS_ROTATION = "dispFactorChassisRotation"),
+      (e.TURRET_ROTATION_SPEED = "turretRotationSpeed"),
+      (e.GUN_ROTATION_SPEED = "gunRotationSpeed"),
+      (e.RELOAD_TIME = "reloadTime"),
+      (e.TWIN_GUN_RELOAD_TIME = "twinGunReloadTime"),
+      (e.CLIP_INTERVAL = "clipInterval"),
+      (e.BURST_INTERVAL = "burstInterval"),
+      (e.AUTORELOAD_TIME = "autoreloadTime"),
+      (e.AIMING_TIME = "aimingTime"),
+      (e.SHOT_DISPERSION_RADIUS = "shotDispersionRadius"),
+      (e.DISP_FACTOR_TURRET_ROTATION = "dispFactorTurretRotation"),
+      (e.DISP_FACTOR_AFTER_SHOT = "dispFactorAfterShot"),
+      (e.DISP_FACTOR_WHILE_GUN_DAMAGED = "dispFactorWhileGunDamaged"),
+      (e.SHELL_GRAVITY = "shellGravity"),
+      (e.SHELL_SPEED = "shellSpeed"),
+      (e.DAMAGE_RANDOMIZATION = "damageRandomization"),
+      (e.PIERCING_POWER_RANDOMIZATION = "piercingPowerRandomization"),
+      (e.NORMALIZATION_ANGLE = "normalizationAngle"),
+      (e.RICOCHET_ANGLE = "ricochetAngle"),
+      (e.ENGINE_POWER = "enginePower"),
+      (e.ENGINE_FIRE_FACTOR = "engineFireFactor"),
+      (e.FW_MAX_SPEED = "fwMaxSpeed"),
+      (e.BK_MAX_SPEED = "bkMaxSpeed"),
+      (e.ROTATION_SPEED_ON_STILL = "rotationSpeedOnStill"),
+      (e.ROTATION_SPEED_ON_MOVE = "rotationSpeedOnMove"),
+      (e.INVISIBILITY_ON_STILL = "invisibilityOnStill"),
+      (e.INVISIBILITY_ON_MOVE = "invisibilityOnMove"),
+      (e.VISION_RADIUS = "visionRadius"),
+      (e.RADIO_DISTANCE = "radioDistance"),
+      (e.BATTLE_LENGTH = "battleLength"),
+      (e.VEHICLE_RAMMING_DAMAGE = "vehicleRammingDamage"),
+      (e.VEHICLE_PRESSURE_DAMAGE = "vehiclePressureDamage"),
+      (e.TURRET_RAMMING_DAMAGE = "turretRammingDamage"),
+      (e.TURRET_PRESSURE_DAMAGE = "turretPressureDamage"),
+      (e.ENV_HULL_DAMAGE = "envHullDamage"),
+      (e.ENV_CHASSIS_DAMAGE = "envChassisDamage"),
+      (e.ENV_TANKMAN_DAMAGE_CHANCE = "envTankmanDamageChance"),
+      (e.ENV_MODULE_DAMAGE_CHANCE = "envModuleDamageChance"),
+      (e.REPAIR_SPEED = "repairSpeed"),
+      (e.VISION_MIN_RADIUS = "visionMinRadius"),
+      (e.VISION_MAX_RADIUS = "visionMaxRadius"),
+      (e.VISION_TIME = "visionTime"),
+      (e.EQUIPMENT_COOLDOWN = "equipmentCooldown"),
+      (e.INVISIBILITY_FACTOR_AT_SHOT = "invisibilityFactorAtShot"),
+      (e.VEHICLE_AOI_RADIUS = "vehicleAoIRadius"),
+      (e.DEVICE_DAMAGE_FIRST = "deviceDamageFirst"),
+      (e.AMMO_BAY_HEALTH = "ammoBayHealth"),
+      (e.ENGINE_HEALTH = "engineHealth"),
+      (e.FUEL_TANK_HEALTH = "fuelTankHealth"),
+      (e.TURRET_ROTATOR_HEALTH = "turretRotatorHealth"),
+      (e.SURVEYING_DEVICE_HEALTH = "surveyingDeviceHealth"),
+      (e.CHASSIS_HEALTH = "chassisHealth"),
+      (e.GUN_HEALTH = "gunHealth"),
+      e
+    );
+  })({}),
+  p = (function (e) {
+    return (
+      (e.UNDEFINED = "undefined"),
+      (e.METERS_PER_SECOND = "metersPerSecond"),
+      (e.KILOMETERS_PER_HOUR = "km_per_hour"),
+      (e.RADIANS = "radians"),
+      (e.DEGREES = "degrees"),
+      (e.DEGREES_PER_SECOND = "degrees_per_second"),
+      (e.HIT_POINTS = "hitPoints"),
+      (e.MILLIMETERS = "millimeters"),
+      (e.METERS = "meters"),
+      (e.SECONDS = "seconds"),
+      (e.MINUTES = "minutes"),
+      (e.RADIANS_PER_SECOND = "radians_per_second"),
+      (e.METER_PER_SECOND_SQUARED = "meter_per_second_squared"),
+      (e.PROBABILITY = "probability"),
+      (e.DEVIATION = "deviation"),
+      (e.LOGIC = "logic"),
+      (e.HORSEPOWER = "horsepower"),
+      e
+    );
+  })({}),
+  N = (function (e) {
+    return ((e.UNDEFINED = "undefined"), (e.VAL = "val"), (e.MUL = "mul"), (e.ADD = "add"), e);
+  })({}),
+  O = class {
+    static useType = {
+      oneOf:
+        (...e) =>
+        (i) =>
+          e.some((e) => i.useType === e),
+    };
+    static modificationType = {
+      oneOf:
+        (...e) =>
+        (i) =>
+          e.some((e) => i.modificationType === e),
+    };
+    static value = { isPositiveInteger: (e) => e.value >= 1 && Number.isInteger(e.value) };
+  },
+  v =
+    (...e) =>
+    (i) =>
+      0 !== e.length && e.every((e) => e(i)),
+  S = class {
+    static multiplierToPercent = (e) => 100 * e - 100;
+    static radiansToDegrees = (e) => e * (180 / Math.PI);
+    static metPerSecondToKmPerHour = (e) => 3.6 * e;
+    static radiansPerSecondToDegreesPerSecond = (e) => e * (180 / Math.PI);
+    static probabilityToPercent = (e) => 100 * e;
+    static default = (e) => e;
+  },
+  P = R.strings.modifier_formatter.modifier.format,
+  h = (e) => (r, t, a) => s(i(e, { value: g.default(r, t, a) })),
+  g = class {
+    static default = (i, r, t) =>
+      `${i >= 0 ? t : ""}${((i, r) => e.formatReal("woZeroDigits", r > 0 ? i : Math.round(i), r))(i, r)}`;
+    static percent = h(P.percentage());
+    static multiplier = h(P.multiplier());
+    static hitPoints = h(P.hitpoints());
+    static seconds = h(P.seconds());
+    static minutes = h(P.minutes());
+    static deviation = h(P.deviation());
+    static millimeters = h(P.millimeters());
+    static degree = h(P.degrees());
+    static meters = h(P.meters());
+    static kmPerHour = h(P.km_per_hour());
+    static metersPerSecond = h(P.meters_per_second());
+    static degreesPerSecond = h(P.degrees_per_second());
+    static meterPerSecondSquared = h(P.meter_per_second_squared());
+    static horsepower = h(P.horsepower());
+    static logic = (e) =>
+      e
+        ? R.strings.modifier_formatter.modifier.format.logic.on()
+        : s(R.strings.modifier_formatter.modifier.format.logic.off());
+    static time = (e, r, t) =>
+      s(
+        `${e >= 0 ? t : "-"}${(({ days: e, hours: r, minutes: t }) => {
+          const a = R.strings.common.duration;
+          if (e >= 1) {
+            const t = i(a.days(), { days: e });
+            return 0 === r ? t : `${t} ${i(a.hours(), { hours: r })}`;
+          }
+          if (r >= 1) {
+            const e = i(a.hours(), { hours: r });
+            return 0 === t ? e : `${e} ${i(a.minutes(), { minutes: t })}`;
+          }
+          return i(a.minutes(), { minutes: t || 1 });
+        })(_(Math.abs(e)))}`,
+      );
+  },
+  M = {
+    generalOverrides: [
+      {
+        condition: O.useType.oneOf(N.MUL),
+        valueConverter: S.multiplierToPercent,
+        numberOfDecimals: 0,
+        formatter: g.percent,
+      },
+      {
+        condition: v(O.useType.oneOf(N.MUL), O.value.isPositiveInteger),
+        valueConverter: S.default,
+        numberOfDecimals: 0,
+        prefixForPositiveValue: "",
+        formatter: g.multiplier,
+      },
+      { condition: O.useType.oneOf(N.VAL), prefixForPositiveValue: "" },
+    ],
+    defaultPrefixForPositiveValue: "+",
+    physTypes: {
+      [p.UNDEFINED]: { overrides: [], defaultNumberOfDecimals: 2, defaultFormatter: g.default },
+      [p.RADIANS]: {
+        overrides: [
+          { condition: O.useType.oneOf(N.ADD, N.VAL), valueConverter: S.radiansToDegrees },
+        ],
+        defaultNumberOfDecimals: 0,
+        defaultFormatter: g.degree,
+      },
+      [p.DEGREES]: { overrides: [], defaultNumberOfDecimals: 0, defaultFormatter: g.degree },
+      [p.HIT_POINTS]: { overrides: [], defaultNumberOfDecimals: 0, defaultFormatter: g.hitPoints },
+      [p.METERS_PER_SECOND]: {
+        overrides: [
+          {
+            condition: v(
+              O.modificationType.oneOf(I.FW_MAX_SPEED, I.BK_MAX_SPEED),
+              O.useType.oneOf(N.VAL, N.ADD),
+            ),
+            valueConverter: S.metPerSecondToKmPerHour,
+            formatter: g.kmPerHour,
+          },
+        ],
+        defaultNumberOfDecimals: 0,
+        defaultFormatter: g.metersPerSecond,
+      },
+      [p.KILOMETERS_PER_HOUR]: {
+        overrides: [],
+        defaultNumberOfDecimals: 0,
+        defaultFormatter: g.kmPerHour,
+      },
+      [p.MILLIMETERS]: {
+        overrides: [],
+        defaultNumberOfDecimals: 0,
+        defaultFormatter: g.millimeters,
+      },
+      [p.SECONDS]: {
+        overrides: [
+          {
+            condition: v(O.modificationType.oneOf(I.BATTLE_LENGTH), O.useType.oneOf(N.VAL, N.ADD)),
+            formatter: g.time,
+          },
+        ],
+        defaultNumberOfDecimals: 2,
+        defaultFormatter: g.seconds,
+      },
+      [p.MINUTES]: { overrides: [], defaultNumberOfDecimals: 0, defaultFormatter: g.minutes },
+      [p.METERS]: {
+        overrides: [
+          {
+            condition: v(
+              O.modificationType.oneOf(I.VISION_MIN_RADIUS),
+              O.useType.oneOf(N.VAL, N.ADD),
+            ),
+            numberOfDecimals: 0,
+          },
+        ],
+        defaultNumberOfDecimals: 2,
+        defaultFormatter: g.meters,
+      },
+      [p.RADIANS_PER_SECOND]: {
+        overrides: [
+          {
+            condition: O.useType.oneOf(N.VAL, N.ADD),
+            valueConverter: S.radiansPerSecondToDegreesPerSecond,
+            formatter: g.degreesPerSecond,
+          },
+        ],
+        defaultNumberOfDecimals: 0,
+        defaultFormatter: g.degreesPerSecond,
+      },
+      [p.DEGREES_PER_SECOND]: {
+        overrides: [],
+        defaultNumberOfDecimals: 0,
+        defaultFormatter: g.degreesPerSecond,
+      },
+      [p.METER_PER_SECOND_SQUARED]: {
+        overrides: [],
+        defaultNumberOfDecimals: 2,
+        defaultFormatter: g.meterPerSecondSquared,
+      },
+      [p.PROBABILITY]: {
+        overrides: [
+          {
+            condition: O.useType.oneOf(N.VAL, N.ADD),
+            valueConverter: S.probabilityToPercent,
+            formatter: g.percent,
+          },
+        ],
+        defaultNumberOfDecimals: 0,
+        defaultFormatter: g.percent,
+      },
+      [p.DEVIATION]: {
+        overrides: [
+          {
+            condition: O.useType.oneOf(N.VAL),
+            valueConverter: S.probabilityToPercent,
+            numberOfDecimals: 0,
+            prefixForPositiveValue: "",
+            formatter: g.deviation,
+          },
+          {
+            condition: O.useType.oneOf(N.ADD),
+            valueConverter: S.probabilityToPercent,
+            numberOfDecimals: 0,
+            formatter: g.percent,
+          },
+        ],
+        defaultNumberOfDecimals: 2,
+        defaultFormatter: g.default,
+      },
+      [p.HORSEPOWER]: { overrides: [], defaultNumberOfDecimals: 0, defaultFormatter: g.horsepower },
+      [p.LOGIC]: { overrides: [], defaultNumberOfDecimals: 0, defaultFormatter: g.logic },
+    },
+  },
+  b = class {
+    formatRestriction = (e, i) => {
+      const r = { ...e, value: i, useType: N.VAL };
+      return this.formatModifier(r);
+    };
+    formatModifier = (e) => {
+      let i = M.physTypes[e.physicalType];
+      if (
+        (void 0 === i &&
+          (console.warn("Not found formatter for physicalType", e.physicalType),
+          (i = M.physTypes[p.UNDEFINED])),
+        void 0 === i)
+      )
+        throw Error(`Not found formatter for physicalType=${e.physicalType.toString()}`);
+      let r = i.defaultFormatter,
+        t = S.default,
+        a = i.defaultNumberOfDecimals,
+        s = M.defaultPrefixForPositiveValue;
+      for (const o of [M.generalOverrides, i.overrides])
+        for (const i of o)
+          i.condition(e) &&
+            ((r = i.formatter || r),
+            (t = i.valueConverter || t),
+            (a = i.numberOfDecimals ?? a),
+            (s = i.prefixForPositiveValue ?? s));
+      return r(t(e.value), a, s);
+    };
+  },
+  y = {
+    base: "Parameter_daf80af7",
+    value: "Parameter_value_1f79d373",
+    value__positive: "Parameter_value__positive_113d5674",
+    value__negative: "Parameter_value__negative_ed7675fb",
+    icon: "Parameter_icon_ca01d47b",
+    name: "Parameter_name_63eb3ad7",
+    restrictBlock: "Parameter_restrictBlock_9d7dd701",
+  },
+  L = t(),
+  C = (e) => R.strings.battle_modifiers.modifier.name.$dyn(e),
+  H = (e, r) => {
+    const t = ((e, r) => {
+      const t = r.limits;
+      if (2 === t.length) {
+        const o = {};
+        return (
+          a(t, (i) => {
+            o[i.limitType] = e.formatRestriction(r, i.value);
+          }),
+          s(
+            i(R.strings.battle_modifiers.modifiersDomainTooltip.restrict.twoRestriction(), {
+              min: i(R.strings.battle_modifiers.modifiersDomainTooltip.restrict.min(), {
+                value: o.min,
+              }),
+              max: i(R.strings.battle_modifiers.modifiersDomainTooltip.restrict.max(), {
+                value: o.max,
+              }),
+            }),
+          )
+        );
+      }
+      if (1 === t.length) {
+        const a = t[0],
+          o = R.strings.battle_modifiers.modifiersDomainTooltip.restrict.$dyn(a.limitType);
+        return "string" != typeof o
+          ? (console.warn(`prefix was not found for limitType: "${a.limitType}"`), null)
+          : s(
+              i(R.strings.battle_modifiers.modifiersDomainTooltip.restrict.oneRestriction(), {
+                restriction: i(o, { value: e.formatRestriction(r, a.value) }),
+              }),
+            );
+      }
+      return null;
+    })(e, r);
+    return null === t ? null : (0, L.jsx)("div", { className: y.restrictBlock, children: t });
+  },
+  F = T(function ({ value: e }) {
+    if (!e) return null;
+    if (e.useType === N.UNDEFINED)
+      return (0, L.jsxs)("div", {
+        className: y.base,
+        children: [
+          (0, L.jsx)("div", { className: y.icon }),
+          (0, L.jsx)("div", { className: y.name, children: C(e.resName) }),
+        ],
+      });
+    const i = new b();
+    return (0, L.jsxs)("div", {
+      className: y.base,
+      children: [
+        (0, L.jsx)("div", {
+          className: E(y.value, y[`value__${e.gameplayImpact}`]),
+          children: i.formatModifier(e),
+        }),
+        (0, L.jsxs)("div", {
+          className: y.name,
+          children: [(0, L.jsx)("div", { children: C(e.resName) }), H(i, e)],
+        }),
+      ],
+    });
+  }),
+  G = "ParamsList_2c6a5cbd",
+  x = "ParamsList_title_33a7e322",
+  V = "ParamsList_list_7553c85f",
+  U = T(function ({ modelGetter: e, title: i, itemsCount: r }) {
+    return 0 === r
+      ? null
+      : (0, L.jsxs)("div", {
+          className: G,
+          children: [
+            (0, L.jsx)("div", { className: x, children: i }),
+            (0, L.jsx)("div", {
+              className: V,
+              children: Array.from({ length: r }, (i, r) => (0, L.jsx)(F, { value: e(r) }, r)),
+            }),
+          ],
+        });
+  }),
+  j = "App_8a9fe534",
+  B = "App_header_be4c8fff",
+  w = "App_icon_908b1869",
+  $ = "App_headerText_ccda7665",
+  k = "App_separator_b5dadcd7",
+  W = "App_title_bea1db2e",
+  K = "App_description_b89c48f9",
+  Y = (e) => (i) => {
+    const r = R.strings.battle_modifiers.domain.$dyn(i);
+    return r ? r.$dyn(e) : (console.warn(`Modifier's ${e} was not found`, i), null);
+  },
+  q = Y("name"),
+  X = Y("description"),
+  Z = T(function () {
+    const { model: e } = A(),
+      i = e.modifiersDomain.get(),
+      r = e.modifiers.get(),
+      t = e.modifiersGroups.get();
+    return (0, L.jsxs)("div", {
+      className: j,
+      children: [
+        (0, L.jsxs)("div", {
+          className: B,
+          children: [
+            (0, L.jsx)(f, {
+              path: `R.images.battle_modifiers.gui.maps.icons.feature.domains.c_80x80.${i}`,
+              className: w,
+            }),
+            (0, L.jsxs)("div", {
+              className: $,
+              children: [
+                (0, L.jsx)("div", { className: W, children: q(i) }),
+                (0, L.jsx)("div", { className: K, children: X(i) }),
+              ],
+            }),
+          ],
+        }),
+        (0, L.jsx)("div", { className: k }),
+        (0, L.jsx)(U, {
+          modelGetter: e.computes.modifiersByIndex,
+          itemsCount: r.length,
+          title:
+            1 === r.length
+              ? R.strings.battle_modifiers.modifiersDomainTooltip.subtitle.single()
+              : R.strings.battle_modifiers.modifiersDomainTooltip.subtitle.plural(),
+        }),
+        d(t, ({ title: i, modifiers: r }, t) =>
+          (0, L.jsx)(
+            U,
+            { modelGetter: e.computes.modifiersGroupsByIndex(t), itemsCount: r.length, title: i },
+            t,
+          ),
+        ),
+      ],
+    });
+  });
+n(
+  (0, L.jsx)(D, {
+    children: (0, L.jsx)(u, {
+      children: (0, L.jsx)(l, {
+        children: (0, L.jsx)(l.Decorator, { children: (0, L.jsx)(Z, {}) }),
+      }),
+    }),
+  }),
+);

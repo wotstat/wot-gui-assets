@@ -14,12 +14,12 @@ import {
   at as m,
   gt as _,
   kr as b,
-  n as d,
+  l as d,
   ot as f,
   pn as h,
   qr as u,
-  r as y,
-  rn as x,
+  rn as y,
+  u as x,
   vr as v,
   yr as k,
   zt as j,
@@ -515,8 +515,8 @@ var [T, w] = a()(
               children: (0, q.jsx)(_, {
                 text: R.strings.battle_royale_infopage.eventTime(),
                 binding: {
-                  startDate: (0, q.jsx)(y, { datetime: a, format: o.ShortDate }),
-                  endDate: (0, q.jsx)(y, { datetime: s, format: o.ShortDate }),
+                  startDate: (0, q.jsx)(x, { datetime: a, format: o.ShortDate }),
+                  endDate: (0, q.jsx)(x, { datetime: s, format: o.ShortDate }),
                 },
               }),
             }),
@@ -952,7 +952,7 @@ for (const [, R] of Object.entries(lt)) ot.push(R.imagePath);
 var nt = () => {
     const [e, t] = (0, Y.useState)(0);
     return (
-      "success" === x(ot) &&
+      "success" === y(ot) &&
       (0, q.jsxs)("div", {
         className: rt.base,
         children: [

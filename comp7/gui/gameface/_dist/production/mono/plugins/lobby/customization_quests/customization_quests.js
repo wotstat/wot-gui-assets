@@ -10069,7 +10069,8 @@ var init_to_string = __esmMin(() => {
     (init_reward(), init_rewards_list());
   }),
   import__globals_react$10,
-  import_jsx_runtime$13;
+  import_jsx_runtime$13,
+  isSpecials;
 function Rewards({
   bonuses: e,
   size: t,
@@ -10087,6 +10088,7 @@ function Rewards({
           image: getRewardImage(e, t),
           value: e.value,
           valueType: getRewardValueType(e.name),
+          special: "overlayType" in e && isSpecials(e.overlayType) ? e.overlayType : void 0,
           tooltipArgs: {
             ...getRewardTooltipConfig(
               { tooltipId: n ? `${n}:${e.tooltipId}` : e.tooltipId, name: e.name },
@@ -10121,9 +10123,13 @@ function Rewards({
 var init_rewards = __esmMin(() => {
     ((import__globals_react$10 = /* @__PURE__ */ __toESM(require__globals_react())),
       init_rewards$1(),
+      init_constants(),
       init_helpers$1(),
       init_src(),
-      (import_jsx_runtime$13 = require_jsx_runtime()));
+      (import_jsx_runtime$13 = require_jsx_runtime()),
+      (isSpecials = (e) =>
+        !("string" != typeof e || !Object.values(Specials).includes(e)) ||
+        (console.warn(`Invalid overlayType value: ${e}`), !1)));
   }),
   glowContainer,
   base$2,

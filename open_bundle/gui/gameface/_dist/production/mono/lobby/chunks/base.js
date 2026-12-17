@@ -1,13 +1,13 @@
-import { St as e, bt as n, vt as t, xt as s } from "./lib.js";
+import { Ct as e, St as n, xt as t, yt as s } from "./lib.js";
 var l = "open_bundle_images",
   o = "open_bundle_videos",
   r = "strings",
   i = "default";
-(s.register(l, e(() => new n(window.R.images.open_bundle.gui.maps.icons)).singleton()),
-  s.register(o, e(() => new t(window.R.videos.open_bundle)).singleton()));
-var a = s.resolve("images"),
+(n.register(l, e(() => new t(window.R.images.open_bundle.gui.maps.icons)).singleton()),
+  n.register(o, e(() => new s(window.R.videos.open_bundle)).singleton()));
+var a = n.resolve("images"),
   u =
-    (s.resolve(l),
+    (n.resolve(l),
     {
       cell_select: "openbundle_selection",
       cell_glow_appears: "openbundle_selected",
@@ -16,23 +16,23 @@ var a = s.resolve("images"),
       play: "play",
       highlight: "highlight",
     });
-function d(e, n) {
-  const t = s.resolve(e);
+function d(e, t) {
+  const s = n.resolve(e);
   let a = "",
     u = "";
   switch (e) {
     case r:
-      ((a = `open_bundle_lobby_${i}.`), (u = `open_bundle_lobby_${n}.`));
+      ((a = `open_bundle_lobby_${i}.`), (u = `open_bundle_lobby_${t}.`));
       break;
     case l:
-      ((a = `bundles.${i}.`), (u = `bundles.${n}.`));
+      ((a = `bundles.${i}.`), (u = `bundles.${t}.`));
       break;
     case o:
-      ((a = `${i}.`), (u = `${n}.`));
+      ((a = `${i}.`), (u = `${t}.`));
   }
   return function (e, n) {
-    const s = t.readOrEmpty(`${a}${e}`, n);
-    return t.read(`${u}${e}`) ?? s;
+    const t = s.readOrEmpty(`${a}${e}`, n);
+    return s.read(`${u}${e}`) ?? t;
   };
 }
 function _(e = "") {

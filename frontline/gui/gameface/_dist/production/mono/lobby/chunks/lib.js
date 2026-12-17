@@ -12236,6 +12236,9 @@ function normalizeResource(e) {
 function format$1(e, t) {
   return e.replace(/\{\w+\}/g, (e) => String(t[e.slice(1, -1)]));
 }
+function snakeToCamelCase(e) {
+  return e.replace(/_([a-z])/g, (e, t) => t.toUpperCase());
+}
 function getRegionalDateTime$1(e, t, n = !0) {
   return window.regionalDateTime.getRegionalDateTime(e, t, n);
 }
@@ -25755,6 +25758,1050 @@ async function runView(
       ),
     r && (initExternalPaddings$1(t), enableFullScreenModeSupported$1()));
 }
+function ColorsProvider(e) {
+  return (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: e.children });
+}
+function UIProvider(e) {
+  return (0, import_jsx_runtime.jsx)(ColorsProvider, {
+    children: (0, import_jsx_runtime.jsx)(SoundsProvider, {
+      overrides: e.soundsOverrides,
+      severity: e.soundSeverity,
+      silent: e.soundsOff,
+      children: e.children,
+    }),
+  });
+}
+var require_classnames = __commonJSMin((e, t) => {
+    !(function () {
+      var e = {}.hasOwnProperty;
+      function n() {
+        for (var e = "", t = 0; t < arguments.length; t++) {
+          var n = arguments[t];
+          n && (e = a(e, r(n)));
+        }
+        return e;
+      }
+      function r(t) {
+        if ("string" == typeof t || "number" == typeof t) return t;
+        if ("object" != typeof t) return "";
+        if (Array.isArray(t)) return n.apply(null, t);
+        if (
+          t.toString !== Object.prototype.toString &&
+          !t.toString.toString().includes("[native code]")
+        )
+          return t.toString();
+        var r = "";
+        for (var o in t) e.call(t, o) && t[o] && (r = a(r, o));
+        return r;
+      }
+      function a(e, t) {
+        return t ? (e ? e + " " + t : e + t) : e;
+      }
+      void 0 !== t && t.exports
+        ? ((n.default = n), (t.exports = n))
+        : "function" == typeof define && "object" == typeof define.amd && define.amd
+          ? define("classnames", [], function () {
+              return n;
+            })
+          : (window.classNames = n);
+    })();
+  }),
+  import_classnames = __toESM(require_classnames()),
+  root$70 = "CloseButton_root_987cb365",
+  base$59 = "CloseButton_7488a1b8",
+  base__medium$7 = "CloseButton_base__medium_97d04067",
+  base__small$9 = "CloseButton_base__small_c1b29bae",
+  base__extraSmall$1 = "CloseButton_base__extraSmall_f52764c1",
+  base__x96x96$1 = "CloseButton_base__x96x96_8157b84d",
+  base__x32x32 = "CloseButton_base__x32x32_6466ea31",
+  close_button_module_default = {
+    "media-wrapper": "CloseButton_media-wrapper_987cb365",
+    root: root$70,
+    base: base$59,
+    base__medium: base__medium$7,
+    base__small: base__small$9,
+    base__extraSmall: base__extraSmall$1,
+    base__x96x96: base__x96x96$1,
+    base__x32x32: base__x32x32,
+  },
+  sizes$18 = { medium: "medium", small: "small", extraSmall: "extraSmall" },
+  upscaleImageSizes = {
+    [sizes$18.medium]: "x96x96",
+    [sizes$18.small]: sizes$18.medium,
+    [sizes$18.extraSmall]: "x32x32",
+  };
+function CloseButton({
+  size: e = sizes$18.medium,
+  hoverSound: t = sounds$1.highlight,
+  clickSound: n = sounds$1.click,
+  className: r,
+  onHover: a,
+  onClose: o,
+}) {
+  const i = useUpscale(
+    close_button_module_default[`base__${e}`],
+    close_button_module_default[`base__${upscaleImageSizes[e]}`],
+  );
+  return (0, import_jsx_runtime.jsx)("div", {
+    className: (0, import_classnames.default)(close_button_module_default.base, i, r),
+    onMouseEnter: () => {
+      (play$1.sound(t), a?.());
+    },
+    onClick: () => {
+      (play$1.sound(n), o());
+    },
+  });
+}
+CloseButton.size = sizes$18;
+var themes$1 = { primary: "primary", secondary: "secondary", custom: "custom" },
+  sizes$17 = { extraSmall: "extraSmall", small: "small", medium: "medium", large: "large" },
+  falsyToString = (e) => ("boolean" == typeof e ? `${e}` : 0 === e ? "0" : e),
+  cx$11 = clsx,
+  cva = (e, t) => (n) => {
+    var r;
+    if (null == (null == t ? void 0 : t.variants))
+      return cx$11(e, null == n ? void 0 : n.class, null == n ? void 0 : n.className);
+    const { variants: a, defaultVariants: o } = t,
+      i = Object.keys(a).map((e) => {
+        const t = null == n ? void 0 : n[e],
+          r = null == o ? void 0 : o[e];
+        if (null === t) return null;
+        const i = falsyToString(t) || falsyToString(r);
+        return a[e][i];
+      }),
+      s =
+        n &&
+        Object.entries(n).reduce((e, t) => {
+          let [n, r] = t;
+          return (void 0 === r || (e[n] = r), e);
+        }, {});
+    return cx$11(
+      e,
+      i,
+      null == t || null === (r = t.compoundVariants) || void 0 === r
+        ? void 0
+        : r.reduce((e, t) => {
+            let { class: n, className: r, ...a } = t;
+            return Object.entries(a).every((e) => {
+              let [t, n] = e;
+              return Array.isArray(n) ? n.includes({ ...o, ...s }[t]) : { ...o, ...s }[t] === n;
+            })
+              ? [...e, n, r]
+              : e;
+          }, []),
+      null == n ? void 0 : n.class,
+      null == n ? void 0 : n.className,
+    );
+  };
+function defineStyledComponent(e, t, n) {
+  const r = "object" == typeof t && "cva" in t ? t.cva?.variants : n?.variants,
+    a = r ? Object.keys(r) : [];
+  if ("object" == typeof t) {
+    const n = t,
+      r = cva(n.className, n.cva),
+      o = n.element,
+      i = (0, import_react.forwardRef)(function (e, t) {
+        return (0, import_react.createElement)(o, {
+          ...("function" == typeof o ? e : cleanProps(a, e)),
+          ref: t,
+          className: r(e),
+        });
+      });
+    return ((i.displayName = e), n.cva && (i.cva = n.cva), i);
+  }
+  const o = cva(t, n),
+    i = (0, import_react.forwardRef)(function (t, n) {
+      return (0, import_jsx_runtime.jsx)("div", {
+        "data-name": e,
+        ...cleanProps(a, t),
+        ref: n,
+        className: o(t),
+      });
+    });
+  return ((i.displayName = e), n && (i.cva = n), i);
+}
+function cleanProps(e, t) {
+  if (0 === e.length) return t;
+  const n = { ...t };
+  for (const r of e) delete n[r];
+  return n;
+}
+var root$69 = "HeadlessButton_root_6a626904",
+  base$58 = "HeadlessButton_df8536fc",
+  headless_button_module_default = {
+    "media-wrapper": "HeadlessButton_media-wrapper_6a626904",
+    root: root$69,
+    base: base$58,
+  },
+  HeadlessButtonBase = defineStyledComponent("Button", {
+    element: "button",
+    className: headless_button_module_default.base,
+  }),
+  HeadlessButton = (0, import_react.forwardRef)(function (
+    {
+      children: e,
+      onClick: t,
+      onMouseEnter: n,
+      soundTarget: r,
+      disabled: a = !1,
+      silent: o = !1,
+      ...i
+    },
+    s,
+  ) {
+    const u = useSounds();
+    return (0, import_jsx_runtime.jsx)(HeadlessButtonBase, {
+      ...i,
+      ref: s,
+      onMouseEnter: function (e) {
+        (a || o || u.play("mouse-enter", { target: r || "Button", original: e }), n?.(e));
+      },
+      onClick: function (e) {
+        a || (o || u.play("click", { target: r || "Button", original: e }), t?.(e));
+      },
+      children: e,
+    });
+  }),
+  root$68 = "Button_root_6bcdc8c",
+  background$9 = "Button_background_98ebcfb8",
+  border$8 = "Button_border_7e6390d7",
+  overlay$5 = "Button_overlay_174632c8",
+  base$57 = "Button_70871946",
+  base__enabled$1 = "Button_base__enabled_96634d40",
+  base__disabled$7 = "Button_base__disabled_b713e04a",
+  content$13 = "Button_content_298de63f",
+  content__fontAligned$1 = "Button_content__fontAligned_66115778",
+  button_module_default = {
+    "media-wrapper": "Button_media-wrapper_6bcdc8c",
+    root: root$68,
+    background: background$9,
+    border: border$8,
+    overlay: overlay$5,
+    base: base$57,
+    base__enabled: base__enabled$1,
+    base__disabled: base__disabled$7,
+    "base__size-extraSmall": "Button_base__size-extraSmall_d0cdb5ed",
+    "base__size-small": "Button_base__size-small_fc7095a4",
+    "base__size-medium": "Button_base__size-medium_814d61f0",
+    "base__size-large": "Button_base__size-large_83da852e",
+    "base__theme-primary": "Button_base__theme-primary_8ba55469",
+    "base__theme-secondary": "Button_base__theme-secondary_3fa4afc",
+    content: content$13,
+    content__fontAligned: content__fontAligned$1,
+  },
+  Button$1 = (0, import_react.forwardRef)(function (
+    {
+      children: e,
+      size: t = sizes$17.large,
+      theme: n = themes$1.primary,
+      disabled: r = !1,
+      silent: a = !1,
+      autoAlignContent: o = !0,
+      classNames: i,
+      className: s,
+      ...u
+    },
+    l,
+  ) {
+    return (0, import_jsx_runtime.jsxs)(HeadlessButton, {
+      ...u,
+      ref: l,
+      silent: a,
+      disabled: r,
+      className: clsx(
+        button_module_default.base,
+        button_module_default[`base__size-${t}`],
+        button_module_default[`base__theme-${n}`],
+        r ? button_module_default.base__disabled : button_module_default.base__enabled,
+        s,
+        i?.base,
+      ),
+      onClick: function (e) {
+        r || u.onClick?.(e);
+      },
+      children: [
+        (0, import_jsx_runtime.jsx)("div", {
+          className: clsx(button_module_default.background, i?.background),
+        }),
+        (0, import_jsx_runtime.jsx)("div", {
+          className: clsx(button_module_default.border, i?.border),
+        }),
+        (0, import_jsx_runtime.jsx)("div", {
+          className: clsx(button_module_default.overlay, i?.overlay),
+        }),
+        (0, import_jsx_runtime.jsx)("div", {
+          className: clsx(
+            button_module_default.content,
+            o && button_module_default.content__fontAligned,
+            i?.content,
+          ),
+          children: e,
+        }),
+      ],
+    });
+  });
+((Button$1.themes = themes$1), (Button$1.sizes = sizes$17));
+var NodeTypes = { Text: 1, Tag: 2, Var: 3 };
+function parseArguments(e) {
+  const t = [];
+  let n = "",
+    r = !1,
+    a = !1,
+    o = "";
+  for (let i = 0; i < e.length; i++) {
+    const s = e[i];
+    ("'" !== s && '"' !== s) || a || r
+      ? s === o && a
+        ? ((a = !1), (n += s))
+        : "(" !== s || a
+          ? ")" === s && r && !a
+            ? ((r = !1), (n += s))
+            : " " !== s || r || a
+              ? (n += s)
+              : n && (t.push(n), (n = ""))
+          : ((r = !0), (n += s))
+      : ((a = !0), (o = s), (n += s));
+  }
+  return (n && t.push(n), t);
+}
+function parse$1(e, t) {
+  const n = [],
+    r = [];
+  let a = "",
+    o = !1,
+    i = "",
+    s = 0;
+  for (let u = 0; u < e.length; u++) {
+    const l = e[u];
+    if (l === t.start[0] && e.slice(u, u + t.start.length) === t.start)
+      (a &&
+        (r.length > 0
+          ? r[r.length - 1].node.children.push({ type: NodeTypes.Text, value: a })
+          : n.push({ type: NodeTypes.Text, value: a }),
+        (a = "")),
+        (o = !0),
+        (u += t.start.length - 1));
+    else if (l === t.end[0] && e.slice(u, u + t.end.length) === t.end) {
+      ((o = !1), (u += t.end.length - 1));
+      const e = i.trim();
+      if (e.startsWith("@")) {
+        const t = e.slice(1).trim(),
+          a = { type: NodeTypes.Tag, attrs: t.split("|"), instanceId: ++s, children: [] };
+        (r.length > 0 ? r[r.length - 1].node.children.push(a) : n.push(a),
+          r.push({ node: a, startIndex: n.length }));
+      } else if ("/" === e) r.length > 0 && r.pop();
+      else {
+        const t = { type: NodeTypes.Var, instanceId: ++s, name: e };
+        r.length > 0 ? r[r.length - 1].node.children.push(t) : n.push(t);
+      }
+      i = "";
+    } else o ? (i += l) : (a += l);
+  }
+  return (
+    a &&
+      (r.length
+        ? r[r.length - 1].node.children.push({ type: NodeTypes.Text, value: a })
+        : n.push({ type: NodeTypes.Text, value: a })),
+    n
+  );
+}
+var COLORS =
+    "blackReal, whiteReal, white, whiteOrange, whiteSpanish, par, parSecondary, parTertiary, infoRed, red, redDark, yellow, orange, cream, brown, greenBright, green, greenDark, blueBooster, blueTeamkiller, cred, gold, bond, prom",
+  root$67 = "FormatText_root_d6a0698c",
+  base$56 = "FormatText_db904f12",
+  base__fullSize = "FormatText_base__fullSize_a514958e",
+  nowrap = "FormatText_nowrap_ff69eca3",
+  format_text_module_default = {
+    COLORS: COLORS,
+    "media-wrapper": "FormatText_media-wrapper_d6a0698c",
+    root: root$67,
+    base: base$56,
+    base__fullSize: base__fullSize,
+    nowrap: nowrap,
+  },
+  legacyColors = new Set(format_text_module_default.COLORS?.split(", ") ?? []),
+  keyId = 0;
+function takeKey() {
+  return ++keyId;
+}
+var startsWithPunctuationRe =
+  /^[*"'ー.,、。，:;：；！？》」•%)(!?\u0EAF\u0E3B\u0E3F\u0E31\u0E32\u0E33\u0E47-\u0E4F\u0E5A-\u0E5F\u0E00-\u0E7F\u3000-\u303F\uFF00-\uFFEF\]]/u;
+function splitString(e) {
+  const t = resources.resolve("langCode");
+  return addSpaceAndMap(
+    splitLocale(e, t),
+    t,
+    (e, t) => e && (0, import_jsx_runtime.jsx)("span", { children: e }, `${e}${t}`),
+  );
+}
+function splitArray(e) {
+  const t = [];
+  for (let n = 0; n < e.length; n++) {
+    const r = e[n],
+      a = e[n + 1];
+    if ("string" != typeof a || !startsWithPunctuationRe.test(a)) {
+      t.push(split(r));
+      continue;
+    }
+    const o = splitString(a.slice(1));
+    (t.push(
+      (0, import_jsx_runtime.jsxs)(
+        import_react.Fragment,
+        {
+          children: [
+            (0, import_jsx_runtime.jsxs)("span", {
+              className: format_text_module_default.nowrap,
+              children: [split(r), a[0]],
+            }),
+            o,
+          ],
+        },
+        takeKey(),
+      ),
+    ),
+      (n += 1));
+  }
+  return t;
+}
+function split(e) {
+  return Array.isArray(e)
+    ? splitArray(e)
+    : "string" == typeof e
+      ? (0, import_jsx_runtime.jsx)(import_react.Fragment, { children: splitString(e) }, takeKey())
+      : e;
+}
+function style(e, ...t) {
+  return (0, import_jsx_runtime.jsx)(
+    "span",
+    {
+      style: t.reduce((n, r) => {
+        if (Array.isArray(r)) {
+          const [e, t] = r;
+          return ((n[e] = t), n);
+        }
+        return (console.warn(`Invalid argument ${r} in ${e}: ${t}`), n);
+      }, {}),
+      children: e,
+    },
+    takeKey(),
+  );
+}
+function className(e, ...t) {
+  return (0, import_jsx_runtime.jsx)(
+    "span",
+    { className: t.filter((e) => "string" == typeof e && e.length > 0).join(" "), children: e },
+    takeKey(),
+  );
+}
+var color = (e, t) => ["color", t],
+  fontSize = (e, t) => ["fontSize", t],
+  fontWeight = (e, t) => ["fontWeight", t],
+  textDecoration = (e, t) => ["textDecoration", t],
+  bold = (e) => ["fontWeight", "bold"];
+function colorLegacy(e, t) {
+  const n = takeKey();
+  return legacyColors.has(String(t))
+    ? (0, import_jsx_runtime.jsx)(
+        "span",
+        { className: `FormatText_colorLegacy__${t}`, children: e },
+        n,
+      )
+    : (0, import_jsx_runtime.jsx)("span", { style: { color: `#${t}` }, children: e }, n);
+}
+var defaultFormatters = {
+  class: className,
+  colorLegacy: colorLegacy,
+  bold: bold,
+  split: split,
+  style: style,
+  color: color,
+  fontSize: fontSize,
+  fontWeight: fontWeight,
+  textDecoration: textDecoration,
+};
+function applyFunction(e, t, n, r) {
+  const a = n.map((t) => {
+      if ("string" != typeof t) return t;
+      const n = t.trim();
+      if (n.startsWith("(") && n.endsWith(")")) {
+        const [t, ...a] = n.slice(1, -1).split(" ");
+        return t ? applyFunction(e, t, a, r) : e;
+      }
+      return n.startsWith("'") && n.endsWith("'") ? n.slice(1, -1) : n;
+    }),
+    o = r[t];
+  return o ? o(e, ...a) : (console.error(`Function ${t} is not registered`), e);
+}
+function applyFunctions(e, t, n) {
+  return e.reduce((e, t) => {
+    const [r, ...a] = parseArguments(t.trim());
+    return r ? applyFunction(e, r, a, n) : e;
+  }, t);
+}
+function isEnd(e) {
+  return !((e >= "a" && e <= "z") || (e >= "A" && e <= "Z") || (e >= "0" && e <= "9") || "_" === e);
+}
+function resolveAttrParams(e, t) {
+  for (let n = 0; n < e.length; n++)
+    if ("$" === e[n]) {
+      let r = n + 1;
+      for (; r < e.length && !isEnd(e[r]);) r++;
+      const a = e.slice(n + 1, r),
+        o = t[a];
+      if (o) return resolveAttrParams(e.replace(`$${a}`, String(o)), t);
+    }
+  return e;
+}
+function resolveAttrsParams(e, t) {
+  const n = [];
+  for (let r = 0; r < e.length; r++) n[r] = resolveAttrParams(e[r], t);
+  return n;
+}
+var primitives = ["number", "string", "undefined"];
+function render(e, t, n = {}, r = !0) {
+  r && (keyId = 0);
+  const a = [];
+  function o(e) {
+    if (primitives.includes(typeof e)) {
+      const t = a.at(-1);
+      if ("string" == typeof t) return void (a[a.length - 1] = t + e);
+    }
+    a.push(e);
+  }
+  for (const i of e)
+    if (i.type === NodeTypes.Text) o(i.value);
+    else if (i.type === NodeTypes.Var)
+      null === n[i.name] || primitives.includes(typeof n[i.name])
+        ? o(n[i.name] ?? `{{${i.name}}}`)
+        : a.push(
+            (0, import_jsx_runtime.jsx)(
+              import_react.Fragment,
+              { children: n[i.name] },
+              `var-${i.name}-${i.instanceId}`,
+            ),
+          );
+    else if (i.type === NodeTypes.Tag) {
+      const e = render(i.children, t, n, !1),
+        r = applyFunctions(resolveAttrsParams(i.attrs, n), e, t);
+      a.push(r);
+    }
+  return a;
+}
+function upgradeColorTag(e) {
+  return e
+    .replace(
+      /%\(([a-zA-Z0-9]+)_(Open|Start)\)s(.+?)%\(\1_(Close|End)\)s/,
+      "{{@ colorLegacy '$1'}}$3{{/}}",
+    )
+    .replace(
+      /\{([a-zA-Z0-9]+)_(Open|Start)\}(.+?)\{\1_(Close|End)\}/gi,
+      "{{@ colorLegacy '$1'}}$3{{/}}",
+    );
+}
+function upgradeVariables(e) {
+  return e.replace(/%\((\w+|\d)\)(?:s|d)?/gi, "{{$1}}").replace(/(?<!\{)\{(\w+|\d)\}/g, "{{$1}}");
+}
+function upgradeSymbols(e) {
+  return e.replaceAll("&nbsp;", " ").replaceAll("&zwnbsp;", "\ufeff");
+}
+function upgradeLegacy(e) {
+  return pipe$1(e, upgradeSymbols, upgradeColorTag, upgradeVariables);
+}
+var defaultBrackets = { start: "{{", end: "}}" },
+  FormatText$1 = (0, import_react.memo)(function (e) {
+    const {
+        brackets: t = defaultBrackets,
+        text: n,
+        params: r,
+        upgradeLegacy: a,
+        fullSize: o,
+        inline: i,
+        formatters: s,
+        split: u,
+        ...l
+      } = e,
+      c = (0, import_react.useMemo)(
+        () => (e.upgradeLegacy ? upgradeLegacy(e.text) : e.text),
+        [e.text, e.upgradeLegacy],
+      ),
+      d = (0, import_react.useMemo)(
+        () => (e.formatters ? { ...defaultFormatters, ...e.formatters } : defaultFormatters),
+        [e.formatters],
+      ),
+      f = (0, import_react.useMemo)(() => parse$1(u ? `{{@ split}}${c}{{/}}` : c, t), [t, c, u]),
+      m = (0, import_react.useMemo)(() => render(f, d, e.params), [f, d, e.params]),
+      p = clsx(
+        format_text_module_default.base,
+        o && format_text_module_default.base__fullSize,
+        l.className,
+      );
+    return e.inline
+      ? (console.warn(
+          "[FormatText] using the 'inline' props causes memory leaks due to incorrect working of the 'cohinline' attribute in GF version 1.48.2.3. Can cause client crashes.",
+          "Use 'split' prop instead.",
+        ),
+        (0, import_jsx_runtime.jsx)("p", {
+          ...l,
+          className: p,
+          ref: (e) => {
+            e?.setAttribute("cohinline", "true");
+          },
+          children: m,
+        }))
+      : (0, import_jsx_runtime.jsx)("span", { ...l, className: p, children: m });
+  });
+function FormatString({ path: e, ...t }) {
+  return (0, import_jsx_runtime.jsx)(FormatText$1, {
+    text: resources.resolve("strings").readOrEmpty(e),
+    ...t,
+  });
+}
+function FormatPluralString({ path: e, count: t, ...n }) {
+  return (0, import_jsx_runtime.jsx)(FormatText$1, {
+    text: resources.resolve("strings").pluralOrEmpty(e, t),
+    ...n,
+  });
+}
+var undef = () => {};
+function withResolvePath(e) {
+  const t = e;
+  return (0, import_react.forwardRef)(function (e, n) {
+    const r = useAdaptive(e, e.adaptive),
+      { path: a, ...o } = r,
+      i = r.images ?? resources.resolve("images"),
+      s = { ...o, ref: n };
+    {
+      const e = a ? i.readOr(a, undef, "warn") : void 0;
+      return e
+        ? (0, import_jsx_runtime.jsx)(t, { ...s, src: e })
+        : (0, import_jsx_runtime.jsx)(t, { ...s, unknown: !0 });
+    }
+  });
+}
+var defaultUnknownStyle = {
+    background:
+      "linear-gradient(45deg, #ccc 25%, transparent 25%),\nlinear-gradient(-45deg, #ccc 25%, transparent 25%),\nlinear-gradient(45deg, transparent 75%, #ccc 75%),\nlinear-gradient(-45deg, transparent 75%, #ccc 75%)",
+    backgroundSize: "20rem 20rem",
+    backgroundPosition: "0 0, 0 10rem, 10rem -10rem, -10rem 0rem",
+    backgroundColor: "#000",
+  },
+  ResourceImage = (0, import_react.forwardRef)(function (e, t) {
+    if (!e.src) {
+      const {
+        repeat: n,
+        fit: r,
+        position: a,
+        width: o,
+        src: i,
+        height: s,
+        unselectable: u,
+        unknownStyle: l = defaultUnknownStyle,
+        ...c
+      } = e;
+      return (0, import_jsx_runtime.jsx)("div", {
+        ...c,
+        ref: t,
+        style: { width: e.width, height: e.height, ...l, ...e.style },
+      });
+    }
+    const {
+      repeat: n,
+      fit: r,
+      position: a,
+      width: o,
+      height: i,
+      unknownStyle: s,
+      unselectable: u,
+      ...l
+    } = e;
+    return (0, import_jsx_runtime.jsx)("div", {
+      ...l,
+      ref: t,
+      style: {
+        backgroundImage: `url(${e.src})`,
+        backgroundRepeat: n ?? "no-repeat",
+        backgroundSize: r ?? "contain",
+        backgroundPosition: a ?? "center center",
+        width: "number" == typeof o ? `${o}rem` : o,
+        height: "number" == typeof i ? `${i}rem` : i,
+        ...l.style,
+      },
+    });
+  }),
+  Image$1 = withResolvePath(
+    (0, import_react.forwardRef)(function (e, t) {
+      if (e.unknown) {
+        const {
+          repeat: n,
+          fit: r,
+          position: a,
+          width: o,
+          src: i,
+          height: s,
+          unselectable: u,
+          unknown: l,
+          unknownStyle: c = defaultUnknownStyle,
+          ...d
+        } = e;
+        return (0, import_jsx_runtime.jsx)("div", {
+          ...d,
+          ref: t,
+          style: { width: e.width, height: e.height, ...c, ...e.style },
+        });
+      }
+      const {
+        repeat: n,
+        fit: r,
+        position: a,
+        width: o,
+        height: i,
+        unknownStyle: s,
+        unknown: u,
+        unselectable: l,
+        ...c
+      } = e;
+      return (0, import_jsx_runtime.jsx)("div", {
+        ...c,
+        ref: t,
+        style: {
+          backgroundImage: `url(${e.src})`,
+          backgroundRepeat: n ?? "no-repeat",
+          backgroundSize: r ?? "contain",
+          backgroundPosition: a ?? "center center",
+          width: "number" == typeof o ? `${o}rem` : o,
+          height: "number" == typeof i ? `${i}rem` : i,
+          ...c.style,
+        },
+      });
+    }),
+  ),
+  Img = withResolvePath(
+    (0, import_react.forwardRef)(function (e, t) {
+      const {
+        width: n,
+        height: r,
+        src: a,
+        unselectable: o,
+        unknown: i,
+        unknownStyle: s = defaultUnknownStyle,
+        ...u
+      } = e;
+      return e.unknown
+        ? (0, import_jsx_runtime.jsx)("div", {
+            ...u,
+            style: { width: e.width, height: e.height, ...s },
+          })
+        : (0, import_jsx_runtime.jsx)("img", { ...u, ref: t, src: a, width: n, height: r });
+    }),
+  ),
+  root$66 = "Checkbox_root_70ef629e",
+  background$8 = "Checkbox_background_ae1fc797",
+  border$7 = "Checkbox_border_e1946121",
+  overlay$4 = "Checkbox_overlay_de55e0a5",
+  base$55 = "Checkbox_e00b9a0",
+  base__enabled = "Checkbox_base__enabled_5bfdfae9",
+  label$2 = "Checkbox_label_58a00a56",
+  base__small$8 = "Checkbox_base__small_70ef629e",
+  base__medium$6 = "Checkbox_base__medium_70ef629e",
+  base__checked = "Checkbox_base__checked_70ef629e",
+  checkIcon = "Checkbox_checkIcon_968885f3",
+  check = "Checkbox_check_8341731a",
+  checkbox_module_default = {
+    "media-wrapper": "Checkbox_media-wrapper_70ef629e",
+    root: root$66,
+    background: background$8,
+    border: border$7,
+    overlay: overlay$4,
+    base: base$55,
+    base__enabled: base__enabled,
+    label: label$2,
+    base__small: base__small$8,
+    base__medium: base__medium$6,
+    base__checked: base__checked,
+    checkIcon: checkIcon,
+    check: check,
+  },
+  Check = (0, import_react.forwardRef)(function ({ classNames: e, children: t, ...n }, r) {
+    return (0, import_jsx_runtime.jsxs)("div", {
+      ...n,
+      ref: r,
+      className: clsx(checkbox_module_default.check, n.className, e?.base),
+      children: [
+        (0, import_jsx_runtime.jsx)("div", {
+          className: clsx(checkbox_module_default.background, e?.background),
+        }),
+        (0, import_jsx_runtime.jsx)("div", {
+          className: clsx(checkbox_module_default.border, e?.border),
+        }),
+        (0, import_jsx_runtime.jsx)("div", {
+          className: clsx(checkbox_module_default.overlay, e?.overlay),
+        }),
+        t,
+      ],
+    });
+  }),
+  sizes$16 = { medium: "medium", small: "small" },
+  Base$31 = defineStyledComponent("Checkbox", checkbox_module_default.base, {
+    variants: {
+      size: {
+        [sizes$16.small]: checkbox_module_default.base__small,
+        [sizes$16.medium]: checkbox_module_default.base__medium,
+      },
+      checked: { true: checkbox_module_default.base__checked },
+      state: { enabled: checkbox_module_default.base__enabled },
+    },
+  }),
+  HeadlessCheckbox = (0, import_react.forwardRef)(function (
+    {
+      checked: e,
+      size: t = sizes$16.medium,
+      disabled: n = !1,
+      children: r,
+      onMouseEnter: a,
+      onClick: o,
+      onCheckedChange: i,
+      ...s
+    },
+    u,
+  ) {
+    const l = useSounds();
+    return (0, import_jsx_runtime.jsx)(Base$31, {
+      ...s,
+      ref: u,
+      size: t,
+      checked: e,
+      state: n ? void 0 : "enabled",
+      onMouseEnter: function (e) {
+        (l.play("mouse-enter", { target: Base$31.displayName, original: e }), a?.(e));
+      },
+      onClick: function (t) {
+        (l.play("click", { target: Base$31.displayName, original: t }), o?.(t), i(!e));
+      },
+      children: r,
+    });
+  });
+function Label({ className: e, children: t }) {
+  return (0, import_jsx_runtime.jsx)("div", {
+    className: clsx(checkbox_module_default.label, e),
+    children: t,
+  });
+}
+var Checkbox = (0, import_react.forwardRef)(function (
+    { checked: e, classNames: t, children: n, checkPath: r = "ui_kit.checkbox.icon_check", ...a },
+    o,
+  ) {
+    return (0, import_jsx_runtime.jsxs)(HeadlessCheckbox, {
+      ...a,
+      ref: o,
+      checked: e,
+      children: [
+        (0, import_jsx_runtime.jsx)(Check, {
+          className: t?.check,
+          children: (0, import_jsx_runtime.jsx)(Image$1, {
+            path: r,
+            className: clsx(checkbox_module_default.checkIcon, t?.checkIcon),
+          }),
+        }),
+        n && (0, import_jsx_runtime.jsx)(Label, { className: t?.label, children: n }),
+      ],
+    });
+  }),
+  Alignment$1 = (function (e) {
+    return ((e.FlexStart = "flex-start"), (e.Center = "center"), (e.FlexEnd = "flex-end"), e);
+  })({}),
+  THAI_LANGUAGE_CODE = "th",
+  SPLIT_BY_SYMBOL_LANGUAGE_CODES = ["zh_cn", "zh_sg", "zh_tw", "ja", "th"],
+  IS_SPLIT_BY_SYMBOL = SPLIT_BY_SYMBOL_LANGUAGE_CODES.includes(
+    R.strings.settings.LANGUAGE_CODE().toLowerCase(),
+  );
+function isSerializableReactNode(e) {
+  return (
+    !(null != e && !["string", "number", "boolean"].includes(typeof e)) ||
+    (!(0, import_react.isValidElement)(e) && !!Array.isArray(e) && e.every(isSerializableReactNode))
+  );
+}
+var root$65 = "MultilineOverflow_root_f602d646",
+  base$54 = "MultilineOverflow_ec9f8e47",
+  content$12 = "MultilineOverflow_content_b539970d",
+  multiline_overflow_module_default = {
+    "media-wrapper": "MultilineOverflow_media-wrapper_f602d646",
+    root: root$65,
+    base: base$54,
+    content: content$12,
+  };
+function isSerializableParams(e) {
+  return !e || Object.values(e).every(isSerializableReactNode);
+}
+function cloneNode(e) {
+  return e instanceof HTMLElement
+    ? e.cloneNode(!0)
+    : e.nodeType === Node.TEXT_NODE
+      ? document.createTextNode(e.nodeValue ?? "")
+      : void 0;
+}
+var MultilineOverflow = (0, import_react.forwardRef)(function (
+  {
+    text: e,
+    brackets: t,
+    params: n,
+    formatters: r,
+    upgradeLegacy: a,
+    split: o = !0,
+    onMouseEnter: i,
+    onMouseLeave: s,
+    onClick: u,
+    tooltipDisabled: l = !1,
+    tooltip: c,
+    className: d,
+    classNames: f,
+    style: m,
+    styleBase: p,
+    styleText: _,
+    ...h
+  },
+  g,
+) {
+  const b = (0, import_react.useRef)(null),
+    v = (0, import_react.useRef)(null),
+    [y, S] = (0, import_react.useState)(!1);
+  (0, import_react.useEffect)(() => {
+    if (0 === e.length) return;
+    const t = b.current,
+      n = v.current;
+    if (!t || !n) return;
+    const r = document.createElement("div");
+    function a() {
+      if (!t || !n) return;
+      const e = t.children[0];
+      if (!e) return console.warn("MultilineOverflow can't get first child to handle it", t);
+      (r.remove(),
+        (r.className = clsx(multiline_overflow_module_default.content, t.children[0].className)),
+        (r.innerHTML = ""),
+        e instanceof HTMLElement && (r.style.cssText = e.style.cssText));
+      const a = e.childNodes.length - 1;
+      let o = a;
+      for (; o >= 0; o--) {
+        const n = e.childNodes[o];
+        if (n instanceof HTMLElement && !(n.offsetTop + n.offsetHeight > t.clientHeight)) break;
+      }
+      if (o === a) S(!1);
+      else {
+        S(!0);
+        const a = relativeOffset(t.getBoundingClientRect(), e.getBoundingClientRect());
+        for (
+          r.style.visibility = "", r.style.left = `${a.x}px`, r.style.top = `${a.y}px`;
+          o >= 0;
+          o--
+        ) {
+          const t = e.childNodes[o];
+          if (
+            t instanceof HTMLElement &&
+            !(t.offsetLeft + t.offsetWidth + n.offsetWidth > e.clientWidth)
+          )
+            break;
+        }
+        for (let t = 0; t <= o; t++) {
+          const n = e.childNodes[t];
+          if (!(n instanceof HTMLElement)) continue;
+          const a = cloneNode(n);
+          a ? r.appendChild(a) : console.warn("Unexpected type of target node", n);
+        }
+        const i = n.cloneNode(!0);
+        (i.removeAttribute("style"), r.appendChild(i), t.appendChild(r));
+      }
+    }
+    const o = new ResizeObserver(a);
+    return (
+      o.observe(t),
+      new DisposeBuilder()
+        .add(addEventListener(window, "resize", a))
+        .add(o.disconnect.bind(o))
+        .add(r.remove.bind(r)).dispose
+    );
+  }, [g, e]);
+  const E = isSerializableParams(n),
+    x = useParamTooltip(
+      "format_text",
+      (0, import_react.useMemo)(
+        () => ({
+          text: e,
+          params: E ? n : void 0,
+          split: o,
+          upgradeLegacy: a,
+          brackets: t,
+          resId: resources.resolve("views").read((e) => e.mono.tooltips.tooltips("resId")),
+        }),
+        [e, t, o, a, n, E],
+      ),
+    ),
+    A = c ?? x;
+  if (
+    ((0, import_react.useEffect)(() => {
+      l || y || A.onMouseLeave();
+    }, [y, A, c, l, E]),
+    0 === e.length)
+  )
+    return null;
+  return (0, import_jsx_runtime.jsxs)("div", {
+    ...h,
+    onMouseEnter: function (e) {
+      (i?.(e), y && !l && A.onMouseEnter(e));
+    },
+    onClick: function (e) {
+      (u?.(e), l || A.onClick());
+    },
+    onMouseLeave: function (e) {
+      (s?.(e), l || A.onMouseLeave());
+    },
+    ref: assignRefs([g, b]),
+    className: clsx(multiline_overflow_module_default.base, d, f?.base),
+    style: { ...m, ...p },
+    children: [
+      (0, import_jsx_runtime.jsx)(FormatText$1, {
+        text: e,
+        brackets: t,
+        params: n,
+        upgradeLegacy: a,
+        split: o,
+        formatters: r,
+        className: f?.text,
+        style: { ..._, visibility: y ? "hidden" : void 0 },
+      }),
+      (0, import_jsx_runtime.jsx)("div", {
+        ref: v,
+        style: { visibility: "hidden", position: "absolute" },
+        children: "...",
+      }),
+    ],
+  });
+});
+function FormatTextSplited({ className: e, ...t }) {
+  return (0, import_jsx_runtime.jsx)("div", {
+    className: e,
+    children: t.text
+      .split("\n")
+      .map((e) => (0, import_jsx_runtime.jsx)(FormatText$1, { ...t, text: e }, e)),
+  });
+}
+function ExtendedText(e) {
+  return (
+    void 0 !== e.onSizeChanged &&
+      console.warn('[ExtendedText Adapter] Property "onSizeChanged" doesn\'t support'),
+    void 0 !== e.targetId &&
+      console.warn('[ExtendedText Adapter] Property "targetId" doesn\'t support'),
+    (0, import_jsx_runtime.jsx)(
+      e.isTruncationAvailable || e.truncateIdentify ? MultilineOverflow : FormatTextSplited,
+      {
+        split: e.split ?? !0,
+        text: e.text,
+        params: e.binding,
+        style: { alignContent: e.alignContent, justifyContent: e.justifyContent },
+        upgradeLegacy: !0,
+        className: clsx(e.className, e.classMix),
+      },
+    )
+  );
+}
 var UNKNOWN_NATION = "none",
   list = [
     "ussr",
@@ -26254,7 +27301,7 @@ function union(e, t) {
     },
   };
 }
-function parse$1(e, t, n) {
+function parse(e, t, n) {
   const r = e["~run"]({ value: t }, getGlobalConfig(n));
   if (r.issues) throw new ValiError(r.issues);
   return r.value;
@@ -26280,332 +27327,11 @@ function pipe(...e) {
   };
 }
 function createParser(e) {
-  return (t) => parse$1(e, JSON.parse(t));
-}
-var NodeTypes = { Text: 1, Tag: 2, Var: 3 };
-function parseArguments(e) {
-  const t = [];
-  let n = "",
-    r = !1,
-    a = !1,
-    o = "";
-  for (let i = 0; i < e.length; i++) {
-    const s = e[i];
-    ("'" !== s && '"' !== s) || a || r
-      ? s === o && a
-        ? ((a = !1), (n += s))
-        : "(" !== s || a
-          ? ")" === s && r && !a
-            ? ((r = !1), (n += s))
-            : " " !== s || r || a
-              ? (n += s)
-              : n && (t.push(n), (n = ""))
-          : ((r = !0), (n += s))
-      : ((a = !0), (o = s), (n += s));
-  }
-  return (n && t.push(n), t);
-}
-function parse(e, t) {
-  const n = [],
-    r = [];
-  let a = "",
-    o = !1,
-    i = "",
-    s = 0;
-  for (let u = 0; u < e.length; u++) {
-    const l = e[u];
-    if (l === t.start[0] && e.slice(u, u + t.start.length) === t.start)
-      (a &&
-        (r.length > 0
-          ? r[r.length - 1].node.children.push({ type: NodeTypes.Text, value: a })
-          : n.push({ type: NodeTypes.Text, value: a }),
-        (a = "")),
-        (o = !0),
-        (u += t.start.length - 1));
-    else if (l === t.end[0] && e.slice(u, u + t.end.length) === t.end) {
-      ((o = !1), (u += t.end.length - 1));
-      const e = i.trim();
-      if (e.startsWith("@")) {
-        const t = e.slice(1).trim(),
-          a = { type: NodeTypes.Tag, attrs: t.split("|"), instanceId: ++s, children: [] };
-        (r.length > 0 ? r[r.length - 1].node.children.push(a) : n.push(a),
-          r.push({ node: a, startIndex: n.length }));
-      } else if ("/" === e) r.length > 0 && r.pop();
-      else {
-        const t = { type: NodeTypes.Var, instanceId: ++s, name: e };
-        r.length > 0 ? r[r.length - 1].node.children.push(t) : n.push(t);
-      }
-      i = "";
-    } else o ? (i += l) : (a += l);
-  }
-  return (
-    a &&
-      (r.length
-        ? r[r.length - 1].node.children.push({ type: NodeTypes.Text, value: a })
-        : n.push({ type: NodeTypes.Text, value: a })),
-    n
-  );
-}
-var COLORS =
-    "blackReal, whiteReal, white, whiteOrange, whiteSpanish, par, parSecondary, parTertiary, infoRed, red, redDark, yellow, orange, cream, brown, greenBright, green, greenDark, blueBooster, blueTeamkiller, cred, gold, bond, prom",
-  root$70 = "FormatText_root_d6a0698c",
-  base$59 = "FormatText_db904f12",
-  base__fullSize = "FormatText_base__fullSize_a514958e",
-  nowrap = "FormatText_nowrap_ff69eca3",
-  format_text_module_default = {
-    COLORS: COLORS,
-    "media-wrapper": "FormatText_media-wrapper_d6a0698c",
-    root: root$70,
-    base: base$59,
-    base__fullSize: base__fullSize,
-    nowrap: nowrap,
-  },
-  legacyColors = new Set(format_text_module_default.COLORS?.split(", ") ?? []),
-  keyId = 0;
-function takeKey() {
-  return ++keyId;
-}
-var startsWithPunctuationRe =
-  /^[*"'ー.,、。，:;：；！？》」•%)(!?\u0EAF\u0E3B\u0E3F\u0E31\u0E32\u0E33\u0E47-\u0E4F\u0E5A-\u0E5F\u0E00-\u0E7F\u3000-\u303F\uFF00-\uFFEF\]]/u;
-function splitString(e) {
-  const t = resources.resolve("langCode");
-  return addSpaceAndMap(
-    splitLocale(e, t),
-    t,
-    (e, t) => e && (0, import_jsx_runtime.jsx)("span", { children: e }, `${e}${t}`),
-  );
-}
-function splitArray(e) {
-  const t = [];
-  for (let n = 0; n < e.length; n++) {
-    const r = e[n],
-      a = e[n + 1];
-    if ("string" != typeof a || !startsWithPunctuationRe.test(a)) {
-      t.push(split(r));
-      continue;
-    }
-    const o = splitString(a.slice(1));
-    (t.push(
-      (0, import_jsx_runtime.jsxs)(
-        import_react.Fragment,
-        {
-          children: [
-            (0, import_jsx_runtime.jsxs)("span", {
-              className: format_text_module_default.nowrap,
-              children: [split(r), a[0]],
-            }),
-            o,
-          ],
-        },
-        takeKey(),
-      ),
-    ),
-      (n += 1));
-  }
-  return t;
-}
-function split(e) {
-  return Array.isArray(e)
-    ? splitArray(e)
-    : "string" == typeof e
-      ? (0, import_jsx_runtime.jsx)(import_react.Fragment, { children: splitString(e) }, takeKey())
-      : e;
-}
-function style(e, ...t) {
-  return (0, import_jsx_runtime.jsx)(
-    "span",
-    {
-      style: t.reduce((n, r) => {
-        if (Array.isArray(r)) {
-          const [e, t] = r;
-          return ((n[e] = t), n);
-        }
-        return (console.warn(`Invalid argument ${r} in ${e}: ${t}`), n);
-      }, {}),
-      children: e,
-    },
-    takeKey(),
-  );
-}
-function className(e, ...t) {
-  return (0, import_jsx_runtime.jsx)(
-    "span",
-    { className: t.filter((e) => "string" == typeof e && e.length > 0).join(" "), children: e },
-    takeKey(),
-  );
-}
-var color = (e, t) => ["color", t],
-  fontSize = (e, t) => ["fontSize", t],
-  fontWeight = (e, t) => ["fontWeight", t],
-  textDecoration = (e, t) => ["textDecoration", t],
-  bold = (e) => ["fontWeight", "bold"];
-function colorLegacy(e, t) {
-  const n = takeKey();
-  return legacyColors.has(String(t))
-    ? (0, import_jsx_runtime.jsx)(
-        "span",
-        { className: `FormatText_colorLegacy__${t}`, children: e },
-        n,
-      )
-    : (0, import_jsx_runtime.jsx)("span", { style: { color: `#${t}` }, children: e }, n);
-}
-var defaultFormatters = {
-  class: className,
-  colorLegacy: colorLegacy,
-  bold: bold,
-  split: split,
-  style: style,
-  color: color,
-  fontSize: fontSize,
-  fontWeight: fontWeight,
-  textDecoration: textDecoration,
-};
-function applyFunction(e, t, n, r) {
-  const a = n.map((t) => {
-      if ("string" != typeof t) return t;
-      const n = t.trim();
-      if (n.startsWith("(") && n.endsWith(")")) {
-        const [t, ...a] = n.slice(1, -1).split(" ");
-        return t ? applyFunction(e, t, a, r) : e;
-      }
-      return n.startsWith("'") && n.endsWith("'") ? n.slice(1, -1) : n;
-    }),
-    o = r[t];
-  return o ? o(e, ...a) : (console.error(`Function ${t} is not registered`), e);
-}
-function applyFunctions(e, t, n) {
-  return e.reduce((e, t) => {
-    const [r, ...a] = parseArguments(t.trim());
-    return r ? applyFunction(e, r, a, n) : e;
-  }, t);
-}
-function isEnd(e) {
-  return !((e >= "a" && e <= "z") || (e >= "A" && e <= "Z") || (e >= "0" && e <= "9") || "_" === e);
-}
-function resolveAttrParams(e, t) {
-  for (let n = 0; n < e.length; n++)
-    if ("$" === e[n]) {
-      let r = n + 1;
-      for (; r < e.length && !isEnd(e[r]);) r++;
-      const a = e.slice(n + 1, r),
-        o = t[a];
-      if (o) return resolveAttrParams(e.replace(`$${a}`, String(o)), t);
-    }
-  return e;
-}
-function resolveAttrsParams(e, t) {
-  const n = [];
-  for (let r = 0; r < e.length; r++) n[r] = resolveAttrParams(e[r], t);
-  return n;
-}
-var primitives = ["number", "string", "undefined"];
-function render(e, t, n = {}, r = !0) {
-  r && (keyId = 0);
-  const a = [];
-  function o(e) {
-    if (primitives.includes(typeof e)) {
-      const t = a.at(-1);
-      if ("string" == typeof t) return void (a[a.length - 1] = t + e);
-    }
-    a.push(e);
-  }
-  for (const i of e)
-    if (i.type === NodeTypes.Text) o(i.value);
-    else if (i.type === NodeTypes.Var)
-      null === n[i.name] || primitives.includes(typeof n[i.name])
-        ? o(n[i.name] ?? `{{${i.name}}}`)
-        : a.push(
-            (0, import_jsx_runtime.jsx)(
-              import_react.Fragment,
-              { children: n[i.name] },
-              `var-${i.name}-${i.instanceId}`,
-            ),
-          );
-    else if (i.type === NodeTypes.Tag) {
-      const e = render(i.children, t, n, !1),
-        r = applyFunctions(resolveAttrsParams(i.attrs, n), e, t);
-      a.push(r);
-    }
-  return a;
-}
-function upgradeColorTag(e) {
-  return e
-    .replace(
-      /%\(([a-zA-Z0-9]+)_(Open|Start)\)s(.+?)%\(\1_(Close|End)\)s/,
-      "{{@ colorLegacy '$1'}}$3{{/}}",
-    )
-    .replace(
-      /\{([a-zA-Z0-9]+)_(Open|Start)\}(.+?)\{\1_(Close|End)\}/gi,
-      "{{@ colorLegacy '$1'}}$3{{/}}",
-    );
-}
-function upgradeVariables(e) {
-  return e.replace(/%\((\w+|\d)\)(?:s|d)?/gi, "{{$1}}").replace(/(?<!\{)\{(\w+|\d)\}/g, "{{$1}}");
-}
-function upgradeSymbols(e) {
-  return e.replaceAll("&nbsp;", " ").replaceAll("&zwnbsp;", "\ufeff");
-}
-function upgradeLegacy(e) {
-  return pipe$1(e, upgradeSymbols, upgradeColorTag, upgradeVariables);
-}
-var defaultBrackets = { start: "{{", end: "}}" },
-  FormatText$1 = (0, import_react.memo)(function (e) {
-    const {
-        brackets: t = defaultBrackets,
-        text: n,
-        params: r,
-        upgradeLegacy: a,
-        fullSize: o,
-        inline: i,
-        formatters: s,
-        split: u,
-        ...l
-      } = e,
-      c = (0, import_react.useMemo)(
-        () => (e.upgradeLegacy ? upgradeLegacy(e.text) : e.text),
-        [e.text, e.upgradeLegacy],
-      ),
-      d = (0, import_react.useMemo)(
-        () => (e.formatters ? { ...defaultFormatters, ...e.formatters } : defaultFormatters),
-        [e.formatters],
-      ),
-      f = (0, import_react.useMemo)(() => parse(u ? `{{@ split}}${c}{{/}}` : c, t), [t, c, u]),
-      m = (0, import_react.useMemo)(() => render(f, d, e.params), [f, d, e.params]),
-      p = clsx(
-        format_text_module_default.base,
-        o && format_text_module_default.base__fullSize,
-        l.className,
-      );
-    return e.inline
-      ? (console.warn(
-          "[FormatText] using the 'inline' props causes memory leaks due to incorrect working of the 'cohinline' attribute in GF version 1.48.2.3. Can cause client crashes.",
-          "Use 'split' prop instead.",
-        ),
-        (0, import_jsx_runtime.jsx)("p", {
-          ...l,
-          className: p,
-          ref: (e) => {
-            e?.setAttribute("cohinline", "true");
-          },
-          children: m,
-        }))
-      : (0, import_jsx_runtime.jsx)("span", { ...l, className: p, children: m });
-  });
-function FormatString({ path: e, ...t }) {
-  return (0, import_jsx_runtime.jsx)(FormatText$1, {
-    text: resources.resolve("strings").readOrEmpty(e),
-    ...t,
-  });
-}
-function FormatPluralString({ path: e, count: t, ...n }) {
-  return (0, import_jsx_runtime.jsx)(FormatText$1, {
-    text: resources.resolve("strings").pluralOrEmpty(e, t),
-    ...n,
-  });
+  return (t) => parse(e, JSON.parse(t));
 }
 var formatters = Object.fromEntries(Object.entries(defaultFormatters).map(([e]) => [e, (e) => e]));
 function renderString(e, t = {}) {
-  const n = parse(e, defaultBrackets);
+  const n = parse$1(e, defaultBrackets);
   return String(render(n, formatters, t));
 }
 function renderResolvedString(e, t = {}) {
@@ -26908,209 +27634,6 @@ var clearTimers =
     null !== (_a = observerFinalizationRegistry.finalizeAllImmediately) && void 0 !== _a
       ? _a
       : function () {},
-  falsyToString = (e) => ("boolean" == typeof e ? `${e}` : 0 === e ? "0" : e),
-  cx$12 = clsx,
-  cva = (e, t) => (n) => {
-    var r;
-    if (null == (null == t ? void 0 : t.variants))
-      return cx$12(e, null == n ? void 0 : n.class, null == n ? void 0 : n.className);
-    const { variants: a, defaultVariants: o } = t,
-      i = Object.keys(a).map((e) => {
-        const t = null == n ? void 0 : n[e],
-          r = null == o ? void 0 : o[e];
-        if (null === t) return null;
-        const i = falsyToString(t) || falsyToString(r);
-        return a[e][i];
-      }),
-      s =
-        n &&
-        Object.entries(n).reduce((e, t) => {
-          let [n, r] = t;
-          return (void 0 === r || (e[n] = r), e);
-        }, {});
-    return cx$12(
-      e,
-      i,
-      null == t || null === (r = t.compoundVariants) || void 0 === r
-        ? void 0
-        : r.reduce((e, t) => {
-            let { class: n, className: r, ...a } = t;
-            return Object.entries(a).every((e) => {
-              let [t, n] = e;
-              return Array.isArray(n) ? n.includes({ ...o, ...s }[t]) : { ...o, ...s }[t] === n;
-            })
-              ? [...e, n, r]
-              : e;
-          }, []),
-      null == n ? void 0 : n.class,
-      null == n ? void 0 : n.className,
-    );
-  };
-function defineStyledComponent(e, t, n) {
-  const r = "object" == typeof t && "cva" in t ? t.cva?.variants : n?.variants,
-    a = r ? Object.keys(r) : [];
-  if ("object" == typeof t) {
-    const n = t,
-      r = cva(n.className, n.cva),
-      o = n.element,
-      i = (0, import_react.forwardRef)(function (e, t) {
-        return (0, import_react.createElement)(o, {
-          ...("function" == typeof o ? e : cleanProps(a, e)),
-          ref: t,
-          className: r(e),
-        });
-      });
-    return ((i.displayName = e), n.cva && (i.cva = n.cva), i);
-  }
-  const o = cva(t, n),
-    i = (0, import_react.forwardRef)(function (t, n) {
-      return (0, import_jsx_runtime.jsx)("div", {
-        "data-name": e,
-        ...cleanProps(a, t),
-        ref: n,
-        className: o(t),
-      });
-    });
-  return ((i.displayName = e), n && (i.cva = n), i);
-}
-function cleanProps(e, t) {
-  if (0 === e.length) return t;
-  const n = { ...t };
-  for (const r of e) delete n[r];
-  return n;
-}
-var undef = () => {};
-function withResolvePath(e) {
-  const t = e;
-  return (0, import_react.forwardRef)(function (e, n) {
-    const r = useAdaptive(e, e.adaptive),
-      { path: a, ...o } = r,
-      i = r.images ?? resources.resolve("images"),
-      s = { ...o, ref: n };
-    {
-      const e = a ? i.readOr(a, undef, "warn") : void 0;
-      return e
-        ? (0, import_jsx_runtime.jsx)(t, { ...s, src: e })
-        : (0, import_jsx_runtime.jsx)(t, { ...s, unknown: !0 });
-    }
-  });
-}
-var defaultUnknownStyle = {
-    background:
-      "linear-gradient(45deg, #ccc 25%, transparent 25%),\nlinear-gradient(-45deg, #ccc 25%, transparent 25%),\nlinear-gradient(45deg, transparent 75%, #ccc 75%),\nlinear-gradient(-45deg, transparent 75%, #ccc 75%)",
-    backgroundSize: "20rem 20rem",
-    backgroundPosition: "0 0, 0 10rem, 10rem -10rem, -10rem 0rem",
-    backgroundColor: "#000",
-  },
-  ResourceImage = (0, import_react.forwardRef)(function (e, t) {
-    if (!e.src) {
-      const {
-        repeat: n,
-        fit: r,
-        position: a,
-        width: o,
-        src: i,
-        height: s,
-        unselectable: u,
-        unknownStyle: l = defaultUnknownStyle,
-        ...c
-      } = e;
-      return (0, import_jsx_runtime.jsx)("div", {
-        ...c,
-        ref: t,
-        style: { width: e.width, height: e.height, ...l, ...e.style },
-      });
-    }
-    const {
-      repeat: n,
-      fit: r,
-      position: a,
-      width: o,
-      height: i,
-      unknownStyle: s,
-      unselectable: u,
-      ...l
-    } = e;
-    return (0, import_jsx_runtime.jsx)("div", {
-      ...l,
-      ref: t,
-      style: {
-        backgroundImage: `url(${e.src})`,
-        backgroundRepeat: n ?? "no-repeat",
-        backgroundSize: r ?? "contain",
-        backgroundPosition: a ?? "center center",
-        width: "number" == typeof o ? `${o}rem` : o,
-        height: "number" == typeof i ? `${i}rem` : i,
-        ...l.style,
-      },
-    });
-  }),
-  Image$1 = withResolvePath(
-    (0, import_react.forwardRef)(function (e, t) {
-      if (e.unknown) {
-        const {
-          repeat: n,
-          fit: r,
-          position: a,
-          width: o,
-          src: i,
-          height: s,
-          unselectable: u,
-          unknown: l,
-          unknownStyle: c = defaultUnknownStyle,
-          ...d
-        } = e;
-        return (0, import_jsx_runtime.jsx)("div", {
-          ...d,
-          ref: t,
-          style: { width: e.width, height: e.height, ...c, ...e.style },
-        });
-      }
-      const {
-        repeat: n,
-        fit: r,
-        position: a,
-        width: o,
-        height: i,
-        unknownStyle: s,
-        unknown: u,
-        unselectable: l,
-        ...c
-      } = e;
-      return (0, import_jsx_runtime.jsx)("div", {
-        ...c,
-        ref: t,
-        style: {
-          backgroundImage: `url(${e.src})`,
-          backgroundRepeat: n ?? "no-repeat",
-          backgroundSize: r ?? "contain",
-          backgroundPosition: a ?? "center center",
-          width: "number" == typeof o ? `${o}rem` : o,
-          height: "number" == typeof i ? `${i}rem` : i,
-          ...c.style,
-        },
-      });
-    }),
-  ),
-  Img = withResolvePath(
-    (0, import_react.forwardRef)(function (e, t) {
-      const {
-        width: n,
-        height: r,
-        src: a,
-        unselectable: o,
-        unknown: i,
-        unknownStyle: s = defaultUnknownStyle,
-        ...u
-      } = e;
-      return e.unknown
-        ? (0, import_jsx_runtime.jsx)("div", {
-            ...u,
-            style: { width: e.width, height: e.height, ...s },
-          })
-        : (0, import_jsx_runtime.jsx)("img", { ...u, ref: t, src: a, width: n, height: r });
-    }),
-  ),
   contextInstance$1 = (0, import_react.createContext)(null),
   positions$1 = { left: "left", right: "right", top: "top", bottom: "bottom" },
   positionList = Object.values(positions$1),
@@ -27164,8 +27687,8 @@ function usePopoverInstance(e) {
     }, [e]);
   return (0, import_react.useMemo)(() => ({ ...r, ...t }), [r, t]);
 }
-var root$69 = "Popover_root_b6b2f5f6",
-  border$8 = "Popover_border_d0a76717",
+var root$64 = "Popover_root_b6b2f5f6",
+  border$6 = "Popover_border_d0a76717",
   title$1 = "Popover_title_e4a0437a",
   subtitle = "Popover_subtitle_1c7535c8",
   header$2 = "Popover_header_de23fc15",
@@ -27175,8 +27698,8 @@ var root$69 = "Popover_root_b6b2f5f6",
   close = "Popover_close_ad4a9c7b",
   popover_module_default = {
     "media-wrapper": "Popover_media-wrapper_b6b2f5f6",
-    root: root$69,
-    border: border$8,
+    root: root$64,
+    border: border$6,
     title: title$1,
     subtitle: subtitle,
     header: header$2,
@@ -27390,14 +27913,14 @@ function updatePosition(e, t, n, r, a, o, i, s) {
     applyTransform(n, a.top - u, r, s, i);
   }
 }
-var root$68 = "PopoverTip_root_a48d88bb",
-  base$58 = "PopoverTip_163a336f",
+var root$63 = "PopoverTip_root_a48d88bb",
+  base$53 = "PopoverTip_163a336f",
   arrow$1 = "PopoverTip_arrow_44c7d6a5",
   glow$1 = "PopoverTip_glow_da3f9be9",
   popover_tip_module_default = {
     "media-wrapper": "PopoverTip_media-wrapper_a48d88bb",
-    root: root$68,
-    base: base$58,
+    root: root$63,
+    base: base$53,
     "base__flip-left": "PopoverTip_base__flip-left_3cc0dadc",
     "base__flip-right": "PopoverTip_base__flip-right_6a5605b6",
     "base__flip-top": "PopoverTip_base__flip-top_6bcc69e1",
@@ -27522,12 +28045,12 @@ function Popover(e) {
   (Popover.use = usePopover),
   (Popover.Portal = Portal),
   (Popover.Trigger = Trigger));
-var root$67 = "TruncateText_root_54cac51a",
-  base$57 = "TruncateText_dcb41d92",
+var root$62 = "TruncateText_root_54cac51a",
+  base$52 = "TruncateText_dcb41d92",
   truncate_text_module_default = {
     "media-wrapper": "TruncateText_media-wrapper_54cac51a",
-    root: root$67,
-    base: base$57,
+    root: root$62,
+    base: base$52,
   },
   TruncatedText = (0, import_react.forwardRef)(function (
     { text: e, tooltipParams: t, className: n, ...r },
@@ -27758,23 +28281,23 @@ function useScrollBounding(e, [t, n] = IGNORE_DEFAULT) {
   );
 }
 var scrollOrientations = { horizontal: "horizontal", vertical: "vertical" },
-  root$66 = "Thumb_root_830942bb",
-  background$9 = "Thumb_background_7f3dd6ac",
-  border$7 = "Thumb_border_5749138b",
+  root$61 = "Thumb_root_830942bb",
+  background$7 = "Thumb_background_7f3dd6ac",
+  border$5 = "Thumb_border_5749138b",
   innerBorder = "Thumb_innerBorder_42bafd18",
   icon$10 = "Thumb_icon_dca8bf26",
-  base$56 = "Thumb_6ff3e706",
+  base$51 = "Thumb_6ff3e706",
   base__vertical$1 = "Thumb_base__vertical_55a67c91",
   base__horizontal = "Thumb_base__horizontal_27ca7ace",
   base__active$2 = "Thumb_base__active_830942bb",
   thumb_module_default$1 = {
     "media-wrapper": "Thumb_media-wrapper_830942bb",
-    root: root$66,
-    background: background$9,
-    border: border$7,
+    root: root$61,
+    background: background$7,
+    border: border$5,
     innerBorder: innerBorder,
     icon: icon$10,
-    base: base$56,
+    base: base$51,
     base__vertical: base__vertical$1,
     base__horizontal: base__horizontal,
     base__active: base__active$2,
@@ -28053,9 +28576,9 @@ function useBarHandlers(e, t, n, r, a, o, i) {
     [c, m, f, d, l],
   );
 }
-var root$65 = "HorizontalBar_root_e8f0aa2d",
+var root$60 = "HorizontalBar_root_e8f0aa2d",
   rail$1 = "HorizontalBar_rail_37858d8f",
-  base$55 = "HorizontalBar_4df27ac3",
+  base$50 = "HorizontalBar_4df27ac3",
   track$1 = "HorizontalBar_track_649dc296",
   rail__left = "HorizontalBar_rail__left_1a906b4e",
   rail__right = "HorizontalBar_rail__right_cd24364e",
@@ -28064,9 +28587,9 @@ var root$65 = "HorizontalBar_root_e8f0aa2d",
   button$3 = "HorizontalBar_button_cbabd91",
   horizontal_bar_module_default = {
     "media-wrapper": "HorizontalBar_media-wrapper_e8f0aa2d",
-    root: root$65,
+    root: root$60,
     rail: rail$1,
-    base: base$55,
+    base: base$50,
     track: track$1,
     rail__left: rail__left,
     rail__right: rail__right,
@@ -28186,8 +28709,8 @@ var root$65 = "HorizontalBar_root_e8f0aa2d",
       ],
     });
   }),
-  root$64 = "HorizontalScroll_root_176a4720",
-  base$54 = "HorizontalScroll_5b201d2b",
+  root$59 = "HorizontalScroll_root_176a4720",
+  base$49 = "HorizontalScroll_5b201d2b",
   wrapper$2 = "HorizontalScroll_wrapper_2fb60496",
   wrapper__left = "HorizontalScroll_wrapper__left_adacfff",
   wrapper__right = "HorizontalScroll_wrapper__right_a6825027",
@@ -28195,8 +28718,8 @@ var root$65 = "HorizontalBar_root_e8f0aa2d",
   defaultScrollArea = "HorizontalScroll_defaultScrollArea_a5c0f45",
   horizontal_scroll_module_default = {
     "media-wrapper": "HorizontalScroll_media-wrapper_176a4720",
-    root: root$64,
-    base: base$54,
+    root: root$59,
+    base: base$49,
     wrapper: wrapper$2,
     wrapper__left: wrapper__left,
     wrapper__right: wrapper__right,
@@ -28379,7 +28902,7 @@ function useScrollByDragElements(e, t, n, r) {
     d
   );
 }
-function Base$31({ settings: e, children: t }) {
+function Base$30({ settings: e, children: t }) {
   const n = useApi$1({ settings: e }),
     r = (0, import_react.useMemo)(() => ({ api: n }), [n]);
   return (0, import_jsx_runtime.jsx)(Context$4.Provider, { value: r, children: t });
@@ -28400,9 +28923,9 @@ var DEFAULT_VERTICAL_API_CONFIG = {
     getDirection: (e) => (e.deltaY > 1 ? Direction.Next : Direction.Prev),
   },
   useApi = createApiHook(DEFAULT_VERTICAL_API_CONFIG),
-  root$63 = "VerticalBar_root_84418917",
+  root$58 = "VerticalBar_root_84418917",
   rail = "VerticalBar_rail_3d663c9",
-  base$53 = "VerticalBar_7187fa00",
+  base$48 = "VerticalBar_7187fa00",
   track = "VerticalBar_track_ff482708",
   rail__top = "VerticalBar_rail__top_ee531f43",
   rail__bottom = "VerticalBar_rail__bottom_3eaa33b1",
@@ -28411,9 +28934,9 @@ var DEFAULT_VERTICAL_API_CONFIG = {
   button$2 = "VerticalBar_button_7b0e4aca",
   vertical_bar_module_default = {
     "media-wrapper": "VerticalBar_media-wrapper_84418917",
-    root: root$63,
+    root: root$58,
     rail: rail,
-    base: base$53,
+    base: base$48,
     track: track,
     rail__top: rail__top,
     rail__bottom: rail__bottom,
@@ -28542,8 +29065,8 @@ var DEFAULT_VERTICAL_API_CONFIG = {
           : maskDirections.bottom
         : maskDirections.top
       : maskDirections.both,
-  root$62 = "VerticalScroll_root_29606297",
-  content$13 = "VerticalScroll_content_f30246e6",
+  root$57 = "VerticalScroll_root_29606297",
+  content$11 = "VerticalScroll_content_f30246e6",
   content__top = "VerticalScroll_content__top_b27098a4",
   content__bottom = "VerticalScroll_content__bottom_d6604290",
   content__both = "VerticalScroll_content__both_8d905712",
@@ -28552,8 +29075,8 @@ var DEFAULT_VERTICAL_API_CONFIG = {
   area = "VerticalScroll_area_a3c0086a",
   vertical_scroll_module_default = {
     "media-wrapper": "VerticalScroll_media-wrapper_29606297",
-    root: root$62,
-    content: content$13,
+    root: root$57,
+    content: content$11,
     content__top: content__top,
     content__bottom: content__bottom,
     content__both: content__both,
@@ -28620,7 +29143,7 @@ function MaskArea({ classNames: e, ...t }) {
     },
   });
 }
-function Base$30({ settings: e, children: t }) {
+function Base$29({ settings: e, children: t }) {
   const n = useApi({ settings: e }),
     r = (0, import_react.useMemo)(() => ({ api: n }), [n]);
   return (0, import_jsx_runtime.jsx)(Context$3.Provider, { value: r, children: t });
@@ -29452,241 +29975,12 @@ var handleViewEvent = (e, t, n = {}, r = 0) => {
       children: e,
     });
   },
-  themes$1 = { primary: "primary", secondary: "secondary", custom: "custom" },
-  sizes$18 = { extraSmall: "extraSmall", small: "small", medium: "medium", large: "large" },
-  root$61 = "HeadlessButton_root_6a626904",
-  base$52 = "HeadlessButton_df8536fc",
-  headless_button_module_default = {
-    "media-wrapper": "HeadlessButton_media-wrapper_6a626904",
-    root: root$61,
-    base: base$52,
-  },
-  HeadlessButtonBase = defineStyledComponent("Button", {
-    element: "button",
-    className: headless_button_module_default.base,
-  }),
-  HeadlessButton = (0, import_react.forwardRef)(function (
-    {
-      children: e,
-      onClick: t,
-      onMouseEnter: n,
-      soundTarget: r,
-      disabled: a = !1,
-      silent: o = !1,
-      ...i
-    },
-    s,
-  ) {
-    const u = useSounds();
-    return (0, import_jsx_runtime.jsx)(HeadlessButtonBase, {
-      ...i,
-      ref: s,
-      onMouseEnter: function (e) {
-        (a || o || u.play("mouse-enter", { target: r || "Button", original: e }), n?.(e));
-      },
-      onClick: function (e) {
-        a || (o || u.play("click", { target: r || "Button", original: e }), t?.(e));
-      },
-      children: e,
-    });
-  }),
-  root$60 = "Button_root_6bcdc8c",
-  background$8 = "Button_background_98ebcfb8",
-  border$6 = "Button_border_7e6390d7",
-  overlay$4 = "Button_overlay_174632c8",
-  base$51 = "Button_70871946",
-  base__enabled$1 = "Button_base__enabled_96634d40",
-  base__disabled$6 = "Button_base__disabled_b713e04a",
-  content$12 = "Button_content_298de63f",
-  content__fontAligned$1 = "Button_content__fontAligned_66115778",
-  button_module_default = {
-    "media-wrapper": "Button_media-wrapper_6bcdc8c",
-    root: root$60,
-    background: background$8,
-    border: border$6,
-    overlay: overlay$4,
-    base: base$51,
-    base__enabled: base__enabled$1,
-    base__disabled: base__disabled$6,
-    "base__size-extraSmall": "Button_base__size-extraSmall_d0cdb5ed",
-    "base__size-small": "Button_base__size-small_fc7095a4",
-    "base__size-medium": "Button_base__size-medium_814d61f0",
-    "base__size-large": "Button_base__size-large_83da852e",
-    "base__theme-primary": "Button_base__theme-primary_8ba55469",
-    "base__theme-secondary": "Button_base__theme-secondary_3fa4afc",
-    content: content$12,
-    content__fontAligned: content__fontAligned$1,
-  },
-  Button$1 = (0, import_react.forwardRef)(function (
-    {
-      children: e,
-      size: t = sizes$18.large,
-      theme: n = themes$1.primary,
-      disabled: r = !1,
-      silent: a = !1,
-      autoAlignContent: o = !0,
-      classNames: i,
-      className: s,
-      ...u
-    },
-    l,
-  ) {
-    return (0, import_jsx_runtime.jsxs)(HeadlessButton, {
-      ...u,
-      ref: l,
-      silent: a,
-      disabled: r,
-      className: clsx(
-        button_module_default.base,
-        button_module_default[`base__size-${t}`],
-        button_module_default[`base__theme-${n}`],
-        r ? button_module_default.base__disabled : button_module_default.base__enabled,
-        s,
-        i?.base,
-      ),
-      onClick: function (e) {
-        r || u.onClick?.(e);
-      },
-      children: [
-        (0, import_jsx_runtime.jsx)("div", {
-          className: clsx(button_module_default.background, i?.background),
-        }),
-        (0, import_jsx_runtime.jsx)("div", {
-          className: clsx(button_module_default.border, i?.border),
-        }),
-        (0, import_jsx_runtime.jsx)("div", {
-          className: clsx(button_module_default.overlay, i?.overlay),
-        }),
-        (0, import_jsx_runtime.jsx)("div", {
-          className: clsx(
-            button_module_default.content,
-            o && button_module_default.content__fontAligned,
-            i?.content,
-          ),
-          children: e,
-        }),
-      ],
-    });
-  });
-((Button$1.themes = themes$1), (Button$1.sizes = sizes$18));
-var root$59 = "Checkbox_root_70ef629e",
-  background$7 = "Checkbox_background_ae1fc797",
-  border$5 = "Checkbox_border_e1946121",
-  overlay$3 = "Checkbox_overlay_de55e0a5",
-  base$50 = "Checkbox_e00b9a0",
-  base__enabled = "Checkbox_base__enabled_5bfdfae9",
-  label$2 = "Checkbox_label_58a00a56",
-  base__small$9 = "Checkbox_base__small_70ef629e",
-  base__medium$7 = "Checkbox_base__medium_70ef629e",
-  base__checked = "Checkbox_base__checked_70ef629e",
-  checkIcon = "Checkbox_checkIcon_968885f3",
-  check = "Checkbox_check_8341731a",
-  checkbox_module_default = {
-    "media-wrapper": "Checkbox_media-wrapper_70ef629e",
-    root: root$59,
-    background: background$7,
-    border: border$5,
-    overlay: overlay$3,
-    base: base$50,
-    base__enabled: base__enabled,
-    label: label$2,
-    base__small: base__small$9,
-    base__medium: base__medium$7,
-    base__checked: base__checked,
-    checkIcon: checkIcon,
-    check: check,
-  },
-  Check = (0, import_react.forwardRef)(function ({ classNames: e, children: t, ...n }, r) {
-    return (0, import_jsx_runtime.jsxs)("div", {
-      ...n,
-      ref: r,
-      className: clsx(checkbox_module_default.check, n.className, e?.base),
-      children: [
-        (0, import_jsx_runtime.jsx)("div", {
-          className: clsx(checkbox_module_default.background, e?.background),
-        }),
-        (0, import_jsx_runtime.jsx)("div", {
-          className: clsx(checkbox_module_default.border, e?.border),
-        }),
-        (0, import_jsx_runtime.jsx)("div", {
-          className: clsx(checkbox_module_default.overlay, e?.overlay),
-        }),
-        t,
-      ],
-    });
-  }),
-  sizes$17 = { medium: "medium", small: "small" },
-  Base$29 = defineStyledComponent("Checkbox", checkbox_module_default.base, {
-    variants: {
-      size: {
-        [sizes$17.small]: checkbox_module_default.base__small,
-        [sizes$17.medium]: checkbox_module_default.base__medium,
-      },
-      checked: { true: checkbox_module_default.base__checked },
-      state: { enabled: checkbox_module_default.base__enabled },
-    },
-  }),
-  HeadlessCheckbox = (0, import_react.forwardRef)(function (
-    {
-      checked: e,
-      size: t = sizes$17.medium,
-      disabled: n = !1,
-      children: r,
-      onMouseEnter: a,
-      onClick: o,
-      onCheckedChange: i,
-      ...s
-    },
-    u,
-  ) {
-    const l = useSounds();
-    return (0, import_jsx_runtime.jsx)(Base$29, {
-      ...s,
-      ref: u,
-      size: t,
-      checked: e,
-      state: n ? void 0 : "enabled",
-      onMouseEnter: function (e) {
-        (l.play("mouse-enter", { target: Base$29.displayName, original: e }), a?.(e));
-      },
-      onClick: function (t) {
-        (l.play("click", { target: Base$29.displayName, original: t }), o?.(t), i(!e));
-      },
-      children: r,
-    });
-  });
-function Label({ className: e, children: t }) {
-  return (0, import_jsx_runtime.jsx)("div", {
-    className: clsx(checkbox_module_default.label, e),
-    children: t,
-  });
-}
-var Checkbox = (0, import_react.forwardRef)(function (
-    { checked: e, classNames: t, children: n, checkPath: r = "ui_kit.checkbox.icon_check", ...a },
-    o,
-  ) {
-    return (0, import_jsx_runtime.jsxs)(HeadlessCheckbox, {
-      ...a,
-      ref: o,
-      checked: e,
-      children: [
-        (0, import_jsx_runtime.jsx)(Check, {
-          className: t?.check,
-          children: (0, import_jsx_runtime.jsx)(Image$1, {
-            path: r,
-            className: clsx(checkbox_module_default.checkIcon, t?.checkIcon),
-          }),
-        }),
-        n && (0, import_jsx_runtime.jsx)(Label, { className: t?.label, children: n }),
-      ],
-    });
-  }),
-  root$58 = "VehicleLevel_root_b3bd7071",
-  base$49 = "VehicleLevel_3c938122",
+  root$56 = "VehicleLevel_root_b3bd7071",
+  base$47 = "VehicleLevel_3c938122",
   vehicle_level_module_default = {
     "media-wrapper": "VehicleLevel_media-wrapper_b3bd7071",
-    root: root$58,
-    base: base$49,
+    root: root$56,
+    base: base$47,
   },
   numberTypes = { arabic: "arabic", roman: "roman" };
 function getLevelType(e, t) {
@@ -29708,8 +30002,8 @@ var TYPE_PRESTIGE = "prestige",
   lengths = { short: "short", medium: "medium", long: "long" },
   iconLength = (e) => (e < 10 ? lengths.short : e < 100 ? lengths.medium : lengths.long),
   icon$9 = (e, t, n) => ("prestige" === t ? TYPE_PRESTIGE : `${t}.${iconLength(e)}.c_${n}`),
-  root$57 = "VehiclePrestigeLevel_root_4426b46c",
-  base$48 = "VehiclePrestigeLevel_a750cce",
+  root$55 = "VehiclePrestigeLevel_root_4426b46c",
+  base$46 = "VehiclePrestigeLevel_a750cce",
   icon$8 = "VehiclePrestigeLevel_icon_ef024cc3",
   base__left$1 = "VehiclePrestigeLevel_base__left_4426b46c",
   level = "VehiclePrestigeLevel_level_10f410ba",
@@ -29724,8 +30018,8 @@ var TYPE_PRESTIGE = "prestige",
   base__enamel = "VehiclePrestigeLevel_base__enamel_4426b46c",
   vehicle_prestige_level_module_default = {
     "media-wrapper": "VehiclePrestigeLevel_media-wrapper_4426b46c",
-    root: root$57,
-    base: base$48,
+    root: root$55,
+    base: base$46,
     icon: icon$8,
     base__left: base__left$1,
     level: level,
@@ -29769,28 +30063,28 @@ function PrestigeLevel({ level: e, grade: t, type: n, direction: r, classNames: 
       });
 }
 PrestigeLevel.direction = directions$1;
-var root$56 = "VehicleRole_root_741b56a9",
-  base$47 = "VehicleRole_e70537d3",
+var root$54 = "VehicleRole_root_741b56a9",
+  base$45 = "VehicleRole_e70537d3",
   icon__x16x16$1 = "VehicleRole_icon__x16x16_f444f190",
   icon__x24x24$1 = "VehicleRole_icon__x24x24_cc02d077",
   icon__x32x32$1 = "VehicleRole_icon__x32x32_2180a099",
   icon__x48x48$1 = "VehicleRole_icon__x48x48_2a01e86c",
   vehicle_role_module_default = {
     "media-wrapper": "VehicleRole_media-wrapper_741b56a9",
-    root: root$56,
-    base: base$47,
+    root: root$54,
+    base: base$45,
     icon__x16x16: icon__x16x16$1,
     icon__x24x24: icon__x24x24$1,
     icon__x32x32: icon__x32x32$1,
     icon__x48x48: icon__x48x48$1,
   },
-  sizes$16 = { x16x16: "x16x16", x24x24: "x24x24", x32x32: "x32x32", x48x48: "x48x48" },
+  sizes$15 = { x16x16: "x16x16", x24x24: "x24x24", x32x32: "x32x32", x48x48: "x48x48" },
   images$2 = resources.resolve("images"),
   VehicleRole = (0, import_react.forwardRef)(function (
-    { roleKey: e, size: t = sizes$16.x24x24, classNames: n, ...r },
+    { roleKey: e, size: t = sizes$15.x24x24, classNames: n, ...r },
     a,
   ) {
-    const o = useUpscale(t, sizes$16.x32x32);
+    const o = useUpscale(t, sizes$15.x32x32);
     return (0, import_jsx_runtime.jsx)("div", {
       ...r,
       ref: a,
@@ -29801,8 +30095,8 @@ var root$56 = "VehicleRole_root_741b56a9",
       }),
     });
   });
-VehicleRole.sizes = sizes$16;
-var sizes$15 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "x96x96" },
+VehicleRole.sizes = sizes$15;
+var sizes$14 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "x96x96" },
   upscaledSizes = { x24x24: "x64x64", x48x48: "x96x96", x64x64: "x96x96", x96x96: "x96x96" },
   mapTypes = {
     [types$5.lightTank]: "light_tank",
@@ -29811,12 +30105,12 @@ var sizes$15 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "
     [types$5.SPG]: "spg",
     [types$5["AT-SPG"]]: "tank_destroyer",
   },
-  root$55 = "VehicleType_root_4e0d61e4",
-  base$46 = "VehicleType_30b4aab0",
+  root$53 = "VehicleType_root_4e0d61e4",
+  base$44 = "VehicleType_30b4aab0",
   base__x24x24 = "VehicleType_base__x24x24_a3dc7aa3",
   base__x48x48 = "VehicleType_base__x48x48_cb59f57a",
   base__x64x64 = "VehicleType_base__x64x64_bb9b890",
-  base__x96x96$1 = "VehicleType_base__x96x96_919f9f92",
+  base__x96x96 = "VehicleType_base__x96x96_919f9f92",
   base__premium__x24x24 = "VehicleType_base__premium__x24x24_92335fef",
   base__premium__x48x48 = "VehicleType_base__premium__x48x48_e19c5d21",
   base__premium__x64x64 = "VehicleType_base__premium__x64x64_ba9a2a05",
@@ -29824,12 +30118,12 @@ var sizes$15 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "
   icon$7 = "VehicleType_icon_b15d2628",
   vehicle_type_module_default = {
     "media-wrapper": "VehicleType_media-wrapper_4e0d61e4",
-    root: root$55,
-    base: base$46,
+    root: root$53,
+    base: base$44,
     base__x24x24: base__x24x24,
     base__x48x48: base__x48x48,
     base__x64x64: base__x64x64,
-    base__x96x96: base__x96x96$1,
+    base__x96x96: base__x96x96,
     base__premium__x24x24: base__premium__x24x24,
     base__premium__x48x48: base__premium__x48x48,
     base__premium__x64x64: base__premium__x64x64,
@@ -29837,10 +30131,10 @@ var sizes$15 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "
     icon: icon$7,
   },
   VehicleType = (0, import_react.forwardRef)(function (
-    { type: e, size: t = sizes$15.x48x48, premium: n = !1, fit: r = "contain", ...a },
+    { type: e, size: t = sizes$14.x48x48, premium: n = !1, fit: r = "contain", ...a },
     o,
   ) {
-    const i = useUpscale(sizes$15[t], upscaledSizes[t]);
+    const i = useUpscale(sizes$14[t], upscaledSizes[t]);
     return (0, import_jsx_runtime.jsx)(Image$1, {
       ...a,
       ref: o,
@@ -29855,15 +30149,15 @@ var sizes$15 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "
       path: `ui_kit.vehicle_type.${i}.${n ? "premium_" : ""}${normalizeResource(mapTypes[e])}_${i}`,
     });
   });
-((VehicleType.types = types$5), (VehicleType.sizes = sizes$15));
-var root$54 = "VehicleInfo_root_9c9aeed",
-  base$45 = "VehicleInfo_1732f1f0",
+((VehicleType.types = types$5), (VehicleType.sizes = sizes$14));
+var root$52 = "VehicleInfo_root_9c9aeed",
+  base$43 = "VehicleInfo_1732f1f0",
   name$1 = "VehicleInfo_name_3989ca04",
   name__premium = "VehicleInfo_name__premium_258b3b93",
   vehicle_info_module_default = {
     "media-wrapper": "VehicleInfo_media-wrapper_9c9aeed",
-    root: root$54,
-    base: base$45,
+    root: root$52,
+    base: base$43,
     name: name$1,
     name__premium: name__premium,
   },
@@ -29877,19 +30171,6 @@ var root$54 = "VehicleInfo_root_9c9aeed",
       className: clsx(vehicle_info_module_default.base, e.className),
     });
   });
-function ColorsProvider(e) {
-  return (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: e.children });
-}
-function UIProvider(e) {
-  return (0, import_jsx_runtime.jsx)(ColorsProvider, {
-    children: (0, import_jsx_runtime.jsx)(SoundsProvider, {
-      overrides: e.soundsOverrides,
-      severity: e.soundSeverity,
-      silent: e.soundsOff,
-      children: e.children,
-    }),
-  });
-}
 ((VehicleInfo.Prestige = PrestigeLevel),
   (VehicleInfo.Level = VehicleLevel),
   (VehicleInfo.Type = VehicleType),
@@ -29995,12 +30276,12 @@ function createOptionalDLProvider(e, t) {
       : n.children;
   };
 }
-var root$53 = "AnimatedDetails_root_6ce3d8ac",
-  base$44 = "AnimatedDetails_c70d3863",
+var root$51 = "AnimatedDetails_root_6ce3d8ac",
+  base$42 = "AnimatedDetails_c70d3863",
   animated_details_module_default = {
     "media-wrapper": "AnimatedDetails_media-wrapper_6ce3d8ac",
-    root: root$53,
-    base: base$44,
+    root: root$51,
+    base: base$42,
   },
   AnimatedDetails = (0, import_react.forwardRef)(function (
     { opened: e, children: t, className: n, animationSettings: r = {}, ...a },
@@ -30051,12 +30332,12 @@ function useAccordion() {
   if (!e) throw new Error("useAccordion should have Accordion provider");
   return e;
 }
-var root$52 = "Arrow_root_4d7c987d",
+var root$50 = "Arrow_root_4d7c987d",
   arrow = "Arrow_f1570a91",
   arrow__opened = "Arrow_arrow__opened_134476cd",
   arrow_module_default = {
     "media-wrapper": "Arrow_media-wrapper_4d7c987d",
-    root: root$52,
+    root: root$50,
     arrow: arrow,
     arrow__opened: arrow__opened,
   },
@@ -30077,13 +30358,13 @@ var root$52 = "Arrow_root_4d7c987d",
       ),
     });
   }),
-  root$51 = "Details_root_43c92208",
-  content$11 = "Details_content_a5a56462",
+  root$49 = "Details_root_43c92208",
+  content$10 = "Details_content_a5a56462",
   content__opened = "Details_content__opened_cc21f43f",
   details_module_default = {
     "media-wrapper": "Details_media-wrapper_43c92208",
-    root: root$51,
-    content: content$11,
+    root: root$49,
+    content: content$10,
     content__opened: content__opened,
   },
   Details = (0, import_react.forwardRef)(function (e, t) {
@@ -30098,14 +30379,14 @@ var root$52 = "Arrow_root_4d7c987d",
       ),
     });
   }),
-  root$50 = "Summary_root_e35a9ef7",
+  root$48 = "Summary_root_e35a9ef7",
   headerWrapper = "Summary_headerWrapper_d7c7115",
   background$6 = "Summary_background_48ba2ab7",
   background__scrollable = "Summary_background__scrollable_a41402ee",
   header$1 = "Summary_header_789c868e",
   summary_module_default = {
     "media-wrapper": "Summary_media-wrapper_e35a9ef7",
-    root: root$50,
+    root: root$48,
     headerWrapper: headerWrapper,
     background: background$6,
     background__scrollable: background__scrollable,
@@ -30134,12 +30415,12 @@ var root$52 = "Arrow_root_4d7c987d",
       ],
     });
   }),
-  root$49 = "Accordion_root_398361b3",
-  base$43 = "Accordion_2b56632",
+  root$47 = "Accordion_root_398361b3",
+  base$41 = "Accordion_2b56632",
   accordion_module_default = {
     "media-wrapper": "Accordion_media-wrapper_398361b3",
-    root: root$49,
-    base: base$43,
+    root: root$47,
+    base: base$41,
   },
   Accordion = (0, import_react.forwardRef)(function ({ opened: e, ...t }, n) {
     return (0, import_jsx_runtime.jsx)(Context$2.Provider, {
@@ -30390,13 +30671,13 @@ function List(e) {
     : (0, import_jsx_runtime.jsx)(VerticalList, { ...e });
 }
 List.displayName = "VirtualList";
-var root$48 = "ScrollVelocityGuardContent_root_e3cc5a39",
-  base$42 = "ScrollVelocityGuardContent_6b5de46d",
+var root$46 = "ScrollVelocityGuardContent_root_e3cc5a39",
+  base$40 = "ScrollVelocityGuardContent_6b5de46d",
   base__disableInteractivity = "ScrollVelocityGuardContent_base__disableInteractivity_e6c30513",
   scroll_velocity_guard_content_module_default = {
     "media-wrapper": "ScrollVelocityGuardContent_media-wrapper_e3cc5a39",
-    root: root$48,
-    base: base$42,
+    root: root$46,
+    base: base$40,
     base__disableInteractivity: base__disableInteractivity,
   },
   DEFAULT_VELOCITY_LIMITATION = 1;
@@ -30465,7 +30746,7 @@ var ErrorHandler = class extends import_react.Component {
   },
   currencyTypes = Object.values(types$4),
   discountTypes = { currency: "currency", experience: "experience", custom: "custom" },
-  sizes$14 = {
+  sizes$13 = {
     extraSmall: "extraSmall",
     small: "small",
     medium: "medium",
@@ -30474,31 +30755,31 @@ var ErrorHandler = class extends import_react.Component {
     xxl: "xxl",
   },
   imageSizes$2 = {
-    [sizes$14.extraSmall]: 16,
-    [sizes$14.small]: 24,
-    [sizes$14.medium]: 32,
-    [sizes$14.large]: 48,
-    [sizes$14.extraLarge]: 80,
-    [sizes$14.xxl]: 96,
+    [sizes$13.extraSmall]: 16,
+    [sizes$13.small]: 24,
+    [sizes$13.medium]: 32,
+    [sizes$13.large]: 48,
+    [sizes$13.extraLarge]: 80,
+    [sizes$13.xxl]: 96,
   },
   upscaledImageSizes = {
-    [sizes$14.extraSmall]: 32,
-    [sizes$14.small]: 48,
-    [sizes$14.medium]: 32,
-    [sizes$14.large]: 96,
-    [sizes$14.extraLarge]: 80,
-    [sizes$14.xxl]: 96,
+    [sizes$13.extraSmall]: 32,
+    [sizes$13.small]: 48,
+    [sizes$13.medium]: 32,
+    [sizes$13.large]: 96,
+    [sizes$13.extraLarge]: 80,
+    [sizes$13.xxl]: 96,
   },
   discountSizesConfig = {
-    [sizes$14.extraSmall]: { width: "60rem", height: "36rem" },
-    [sizes$14.small]: { width: "80rem", height: "48rem" },
-    [sizes$14.medium]: { width: "80rem", height: "48rem" },
-    [sizes$14.large]: { width: "106rem", height: "64rem" },
-    [sizes$14.extraLarge]: { width: "140rem", height: "84rem" },
-    [sizes$14.xxl]: { width: "140rem", height: "84rem" },
+    [sizes$13.extraSmall]: { width: "60rem", height: "36rem" },
+    [sizes$13.small]: { width: "80rem", height: "48rem" },
+    [sizes$13.medium]: { width: "80rem", height: "48rem" },
+    [sizes$13.large]: { width: "106rem", height: "64rem" },
+    [sizes$13.extraLarge]: { width: "140rem", height: "84rem" },
+    [sizes$13.xxl]: { width: "140rem", height: "84rem" },
   },
-  root$47 = "Currency_root_271064ec",
-  base$41 = "Currency_72d4be39",
+  root$45 = "Currency_root_271064ec",
+  base$39 = "Currency_72d4be39",
   base__reverse = "Currency_base__reverse_f12e61b0",
   base__notEnough = "Currency_base__notEnough_9a7842f",
   base__credits = "Currency_base__credits_7b9ae721",
@@ -30508,8 +30789,8 @@ var ErrorHandler = class extends import_react.Component {
   base__tankXP = "Currency_base__tankXP_1707c68b",
   currency_module_default = {
     "media-wrapper": "Currency_media-wrapper_271064ec",
-    root: root$47,
-    base: base$41,
+    root: root$45,
+    base: base$39,
     base__reverse: base__reverse,
     base__notEnough: base__notEnough,
     base__credits: base__credits,
@@ -30536,7 +30817,7 @@ function Currency({
   className: n,
   classNames: r,
   imagePath: a,
-  size: o = sizes$14.small,
+  size: o = sizes$13.small,
   enough: i = !0,
   ...s
 }) {
@@ -30565,9 +30846,9 @@ function Currency({
     ],
   });
 }
-((Currency.sizes = sizes$14), (Currency.types = types$4));
-var root$46 = "WithDiscount_root_60ee455a",
-  base$40 = "WithDiscount_b8b3aa7f",
+((Currency.sizes = sizes$13), (Currency.types = types$4));
+var root$44 = "WithDiscount_root_60ee455a",
+  base$38 = "WithDiscount_b8b3aa7f",
   discount = "WithDiscount_discount_f7ce1b97",
   icon$6 = "WithDiscount_icon_a6c57ca8",
   icon__extraSmall = "WithDiscount_icon__extraSmall_97673105",
@@ -30578,8 +30859,8 @@ var root$46 = "WithDiscount_root_60ee455a",
   icon__xxl = "WithDiscount_icon__xxl_4080bb18",
   with_discount_module_default = {
     "media-wrapper": "WithDiscount_media-wrapper_60ee455a",
-    root: root$46,
-    base: base$40,
+    root: root$44,
+    base: base$38,
     discount: discount,
     icon: icon$6,
     icon__extraSmall: icon__extraSmall,
@@ -30592,7 +30873,7 @@ var root$46 = "WithDiscount_root_60ee455a",
 function WithDiscount({
   children: e,
   imagePath: t,
-  size: n = sizes$14.small,
+  size: n = sizes$13.small,
   customImageSize: r,
   type: a,
   enabled: o = !1,
@@ -30615,7 +30896,7 @@ function WithDiscount({
             width: u.width,
             height: u.height,
             path:
-              t ?? `library.currency.discount_${a}_${n === sizes$14.xxl ? sizes$14.extraLarge : n}`,
+              t ?? `library.currency.discount_${a}_${n === sizes$13.xxl ? sizes$13.extraLarge : n}`,
             className: clsx(
               with_discount_module_default.icon,
               s?.icon,
@@ -30626,36 +30907,36 @@ function WithDiscount({
     ],
   });
 }
-var root$45 = "VehicleImage_root_854c1012",
+var root$43 = "VehicleImage_root_854c1012",
   base__x120x96 = "VehicleImage_base__x120x96_32ca06f1",
   base__x190x152 = "VehicleImage_base__x190x152_41379c70",
   base__x380x304 = "VehicleImage_base__x380x304_274f87fe",
   vehicle_image_module_default = {
     "media-wrapper": "VehicleImage_media-wrapper_854c1012",
-    root: root$45,
+    root: root$43,
     base__x120x96: base__x120x96,
     base__x190x152: base__x190x152,
     base__x380x304: base__x380x304,
   },
-  sizes$13 = { x120x96: "x120x96", x190x152: "x190x152", x380x304: "x380x304" },
+  sizes$12 = { x120x96: "x120x96", x190x152: "x190x152", x380x304: "x380x304" },
   Base$27 = defineStyledComponent("VehicleImage", {
     element: Image$1,
     className: vehicle_image_module_default.base,
     cva: {
       variants: {
         size: {
-          [sizes$13.x120x96]: vehicle_image_module_default.base__x120x96,
-          [sizes$13.x190x152]: vehicle_image_module_default.base__x190x152,
-          [sizes$13.x380x304]: vehicle_image_module_default.base__x380x304,
+          [sizes$12.x120x96]: vehicle_image_module_default.base__x120x96,
+          [sizes$12.x190x152]: vehicle_image_module_default.base__x190x152,
+          [sizes$12.x380x304]: vehicle_image_module_default.base__x380x304,
         },
       },
     },
   });
-function UnknownVehicleImage({ size: e = sizes$13.x380x304, ...t }) {
+function UnknownVehicleImage({ size: e = sizes$12.x380x304, ...t }) {
   return (0, import_jsx_runtime.jsx)(Base$27, { ...t, size: e, path: `vehicle.${e}.tank_empty` });
 }
 var VehicleImage = (0, import_react.forwardRef)(function (
-  { size: e = sizes$13.x380x304, name: t, width: n, height: r, className: a, ...o },
+  { size: e = sizes$12.x380x304, name: t, width: n, height: r, className: a, ...o },
   i,
 ) {
   const s = resources.resolve("images"),
@@ -30700,29 +30981,27 @@ function useCalculateLeftTime(e) {
         ? hours(1)
         : hours(0);
 }
-((VehicleImage.UnknownVehicleImage = UnknownVehicleImage), (VehicleImage.size = sizes$13));
-var root$44 = "IconCounter_root_500e1c49",
-  base$39 = "IconCounter_33c660e9",
+((VehicleImage.UnknownVehicleImage = UnknownVehicleImage), (VehicleImage.size = sizes$12));
+var root$42 = "IconCounter_root_500e1c49",
+  base$37 = "IconCounter_33c660e9",
   icon_counter_module_default = {
     "media-wrapper": "IconCounter_media-wrapper_500e1c49",
-    root: root$44,
-    base: base$39,
+    root: root$42,
+    base: base$37,
   };
 function IconCounter({ className: e }) {
   return (0, import_jsx_runtime.jsx)("div", {
     className: clsx(icon_counter_module_default.base, e),
   });
 }
-var root$43 = "ShortCounter_root_d400679e",
-  base$38 = "ShortCounter_d2d7b370",
+var root$41 = "ShortCounter_root_d400679e",
+  base$36 = "ShortCounter_d2d7b370",
   text$1 = "ShortCounter_text_ecf2e742",
-  count$1 = "ShortCounter_count_d7a74fd8",
   short_counter_module_default = {
     "media-wrapper": "ShortCounter_media-wrapper_d400679e",
-    root: root$43,
-    base: base$38,
+    root: root$41,
+    base: base$36,
     text: text$1,
-    count: count$1,
   },
   ShortCounter = (0, import_react.forwardRef)(function (
     { time: e, wins: t, battles: n, classNames: r, ...a },
@@ -30753,9 +31032,9 @@ var root$43 = "ShortCounter_root_d400679e",
             path: u.path,
             count: u.count,
             params: {
-              count: (0, import_jsx_runtime.jsxs)("span", {
-                className: short_counter_module_default.count,
-                children: [i.formatNumber("integral", u.count), " "],
+              count: (0, import_jsx_runtime.jsx)("span", {
+                className: r?.count,
+                children: i.formatNumber("integral", u.count),
               }),
             },
           }),
@@ -31016,11 +31295,11 @@ var states = { default: "default", alert: "alert", error: "error", done: "done" 
     email: "email",
     integer: "integer",
   },
-  sizes$12 = { medium: "medium", large: "large" },
+  sizes$11 = { medium: "medium", large: "large" },
   icons = { search: "search" },
   defaultConfig = {
     type: types$3.text,
-    size: sizes$12.medium,
+    size: sizes$11.medium,
     state: states.default,
     disabled: !1,
   },
@@ -31070,7 +31349,7 @@ function useInputInstance({ value: e, size: t, type: n, state: r, disabled: a })
     )
   );
 }
-var root$42 = "Input_root_494bd5d6",
+var root$40 = "Input_root_494bd5d6",
   disabledOverlay$2 = "Input_disabledOverlay_3e980046",
   icon$5 = "Input_icon_ed3c6a4a",
   clearButton = "Input_clearButton_d26b0bd5",
@@ -31107,7 +31386,7 @@ var root$42 = "Input_root_494bd5d6",
   clearButton__upscale = "Input_clearButton__upscale_494bd5d6",
   input_module_default = {
     "media-wrapper": "Input_media-wrapper_494bd5d6",
-    root: root$42,
+    root: root$40,
     disabledOverlay: disabledOverlay$2,
     icon: icon$5,
     clearButton: clearButton,
@@ -31377,7 +31656,7 @@ var Input = (0, import_react.forwardRef)(function (
 });
 ((Input.types = types$3),
   (Input.messageTypes = messageTypes),
-  (Input.sizes = sizes$12),
+  (Input.sizes = sizes$11),
   (Input.states = states),
   (Input.icons = icons),
   (Input.Provider = Provider),
@@ -31389,31 +31668,31 @@ var Input = (0, import_react.forwardRef)(function (
   (Input.ClearButton = ClearButton));
 var toggleThemes = { primary: "primary", custom: "custom" },
   toggleSizes = { extraSmall: "extraSmall", small: "small", medium: "medium" },
-  root$41 = "Toggle_root_d584e080",
-  base$37 = "Toggle_cdf77db0",
+  root$39 = "Toggle_root_d584e080",
+  base$35 = "Toggle_cdf77db0",
   base__fullSizeContent = "Toggle_base__fullSizeContent_1b52d9ec",
   base__activated = "Toggle_base__activated_d584e080",
-  base__disabled$5 = "Toggle_base__disabled_b564a69b",
+  base__disabled$6 = "Toggle_base__disabled_b564a69b",
   background$5 = "Toggle_background_78cd67c0",
   border$4 = "Toggle_border_3d0d0d39",
   bulb = "Toggle_bulb_fe6d0fba",
-  overlay$2 = "Toggle_overlay_e2999686",
-  content$10 = "Toggle_content_17eff4d2",
+  overlay$3 = "Toggle_overlay_e2999686",
+  content$9 = "Toggle_content_17eff4d2",
   toggle_module_default = {
     "media-wrapper": "Toggle_media-wrapper_d584e080",
-    root: root$41,
-    base: base$37,
+    root: root$39,
+    base: base$35,
     "base__size-small": "Toggle_base__size-small_b76142a1",
     "base__size-medium": "Toggle_base__size-medium_a0d408f5",
     base__fullSizeContent: base__fullSizeContent,
     "base__theme-primary": "Toggle_base__theme-primary_3e3de333",
     base__activated: base__activated,
-    base__disabled: base__disabled$5,
+    base__disabled: base__disabled$6,
     background: background$5,
     border: border$4,
     bulb: bulb,
-    overlay: overlay$2,
-    content: content$10,
+    overlay: overlay$3,
+    content: content$9,
   },
   Base$26 = defineStyledComponent("Toggle", toggle_module_default.base, {
     variants: {
@@ -31773,18 +32052,18 @@ function useKeyButtonContext() {
   if (!e) throw new Error("useKeyButtonContext must be used within KeyButtonContext");
   return e;
 }
-var root$40 = "KeyButton_root_910d5882",
+var root$38 = "KeyButton_root_910d5882",
   background$4 = "KeyButton_background_8a852f95",
   border$3 = "KeyButton_border_b1c50f01",
-  base$36 = "KeyButton_8fd343f8",
-  content$9 = "KeyButton_content_3ab1d990",
+  base$34 = "KeyButton_8fd343f8",
+  content$8 = "KeyButton_content_3ab1d990",
   key_button_module_default = {
     "media-wrapper": "KeyButton_media-wrapper_910d5882",
-    root: root$40,
+    root: root$38,
     background: background$4,
     border: border$3,
-    base: base$36,
-    content: content$9,
+    base: base$34,
+    content: content$8,
   },
   StyledBase = defineStyledComponent("KeyButton", key_button_module_default.base);
 function Base$25({ children: e, onClick: t, onMouseEnter: n, ...r }) {
@@ -31866,14 +32145,14 @@ var KeyButton = function ({
   });
 };
 KeyButton.Code = Code;
-var root$39 = "Background_root_26effab7",
-  base$35 = "Background_39e8f2ed",
+var root$37 = "Background_root_26effab7",
+  base$33 = "Background_39e8f2ed",
   pattern$3 = "Background_pattern_8cad1521",
   noise = "Background_noise_e3254bb3",
   background_module_default = {
     "media-wrapper": "Background_media-wrapper_26effab7",
-    root: root$39,
-    base: base$35,
+    root: root$37,
+    base: base$33,
     pattern: pattern$3,
     noise: noise,
   };
@@ -31896,16 +32175,16 @@ function useSwitcherContext() {
   if (!e) throw new Error("useSwitcherChecked must be used within SwitcherCheckedContext");
   return e;
 }
-var root$38 = "Switcher_root_9ba1e4f",
+var root$36 = "Switcher_root_9ba1e4f",
   background$3 = "Switcher_background_a88161d0",
   border$2 = "Switcher_border_a19f907",
-  overlay$1 = "Switcher_overlay_de650936",
+  overlay$2 = "Switcher_overlay_de650936",
   selectedOverlay$1 = "Switcher_selectedOverlay_959b7a8f",
   selectedItemBackground = "Switcher_selectedItemBackground_f3f7ed7e",
   selectedItemBorder = "Switcher_selectedItemBorder_7a1a3dd5",
-  base$34 = "Switcher_825add0a",
-  base__disabled$4 = "Switcher_base__disabled_863a5f47",
-  content$8 = "Switcher_content_c83e02e5",
+  base$32 = "Switcher_825add0a",
+  base__disabled$5 = "Switcher_base__disabled_863a5f47",
+  content$7 = "Switcher_content_c83e02e5",
   content__fontAligned = "Switcher_content__fontAligned_9342bb29",
   item = "Switcher_item_ecea23cf",
   selectedOverlay__moved = "Switcher_selectedOverlay__moved_beb6c80b",
@@ -31914,18 +32193,18 @@ var root$38 = "Switcher_root_9ba1e4f",
   selectedItemContent = "Switcher_selectedItemContent_34994102",
   switcher_module_default = {
     "media-wrapper": "Switcher_media-wrapper_9ba1e4f",
-    root: root$38,
+    root: root$36,
     background: background$3,
     border: border$2,
-    overlay: overlay$1,
+    overlay: overlay$2,
     selectedOverlay: selectedOverlay$1,
     selectedItemBackground: selectedItemBackground,
     selectedItemBorder: selectedItemBorder,
-    base: base$34,
-    base__disabled: base__disabled$4,
+    base: base$32,
+    base__disabled: base__disabled$5,
     "base__size-small": "Switcher_base__size-small_df4dee40",
     "base__size-medium": "Switcher_base__size-medium_d287fe48",
-    content: content$8,
+    content: content$7,
     content__fontAligned: content__fontAligned,
     "base__type-horizontal": "Switcher_base__type-horizontal_9ba1e4f",
     item: item,
@@ -31964,7 +32243,7 @@ function SelectedItem({ children: e, classNames: t }) {
     }),
   });
 }
-var sizes$11 = { small: "small", medium: "medium" },
+var sizes$10 = { small: "small", medium: "medium" },
   types$2 = { vertical: "vertical", horizontal: "horizontal" },
   Base$24 = defineStyledComponent("Button", switcher_module_default.base, {
     variants: {
@@ -31973,12 +32252,12 @@ var sizes$11 = { small: "small", medium: "medium" },
         [types$2.vertical]: switcher_module_default["base__type-vertical"],
       },
       size: {
-        [sizes$11.small]: switcher_module_default["base__size-small"],
-        [sizes$11.medium]: switcher_module_default["base__size-medium"],
+        [sizes$10.small]: switcher_module_default["base__size-small"],
+        [sizes$10.medium]: switcher_module_default["base__size-medium"],
       },
       state: { disabled: switcher_module_default.base__disabled },
     },
-    defaultVariants: { type: types$2.vertical, size: sizes$11.small },
+    defaultVariants: { type: types$2.vertical, size: sizes$10.small },
   }),
   Item = defineStyledComponent("ButtonItem", switcher_module_default.item),
   Switcher$1 = (0, import_react.forwardRef)(function (
@@ -31988,7 +32267,7 @@ var sizes$11 = { small: "small", medium: "medium" },
       onMouseEnter: n,
       onSwitch: r,
       onClick: a,
-      size: o = sizes$11.small,
+      size: o = sizes$10.small,
       disabled: i = !1,
       autoAlignContent: s = !1,
       classNames: u,
@@ -32041,8 +32320,8 @@ var sizes$11 = { small: "small", medium: "medium" },
 ((Switcher$1.Item = Item),
   (Switcher$1.SelectedItem = SelectedItem),
   (Switcher$1.types = types$2),
-  (Switcher$1.sizes = sizes$11));
-var sizes$10 = {
+  (Switcher$1.sizes = sizes$10));
+var sizes$9 = {
     s24x24: "s24x24",
     s48x48: "s48x48",
     s64x64: "s64x64",
@@ -32071,24 +32350,24 @@ var sizes$10 = {
     overlayTypes.builtInEquipment,
   ],
   imageSizes$1 = {
-    [sizes$10.s24x24]: { width: 24, height: 24 },
-    [sizes$10.s48x48]: { width: 48, height: 48 },
-    [sizes$10.s64x64]: { width: 64, height: 64 },
-    [sizes$10.s80x80]: { width: 80, height: 80 },
-    [sizes$10.s180x135]: { width: 180, height: 135 },
-    [sizes$10.s232x174]: { width: 232, height: 174 },
-    [sizes$10.s296x222]: { width: 296, height: 222 },
-    [sizes$10.s360x270]: { width: 360, height: 270 },
-    [sizes$10.s400x300]: { width: 400, height: 300 },
-    [sizes$10.s600x450]: { width: 600, height: 450 },
+    [sizes$9.s24x24]: { width: 24, height: 24 },
+    [sizes$9.s48x48]: { width: 48, height: 48 },
+    [sizes$9.s64x64]: { width: 64, height: 64 },
+    [sizes$9.s80x80]: { width: 80, height: 80 },
+    [sizes$9.s180x135]: { width: 180, height: 135 },
+    [sizes$9.s232x174]: { width: 232, height: 174 },
+    [sizes$9.s296x222]: { width: 296, height: 222 },
+    [sizes$9.s360x270]: { width: 360, height: 270 },
+    [sizes$9.s400x300]: { width: 400, height: 300 },
+    [sizes$9.s600x450]: { width: 600, height: 450 },
   },
   Base$23 = defineStyledComponent("LoadoutItem", { element: Image$1 });
 function getItemSizeFolderName(e) {
   switch (e) {
-    case sizes$10.s80x80:
-    case sizes$10.s64x64:
+    case sizes$9.s80x80:
+    case sizes$9.s64x64:
       return "big";
-    case sizes$10.s48x48:
+    case sizes$9.s48x48:
       return "small";
     default:
       return e;
@@ -32112,7 +32391,7 @@ var LoadoutItem = (0, import_react.forwardRef)(function (
 ) {
   const f =
       t ||
-      (r === sizes$10.s24x24
+      (r === sizes$9.s24x24
         ? `vehParams.tooltips.bonuses.${e}`
         : `quests.bonuses.${getItemSizeFolderName(r)}.${e}`),
     m = (() => {
@@ -32120,7 +32399,7 @@ var LoadoutItem = (0, import_react.forwardRef)(function (
       if (a === overlayTypes.custom)
         return void console.error("custom overlay passed without image source path");
       if (a === overlayTypes.none) return;
-      const e = r === sizes$10.s64x64 ? sizes$10.s80x80 : r;
+      const e = r === sizes$9.s64x64 ? sizes$9.s80x80 : r;
       return overlayTypesWithoutLevel.includes(a)
         ? `components.loadout_item.overlays.${e}.${a}`
         : o
@@ -32141,11 +32420,11 @@ var LoadoutItem = (0, import_react.forwardRef)(function (
       (0, import_jsx_runtime.jsx)(Image$1, { path: m, width: "100%", height: "100%" }),
   });
 });
-((LoadoutItem.sizes = sizes$10), (LoadoutItem.overlayTypes = overlayTypes));
-var root$37 = "Slot_root_71f19f5c",
+((LoadoutItem.sizes = sizes$9), (LoadoutItem.overlayTypes = overlayTypes));
+var root$35 = "Slot_root_71f19f5c",
   selectedOverlay = "Slot_selectedOverlay_5b63484a",
   disabledOverlay$1 = "Slot_disabledOverlay_4d0ab64b",
-  content$7 = "Slot_content_dbf98123",
+  content$6 = "Slot_content_dbf98123",
   slot = "Slot_e5fcbf90",
   slot__hovered = "Slot_slot__hovered_f72e51c4",
   slot__disabled = "Slot_slot__disabled_ba2d5d0e",
@@ -32156,10 +32435,10 @@ var root$37 = "Slot_root_71f19f5c",
   emptyContent = "Slot_emptyContent_ba97d4d8",
   slot_module_default = {
     "media-wrapper": "Slot_media-wrapper_71f19f5c",
-    root: root$37,
+    root: root$35,
     selectedOverlay: selectedOverlay,
     disabledOverlay: disabledOverlay$1,
-    content: content$7,
+    content: content$6,
     slot: slot,
     slot__hovered: slot__hovered,
     slot__disabled: slot__disabled,
@@ -32169,15 +32448,15 @@ var root$37 = "Slot_root_71f19f5c",
     content__disabled: content__disabled,
     emptyContent: emptyContent,
   },
-  sizes$9 = { small: "small", medium: "medium", large: "large", extraLarge: "extraLarge" },
+  sizes$8 = { small: "small", medium: "medium", large: "large", extraLarge: "extraLarge" },
   Content$1 = defineStyledComponent("SlotContent"),
   Base$22 = defineStyledComponent("Slot", slot_module_default.slot, {
     variants: {
       size: {
-        [sizes$9.small]: slot_module_default.slot__small,
-        [sizes$9.medium]: slot_module_default.slot__medium,
-        [sizes$9.large]: slot_module_default.slot__large,
-        [sizes$9.extraLarge]: slot_module_default.slot__extraLarge,
+        [sizes$8.small]: slot_module_default.slot__small,
+        [sizes$8.medium]: slot_module_default.slot__medium,
+        [sizes$8.large]: slot_module_default.slot__large,
+        [sizes$8.extraLarge]: slot_module_default.slot__extraLarge,
       },
       hovered: { true: slot_module_default.slot__hovered },
       selected: { true: slot_module_default.slot__selected },
@@ -32228,53 +32507,17 @@ var root$37 = "Slot_root_71f19f5c",
       ],
     });
   });
-((Slot.sizes = sizes$9), (Slot.Empty = EmptySlot));
-var require_classnames = __commonJSMin((e, t) => {
-    !(function () {
-      var e = {}.hasOwnProperty;
-      function n() {
-        for (var e = "", t = 0; t < arguments.length; t++) {
-          var n = arguments[t];
-          n && (e = a(e, r(n)));
-        }
-        return e;
-      }
-      function r(t) {
-        if ("string" == typeof t || "number" == typeof t) return t;
-        if ("object" != typeof t) return "";
-        if (Array.isArray(t)) return n.apply(null, t);
-        if (
-          t.toString !== Object.prototype.toString &&
-          !t.toString.toString().includes("[native code]")
-        )
-          return t.toString();
-        var r = "";
-        for (var o in t) e.call(t, o) && t[o] && (r = a(r, o));
-        return r;
-      }
-      function a(e, t) {
-        return t ? (e ? e + " " + t : e + t) : e;
-      }
-      void 0 !== t && t.exports
-        ? ((n.default = n), (t.exports = n))
-        : "function" == typeof define && "object" == typeof define.amd && define.amd
-          ? define("classnames", [], function () {
-              return n;
-            })
-          : (window.classNames = n);
-    })();
-  }),
-  import_classnames = __toESM(require_classnames()),
-  MOUSE_BUTTON_CODES = (function (e) {
-    return (
-      (e[(e.LEFT = 0)] = "LEFT"),
-      (e[(e.WHEEL = 1)] = "WHEEL"),
-      (e[(e.RIGHT = 2)] = "RIGHT"),
-      (e[(e.FOURTH = 3)] = "FOURTH"),
-      (e[(e.FIFTH = 4)] = "FIFTH"),
-      e
-    );
-  })({});
+((Slot.sizes = sizes$8), (Slot.Empty = EmptySlot));
+var MOUSE_BUTTON_CODES = (function (e) {
+  return (
+    (e[(e.LEFT = 0)] = "LEFT"),
+    (e[(e.WHEEL = 1)] = "WHEEL"),
+    (e[(e.RIGHT = 2)] = "RIGHT"),
+    (e[(e.FOURTH = 3)] = "FOURTH"),
+    (e[(e.FIFTH = 4)] = "FIFTH"),
+    e
+  );
+})({});
 function playSound(e) {
   engine.call("PlaySound", e).catch((t) => {
     console.error("[lib/sounds.js] playSound(", e, "): ", t);
@@ -32300,19 +32543,19 @@ var ButtonType = (function (e) {
       e
     );
   })({}),
-  root$36 = "Cbutton_root_180a9717",
-  base$33 = "Cbutton_24fc9a0c",
+  root$34 = "Cbutton_root_180a9717",
+  base$31 = "Cbutton_24fc9a0c",
   base__main = "Cbutton_base__main_2f199578",
   base__primary = "Cbutton_base__primary_9da8a692",
   base__primaryGreen = "Cbutton_base__primaryGreen_74301f4e",
   base__primaryRed = "Cbutton_base__primaryRed_d184ac",
   base__secondary = "Cbutton_base__secondary_22ff48c2",
   base__ghost = "Cbutton_base__ghost_fd3acf91",
-  base__extraSmall$1 = "Cbutton_base__extraSmall_f64ebb9e",
-  base__small$8 = "Cbutton_base__small_a71bc2a9",
-  base__medium$6 = "Cbutton_base__medium_d82a1b14",
+  base__extraSmall = "Cbutton_base__extraSmall_f64ebb9e",
+  base__small$7 = "Cbutton_base__small_a71bc2a9",
+  base__medium$5 = "Cbutton_base__medium_d82a1b14",
   base__large = "Cbutton_base__large_f02aee17",
-  base__disabled$3 = "Cbutton_base__disabled_96f239bb",
+  base__disabled$4 = "Cbutton_base__disabled_96f239bb",
   back = "Cbutton_back_ffaa618f",
   texture = "Cbutton_texture_f462b307",
   state = "Cbutton_state_bf8d0bab",
@@ -32321,22 +32564,22 @@ var ButtonType = (function (e) {
   stateHighlightActive = "Cbutton_stateHighlightActive_f3d8fd6a",
   stateDisabled = "Cbutton_stateDisabled_7b91392f",
   base__highlightActive = "Cbutton_base__highlightActive_180a9717",
-  content$6 = "Cbutton_content_faaa9067",
+  content$5 = "Cbutton_content_faaa9067",
   CButton_module_default = {
     "media-wrapper": "Cbutton_media-wrapper_180a9717",
-    root: root$36,
-    base: base$33,
+    root: root$34,
+    base: base$31,
     base__main: base__main,
     base__primary: base__primary,
     base__primaryGreen: base__primaryGreen,
     base__primaryRed: base__primaryRed,
     base__secondary: base__secondary,
     base__ghost: base__ghost,
-    base__extraSmall: base__extraSmall$1,
-    base__small: base__small$8,
-    base__medium: base__medium$6,
+    base__extraSmall: base__extraSmall,
+    base__small: base__small$7,
+    base__medium: base__medium$5,
     base__large: base__large,
-    base__disabled: base__disabled$3,
+    base__disabled: base__disabled$4,
     back: back,
     texture: texture,
     state: state,
@@ -32345,7 +32588,7 @@ var ButtonType = (function (e) {
     stateHighlightActive: stateHighlightActive,
     stateDisabled: stateDisabled,
     base__highlightActive: base__highlightActive,
-    content: content$6,
+    content: content$5,
   },
   Button = ({
     children: e,
@@ -32450,15 +32693,15 @@ var ButtonType = (function (e) {
     );
   },
   CButton = Button,
-  root$35 = "Error_root_a3398d5e",
-  base$32 = "Error_741eaf3c",
+  root$33 = "Error_root_a3398d5e",
+  base$30 = "Error_741eaf3c",
   alertIcon = "Error_alertIcon_e771a05c",
   errorCaption = "Error_errorCaption_89c19a4f",
   button$1 = "Error_button_2d8a41b6",
   Error_module_default = {
     "media-wrapper": "Error_media-wrapper_a3398d5e",
-    root: root$35,
-    base: base$32,
+    root: root$33,
+    base: base$30,
     alertIcon: alertIcon,
     errorCaption: errorCaption,
     button: button$1,
@@ -32480,16 +32723,16 @@ var ButtonType = (function (e) {
         }),
       ],
     }),
-  root$34 = "Spinner_root_88c33ad6",
-  base$31 = "Spinner_9ec19f90",
+  root$32 = "Spinner_root_88c33ad6",
+  base$29 = "Spinner_9ec19f90",
   caption$1 = "Spinner_caption_a44b585",
   gear = "Spinner_gear_13ca7433",
   spin = "Spinner_spin_88c33ad6",
   logo = "Spinner_logo_22e624b",
   Spinner_module_default = {
     "media-wrapper": "Spinner_media-wrapper_88c33ad6",
-    root: root$34,
-    base: base$31,
+    root: root$32,
+    base: base$29,
     caption: caption$1,
     gear: gear,
     spin: spin,
@@ -32512,13 +32755,13 @@ var ButtonType = (function (e) {
         }),
       ],
     }),
-  root$33 = "Waiting_root_3972b51e",
-  base$30 = "Waiting_f97f6e4b",
+  root$31 = "Waiting_root_3972b51e",
+  base$28 = "Waiting_f97f6e4b",
   blackOverlay = "Waiting_blackOverlay_e659a6de",
   Waiting_module_default = {
     "media-wrapper": "Waiting_media-wrapper_3972b51e",
-    root: root$33,
-    base: base$30,
+    root: root$31,
+    base: base$28,
     blackOverlay: blackOverlay,
   },
   Waiting = ({
@@ -32566,201 +32809,13 @@ function isEmptyObject(e) {
   for (const t in e) return !1;
   return !0;
 }
-function isSerializableReactNode(e) {
-  return (
-    !(null != e && !["string", "number", "boolean"].includes(typeof e)) ||
-    (!(0, import_react.isValidElement)(e) && !!Array.isArray(e) && e.every(isSerializableReactNode))
-  );
-}
-var root$32 = "MultilineOverflow_root_f602d646",
-  base$29 = "MultilineOverflow_ec9f8e47",
-  content$5 = "MultilineOverflow_content_b539970d",
-  multiline_overflow_module_default = {
-    "media-wrapper": "MultilineOverflow_media-wrapper_f602d646",
-    root: root$32,
-    base: base$29,
-    content: content$5,
-  };
-function isSerializableParams(e) {
-  return !e || Object.values(e).every(isSerializableReactNode);
-}
-function cloneNode(e) {
-  return e instanceof HTMLElement
-    ? e.cloneNode(!0)
-    : e.nodeType === Node.TEXT_NODE
-      ? document.createTextNode(e.nodeValue ?? "")
-      : void 0;
-}
-var MultilineOverflow = (0, import_react.forwardRef)(function (
-  {
-    text: e,
-    brackets: t,
-    params: n,
-    formatters: r,
-    upgradeLegacy: a,
-    split: o = !0,
-    onMouseEnter: i,
-    onMouseLeave: s,
-    onClick: u,
-    tooltipDisabled: l = !1,
-    tooltip: c,
-    className: d,
-    classNames: f,
-    style: m,
-    styleBase: p,
-    styleText: _,
-    ...h
-  },
-  g,
-) {
-  const b = (0, import_react.useRef)(null),
-    v = (0, import_react.useRef)(null),
-    [y, S] = (0, import_react.useState)(!1);
-  (0, import_react.useEffect)(() => {
-    if (0 === e.length) return;
-    const t = b.current,
-      n = v.current;
-    if (!t || !n) return;
-    const r = document.createElement("div");
-    function a() {
-      if (!t || !n) return;
-      const e = t.children[0];
-      if (!e) return console.warn("MultilineOverflow can't get first child to handle it", t);
-      (r.remove(),
-        (r.className = clsx(multiline_overflow_module_default.content, t.children[0].className)),
-        (r.innerHTML = ""),
-        e instanceof HTMLElement && (r.style.cssText = e.style.cssText));
-      const a = e.childNodes.length - 1;
-      let o = a;
-      for (; o >= 0; o--) {
-        const n = e.childNodes[o];
-        if (n instanceof HTMLElement && !(n.offsetTop + n.offsetHeight > t.clientHeight)) break;
-      }
-      if (o === a) S(!1);
-      else {
-        S(!0);
-        const a = relativeOffset(t.getBoundingClientRect(), e.getBoundingClientRect());
-        for (
-          r.style.visibility = "", r.style.left = `${a.x}px`, r.style.top = `${a.y}px`;
-          o >= 0;
-          o--
-        ) {
-          const t = e.childNodes[o];
-          if (
-            t instanceof HTMLElement &&
-            !(t.offsetLeft + t.offsetWidth + n.offsetWidth > e.clientWidth)
-          )
-            break;
-        }
-        for (let t = 0; t <= o; t++) {
-          const n = e.childNodes[t];
-          if (!(n instanceof HTMLElement)) continue;
-          const a = cloneNode(n);
-          a ? r.appendChild(a) : console.warn("Unexpected type of target node", n);
-        }
-        const i = n.cloneNode(!0);
-        (i.removeAttribute("style"), r.appendChild(i), t.appendChild(r));
-      }
-    }
-    const o = new ResizeObserver(a);
-    return (
-      o.observe(t),
-      new DisposeBuilder()
-        .add(addEventListener(window, "resize", a))
-        .add(o.disconnect.bind(o))
-        .add(r.remove.bind(r)).dispose
-    );
-  }, [g, e]);
-  const E = isSerializableParams(n),
-    x = useParamTooltip(
-      "format_text",
-      (0, import_react.useMemo)(
-        () => ({
-          text: e,
-          params: E ? n : void 0,
-          split: o,
-          upgradeLegacy: a,
-          brackets: t,
-          resId: resources.resolve("views").read((e) => e.mono.tooltips.tooltips("resId")),
-        }),
-        [e, t, o, a, n, E],
-      ),
-    ),
-    A = c ?? x;
-  if (
-    ((0, import_react.useEffect)(() => {
-      l || y || A.onMouseLeave();
-    }, [y, A, c, l, E]),
-    0 === e.length)
-  )
-    return null;
-  return (0, import_jsx_runtime.jsxs)("div", {
-    ...h,
-    onMouseEnter: function (e) {
-      (i?.(e), y && !l && A.onMouseEnter(e));
-    },
-    onClick: function (e) {
-      (u?.(e), l || A.onClick());
-    },
-    onMouseLeave: function (e) {
-      (s?.(e), l || A.onMouseLeave());
-    },
-    ref: assignRefs([g, b]),
-    className: clsx(multiline_overflow_module_default.base, d, f?.base),
-    style: { ...m, ...p },
-    children: [
-      (0, import_jsx_runtime.jsx)(FormatText$1, {
-        text: e,
-        brackets: t,
-        params: n,
-        upgradeLegacy: a,
-        split: o,
-        formatters: r,
-        className: f?.text,
-        style: { ..._, visibility: y ? "hidden" : void 0 },
-      }),
-      (0, import_jsx_runtime.jsx)("div", {
-        ref: v,
-        style: { visibility: "hidden", position: "absolute" },
-        children: "...",
-      }),
-    ],
-  });
-});
-function FormatTextSplited({ className: e, ...t }) {
-  return (0, import_jsx_runtime.jsx)("div", {
-    className: e,
-    children: t.text
-      .split("\n")
-      .map((e) => (0, import_jsx_runtime.jsx)(FormatText$1, { ...t, text: e }, e)),
-  });
-}
-function ExtendedText(e) {
-  return (
-    void 0 !== e.onSizeChanged &&
-      console.warn('[ExtendedText Adapter] Property "onSizeChanged" doesn\'t support'),
-    void 0 !== e.targetId &&
-      console.warn('[ExtendedText Adapter] Property "targetId" doesn\'t support'),
-    (0, import_jsx_runtime.jsx)(
-      e.isTruncationAvailable || e.truncateIdentify ? MultilineOverflow : FormatTextSplited,
-      {
-        split: e.split ?? !0,
-        text: e.text,
-        params: e.binding,
-        style: { alignContent: e.alignContent, justifyContent: e.justifyContent },
-        upgradeLegacy: !0,
-        className: clsx(e.className, e.classMix),
-      },
-    )
-  );
-}
 var formats = {
     superCompact: "superCompact",
     compact: "compact",
     default: "default",
     detailed: "detailed",
   },
-  sizes$8 = {
+  sizes$7 = {
     x16x16: "x16x16",
     x24x24: "x24x24",
     x32x32: "x32x32",
@@ -32768,7 +32823,7 @@ var formats = {
     x80x80: "x80x80",
   },
   types$1 = { accent: "accent", cooldown: "cooldown" },
-  root$31 = "FormattedValue_root_30bfaeef",
+  root$30 = "FormattedValue_root_30bfaeef",
   item__x16x16 = "FormattedValue_item__x16x16_9eb36ff5",
   item__x24x24 = "FormattedValue_item__x24x24_9eb36ff5",
   item__x32x32 = "FormattedValue_item__x32x32_bd66be3c",
@@ -32787,7 +32842,7 @@ var formats = {
   detailedSeparator__x80x80 = "FormattedValue_detailedSeparator__x80x80_2c1c84ee",
   formatted_value_module_default = {
     "media-wrapper": "FormattedValue_media-wrapper_30bfaeef",
-    root: root$31,
+    root: root$30,
     item__x16x16: item__x16x16,
     item__x24x24: item__x24x24,
     item__x32x32: item__x32x32,
@@ -32911,8 +32966,8 @@ function compactFormatter(e, t) {
   return ((a.items = [LOCALE_FORMATTERS[MINUTES_FORMAT]?.(DEFAULT_MIN_VALUE)]), a);
 }
 var formatValue = (e, t) => FORMATTER[t]?.(format$2(e, FORMAT_PARTS[t]), t),
-  root$30 = "Timer_root_6ee5dd6c",
-  base$28 = "Timer_dac0a0aa",
+  root$29 = "Timer_root_6ee5dd6c",
+  base$27 = "Timer_dac0a0aa",
   icon$4 = "Timer_icon_a61415df",
   icon__x16x16 = "Timer_icon__x16x16_5bab55e2",
   icon__accent = "Timer_icon__accent_2cf70c3b",
@@ -32931,8 +32986,8 @@ var formatValue = (e, t) => FORMATTER[t]?.(format$2(e, FORMAT_PARTS[t]), t),
   label__cooldown = "Timer_label__cooldown_c2349ab9",
   timer_module_default = {
     "media-wrapper": "Timer_media-wrapper_6ee5dd6c",
-    root: root$30,
-    base: base$28,
+    root: root$29,
+    base: base$27,
     icon: icon$4,
     icon__x16x16: icon__x16x16,
     icon__accent: icon__accent,
@@ -32954,7 +33009,7 @@ function Timer({
   start: e,
   limit: t = 0,
   tick: n = 1,
-  size: r = sizes$8.x24x24,
+  size: r = sizes$7.x24x24,
   type: a = types$1.accent,
   format: o = formats.default,
   autostart: i = !0,
@@ -33000,7 +33055,7 @@ function Timer({
     ],
   });
 }
-((Timer.format = formats), (Timer.size = sizes$8), (Timer.type = types$1));
+((Timer.format = formats), (Timer.size = sizes$7), (Timer.type = types$1));
 var DEFAULT_NAME_KEYFRAME = "Point",
   THRESHOLD = 0.02;
 function createLoop(e) {
@@ -33196,7 +33251,7 @@ function useProgressBar() {
   if (!e) throw new Error("useProgressBar must be used within a ProgressBar");
   return e;
 }
-var root$29 = "Filled_root_94d1350d",
+var root$28 = "Filled_root_94d1350d",
   fill = "Filled_fill_32930ca9",
   filled = "Filled_228d842a",
   wrapper$1 = "Filled_wrapper_11d7cc85",
@@ -33205,7 +33260,7 @@ var root$29 = "Filled_root_94d1350d",
   filled__medium = "Filled_filled__medium_94d1350d",
   filled_module_default = {
     "media-wrapper": "Filled_media-wrapper_94d1350d",
-    root: root$29,
+    root: root$28,
     fill: fill,
     filled: filled,
     wrapper: wrapper$1,
@@ -33292,22 +33347,22 @@ function ProgressBarProvider(e) {
   );
   return (0, import_jsx_runtime.jsx)(Context$1.Provider, { value: d, children: e.children });
 }
-var root$28 = "ProgressBar_root_13ab2776",
+var root$27 = "ProgressBar_root_13ab2776",
   background$2 = "ProgressBar_background_b40cdfdf",
-  base$27 = "ProgressBar_27c2305c",
-  base__small$7 = "ProgressBar_base__small_61ccd4be",
-  base__medium$5 = "ProgressBar_base__medium_478d985a",
+  base$26 = "ProgressBar_27c2305c",
+  base__small$6 = "ProgressBar_base__small_61ccd4be",
+  base__medium$4 = "ProgressBar_base__medium_478d985a",
   base__full$1 = "ProgressBar_base__full_be7f12da",
   base_full = "ProgressBar_base_full_13ab2776",
   base_small = "ProgressBar_base_small_13ab2776",
   backgroundPattern$2 = "ProgressBar_backgroundPattern_7e932276",
   progress_bar_module_default = {
     "media-wrapper": "ProgressBar_media-wrapper_13ab2776",
-    root: root$28,
+    root: root$27,
     background: background$2,
-    base: base$27,
-    base__small: base__small$7,
-    base__medium: base__medium$5,
+    base: base$26,
+    base__small: base__small$6,
+    base__medium: base__medium$4,
     base__full: base__full$1,
     base_full: base_full,
     base_small: base_small,
@@ -33349,14 +33404,14 @@ function ProgressBar({
     }),
   });
 }
-var root$27 = "SceneWrapper_root_af92b2b4",
-  base$26 = "SceneWrapper_52fcfc1e",
+var root$26 = "SceneWrapper_root_af92b2b4",
+  base$25 = "SceneWrapper_52fcfc1e",
   base__down = "SceneWrapper_base__down_4ece5089",
   base__moveSpaceDisabled = "SceneWrapper_base__moveSpaceDisabled_1b1cd939",
   scene_wrapper_module_default = {
     "media-wrapper": "SceneWrapper_media-wrapper_af92b2b4",
-    root: root$27,
-    base: base$26,
+    root: root$26,
+    base: base$25,
     base__down: base__down,
     base__moveSpaceDisabled: base__moveSpaceDisabled,
   },
@@ -34290,7 +34345,7 @@ var Paragraph = class {
     }
   },
   loadDefaultJapaneseParser = () => new Parser(new Map(Object.entries(model))),
-  Alignment$1 = (function (e) {
+  Alignment = (function (e) {
     return ((e[(e.left = 0)] = "left"), (e[(e.right = 1)] = "right"), e);
   })({});
 function format(e, t) {
@@ -34359,18 +34414,18 @@ var convertNbsp = (e) => e.replace(/&nbsp;/g, " "),
   },
   formatString = (e, t, n) =>
     e.split(/%\((.*?)\)(?:[sd])?/g).map((e) => (n && e in n ? n[e] : splitWords(e, t))),
-  root$26 = "Formattext_root_5d59be47",
-  base$25 = "Formattext_bb80854d",
+  root$25 = "Formattext_root_5d59be47",
+  base$24 = "Formattext_bb80854d",
   FormatText_module_default = {
     "media-wrapper": "Formattext_media-wrapper_5d59be47",
-    root: root$26,
-    base: base$25,
+    root: root$25,
+    base: base$24,
   },
   FormatText = ({
     binding: e,
     text: t = "",
     classMix: n,
-    alignment: r = Alignment$1.left,
+    alignment: r = Alignment.left,
     formatWithBrackets: a,
   }) =>
     null === t
@@ -34409,20 +34464,20 @@ function Content({ children: e, keyOverride: t }) {
   );
 }
 var themes = { primary: "primary", custom: "custom" },
-  sizes$7 = { large: "large", medium: "medium", small: "small" },
-  root$25 = "HorizontalTabs_root_5e3af03e",
+  sizes$6 = { large: "large", medium: "medium", small: "small" },
+  root$24 = "HorizontalTabs_root_5e3af03e",
   background$1 = "HorizontalTabs_background_5e3af03e",
   mainBorderImage = "HorizontalTabs_mainBorderImage_ee367896",
-  base$24 = "HorizontalTabs_69e3c6f3",
+  base$23 = "HorizontalTabs_69e3c6f3",
   outerBorder = "HorizontalTabs_outerBorder_3255d0c5",
   mainBorder = "HorizontalTabs_mainBorder_61e34c2c",
   content$4 = "HorizontalTabs_content_1ae3c4bd",
   horizontal_tabs_module_default = {
     "media-wrapper": "HorizontalTabs_media-wrapper_5e3af03e",
-    root: root$25,
+    root: root$24,
     background: background$1,
     mainBorderImage: mainBorderImage,
-    base: base$24,
+    base: base$23,
     "base__size-small": "HorizontalTabs_base__size-small_75fae891",
     "base__size-medium": "HorizontalTabs_base__size-medium_afc0934f",
     "base__size-large": "HorizontalTabs_base__size-large_12c75e24",
@@ -34434,9 +34489,9 @@ var themes = { primary: "primary", custom: "custom" },
   Base$20 = defineStyledComponent("Tabs", horizontal_tabs_module_default.base, {
     variants: {
       size: {
-        [sizes$7.large]: horizontal_tabs_module_default["base__size-large"],
-        [sizes$7.medium]: horizontal_tabs_module_default["base__size-medium"],
-        [sizes$7.small]: horizontal_tabs_module_default["base__size-small"],
+        [sizes$6.large]: horizontal_tabs_module_default["base__size-large"],
+        [sizes$6.medium]: horizontal_tabs_module_default["base__size-medium"],
+        [sizes$6.small]: horizontal_tabs_module_default["base__size-small"],
       },
       theme: {
         [themes.primary]: horizontal_tabs_module_default["base__theme-primary"],
@@ -34469,23 +34524,23 @@ var themes = { primary: "primary", custom: "custom" },
       }),
     });
   }),
-  root$24 = "Tab_root_0",
+  root$23 = "Tab_root_0",
   border$1 = "Tab_border_d4435cf2",
   background = "Tab_background_763456",
   backgroundPattern$1 = "Tab_backgroundPattern_32ac7949",
   innerBorderImage = "Tab_innerBorderImage_77cde9e",
-  base$23 = "Tab_806d6908",
+  base$22 = "Tab_806d6908",
   base__active$1 = "Tab_base__active_a872a63f",
   content$3 = "Tab_content_4eefcae7",
   base__inactive = "Tab_base__inactive_0",
   tab_module_default = {
     "media-wrapper": "Tab_media-wrapper_0",
-    root: root$24,
+    root: root$23,
     border: border$1,
     background: background,
     backgroundPattern: backgroundPattern$1,
     innerBorderImage: innerBorderImage,
-    base: base$23,
+    base: base$22,
     "base__theme-primary": "Tab_base__theme-primary_209414fd",
     base__active: base__active$1,
     content: content$3,
@@ -34497,9 +34552,9 @@ var themes = { primary: "primary", custom: "custom" },
   Base$19 = defineStyledComponent("Tab", tab_module_default.base, {
     variants: {
       size: {
-        [sizes$7.large]: tab_module_default["base__size-large"],
-        [sizes$7.medium]: tab_module_default["base__size-medium"],
-        [sizes$7.small]: tab_module_default["base__size-small"],
+        [sizes$6.large]: tab_module_default["base__size-large"],
+        [sizes$6.medium]: tab_module_default["base__size-medium"],
+        [sizes$6.small]: tab_module_default["base__size-small"],
       },
       theme: {
         [themes.primary]: tab_module_default["base__theme-primary"],
@@ -34510,7 +34565,7 @@ var themes = { primary: "primary", custom: "custom" },
         inactive: tab_module_default.base__inactive,
       },
     },
-    defaultVariants: { size: sizes$7.medium, theme: themes.primary },
+    defaultVariants: { size: sizes$6.medium, theme: themes.primary },
   }),
   HeadlessTab = (0, import_react.forwardRef)(function (
     { theme: e, size: t, tabId: n, active: r, children: a, onClick: o, onMouseEnter: i, ...s },
@@ -34532,18 +34587,18 @@ var themes = { primary: "primary", custom: "custom" },
       children: a,
     });
   });
-function Tab({ tabId: e, classNames: t, className: n, children: r, ...a }) {
-  const o = useTabsContext();
+function Tab({ tabId: e, classNames: t, className: n, children: r, overlay: a, ...o }) {
+  const i = useTabsContext();
   return (0, import_jsx_runtime.jsxs)(HeadlessTab, {
     "data-test-id": `${e}Tab`,
-    ...a,
+    ...o,
     tabId: e,
-    theme: o.theme,
-    size: o.size,
-    active: o.active,
+    theme: i.theme,
+    size: i.size,
+    active: i.active,
     className: clsx(t?.base, n),
     onClick: (t) => {
-      (a.onClick?.(t), o.change(e));
+      (o.onClick?.(t), i.change(e));
     },
     children: [
       (0, import_jsx_runtime.jsx)("div", {
@@ -34560,6 +34615,7 @@ function Tab({ tabId: e, classNames: t, className: n, children: r, ...a }) {
         className: clsx(tab_module_default.content, t?.content),
         children: r,
       }),
+      a,
     ],
   });
 }
@@ -34578,7 +34634,7 @@ function Tabs({ active: e, theme: t, size: n, children: r, onActiveChange: a }) 
   );
 }
 ((Tabs.Switcher = Switcher), (Tabs.Tab = Tab), (Tabs.Content = Content));
-var sizes$6 = { small: "small", medium: "medium", full: "full" },
+var sizes$5 = { small: "small", medium: "medium", full: "full" },
   positions = { above: "above", below: "below" },
   BASE_COMPONENT_NAME = "Slider";
 function usePlayValueChangeSound() {
@@ -34674,15 +34730,15 @@ function SliderProvider({
     );
   return (0, import_jsx_runtime.jsx)(Context.Provider, { value: y, children: s });
 }
-var root$23 = "Controls_root_d43220da",
-  base$22 = "Controls_9c96becc",
+var root$22 = "Controls_root_d43220da",
+  base$21 = "Controls_9c96becc",
   button = "Controls_button_1d659791",
   button__plus = "Controls_button__plus_f8015a9d",
   button__disabled = "Controls_button__disabled_ebe779af",
   controls_module_default = {
     "media-wrapper": "Controls_media-wrapper_d43220da",
-    root: root$23,
-    base: base$22,
+    root: root$22,
+    base: base$21,
     button: button,
     button__plus: button__plus,
     button__disabled: button__disabled,
@@ -34732,12 +34788,12 @@ function Controls({ classNames: e, ref: t, ...n }) {
         ],
       });
 }
-var root$22 = "CurrentValue_root_e716bf07",
-  base$21 = "CurrentValue_4191c6b5",
+var root$21 = "CurrentValue_root_e716bf07",
+  base$20 = "CurrentValue_4191c6b5",
   current_value_module_default = {
     "media-wrapper": "CurrentValue_media-wrapper_e716bf07",
-    root: root$22,
-    base: base$21,
+    root: root$21,
+    base: base$20,
   };
 function CurrentValue({ className: e, children: t }) {
   const { value: n } = useSlider();
@@ -34769,8 +34825,8 @@ function useHideOverlappingIndicators({ dynamicRef: e, staticRefs: t }) {
       });
     }, [n.previousValue, n.value, e, a, t]));
 }
-var root$21 = "Indicators_root_4533c96b",
-  base$20 = "Indicators_f2e99d31",
+var root$20 = "Indicators_root_4533c96b",
+  base$19 = "Indicators_f2e99d31",
   step = "Indicators_step_e782b546",
   step__above = "Indicators_step__above_37358f97",
   step__below = "Indicators_step__below_bc3fb991",
@@ -34778,8 +34834,8 @@ var root$21 = "Indicators_root_4533c96b",
   label = "Indicators_label_f8c7ff1e",
   indicators_module_default = {
     "media-wrapper": "Indicators_media-wrapper_4533c96b",
-    root: root$21,
-    base: base$20,
+    root: root$20,
+    base: base$19,
     step: step,
     step__above: step__above,
     step__below: step__below,
@@ -34839,12 +34895,12 @@ function Indicators({ position: e = "above", count: t, className: n, classNames:
   });
 }
 ((Indicators.Step = Step), (Indicators.positions = positions));
-var root$20 = "InteractiveArea_root_5f4adc2a",
-  base$19 = "InteractiveArea_8d75e351",
+var root$19 = "InteractiveArea_root_5f4adc2a",
+  base$18 = "InteractiveArea_8d75e351",
   interactive_area_module_default = {
     "media-wrapper": "InteractiveArea_media-wrapper_5f4adc2a",
-    root: root$20,
-    base: base$19,
+    root: root$19,
+    base: base$18,
   };
 function HeadlessInteractiveArea({
   className: e,
@@ -34887,22 +34943,22 @@ function InteractiveArea(e) {
     handleSliderClick: a,
   });
 }
-var root$19 = "LimitationArea_root_87cf0441",
-  base$18 = "LimitationArea_2c45b7ff",
-  base__disabled$2 = "LimitationArea_base__disabled_fc664e1d",
+var root$18 = "LimitationArea_root_87cf0441",
+  base$17 = "LimitationArea_2c45b7ff",
+  base__disabled$3 = "LimitationArea_base__disabled_fc664e1d",
   wrapper = "LimitationArea_wrapper_d530fcbf",
-  base__small$6 = "LimitationArea_base__small_87cf0441",
+  base__small$5 = "LimitationArea_base__small_87cf0441",
   pattern$1 = "LimitationArea_pattern_33f143bb",
-  base__medium$4 = "LimitationArea_base__medium_87cf0441",
+  base__medium$3 = "LimitationArea_base__medium_87cf0441",
   limitation_area_module_default = {
     "media-wrapper": "LimitationArea_media-wrapper_87cf0441",
-    root: root$19,
-    base: base$18,
-    base__disabled: base__disabled$2,
+    root: root$18,
+    base: base$17,
+    base__disabled: base__disabled$3,
     wrapper: wrapper,
-    base__small: base__small$6,
+    base__small: base__small$5,
     pattern: pattern$1,
-    base__medium: base__medium$4,
+    base__medium: base__medium$3,
   };
 function HeadlessLimitationArea({
   className: e,
@@ -34944,23 +35000,27 @@ function LimitationArea(e) {
     disabled: a,
   });
 }
-var root$18 = "Thumb_root_830942bb",
-  base$17 = "Thumb_94183346",
-  base__small$5 = "Thumb_base__small_ecf8adad",
+var root$17 = "Thumb_root_830942bb",
+  base$16 = "Thumb_94183346",
+  base__small$4 = "Thumb_base__small_ecf8adad",
   thumb = "Thumb_caea3cfd",
-  base__medium$3 = "Thumb_base__medium_830942bb",
+  base__medium$2 = "Thumb_base__medium_830942bb",
   grip = "Thumb_grip_b0aabe58",
   base__full = "Thumb_base__full_830942bb",
-  content$2 = "Thumb_content_efe659d0",
+  base__disabled$2 = "Thumb_base__disabled_830942bb",
+  overlay$1 = "Thumb_overlay_8ecbbee2",
+  content$2 = "Thumb_content_db04f12",
   thumb_module_default = {
     "media-wrapper": "Thumb_media-wrapper_830942bb",
-    root: root$18,
-    base: base$17,
-    base__small: base__small$5,
+    root: root$17,
+    base: base$16,
+    base__small: base__small$4,
     thumb: thumb,
-    base__medium: base__medium$3,
+    base__medium: base__medium$2,
     grip: grip,
     base__full: base__full,
+    base__disabled: base__disabled$2,
+    overlay: overlay$1,
     content: content$2,
   },
   Base$17 = defineStyledComponent("Base", thumb_module_default.base, {
@@ -34970,6 +35030,7 @@ var root$18 = "Thumb_root_830942bb",
         medium: thumb_module_default.base__medium,
         full: thumb_module_default.base__full,
       },
+      disabled: { true: thumb_module_default.base__disabled },
     },
   });
 function HeadlessThumb({
@@ -34988,13 +35049,18 @@ function HeadlessThumb({
   return (0, import_jsx_runtime.jsx)(Base$17, {
     ...c,
     size: n,
+    disabled: r,
     className: t?.base,
     children: (0, import_jsx_runtime.jsx)(Button$1, {
       ref: l,
       disabled: r,
       theme: "primary",
       className: clsx(thumb_module_default.thumb, t?.thumb, thumb_module_default[`thumb__${n}`], e),
-      classNames: { ...s, content: clsx(thumb_module_default.content, s?.content) },
+      classNames: {
+        ...s,
+        overlay: clsx(thumb_module_default.overlay, s?.overlay),
+        content: clsx(thumb_module_default.content, s?.content),
+      },
       style: { left: 100 * a + "%" },
       onMouseDown: (e) => {
         (o(e), u?.(e));
@@ -35017,24 +35083,24 @@ function Thumb(e) {
     handleWheel: o,
   });
 }
-var root$17 = "Slider_root_263edf46",
+var root$16 = "Slider_root_263edf46",
   hover = "Slider_hover_9553506b",
-  base$16 = "Slider_2f883184",
+  base$15 = "Slider_2f883184",
   base__disabled$1 = "Slider_base__disabled_913c9ec5",
-  base__small$4 = "Slider_base__small_263edf46",
-  base__medium$2 = "Slider_base__medium_263edf46",
+  base__small$3 = "Slider_base__small_263edf46",
+  base__medium$1 = "Slider_base__medium_263edf46",
   filledPattern = "Slider_filledPattern_23bea505",
   filledPattern__active = "Slider_filledPattern__active_cb8375a5",
   backgroundPattern = "Slider_backgroundPattern_8ea0dcf1",
   border = "Slider_border_4aa39164",
   slider_module_default = {
     "media-wrapper": "Slider_media-wrapper_263edf46",
-    root: root$17,
+    root: root$16,
     hover: hover,
-    base: base$16,
+    base: base$15,
     base__disabled: base__disabled$1,
-    base__small: base__small$4,
-    base__medium: base__medium$2,
+    base__small: base__small$3,
+    base__medium: base__medium$1,
     filledPattern: filledPattern,
     filledPattern__active: filledPattern__active,
     backgroundPattern: backgroundPattern,
@@ -35051,7 +35117,7 @@ var root$17 = "Slider_root_263edf46",
   }),
   Slider = function ({
     value: e,
-    size: t = sizes$6.medium,
+    size: t = sizes$5.medium,
     maxValue: n,
     limit: r = n,
     step: a = 1,
@@ -35113,7 +35179,7 @@ var root$17 = "Slider_root_263edf46",
       ],
     });
   };
-((Slider.sizes = sizes$6),
+((Slider.sizes = sizes$5),
   (Slider.LimitationArea = LimitationArea),
   (Slider.InteractiveArea = InteractiveArea),
   (Slider.Thumb = Thumb),
@@ -35150,8 +35216,8 @@ function useCardsWrapperContextOptional() {
   return (0, import_react.useContext)(CardsWrapperContext);
 }
 var CardsWrapperContextProvider = CardsWrapperContext.Provider,
-  root$16 = "Content_root_da09528a",
-  base$15 = "Content_8eaaf71a",
+  root$15 = "Content_root_da09528a",
+  base$14 = "Content_8eaaf71a",
   content$1 = "Content_ab8563af",
   disabledOverlay = "Content_disabledOverlay_af87c441",
   base__multiple = "Content_base__multiple_da09528a",
@@ -35162,8 +35228,8 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
   multipleCorner = "Content_multipleCorner_151c26ee",
   content_module_default = {
     "media-wrapper": "Content_media-wrapper_da09528a",
-    root: root$16,
-    base: base$15,
+    root: root$15,
+    base: base$14,
     content: content$1,
     disabledOverlay: disabledOverlay,
     base__multiple: base__multiple,
@@ -35226,8 +35292,8 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
       })
     );
   },
-  root$15 = "Status_root_35b9a31c",
-  base$14 = "Status_68bd9bc6",
+  root$14 = "Status_root_35b9a31c",
+  base$13 = "Status_68bd9bc6",
   icon$3 = "Status_icon_cef4536",
   base__done = "Status_base__done_35b9a31c",
   base__doneSmall = "Status_base__doneSmall_35b9a31c",
@@ -35241,8 +35307,8 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
   glowBig = "Status_glowBig_5954041c",
   status_module_default = {
     "media-wrapper": "Status_media-wrapper_35b9a31c",
-    root: root$15,
-    base: base$14,
+    root: root$14,
+    base: base$13,
     icon: icon$3,
     base__done: base__done,
     base__doneSmall: base__doneSmall,
@@ -35309,8 +35375,8 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
       ],
     });
   },
-  root$14 = "Card_root_f4c22d1c",
-  base$13 = "Card_f0963ece",
+  root$13 = "Card_root_f4c22d1c",
+  base$12 = "Card_f0963ece",
   base__wrapped = "Card_base__wrapped_c6eb8737",
   base__disableMouse = "Card_base__disableMouse_5cd80216",
   base__hover = "Card_base__hover_f4c22d1c",
@@ -35324,8 +35390,8 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
   centerBorder = "Card_centerBorder_8a0f28ae",
   card_module_default = {
     "media-wrapper": "Card_media-wrapper_f4c22d1c",
-    root: root$14,
-    base: base$13,
+    root: root$13,
+    base: base$12,
     base__wrapped: base__wrapped,
     base__disableMouse: base__disableMouse,
     base__hover: base__hover,
@@ -35539,12 +35605,12 @@ var HORIZONTAL = "H",
       );
     }
   },
-  root$13 = "LinesBuilder_root_a416ba40",
+  root$12 = "LinesBuilder_root_a416ba40",
   lineInner = "LinesBuilder_lineInner_a52dc157",
   lineOuter = "LinesBuilder_lineOuter_c57514b2",
   lines_builder_module_default = {
     "media-wrapper": "LinesBuilder_media-wrapper_a416ba40",
-    root: root$13,
+    root: root$12,
     lineInner: lineInner,
     lineOuter: lineOuter,
   };
@@ -35611,15 +35677,15 @@ var Lines = (0, import_react.memo)(
       );
     },
   ),
-  root$12 = "CardsWrapper_root_448219e4",
-  base$12 = "CardsWrapper_3b6cc4f6",
+  root$11 = "CardsWrapper_root_448219e4",
+  base$11 = "CardsWrapper_3b6cc4f6",
   card = "CardsWrapper_card_c7fc9ee7",
   centerBorderCommon = "CardsWrapper_centerBorderCommon_b4b27a11",
   outerBorderCommon = "CardsWrapper_outerBorderCommon_f4887371",
   cards_wrapper_module_default = {
     "media-wrapper": "CardsWrapper_media-wrapper_448219e4",
-    root: root$12,
-    base: base$12,
+    root: root$11,
+    base: base$11,
     card: card,
     centerBorderCommon: centerBorderCommon,
     outerBorderCommon: outerBorderCommon,
@@ -35701,131 +35767,6 @@ var Lines = (0, import_react.memo)(
     }),
   ),
   statusTypes = { done: "done", locked: "locked", alert: "alert" },
-  root$11 = "CloseButton_root_987cb365",
-  base$11 = "CloseButton_7488a1b8",
-  base__medium$1 = "CloseButton_base__medium_97d04067",
-  base__small$3 = "CloseButton_base__small_c1b29bae",
-  base__extraSmall = "CloseButton_base__extraSmall_f52764c1",
-  base__x96x96 = "CloseButton_base__x96x96_8157b84d",
-  base__x32x32 = "CloseButton_base__x32x32_6466ea31",
-  close_button_module_default = {
-    "media-wrapper": "CloseButton_media-wrapper_987cb365",
-    root: root$11,
-    base: base$11,
-    base__medium: base__medium$1,
-    base__small: base__small$3,
-    base__extraSmall: base__extraSmall,
-    base__x96x96: base__x96x96,
-    base__x32x32: base__x32x32,
-  },
-  sizes$5 = { medium: "medium", small: "small", extraSmall: "extraSmall" },
-  upscaleImageSizes = {
-    [sizes$5.medium]: "x96x96",
-    [sizes$5.small]: sizes$5.medium,
-    [sizes$5.extraSmall]: "x32x32",
-  };
-function CloseButton({
-  size: e = sizes$5.medium,
-  hoverSound: t = sounds$1.highlight,
-  clickSound: n = sounds$1.click,
-  className: r,
-  onHover: a,
-  onClose: o,
-}) {
-  const i = useUpscale(
-    close_button_module_default[`base__${e}`],
-    close_button_module_default[`base__${upscaleImageSizes[e]}`],
-  );
-  return (0, import_jsx_runtime.jsx)("div", {
-    className: (0, import_classnames.default)(close_button_module_default.base, i, r),
-    onMouseEnter: () => {
-      (play$1.sound(t), a?.());
-    },
-    onClick: () => {
-      (play$1.sound(n), o());
-    },
-  });
-}
-CloseButton.size = sizes$5;
-var sizes$4 = { small: "small", medium: "medium" },
-  types = { bubble: "bubble", discount: "discount", custom: "custom" },
-  imageSizes = { [sizes$4.small]: 48, [sizes$4.medium]: 60 };
-function getImagePath(e, t, n) {
-  return e === types.bubble || e === types.discount ? `library.notification.${e}_${t}x${t}` : n;
-}
-function Icon({ className: e, size: t = sizes$4.small, type: n, imagePath: r }) {
-  const a = imageSizes[t];
-  return (0, import_jsx_runtime.jsx)(Image$1, {
-    width: a,
-    height: a,
-    path: getImagePath(n, a, r),
-    className: e,
-  });
-}
-var root$10 = "Value_root_75b9f355",
-  base$10 = "Value_880359b5",
-  base__small$2 = "Value_base__small_533886b2",
-  base__text = "Value_base__text_3c091067",
-  base__medium = "Value_base__medium_c1f8595d",
-  value$1 = "Value_29975a5b",
-  value__small = "Value_value__small_f3df7ae5",
-  value__medium = "Value_value__medium_62a482c",
-  value_module_default = {
-    "media-wrapper": "Value_media-wrapper_75b9f355",
-    root: root$10,
-    base: base$10,
-    base__small: base__small$2,
-    base__text: base__text,
-    base__medium: base__medium,
-    value: value$1,
-    value__small: value__small,
-    value__medium: value__medium,
-  },
-  intl = resources.resolve("intl"),
-  DEFAULT_MAX_VALUE = 99;
-function formatNumber(e, t) {
-  return e > t
-    ? (0, import_jsx_runtime.jsx)(FormatString, { path: "common.valuePlus", params: { value: t } })
-    : intl.formatNumber("integral", e);
-}
-function getValue(e, t) {
-  return "number" == typeof e ? formatNumber(e, t) : e;
-}
-function Value({
-  classNames: e,
-  size: t = sizes$4.small,
-  value: n,
-  maxValue: r = DEFAULT_MAX_VALUE,
-}) {
-  return (0, import_jsx_runtime.jsx)("div", {
-    className: clsx(
-      value_module_default.base,
-      value_module_default[`base__${t}`],
-      "string" == typeof n && value_module_default.base__text,
-      e?.valueContainer,
-    ),
-    children: (0, import_jsx_runtime.jsx)("div", {
-      className: clsx(value_module_default.value, value_module_default[`value__${t}`], e?.value),
-      children: getValue(n, r),
-    }),
-  });
-}
-var root$9 = "Bubble_root_fdf0621f",
-  base$9 = "Bubble_df22310d",
-  base__hidden$1 = "Bubble_base__hidden_1700314d",
-  bubble_module_default = {
-    "media-wrapper": "Bubble_media-wrapper_fdf0621f",
-    root: root$9,
-    base: base$9,
-    base__hidden: base__hidden$1,
-  },
-  Bubble = {
-    Root: defineStyledComponent("Bubble", bubble_module_default.base, {
-      variants: { hidden: { true: bubble_module_default.base__hidden } },
-    }),
-    Value: Value,
-    Icon: Icon,
-  },
   RewardType = (function (e) {
     return (
       (e.Items = "items"),
@@ -36177,313 +36118,6 @@ var root$9 = "Bubble_root_fdf0621f",
       const n = 0 === e.indexOf("%") ? 2 : 1;
       return String(t[e.slice(n, -n)]);
     }),
-  root$8 = "Reward_root_21f091ec",
-  base__s24x24 = "Reward_base__s24x24_954b5cee",
-  base__s48x48 = "Reward_base__s48x48_21f091ec",
-  base__small$1 = "Reward_base__small_3eddf28d",
-  base__s80x80 = "Reward_base__s80x80_21f091ec",
-  base__big$1 = "Reward_base__big_e23f2c77",
-  base__s128x100 = "Reward_base__s128x100_1e08e04b",
-  base__s180x135 = "Reward_base__s180x135_93fc57c",
-  base__s232x174 = "Reward_base__s232x174_2904ea89",
-  base__s296x222 = "Reward_base__s296x222_52f0615b",
-  base__s400x300 = "Reward_base__s400x300_a8627e1b",
-  base__s600x450 = "Reward_base__s600x450_e27f3852",
-  base__s300x300 = "Reward_base__s300x300_b3d79936",
-  base__s450x450 = "Reward_base__s450x450_8b0abaf7",
-  base$8 = "Reward_d65e1e12",
-  base__dynamicBox = "Reward_base__dynamicBox_45d7782b",
-  tooltipWrapper = "Reward_tooltipWrapper_75b925a5",
-  icon$2 = "Reward_icon_e152f13b",
-  overlay = "Reward_overlay_8cbe65c9",
-  highlight = "Reward_highlight_f1cd08e0",
-  image__s24x24 = "Reward_image__s24x24_954b5cee",
-  image__s48x48 = "Reward_image__s48x48_21f091ec",
-  image__small = "Reward_image__small_3eddf28d",
-  image__s80x80 = "Reward_image__s80x80_21f091ec",
-  image__big = "Reward_image__big_e23f2c77",
-  image__s128x100 = "Reward_image__s128x100_1e08e04b",
-  image__s180x135 = "Reward_image__s180x135_93fc57c",
-  image__s232x174 = "Reward_image__s232x174_2904ea89",
-  image__s296x222 = "Reward_image__s296x222_52f0615b",
-  image__s400x300 = "Reward_image__s400x300_a8627e1b",
-  image__s600x450 = "Reward_image__s600x450_e27f3852",
-  image__s300x300 = "Reward_image__s300x300_b3d79936",
-  image__s450x450 = "Reward_image__s450x450_8b0abaf7",
-  image = "Reward_image_810ec3a2",
-  image__fixedBox = "Reward_image__fixedBox_e45bdd8a",
-  info = "Reward_info_26d38c48",
-  info__multi = "Reward_info__multi_465d34bd",
-  info__credits = "Reward_info__credits_1643219",
-  info__gold = "Reward_info__gold_c751be5d",
-  info__crystal = "Reward_info__crystal_18ccfdd0",
-  info__premiumTank = "Reward_info__premiumTank_7862152",
-  title = "Reward_title_fbcf4b5",
-  timer = "Reward_timer_22ba7b8b",
-  reward_module_default = {
-    "media-wrapper": "Reward_media-wrapper_21f091ec",
-    root: root$8,
-    base__s24x24: base__s24x24,
-    base__s48x48: base__s48x48,
-    base__small: base__small$1,
-    base__s80x80: base__s80x80,
-    base__big: base__big$1,
-    base__s128x100: base__s128x100,
-    base__s180x135: base__s180x135,
-    base__s232x174: base__s232x174,
-    base__s296x222: base__s296x222,
-    base__s400x300: base__s400x300,
-    base__s600x450: base__s600x450,
-    base__s300x300: base__s300x300,
-    base__s450x450: base__s450x450,
-    base: base$8,
-    base__dynamicBox: base__dynamicBox,
-    tooltipWrapper: tooltipWrapper,
-    icon: icon$2,
-    overlay: overlay,
-    highlight: highlight,
-    image__s24x24: image__s24x24,
-    image__s48x48: image__s48x48,
-    image__small: image__small,
-    image__s80x80: image__s80x80,
-    image__big: image__big,
-    image__s128x100: image__s128x100,
-    image__s180x135: image__s180x135,
-    image__s232x174: image__s232x174,
-    image__s296x222: image__s296x222,
-    image__s400x300: image__s400x300,
-    image__s600x450: image__s600x450,
-    image__s300x300: image__s300x300,
-    image__s450x450: image__s450x450,
-    image: image,
-    image__fixedBox: image__fixedBox,
-    info: info,
-    info__multi: info__multi,
-    info__credits: info__credits,
-    info__gold: info__gold,
-    info__crystal: info__crystal,
-    info__premiumTank: info__premiumTank,
-    title: title,
-    timer: timer,
-  },
-  images = resources.resolve("images"),
-  SIZE_MAP = new Map([
-    [ImageSize.S24x24, ImageSize.Small],
-    [ImageSize.S48x48, ImageSize.Small],
-  ]),
-  Reward = ({
-    name: e,
-    image: t,
-    isPeriodic: n = !1,
-    isFixedBoxSize: r = !0,
-    size: a = ImageSize.Big,
-    special: o,
-    value: i,
-    valueType: s,
-    title: u,
-    style: l,
-    className: c,
-    classNames: d,
-    tooltipArgs: f,
-    periodicIconTooltipArgs: m,
-  }) => {
-    const p = SIZE_MAP.has(a) ? SIZE_MAP.get(a) : a,
-      _ = getBottomHighlight(a, o),
-      h = getOverlay(o),
-      g = getFormattedValue(i, s),
-      b = useTooltip({
-        contentId: f?.contentId ?? 0,
-        args: f?.args,
-        resId: f?.resId,
-        decoratorId: f?.decoratorId,
-      }),
-      v = useSimpleTooltip({ header: m?.header, body: m?.body });
-    return (0, import_jsx_runtime.jsxs)("div", {
-      className: (0, import_classnames.default)(
-        reward_module_default.base,
-        reward_module_default[`base__${a}`],
-        !r && reward_module_default.base__dynamicBox,
-        c,
-      ),
-      style: l,
-      ...b,
-      children: [
-        (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, {
-          children: [
-            (0, import_jsx_runtime.jsxs)("div", {
-              className: (0, import_classnames.default)(
-                reward_module_default.image,
-                r ? reward_module_default.image__fixedBox : reward_module_default[`image__${a}`],
-                d?.image,
-              ),
-              children: [
-                _ &&
-                  (0, import_jsx_runtime.jsx)("div", {
-                    className: (0, import_classnames.default)(
-                      reward_module_default.highlight,
-                      d?.highlight,
-                    ),
-                    style: {
-                      backgroundImage: `url(${images.readOrEmpty(`quests.bonuses.${p}.${_}_highlight`)})`,
-                    },
-                  }),
-                t &&
-                  (0, import_jsx_runtime.jsx)("div", {
-                    className: (0, import_classnames.default)(
-                      reward_module_default.icon,
-                      d?.rewardIcon,
-                    ),
-                    style: { backgroundImage: `url(${t})` },
-                  }),
-                h &&
-                  (0, import_jsx_runtime.jsx)("div", {
-                    className: (0, import_classnames.default)(
-                      reward_module_default.overlay,
-                      d?.overlay,
-                    ),
-                    style: {
-                      backgroundImage: `url(${images.readOrEmpty(`quests.bonuses.${p}.${h}_overlay`)})`,
-                    },
-                  }),
-              ],
-            }),
-            g &&
-              (0, import_jsx_runtime.jsx)("div", {
-                className: (0, import_classnames.default)(
-                  reward_module_default.info,
-                  reward_module_default[`info__${e}`],
-                  s === ValueTypes.MULTI && reward_module_default.info__multi,
-                  d?.info,
-                ),
-                children: g,
-              }),
-            u &&
-              (0, import_jsx_runtime.jsx)("div", {
-                className: reward_module_default.title,
-                children: u,
-              }),
-          ],
-        }),
-        n &&
-          (0, import_jsx_runtime.jsx)("div", {
-            className: (0, import_classnames.default)(reward_module_default.timer, d?.periodicIcon),
-            ...v,
-          }),
-      ],
-    });
-  },
-  root$7 = "RewardsList_root_bed41ebf",
-  base$7 = "RewardsList_b956755b",
-  base__vertical = "RewardsList_base__vertical_59db3c9f",
-  reward = "RewardsList_reward_fc200613",
-  reward__vertical = "RewardsList_reward__vertical_5f09c6e0",
-  boxRewardClassName = "RewardsList_boxRewardClassName_882c908d",
-  rewards_list_module_default = {
-    "media-wrapper": "RewardsList_media-wrapper_bed41ebf",
-    root: root$7,
-    base: base$7,
-    base__vertical: base__vertical,
-    reward: reward,
-    reward__vertical: reward__vertical,
-    boxRewardClassName: boxRewardClassName,
-  },
-  sizeToDefault = { [ImageSize.S24x24]: ImageSize.Small, [ImageSize.S48x48]: ImageSize.Small },
-  Rewards = (0, import_react.memo)(function ({
-    data: e,
-    isFixedBoxSize: t,
-    size: n = ImageSize.Big,
-    isVertical: r = !1,
-    count: a,
-    classMix: o,
-    rewardItemClassMix: i,
-    boxRewardTooltip: s,
-    boxRewardValue: u,
-    boxRewardClassName: l,
-    boxRewardClassNames: c,
-  }) {
-    const d = resources.resolve("strings"),
-      f = resources.resolve("images"),
-      m =
-        "number" == typeof a && a < e.length
-          ? `${f.readOrEmpty(`quests.bonuses.${sizeToDefault[n] ?? n}.default`)}`
-          : void 0,
-      p =
-        u ||
-        renderString(upgradeLegacy(d.readOrEmpty("tooltips.quests.awards.additional.bottom")), {
-          count: e.length - (a || 0),
-        });
-    return (0, import_jsx_runtime.jsx)("div", {
-      className: (0, import_classnames.default)(
-        rewards_list_module_default.base,
-        r && rewards_list_module_default.base__vertical,
-        o,
-      ),
-      children:
-        void 0 !== m
-          ? (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, {
-              children: [
-                e
-                  .slice(0, a)
-                  .map((e, a) =>
-                    (0, import_jsx_runtime.jsx)(
-                      "div",
-                      {
-                        className: (0, import_classnames.default)(
-                          rewards_list_module_default.reward,
-                          r && rewards_list_module_default.reward__vertical,
-                          i,
-                        ),
-                        children: (0, import_jsx_runtime.jsx)(Reward, {
-                          size: n,
-                          isFixedBoxSize: t,
-                          ...e,
-                        }),
-                      },
-                      a,
-                    ),
-                  ),
-                (0, import_jsx_runtime.jsx)("div", {
-                  className: (0, import_classnames.default)(
-                    rewards_list_module_default.reward,
-                    r && rewards_list_module_default.reward__vertical,
-                    i,
-                  ),
-                  children: (0, import_jsx_runtime.jsx)(Reward, {
-                    name: "more",
-                    isFixedBoxSize: t,
-                    image: m,
-                    size: n,
-                    value: p,
-                    tooltipArgs: s,
-                    className: (0, import_classnames.default)(
-                      rewards_list_module_default.boxRewardClassName,
-                      l,
-                    ),
-                    classNames: c,
-                  }),
-                }),
-              ],
-            })
-          : e.map((e, a) =>
-              (0, import_jsx_runtime.jsx)(
-                "div",
-                {
-                  className: (0, import_classnames.default)(
-                    rewards_list_module_default.reward,
-                    r && rewards_list_module_default.reward__vertical,
-                    i,
-                  ),
-                  children: (0, import_jsx_runtime.jsx)(Reward, {
-                    size: n,
-                    isFixedBoxSize: t,
-                    ...e,
-                  }),
-                },
-                a,
-              ),
-            ),
-    });
-  }),
   measureTypes = { measuring: "measuring", noneRef: "none-ref", measured: "measured" },
   initialState = { type: "measuring" };
 function useMeasure() {
@@ -36550,7 +36184,7 @@ function flattenBy(e, t) {
     };
   return (r(e), n);
 }
-function memo$1(e, t, n) {
+function memo$2(e, t, n) {
   let r,
     a = [];
   return (o) => {
@@ -36602,7 +36236,7 @@ function createCell(e, t, n, r) {
       var t;
       return null != (t = a.getValue()) ? t : e.options.renderFallbackValue;
     },
-    getContext: memo$1(
+    getContext: memo$2(
       () => [e, n, t, a],
       (e, t, n, r) => ({
         table: e,
@@ -36665,7 +36299,7 @@ function createColumn(e, t, n, r) {
     depth: n,
     columnDef: i,
     columns: [],
-    getFlatColumns: memo$1(
+    getFlatColumns: memo$2(
       () => [!0],
       () => {
         var e;
@@ -36673,7 +36307,7 @@ function createColumn(e, t, n, r) {
       },
       getMemoOptions(e.options, "debugColumns", "column.getFlatColumns"),
     ),
-    getLeafColumns: memo$1(
+    getLeafColumns: memo$2(
       () => [e._getOrderColumnsFn()],
       (e) => {
         var t;
@@ -36719,7 +36353,7 @@ function createHeader(e, t, n) {
 }
 var Headers = {
   createTable: (e) => {
-    ((e.getHeaderGroups = memo$1(
+    ((e.getHeaderGroups = memo$2(
       () => [
         e.getAllColumns(),
         e.getVisibleLeafColumns(),
@@ -36752,7 +36386,7 @@ var Headers = {
       },
       getMemoOptions(e.options, debug, "getHeaderGroups"),
     )),
-      (e.getCenterHeaderGroups = memo$1(
+      (e.getCenterHeaderGroups = memo$2(
         () => [
           e.getAllColumns(),
           e.getVisibleLeafColumns(),
@@ -36770,7 +36404,7 @@ var Headers = {
           ),
         getMemoOptions(e.options, debug, "getCenterHeaderGroups"),
       )),
-      (e.getLeftHeaderGroups = memo$1(
+      (e.getLeftHeaderGroups = memo$2(
         () => [e.getAllColumns(), e.getVisibleLeafColumns(), e.getState().columnPinning.left],
         (t, n, r) => {
           var a;
@@ -36786,7 +36420,7 @@ var Headers = {
         },
         getMemoOptions(e.options, debug, "getLeftHeaderGroups"),
       )),
-      (e.getRightHeaderGroups = memo$1(
+      (e.getRightHeaderGroups = memo$2(
         () => [e.getAllColumns(), e.getVisibleLeafColumns(), e.getState().columnPinning.right],
         (t, n, r) => {
           var a;
@@ -36802,47 +36436,47 @@ var Headers = {
         },
         getMemoOptions(e.options, debug, "getRightHeaderGroups"),
       )),
-      (e.getFooterGroups = memo$1(
+      (e.getFooterGroups = memo$2(
         () => [e.getHeaderGroups()],
         (e) => [...e].reverse(),
         getMemoOptions(e.options, debug, "getFooterGroups"),
       )),
-      (e.getLeftFooterGroups = memo$1(
+      (e.getLeftFooterGroups = memo$2(
         () => [e.getLeftHeaderGroups()],
         (e) => [...e].reverse(),
         getMemoOptions(e.options, debug, "getLeftFooterGroups"),
       )),
-      (e.getCenterFooterGroups = memo$1(
+      (e.getCenterFooterGroups = memo$2(
         () => [e.getCenterHeaderGroups()],
         (e) => [...e].reverse(),
         getMemoOptions(e.options, debug, "getCenterFooterGroups"),
       )),
-      (e.getRightFooterGroups = memo$1(
+      (e.getRightFooterGroups = memo$2(
         () => [e.getRightHeaderGroups()],
         (e) => [...e].reverse(),
         getMemoOptions(e.options, debug, "getRightFooterGroups"),
       )),
-      (e.getFlatHeaders = memo$1(
+      (e.getFlatHeaders = memo$2(
         () => [e.getHeaderGroups()],
         (e) => e.map((e) => e.headers).flat(),
         getMemoOptions(e.options, debug, "getFlatHeaders"),
       )),
-      (e.getLeftFlatHeaders = memo$1(
+      (e.getLeftFlatHeaders = memo$2(
         () => [e.getLeftHeaderGroups()],
         (e) => e.map((e) => e.headers).flat(),
         getMemoOptions(e.options, debug, "getLeftFlatHeaders"),
       )),
-      (e.getCenterFlatHeaders = memo$1(
+      (e.getCenterFlatHeaders = memo$2(
         () => [e.getCenterHeaderGroups()],
         (e) => e.map((e) => e.headers).flat(),
         getMemoOptions(e.options, debug, "getCenterFlatHeaders"),
       )),
-      (e.getRightFlatHeaders = memo$1(
+      (e.getRightFlatHeaders = memo$2(
         () => [e.getRightHeaderGroups()],
         (e) => e.map((e) => e.headers).flat(),
         getMemoOptions(e.options, debug, "getRightFlatHeaders"),
       )),
-      (e.getCenterLeafHeaders = memo$1(
+      (e.getCenterLeafHeaders = memo$2(
         () => [e.getCenterFlatHeaders()],
         (e) =>
           e.filter((e) => {
@@ -36851,7 +36485,7 @@ var Headers = {
           }),
         getMemoOptions(e.options, debug, "getCenterLeafHeaders"),
       )),
-      (e.getLeftLeafHeaders = memo$1(
+      (e.getLeftLeafHeaders = memo$2(
         () => [e.getLeftFlatHeaders()],
         (e) =>
           e.filter((e) => {
@@ -36860,7 +36494,7 @@ var Headers = {
           }),
         getMemoOptions(e.options, debug, "getLeftLeafHeaders"),
       )),
-      (e.getRightLeafHeaders = memo$1(
+      (e.getRightLeafHeaders = memo$2(
         () => [e.getRightFlatHeaders()],
         (e) =>
           e.filter((e) => {
@@ -36869,7 +36503,7 @@ var Headers = {
           }),
         getMemoOptions(e.options, debug, "getRightLeafHeaders"),
       )),
-      (e.getLeafHeaders = memo$1(
+      (e.getLeafHeaders = memo$2(
         () => [e.getLeftHeaderGroups(), e.getCenterHeaderGroups(), e.getRightHeaderGroups()],
         (e, t, n) => {
           var r, a, o, i, s, u;
@@ -37000,12 +36634,12 @@ var createRow = (e, t, n, r, a, o, i) => {
         }
         return e.reverse();
       },
-      getAllCells: memo$1(
+      getAllCells: memo$2(
         () => [e.getAllLeafColumns()],
         (t) => t.map((t) => createCell(e, s, t, t.id)),
         getMemoOptions(e.options, "debugRows", "getAllCells"),
       ),
-      _getAllCellsByColumnId: memo$1(
+      _getAllCellsByColumnId: memo$2(
         () => [s.getAllCells()],
         (e) => e.reduce((e, t) => ((e[t.column.id] = t), e), {}),
         getMemoOptions(e.options, "debugRows", "getAllCellsByColumnId"),
@@ -37418,7 +37052,7 @@ var ColumnOrdering = {
     getInitialState: (e) => ({ columnOrder: [], ...e }),
     getDefaultOptions: (e) => ({ onColumnOrderChange: makeStateUpdater("columnOrder", e) }),
     createColumn: (e, t) => {
-      ((e.getIndex = memo$1(
+      ((e.getIndex = memo$2(
         (e) => [_getVisibleLeafColumns(t, e)],
         (t) => t.findIndex((t) => t.id === e.id),
         getMemoOptions(t.options, "debugColumns", "getIndex"),
@@ -37440,7 +37074,7 @@ var ColumnOrdering = {
           var n;
           e.setColumnOrder(t ? [] : null != (n = e.initialState.columnOrder) ? n : []);
         }),
-        (e._getOrderColumnsFn = memo$1(
+        (e._getOrderColumnsFn = memo$2(
           () => [e.getState().columnOrder, e.getState().grouping, e.options.groupedColumnMode],
           (e, t, n) => (r) => {
             let a = [];
@@ -37538,7 +37172,7 @@ var ColumnOrdering = {
         }));
     },
     createRow: (e, t) => {
-      ((e.getCenterVisibleCells = memo$1(
+      ((e.getCenterVisibleCells = memo$2(
         () => [
           e._getAllVisibleCells(),
           t.getState().columnPinning.left,
@@ -37550,7 +37184,7 @@ var ColumnOrdering = {
         },
         getMemoOptions(t.options, "debugRows", "getCenterVisibleCells"),
       )),
-        (e.getLeftVisibleCells = memo$1(
+        (e.getLeftVisibleCells = memo$2(
           () => [e._getAllVisibleCells(), t.getState().columnPinning.left],
           (e, t) =>
             (null != t ? t : [])
@@ -37559,7 +37193,7 @@ var ColumnOrdering = {
               .map((e) => ({ ...e, position: "left" })),
           getMemoOptions(t.options, "debugRows", "getLeftVisibleCells"),
         )),
-        (e.getRightVisibleCells = memo$1(
+        (e.getRightVisibleCells = memo$2(
           () => [e._getAllVisibleCells(), t.getState().columnPinning.right],
           (e, t) =>
             (null != t ? t : [])
@@ -37593,17 +37227,17 @@ var ColumnOrdering = {
                 (null == (o = r.right) ? void 0 : o.length),
               );
         }),
-        (e.getLeftLeafColumns = memo$1(
+        (e.getLeftLeafColumns = memo$2(
           () => [e.getAllLeafColumns(), e.getState().columnPinning.left],
           (e, t) => (null != t ? t : []).map((t) => e.find((e) => e.id === t)).filter(Boolean),
           getMemoOptions(e.options, "debugColumns", "getLeftLeafColumns"),
         )),
-        (e.getRightLeafColumns = memo$1(
+        (e.getRightLeafColumns = memo$2(
           () => [e.getAllLeafColumns(), e.getState().columnPinning.right],
           (e, t) => (null != t ? t : []).map((t) => e.find((e) => e.id === t)).filter(Boolean),
           getMemoOptions(e.options, "debugColumns", "getRightLeafColumns"),
         )),
-        (e.getCenterLeafColumns = memo$1(
+        (e.getCenterLeafColumns = memo$2(
           () => [
             e.getAllLeafColumns(),
             e.getState().columnPinning.left,
@@ -37654,12 +37288,12 @@ var defaultColumnSizing = { size: 150, minSize: 20, maxSize: Number.MAX_SAFE_INT
           null != (a = e.columnDef.maxSize) ? a : defaultColumnSizing.maxSize,
         );
       }),
-        (e.getStart = memo$1(
+        (e.getStart = memo$2(
           (e) => [e, _getVisibleLeafColumns(t, e), t.getState().columnSizing],
           (t, n) => n.slice(0, e.getIndex(t)).reduce((e, t) => e + t.getSize(), 0),
           getMemoOptions(t.options, "debugColumns", "getStart"),
         )),
-        (e.getAfter = memo$1(
+        (e.getAfter = memo$2(
           (e) => [e, _getVisibleLeafColumns(t, e), t.getState().columnSizing],
           (t, n) => n.slice(e.getIndex(t) + 1).reduce((e, t) => e + t.getSize(), 0),
           getMemoOptions(t.options, "debugColumns", "getAfter"),
@@ -37903,12 +37537,12 @@ var ColumnVisibility = {
       }));
   },
   createRow: (e, t) => {
-    ((e._getAllVisibleCells = memo$1(
+    ((e._getAllVisibleCells = memo$2(
       () => [e.getAllCells(), t.getState().columnVisibility],
       (e) => e.filter((e) => e.column.getIsVisible()),
       getMemoOptions(t.options, "debugRows", "_getAllVisibleCells"),
     )),
-      (e.getVisibleCells = memo$1(
+      (e.getVisibleCells = memo$2(
         () => [e.getLeftVisibleCells(), e.getCenterVisibleCells(), e.getRightVisibleCells()],
         (e, t, n) => [...e, ...t, ...n],
         getMemoOptions(t.options, "debugRows", "getVisibleCells"),
@@ -37916,7 +37550,7 @@ var ColumnVisibility = {
   },
   createTable: (e) => {
     const t = (t, n) =>
-      memo$1(
+      memo$2(
         () => [
           n(),
           n()
@@ -38274,7 +37908,7 @@ var GlobalFaceting = {
             let a = functionalUpdate(t, null != (r = e.options.pageCount) ? r : -1);
             return ("number" == typeof a && (a = Math.max(-1, a)), { ...n, pageCount: a });
           })),
-        (e.getPageOptions = memo$1(
+        (e.getPageOptions = memo$2(
           () => [e.getPageCount()],
           (e) => {
             let t = [];
@@ -38431,17 +38065,17 @@ var GlobalFaceting = {
             .filter(Boolean)
             .map((e) => ({ ...e, position: r }));
         }),
-        (e.getTopRows = memo$1(
+        (e.getTopRows = memo$2(
           () => [e.getRowModel().rows, e.getState().rowPinning.top],
           (t, n) => e._getPinnedRows(t, n, "top"),
           getMemoOptions(e.options, "debugRows", "getTopRows"),
         )),
-        (e.getBottomRows = memo$1(
+        (e.getBottomRows = memo$2(
           () => [e.getRowModel().rows, e.getState().rowPinning.bottom],
           (t, n) => e._getPinnedRows(t, n, "bottom"),
           getMemoOptions(e.options, "debugRows", "getBottomRows"),
         )),
-        (e.getCenterRows = memo$1(
+        (e.getCenterRows = memo$2(
           () => [e.getRowModel().rows, e.getState().rowPinning.top, e.getState().rowPinning.bottom],
           (e, t, n) => {
             const r = new Set([...(null != t ? t : []), ...(null != n ? n : [])]);
@@ -38495,19 +38129,19 @@ var GlobalFaceting = {
             );
           })),
         (e.getPreSelectedRowModel = () => e.getCoreRowModel()),
-        (e.getSelectedRowModel = memo$1(
+        (e.getSelectedRowModel = memo$2(
           () => [e.getState().rowSelection, e.getCoreRowModel()],
           (t, n) =>
             Object.keys(t).length ? selectRowsFn(e, n) : { rows: [], flatRows: [], rowsById: {} },
           getMemoOptions(e.options, "debugTable", "getSelectedRowModel"),
         )),
-        (e.getFilteredSelectedRowModel = memo$1(
+        (e.getFilteredSelectedRowModel = memo$2(
           () => [e.getState().rowSelection, e.getFilteredRowModel()],
           (t, n) =>
             Object.keys(t).length ? selectRowsFn(e, n) : { rows: [], flatRows: [], rowsById: {} },
           getMemoOptions(e.options, "debugTable", "getFilteredSelectedRowModel"),
         )),
-        (e.getGroupedSelectedRowModel = memo$1(
+        (e.getGroupedSelectedRowModel = memo$2(
           () => [e.getState().rowSelection, e.getSortedRowModel()],
           (t, n) =>
             Object.keys(t).length ? selectRowsFn(e, n) : { rows: [], flatRows: [], rowsById: {} },
@@ -38954,7 +38588,7 @@ function createTable(e) {
       if (!n && ((n = a.getCoreRowModel().rowsById[e]), !n)) throw new Error();
       return n;
     },
-    _getDefaultColumnDef: memo$1(
+    _getDefaultColumnDef: memo$2(
       () => [a.options.defaultColumn],
       (e) => {
         var t;
@@ -38984,7 +38618,7 @@ function createTable(e) {
       getMemoOptions(e, "debugColumns", "_getDefaultColumnDef"),
     ),
     _getColumnDefs: () => a.options.columns,
-    getAllColumns: memo$1(
+    getAllColumns: memo$2(
       () => [a._getColumnDefs()],
       (e) => {
         const t = function (e, n, r) {
@@ -39001,17 +38635,17 @@ function createTable(e) {
       },
       getMemoOptions(e, "debugColumns", "getAllColumns"),
     ),
-    getAllFlatColumns: memo$1(
+    getAllFlatColumns: memo$2(
       () => [a.getAllColumns()],
       (e) => e.flatMap((e) => e.getFlatColumns()),
       getMemoOptions(e, "debugColumns", "getAllFlatColumns"),
     ),
-    _getAllFlatColumnsById: memo$1(
+    _getAllFlatColumnsById: memo$2(
       () => [a.getAllFlatColumns()],
       (e) => e.reduce((e, t) => ((e[t.id] = t), e), {}),
       getMemoOptions(e, "debugColumns", "getAllFlatColumnsById"),
     ),
-    getAllLeafColumns: memo$1(
+    getAllLeafColumns: memo$2(
       () => [a.getAllColumns(), a._getOrderColumnsFn()],
       (e, t) => t(e.flatMap((e) => e.getLeafColumns())),
       getMemoOptions(e, "debugColumns", "getAllLeafColumns"),
@@ -39027,7 +38661,7 @@ function createTable(e) {
 }
 function getCoreRowModel() {
   return (e) =>
-    memo$1(
+    memo$2(
       () => [e.options.data],
       (t) => {
         const n = { rows: [], flatRows: [], rowsById: {} },
@@ -39068,7 +38702,7 @@ function expandRows(e) {
 }
 function getPaginationRowModel(e) {
   return (e) =>
-    memo$1(
+    memo$2(
       () => [
         e.getState().pagination,
         e.getPrePaginationRowModel(),
@@ -39096,7 +38730,7 @@ function getPaginationRowModel(e) {
 }
 function getSortedRowModel() {
   return (e) =>
-    memo$1(
+    memo$2(
       () => [e.getState().sorting, e.getPreSortedRowModel()],
       (t, n) => {
         if (!n.rows.length || null == t || !t.length) return n;
@@ -39297,8 +38931,8 @@ function TableProvider({
     );
   return (0, import_jsx_runtime.jsx)(TableContext.Provider, { value: h, children: e });
 }
-var root$6 = "Table_root_ef69bf65",
-  base$6 = "Table_85be883a",
+var root$10 = "Table_root_ef69bf65",
+  base$10 = "Table_85be883a",
   row = "Table_row_881b7550",
   header = "Table_header_ef69bf65",
   footer = "Table_footer_ef69bf65",
@@ -39308,8 +38942,8 @@ var root$6 = "Table_root_ef69bf65",
   contentResponsiveCellWrapper = "Table_contentResponsiveCellWrapper_ddee221c",
   table_module_default = {
     "media-wrapper": "Table_media-wrapper_ef69bf65",
-    root: root$6,
-    base: base$6,
+    root: root$10,
+    base: base$10,
     row: row,
     header: header,
     footer: footer,
@@ -39514,16 +39148,16 @@ var Base$8 = defineStyledComponent("Table", table_module_default.base),
   (Table.Row = Row),
   (Table.Cell = Cell),
   (Table.behaviours = columnBehaviours));
-var sizes$3 = { x24x24: "24x24", x32x32: "32x32", x48x48: "48x48" },
+var sizes$4 = { x24x24: "24x24", x32x32: "32x32", x48x48: "48x48" },
   paths$1 = {
-    [sizes$3.x24x24]: "library.gray_eye_24x24",
-    [sizes$3.x32x32]: "library.gray_eye_32x32",
-    [sizes$3.x48x48]: "library.gray_eye_48x48",
+    [sizes$4.x24x24]: "library.gray_eye_24x24",
+    [sizes$4.x32x32]: "library.gray_eye_32x32",
+    [sizes$4.x48x48]: "library.gray_eye_48x48",
   },
   sizesConfig$5 = {
-    [sizes$3.x24x24]: { width: "24rem", height: "24rem" },
-    [sizes$3.x32x32]: { width: "32rem", height: "32rem" },
-    [sizes$3.x48x48]: { width: "48rem", height: "48rem" },
+    [sizes$4.x24x24]: { width: "24rem", height: "24rem" },
+    [sizes$4.x32x32]: { width: "32rem", height: "32rem" },
+    [sizes$4.x48x48]: { width: "48rem", height: "48rem" },
   },
   Base$7 = defineStyledComponent("PlayerInfoAnonymizer", { element: Image$1 }),
   AnonymizerIcon = (0, import_react.forwardRef)(function (
@@ -39546,9 +39180,9 @@ var sizes$3 = { x24x24: "24x24", x32x32: "32x32", x48x48: "48x48" },
       className: a,
     });
   });
-AnonymizerIcon.sizes = sizes$3;
-var root$5 = "PlayerInfo_root_56d02918",
-  base$5 = "PlayerInfo_89eea88b",
+AnonymizerIcon.sizes = sizes$4;
+var root$9 = "PlayerInfo_root_56d02918",
+  base$9 = "PlayerInfo_89eea88b",
   badge = "PlayerInfo_badge_9f134a01",
   name = "PlayerInfo_name_120449f9",
   name__medium = "PlayerInfo_name__medium_4066d463",
@@ -39562,8 +39196,8 @@ var root$5 = "PlayerInfo_root_56d02918",
   stripeBadge = "PlayerInfo_stripeBadge_605bfd0a",
   player_info_module_default = {
     "media-wrapper": "PlayerInfo_media-wrapper_56d02918",
-    root: root$5,
-    base: base$5,
+    root: root$9,
+    base: base$9,
     badge: badge,
     name: name,
     name__medium: name__medium,
@@ -39576,11 +39210,11 @@ var root$5 = "PlayerInfo_root_56d02918",
     stripe__big: stripe__big,
     stripeBadge: stripeBadge,
   },
-  sizes$2 = { x24x24: "24x24", x48x48: "48x48", x80x80: "80x80" },
+  sizes$3 = { x24x24: "24x24", x48x48: "48x48", x80x80: "80x80" },
   sizesConfig$4 = {
-    [sizes$2.x24x24]: { width: "24rem", height: "24rem" },
-    [sizes$2.x48x48]: { width: "48rem", height: "48rem" },
-    [sizes$2.x80x80]: { width: "80rem", height: "80rem" },
+    [sizes$3.x24x24]: { width: "24rem", height: "24rem" },
+    [sizes$3.x48x48]: { width: "48rem", height: "48rem" },
+    [sizes$3.x80x80]: { width: "80rem", height: "80rem" },
   },
   Base$6 = defineStyledComponent("PlayerInfoBadge", { element: Image$1 }),
   Badge = (0, import_react.forwardRef)(function (
@@ -39615,19 +39249,19 @@ function ClanTag({ size: e, className: t, children: n, ...r }) {
     children: n,
   });
 }
-Badge.sizes = sizes$2;
-var sizes$1 = { x64x28: "64x28", x34x16: "34x16", x26x16: "26x16", x10x10: "10x10" },
+Badge.sizes = sizes$3;
+var sizes$2 = { x64x28: "64x28", x34x16: "34x16", x26x16: "26x16", x10x10: "10x10" },
   paths = {
-    [sizes$1.x10x10]: "library.premium_igr_ico",
-    [sizes$1.x26x16]: "library.premium_igr_small",
-    [sizes$1.x34x16]: "library.premium_small",
-    [sizes$1.x64x28]: "library.premium_igr_big",
+    [sizes$2.x10x10]: "library.premium_igr_ico",
+    [sizes$2.x26x16]: "library.premium_igr_small",
+    [sizes$2.x34x16]: "library.premium_small",
+    [sizes$2.x64x28]: "library.premium_igr_big",
   },
   sizesConfig$3 = {
-    [sizes$1.x10x10]: { width: "10rem", height: "10rem" },
-    [sizes$1.x26x16]: { width: "26rem", height: "16rem" },
-    [sizes$1.x34x16]: { width: "34rem", height: "16rem" },
-    [sizes$1.x64x28]: { width: "64rem", height: "28rem" },
+    [sizes$2.x10x10]: { width: "10rem", height: "10rem" },
+    [sizes$2.x26x16]: { width: "26rem", height: "16rem" },
+    [sizes$2.x34x16]: { width: "34rem", height: "16rem" },
+    [sizes$2.x64x28]: { width: "64rem", height: "28rem" },
   },
   Base$5 = defineStyledComponent("PlayerInfoIgr", { element: Image$1 }),
   IgrIcon = (0, import_react.forwardRef)(function (
@@ -39660,30 +39294,30 @@ function Name({ size: e, className: t, children: n }) {
     children: n,
   });
 }
-IgrIcon.sizes = sizes$1;
-var sizes = { default: "default", regular: "regular", medium: "medium", big: "big" },
+IgrIcon.sizes = sizes$2;
+var sizes$1 = { default: "default", regular: "regular", medium: "medium", big: "big" },
   stripeFolders = {
-    [sizes.default]: "c_64x24",
-    [sizes.regular]: "c_68x28",
-    [sizes.medium]: "c_68x28",
-    [sizes.big]: "c_100x40",
+    [sizes$1.default]: "c_64x24",
+    [sizes$1.regular]: "c_68x28",
+    [sizes$1.medium]: "c_68x28",
+    [sizes$1.big]: "c_100x40",
   },
   badgeFolders = {
-    [sizes.default]: "c_24x24",
-    [sizes.regular]: "c_32x32",
-    [sizes.medium]: "c_48x48",
-    [sizes.big]: "c_80x80",
+    [sizes$1.default]: "c_24x24",
+    [sizes$1.regular]: "c_32x32",
+    [sizes$1.medium]: "c_48x48",
+    [sizes$1.big]: "c_80x80",
   },
   sizesConfig$2 = {
-    [sizes.default]: { width: "24rem", height: "24rem", marginLeft: "-15rem" },
-    [sizes.regular]: { width: "32rem", height: "32rem", marginLeft: "-19rem" },
-    [sizes.medium]: { width: "48rem", height: "48rem", marginLeft: "-32rem" },
-    [sizes.big]: { width: "80rem", height: "80rem", marginLeft: "-25rem" },
+    [sizes$1.default]: { width: "24rem", height: "24rem", marginLeft: "-15rem" },
+    [sizes$1.regular]: { width: "32rem", height: "32rem", marginLeft: "-19rem" },
+    [sizes$1.medium]: { width: "48rem", height: "48rem", marginLeft: "-32rem" },
+    [sizes$1.big]: { width: "80rem", height: "80rem", marginLeft: "-25rem" },
   },
   Base$4 = defineStyledComponent("StripeBadgeIcon", { element: Image$1 }),
   StripeBadgeIcon = (0, import_react.forwardRef)(function (
     {
-      size: e = sizes.default,
+      size: e = sizes$1.default,
       badgeId: t,
       stripeExists: n,
       path: r = `library.badges.${badgeFolders[e]}.badge_${t}`,
@@ -39706,15 +39340,15 @@ var sizes = { default: "default", regular: "regular", medium: "medium", big: "bi
     });
   }),
   sizesConfig$1 = {
-    [sizes.default]: { width: "64rem", height: "24rem" },
-    [sizes.regular]: { width: "68rem", height: "24rem" },
-    [sizes.medium]: { width: "68rem", height: "28rem" },
-    [sizes.big]: { width: "100rem", height: "40rem" },
+    [sizes$1.default]: { width: "64rem", height: "24rem" },
+    [sizes$1.regular]: { width: "68rem", height: "24rem" },
+    [sizes$1.medium]: { width: "68rem", height: "28rem" },
+    [sizes$1.big]: { width: "100rem", height: "40rem" },
   },
   Base$3 = defineStyledComponent("StripeIcon", { element: Image$1 }),
   StripeIcon = (0, import_react.forwardRef)(function (
     {
-      size: e = sizes.default,
+      size: e = sizes$1.default,
       badgeId: t,
       stripeExists: n,
       path: r = `library.badges.strips.${stripeFolders[e]}.strip_${t}`,
@@ -39740,7 +39374,7 @@ var sizes = { default: "default", regular: "regular", medium: "medium", big: "bi
   Base$2 = defineStyledComponent("PlayerInfoStripe", player_info_module_default.stripe),
   Stripe = (0, import_react.forwardRef)(function (
     {
-      size: e = sizes.default,
+      size: e = sizes$1.default,
       badgeId: t,
       classNames: n,
       className: r,
@@ -39778,7 +39412,7 @@ var sizes = { default: "default", regular: "regular", medium: "medium", big: "bi
       ],
     });
   });
-((Stripe.sizes = sizes), (Stripe.icons = sizesConfig));
+((Stripe.sizes = sizes$1), (Stripe.icons = sizesConfig));
 var Base$1 = defineStyledComponent("AccountInfo", player_info_module_default.base),
   Wrapper = defineStyledComponent("AccountInfoWrapper", player_info_module_default.base),
   PlayerInfo = (0, import_react.forwardRef)((e, t) =>
@@ -39794,14 +39428,392 @@ function isValidBreakpoint(e) {
   (PlayerInfo.AnonymizerIcon = AnonymizerIcon),
   (PlayerInfo.Stripe = Stripe),
   (PlayerInfo.Wrapper = Wrapper));
-var Alignment = (function (e) {
-    return ((e.FlexStart = "flex-start"), (e.Center = "center"), (e.FlexEnd = "flex-end"), e);
-  })({}),
-  THAI_LANGUAGE_CODE = "th",
-  SPLIT_BY_SYMBOL_LANGUAGE_CODES = ["zh_cn", "zh_sg", "zh_tw", "ja", "th"],
-  IS_SPLIT_BY_SYMBOL = SPLIT_BY_SYMBOL_LANGUAGE_CODES.includes(
-    R.strings.settings.LANGUAGE_CODE().toLowerCase(),
-  ),
+var sizes = { small: "small", medium: "medium" },
+  types = { bubble: "bubble", discount: "discount", custom: "custom" },
+  imageSizes = { [sizes.small]: 48, [sizes.medium]: 60 };
+function getImagePath(e, t, n) {
+  return e === types.bubble || e === types.discount ? `library.notification.${e}_${t}x${t}` : n;
+}
+function Icon({ className: e, size: t = sizes.small, type: n, imagePath: r }) {
+  const a = imageSizes[t];
+  return (0, import_jsx_runtime.jsx)(Image$1, {
+    width: a,
+    height: a,
+    path: getImagePath(n, a, r),
+    className: e,
+  });
+}
+var root$8 = "Value_root_75b9f355",
+  base$8 = "Value_880359b5",
+  base__small$2 = "Value_base__small_533886b2",
+  base__text = "Value_base__text_3c091067",
+  base__medium = "Value_base__medium_c1f8595d",
+  value$1 = "Value_29975a5b",
+  value__small = "Value_value__small_f3df7ae5",
+  value__medium = "Value_value__medium_62a482c",
+  value_module_default = {
+    "media-wrapper": "Value_media-wrapper_75b9f355",
+    root: root$8,
+    base: base$8,
+    base__small: base__small$2,
+    base__text: base__text,
+    base__medium: base__medium,
+    value: value$1,
+    value__small: value__small,
+    value__medium: value__medium,
+  },
+  intl = resources.resolve("intl"),
+  DEFAULT_MAX_VALUE = 99;
+function formatNumber(e, t) {
+  return e > t
+    ? (0, import_jsx_runtime.jsx)(FormatString, { path: "common.valuePlus", params: { value: t } })
+    : intl.formatNumber("integral", e);
+}
+function getValue(e, t) {
+  return "number" == typeof e ? formatNumber(e, t) : e;
+}
+function Value({
+  classNames: e,
+  size: t = sizes.small,
+  value: n,
+  maxValue: r = DEFAULT_MAX_VALUE,
+}) {
+  return (0, import_jsx_runtime.jsx)("div", {
+    className: clsx(
+      value_module_default.base,
+      value_module_default[`base__${t}`],
+      "string" == typeof n && value_module_default.base__text,
+      e?.valueContainer,
+    ),
+    children: (0, import_jsx_runtime.jsx)("div", {
+      className: clsx(value_module_default.value, value_module_default[`value__${t}`], e?.value),
+      children: getValue(n, r),
+    }),
+  });
+}
+var root$7 = "Bubble_root_fdf0621f",
+  base$7 = "Bubble_df22310d",
+  base__hidden$1 = "Bubble_base__hidden_1700314d",
+  bubble_module_default = {
+    "media-wrapper": "Bubble_media-wrapper_fdf0621f",
+    root: root$7,
+    base: base$7,
+    base__hidden: base__hidden$1,
+  },
+  Bubble = {
+    Root: defineStyledComponent("Bubble", bubble_module_default.base, {
+      variants: { hidden: { true: bubble_module_default.base__hidden } },
+    }),
+    Value: Value,
+    Icon: Icon,
+  },
+  root$6 = "Reward_root_21f091ec",
+  base__s24x24 = "Reward_base__s24x24_954b5cee",
+  base__s48x48 = "Reward_base__s48x48_21f091ec",
+  base__small$1 = "Reward_base__small_3eddf28d",
+  base__s80x80 = "Reward_base__s80x80_21f091ec",
+  base__big$1 = "Reward_base__big_e23f2c77",
+  base__s128x100 = "Reward_base__s128x100_1e08e04b",
+  base__s180x135 = "Reward_base__s180x135_93fc57c",
+  base__s232x174 = "Reward_base__s232x174_2904ea89",
+  base__s296x222 = "Reward_base__s296x222_52f0615b",
+  base__s400x300 = "Reward_base__s400x300_a8627e1b",
+  base__s600x450 = "Reward_base__s600x450_e27f3852",
+  base__s300x300 = "Reward_base__s300x300_b3d79936",
+  base__s450x450 = "Reward_base__s450x450_8b0abaf7",
+  base$6 = "Reward_d65e1e12",
+  base__dynamicBox = "Reward_base__dynamicBox_45d7782b",
+  tooltipWrapper = "Reward_tooltipWrapper_75b925a5",
+  icon$2 = "Reward_icon_e152f13b",
+  overlay = "Reward_overlay_8cbe65c9",
+  highlight = "Reward_highlight_f1cd08e0",
+  image__s24x24 = "Reward_image__s24x24_954b5cee",
+  image__s48x48 = "Reward_image__s48x48_21f091ec",
+  image__small = "Reward_image__small_3eddf28d",
+  image__s80x80 = "Reward_image__s80x80_21f091ec",
+  image__big = "Reward_image__big_e23f2c77",
+  image__s128x100 = "Reward_image__s128x100_1e08e04b",
+  image__s180x135 = "Reward_image__s180x135_93fc57c",
+  image__s232x174 = "Reward_image__s232x174_2904ea89",
+  image__s296x222 = "Reward_image__s296x222_52f0615b",
+  image__s400x300 = "Reward_image__s400x300_a8627e1b",
+  image__s600x450 = "Reward_image__s600x450_e27f3852",
+  image__s300x300 = "Reward_image__s300x300_b3d79936",
+  image__s450x450 = "Reward_image__s450x450_8b0abaf7",
+  image = "Reward_image_810ec3a2",
+  image__fixedBox = "Reward_image__fixedBox_e45bdd8a",
+  info = "Reward_info_26d38c48",
+  info__multi = "Reward_info__multi_465d34bd",
+  info__credits = "Reward_info__credits_1643219",
+  info__gold = "Reward_info__gold_c751be5d",
+  info__crystal = "Reward_info__crystal_18ccfdd0",
+  info__premiumTank = "Reward_info__premiumTank_7862152",
+  title = "Reward_title_fbcf4b5",
+  timer = "Reward_timer_22ba7b8b",
+  reward_module_default = {
+    "media-wrapper": "Reward_media-wrapper_21f091ec",
+    root: root$6,
+    base__s24x24: base__s24x24,
+    base__s48x48: base__s48x48,
+    base__small: base__small$1,
+    base__s80x80: base__s80x80,
+    base__big: base__big$1,
+    base__s128x100: base__s128x100,
+    base__s180x135: base__s180x135,
+    base__s232x174: base__s232x174,
+    base__s296x222: base__s296x222,
+    base__s400x300: base__s400x300,
+    base__s600x450: base__s600x450,
+    base__s300x300: base__s300x300,
+    base__s450x450: base__s450x450,
+    base: base$6,
+    base__dynamicBox: base__dynamicBox,
+    tooltipWrapper: tooltipWrapper,
+    icon: icon$2,
+    overlay: overlay,
+    highlight: highlight,
+    image__s24x24: image__s24x24,
+    image__s48x48: image__s48x48,
+    image__small: image__small,
+    image__s80x80: image__s80x80,
+    image__big: image__big,
+    image__s128x100: image__s128x100,
+    image__s180x135: image__s180x135,
+    image__s232x174: image__s232x174,
+    image__s296x222: image__s296x222,
+    image__s400x300: image__s400x300,
+    image__s600x450: image__s600x450,
+    image__s300x300: image__s300x300,
+    image__s450x450: image__s450x450,
+    image: image,
+    image__fixedBox: image__fixedBox,
+    info: info,
+    info__multi: info__multi,
+    info__credits: info__credits,
+    info__gold: info__gold,
+    info__crystal: info__crystal,
+    info__premiumTank: info__premiumTank,
+    title: title,
+    timer: timer,
+  },
+  images = resources.resolve("images"),
+  SIZE_MAP = new Map([
+    [ImageSize.S24x24, ImageSize.Small],
+    [ImageSize.S48x48, ImageSize.Small],
+  ]),
+  Reward = ({
+    name: e,
+    image: t,
+    isPeriodic: n = !1,
+    isFixedBoxSize: r = !0,
+    size: a = ImageSize.Big,
+    special: o,
+    value: i,
+    valueType: s,
+    title: u,
+    style: l,
+    className: c,
+    classNames: d,
+    tooltipArgs: f,
+    periodicIconTooltipArgs: m,
+  }) => {
+    const p = SIZE_MAP.has(a) ? SIZE_MAP.get(a) : a,
+      _ = getBottomHighlight(a, o),
+      h = getOverlay(o),
+      g = getFormattedValue(i, s),
+      b = useTooltip({
+        contentId: f?.contentId ?? 0,
+        args: f?.args,
+        resId: f?.resId,
+        decoratorId: f?.decoratorId,
+      }),
+      v = useSimpleTooltip({ header: m?.header, body: m?.body });
+    return (0, import_jsx_runtime.jsxs)("div", {
+      className: (0, import_classnames.default)(
+        reward_module_default.base,
+        reward_module_default[`base__${a}`],
+        !r && reward_module_default.base__dynamicBox,
+        c,
+      ),
+      style: l,
+      ...b,
+      children: [
+        (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, {
+          children: [
+            (0, import_jsx_runtime.jsxs)("div", {
+              className: (0, import_classnames.default)(
+                reward_module_default.image,
+                r ? reward_module_default.image__fixedBox : reward_module_default[`image__${a}`],
+                d?.image,
+              ),
+              children: [
+                _ &&
+                  (0, import_jsx_runtime.jsx)("div", {
+                    className: (0, import_classnames.default)(
+                      reward_module_default.highlight,
+                      d?.highlight,
+                    ),
+                    style: {
+                      backgroundImage: `url(${images.readOrEmpty(`quests.bonuses.${p}.${_}_highlight`)})`,
+                    },
+                  }),
+                t &&
+                  (0, import_jsx_runtime.jsx)("div", {
+                    className: (0, import_classnames.default)(
+                      reward_module_default.icon,
+                      d?.rewardIcon,
+                    ),
+                    style: { backgroundImage: `url(${t})` },
+                  }),
+                h &&
+                  (0, import_jsx_runtime.jsx)("div", {
+                    className: (0, import_classnames.default)(
+                      reward_module_default.overlay,
+                      d?.overlay,
+                    ),
+                    style: {
+                      backgroundImage: `url(${images.readOrEmpty(`quests.bonuses.${p}.${h}_overlay`)})`,
+                    },
+                  }),
+              ],
+            }),
+            g &&
+              (0, import_jsx_runtime.jsx)("div", {
+                className: (0, import_classnames.default)(
+                  reward_module_default.info,
+                  reward_module_default[`info__${e}`],
+                  s === ValueTypes.MULTI && reward_module_default.info__multi,
+                  d?.info,
+                ),
+                children: g,
+              }),
+            u &&
+              (0, import_jsx_runtime.jsx)("div", {
+                className: reward_module_default.title,
+                children: u,
+              }),
+          ],
+        }),
+        n &&
+          (0, import_jsx_runtime.jsx)("div", {
+            className: (0, import_classnames.default)(reward_module_default.timer, d?.periodicIcon),
+            ...v,
+          }),
+      ],
+    });
+  },
+  root$5 = "RewardsList_root_bed41ebf",
+  base$5 = "RewardsList_b956755b",
+  base__vertical = "RewardsList_base__vertical_59db3c9f",
+  reward = "RewardsList_reward_fc200613",
+  reward__vertical = "RewardsList_reward__vertical_5f09c6e0",
+  boxRewardClassName = "RewardsList_boxRewardClassName_882c908d",
+  rewards_list_module_default = {
+    "media-wrapper": "RewardsList_media-wrapper_bed41ebf",
+    root: root$5,
+    base: base$5,
+    base__vertical: base__vertical,
+    reward: reward,
+    reward__vertical: reward__vertical,
+    boxRewardClassName: boxRewardClassName,
+  },
+  sizeToDefault = { [ImageSize.S24x24]: ImageSize.Small, [ImageSize.S48x48]: ImageSize.Small },
+  Rewards = (0, import_react.memo)(function ({
+    data: e,
+    isFixedBoxSize: t,
+    size: n = ImageSize.Big,
+    isVertical: r = !1,
+    count: a,
+    classMix: o,
+    rewardItemClassMix: i,
+    boxRewardTooltip: s,
+    boxRewardValue: u,
+    boxRewardClassName: l,
+    boxRewardClassNames: c,
+  }) {
+    const d = resources.resolve("strings"),
+      f = resources.resolve("images"),
+      m =
+        "number" == typeof a && a < e.length
+          ? `${f.readOrEmpty(`quests.bonuses.${sizeToDefault[n] ?? n}.default`)}`
+          : void 0,
+      p =
+        u ||
+        renderString(upgradeLegacy(d.readOrEmpty("tooltips.quests.awards.additional.bottom")), {
+          count: e.length - (a || 0),
+        });
+    return (0, import_jsx_runtime.jsx)("div", {
+      className: (0, import_classnames.default)(
+        rewards_list_module_default.base,
+        r && rewards_list_module_default.base__vertical,
+        o,
+      ),
+      children:
+        void 0 !== m
+          ? (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, {
+              children: [
+                e
+                  .slice(0, a)
+                  .map((e, a) =>
+                    (0, import_jsx_runtime.jsx)(
+                      "div",
+                      {
+                        className: (0, import_classnames.default)(
+                          rewards_list_module_default.reward,
+                          r && rewards_list_module_default.reward__vertical,
+                          i,
+                        ),
+                        children: (0, import_jsx_runtime.jsx)(Reward, {
+                          size: n,
+                          isFixedBoxSize: t,
+                          ...e,
+                        }),
+                      },
+                      a,
+                    ),
+                  ),
+                (0, import_jsx_runtime.jsx)("div", {
+                  className: (0, import_classnames.default)(
+                    rewards_list_module_default.reward,
+                    r && rewards_list_module_default.reward__vertical,
+                    i,
+                  ),
+                  children: (0, import_jsx_runtime.jsx)(Reward, {
+                    name: "more",
+                    isFixedBoxSize: t,
+                    image: m,
+                    size: n,
+                    value: p,
+                    tooltipArgs: s,
+                    className: (0, import_classnames.default)(
+                      rewards_list_module_default.boxRewardClassName,
+                      l,
+                    ),
+                    classNames: c,
+                  }),
+                }),
+              ],
+            })
+          : e.map((e, a) =>
+              (0, import_jsx_runtime.jsx)(
+                "div",
+                {
+                  className: (0, import_classnames.default)(
+                    rewards_list_module_default.reward,
+                    r && rewards_list_module_default.reward__vertical,
+                    i,
+                  ),
+                  children: (0, import_jsx_runtime.jsx)(Reward, {
+                    size: n,
+                    isFixedBoxSize: t,
+                    ...e,
+                  }),
+                },
+                a,
+              ),
+            ),
+    });
+  }),
   useMount = (e) => {
     (0, import_react.useEffect)(e, []);
   },
@@ -39835,6 +39847,7 @@ var Alignment = (function (e) {
         const t = new ResizeObserver(() => {
           const t = e.scrollWidth,
             n = e.scrollHeight;
+          if (t <= 0 || n <= 0) return;
           (env.view.resize(t, n),
             (document.body.style.width = `${t}px`),
             (document.body.style.height = `${n}px`));
@@ -39846,7 +39859,7 @@ var Alignment = (function (e) {
             bottom: parseInt(r.getPropertyValue("padding-bottom"), 10),
           });
         });
-        return (t.observe(e), t.disconnect);
+        return (t.observe(e), () => t.disconnect());
       }),
       (0, import_jsx_runtime.jsx)("div", {
         ...r,
@@ -39887,17 +39900,18 @@ var Alignment = (function (e) {
       useRefResizeObserver(r, (e) => {
         const t = e.target;
         if (!(t instanceof HTMLElement)) return;
-        const n = t.scrollWidth,
-          r = t.scrollHeight;
-        (resize$1(n, r),
-          (document.body.style.width = `${n}px`),
-          (document.body.style.height = `${r}px`));
-        const a = window.getComputedStyle(t);
+        const n = t.getBoundingClientRect(),
+          r = Math.ceil(pxToRem$1(Math.max(t.scrollWidth, n.width))),
+          a = Math.ceil(pxToRem$1(Math.max(t.scrollHeight, n.height)));
+        (resize$1(r, a, "rem"),
+          (document.body.style.width = `${r}rem`),
+          (document.body.style.height = `${a}rem`));
+        const o = window.getComputedStyle(t);
         setSidePaddingsRem$1({
-          top: parseInt(a.getPropertyValue("padding-top"), 10),
-          left: parseInt(a.getPropertyValue("padding-left"), 10),
-          right: parseInt(a.getPropertyValue("padding-right"), 10),
-          bottom: parseInt(a.getPropertyValue("padding-bottom"), 10),
+          top: parseInt(o.getPropertyValue("padding-top"), 10),
+          left: parseInt(o.getPropertyValue("padding-left"), 10),
+          right: parseInt(o.getPropertyValue("padding-right"), 10),
+          bottom: parseInt(o.getPropertyValue("padding-bottom"), 10),
         });
       }),
       (0, import_jsx_runtime.jsx)(Base, {
@@ -40265,347 +40279,348 @@ var getRoundedTimeUnitDescription = (e, t = !0) =>
     });
   };
 export {
-  sizes$10 as $,
-  ONE_DAY$1 as $a,
+  useDragAndDrop as $,
+  MS_IN_SECOND$1 as $a,
   isComputedProp$1 as $i,
-  sameTanksRemap as $n,
+  Button$1 as $n,
   useUnmount as $r,
-  Button$1 as $t,
-  Card as A,
+  dragDirections as $t,
+  useCardContext as A,
   keyCodes as Aa,
   parseValid as Ai,
-  minLength as An,
+  lightTankRoles as An,
   useThrottle as Ar,
-  sizes$14 as At,
-  snakeToCamel as B,
+  Route as At,
+  ProgressBar as B,
   initExternalPaddings$1 as Ba,
   createLayoutReadyInEffect as Bi,
-  vehicleState as Bn,
+  AT_SPG as Bn,
   useSpringValue as Br,
-  LazyModel as Bt,
-  getRewardValueType as C,
+  VehicleInfo as Bt,
+  getRewardTooltipConfig as C,
   mapNonNullable as Ca,
   breakpointsByType as Ci,
-  FormatString as Cn,
+  transform as Cn,
   useParamTooltip as Cr,
-  UnknownVehicleImage as Ct,
-  CloseButton as D,
+  discountTypes as Ct,
+  CardsWrapper as D,
   toArray$1 as Da,
   isNumber as Di,
-  boolean as Dn,
+  atSpgRoles as Dn,
   useWulfTooltip as Dr,
-  currencyTypes as Dt,
-  sizes$4 as E,
+  ErrorHandler as Dt,
+  statusTypes as E,
   sort as Ea,
   comparer$1 as Ei,
-  array as En,
+  WITHOUT_ROLE as En,
   useTooltip as Er,
-  Currency as Et,
-  Tabs as F,
+  types$4 as Et,
+  themes as F,
   identity as Fa,
   toRoman as Fi,
-  parse$1 as Fn,
+  isRentVehicle as Fn,
   animated as Fr,
-  Route as Ft,
-  ExtendedText as G,
+  LazyModel as Ft,
+  Slot as G,
   play$1 as Ga,
   action$1 as Gi,
-  lightTankRoles as Gn,
+  ExtendedText as Gn,
   useLayoutReady as Gr,
-  UIProvider as Gt,
-  ProgressBar as H,
+  SimpleTooltip$1 as Gt,
+  Timer as H,
   remToPx$1 as Ha,
   makeActions as Hi,
-  atSpgRoles as Hn,
+  LIGHT_TANK as Hn,
   useTrail as Hr,
-  useLazyModel as Ht,
-  sizes$7 as I,
+  VehicleRole as Ht,
+  useTabsContext as I,
   noop$3 as Ia,
   add as Ii,
-  pipe as In,
+  isTypeValidValue as In,
   Controller as Ir,
-  Switch as It,
-  Loader as J,
+  createOptionalDLProvider as It,
+  sizes$9 as J,
   onRescale as Ja,
   extendObservable$1 as Ji,
-  fromModel$1 as Jn,
+  Checkbox as Jn,
   useHandleKeydown as Jr,
-  VehicleRole as Jt,
-  MultilineOverflow as K,
+  MaskArea as Jt,
+  LoadoutItem as K,
   writeClipboard as Ka,
   autorun$1 as Ki,
-  mediumTankRoles as Kn,
+  MultilineOverflow as Kn,
   useCallbackOnEsc as Kr,
-  VehicleInfo as Kt,
-  themes as L,
+  Base$29 as Kt,
+  FormatText as L,
   getKeyNameFromScanCode as La,
   delay as Li,
-  string as Ln,
+  normilizeVehicleType as Ln,
   config as Lr,
-  matchPath as Lt,
-  useCardContext as M,
+  useLazyModel as Lt,
+  sizes$5 as M,
   promiseWithResolvers as Ma,
   NUMBERS_ALPHABET as Mi,
-  number as Mn,
+  roles$1 as Mn,
   useScaleState$1 as Mr,
-  ErrorHandler as Mt,
-  Slider as N,
+  matchPath as Mt,
+  Tabs as N,
   DisposeBuilder as Na,
   createString as Ni,
-  object as Nn,
+  fromModel$1 as Nn,
   useResize as Nr,
-  ScrollVelocityGuardContent as Nt,
-  statusTypes as O,
+  asMemoized as Nt,
+  Card as O,
   isNonNullable as Oa,
   MAX_i32 as Oi,
-  integer as On,
+  getRoleByKey as On,
   useActionThrottle as Or,
-  discountTypes as Ot,
+  ScrollVelocityGuardContent as Ot,
   sizes$6 as P,
   addEventListener as Pa,
   arabicToRoman as Pi,
-  optional as Pn,
+  getVehicleImageKey as Pn,
   useResizeLayoutReady as Pr,
-  List as Pt,
-  overlayTypes as Q,
-  MS_IN_SECOND$1 as Qa,
+  Accordion as Pt,
+  DragAndDrop as Q,
+  snakeToCamelCase as Qa,
   isComputed$1 as Qi,
-  normilizeVehicleType as Qn,
+  FormatText$1 as Qn,
   useMount$1 as Qr,
-  sizes$17 as Qt,
-  useTabsContext as R,
+  Base$30 as Qt,
+  snakeToCamel as R,
   enableFullScreenModeSupported$1 as Ra,
   mapRange as Ri,
-  transform as Rn,
+  sameTanksRemap as Rn,
   useSpring as Rr,
-  asMemoized as Rt,
-  getRewardTooltipConfig as S,
+  ModelRouterProvider as Rt,
+  getRewardImage as S,
   mapExists as Sa,
   breakpoints as Si,
-  renderString as Sn,
+  string as Sn,
   useBackdropTooltip as Sr,
-  RentalCounter as St,
-  Bubble as T,
+  currencyTypes as St,
+  ImageSize as T,
   some as Ta,
   mouseButtons as Ti,
-  createParser as Tn,
+  vehicleState as Tn,
   useSpecialTooltip as Tr,
-  WithDiscount as Tt,
-  Video as U,
+  sizes$13 as Tt,
+  isEmptyObject as U,
   get$1 as Ua,
   $mobx$1 as Ui,
-  getRoleByKey as Un,
+  MEDIUM_TANK as Un,
   useTransition$1 as Ur,
-  ModelRouterProvider as Ut,
-  SceneWrapper as V,
+  directions$1 as Ut,
+  Video as V,
   pxToRem$1 as Va,
   createMockControls as Vi,
-  WITHOUT_ROLE as Vn,
+  HEAVY_TANK as Vn,
   useSprings as Vr,
-  createOptionalDLProvider as Vt,
-  Timer as W,
+  VehicleType as Vt,
+  Loader as W,
   sendEvent$2 as Wa,
   ObservableMap$1 as Wi,
-  heavyTankRoles as Wn,
+  nationById as Wn,
   easings as Wr,
-  useRouter as Wt,
-  Slot as X,
+  VehicleLevel as Wt,
+  Background as X,
   format$1 as Xa,
   getGlobalState$1 as Xi,
-  isRentVehicle as Xn,
+  Image$1 as Xn,
   useInsideEvent as Xr,
-  VehicleLevel as Xt,
-  require_classnames as Y,
+  Bar as Xt,
+  Switcher$1 as Y,
   getRegionalDateTime$1 as Ya,
   getAdministration$1 as Yi,
-  getVehicleImageKey as Yn,
+  sizes$16 as Yn,
   useHandleKeyup as Yr,
-  directions$1 as Yt,
-  LoadoutItem as Z,
+  DefaultScroll as Yt,
+  KeyButton as Z,
   normalizeResource as Za,
   isAction$1 as Zi,
-  isTypeValidValue as Zn,
+  FormatString as Zn,
   useIsFirstRender as Zr,
-  Checkbox as Zt,
-  measureTypes as _,
+  useVerticalScroll as Zt,
+  flexRender as _,
   findIndexLast as _a,
   useUpscale as _i,
-  usePopover as _n,
-  logBySeverity as _o,
+  number as _n,
+  ImagesRClassProvider as _o,
   useSounds as _r,
-  Slottable as _t,
+  RentalCounter as _t,
   Tooltip as a,
   makeObservable$1 as aa,
   useEvent as ai,
-  MaskArea as an,
-  greaterThanOrEqual as ao,
-  nationById as ar,
-  Toggle as at,
-  formatPrintf as b,
+  Popover as an,
+  fromMs as ao,
+  UIProvider as ar,
+  placeholderVisibility as at,
+  useMeasure as b,
   insertBefore as ba,
   useMedia as bi,
-  observer as bn,
+  parse as bn,
+  resources as bo,
   createSoundPlay as br,
-  perkStates as bt,
-  isValidBreakpoint as c,
+  WithDiscount as bt,
+  Bubble as c,
   onBecomeUnobserved$1 as ca,
   action as ci,
-  useVerticalScroll as cn,
-  subtract as co,
+  renderResolvedString as cn,
+  seconds as co,
   assignRefs as cr,
-  Input as ct,
-  TableProvider as d,
+  BackportTooltip as ct,
+  PlayerInfo as d,
   transaction$1 as da,
   getDependencyTree as di,
-  useScrollByDragElements as dn,
-  require_react_dom as do,
+  array as dn,
+  clsx as do,
   createSimpleGetter as dr,
-  useHoverState as dt,
+  Slot$1 as dt,
   isComputingDerivation$1 as ea,
   useEmitter as ei,
-  HeadlessButton as en,
-  getRealFormat as eo,
-  types$5 as er,
-  Switcher$1 as et,
-  useTableContext as f,
+  useScrollByDragElements as en,
+  ONE_DAY$1 as eo,
+  HeadlessButton as er,
+  Toggle as et,
+  Table as f,
   every as fa,
   makeObservable as fi,
-  Area$1 as fn,
-  require_react as fo,
+  boolean as fn,
+  require_react_dom as fo,
   useExternalPaddings as fr,
-  Sprite as ft,
-  createColumnHelper as g,
+  Slottable as ft,
+  tableParts as g,
   findIndex$1 as ga,
   useAdaptive as gi,
-  Popover as gn,
-  ImagesRClassProvider as go,
+  minValue as gn,
+  DateTimeFormatsEnum as go,
   SoundsProvider as gr,
-  Slot$1 as gt,
-  flexRender as h,
+  roles as gt,
+  columnBehaviours as h,
   find as ha,
   useAdaptiveWidth as hi,
-  TruncatedText as hn,
-  DateTimeFormatsEnum as ho,
+  minLength as hn,
+  intl$4 as ho,
   useSpecialContextMenu as hr,
-  Tooltip$1 as ht,
+  perkStates as ht,
   Counter as i,
   keys$1 as ia,
   useRefResizeObserver as ii,
-  Area as in,
-  fromMs as io,
-  MEDIUM_TANK as ir,
-  useDragAndDrop as it,
-  useCardsWrapperContext as j,
+  TruncatedText as in,
+  days as io,
+  require_classnames as ir,
+  useInput as it,
+  Slider as j,
   keyStringCodes as ja,
   LOWER_ALPHABET as ji,
-  minValue as jn,
+  mediumTankRoles as jn,
   useSkipFrame as jr,
-  types$4 as jt,
-  CardsWrapper as k,
+  Switch as jt,
+  useCardsWrapperContext as k,
   iter as ka,
   calcPercent as ki,
-  literal as kn,
+  heavyTankRoles as kn,
   useTimeout as kr,
-  imageSizes$2 as kt,
-  PlayerInfo as l,
+  List as kt,
+  sizes as l,
   reaction$1 as la,
   autorun as li,
-  Base$31 as ln,
-  easings$1 as lo,
+  renderString as ln,
+  subtract as lo,
   computeds as lr,
-  useInput as lt,
-  tableParts as m,
+  SimpleTooltip as lt,
+  useTableContext as m,
   filterMap as ma,
   runInAction as mi,
-  useHorizontalScroll as mn,
-  intl$4 as mo,
+  literal as mn,
+  SoundsRClassProvider as mo,
   useBackportContextMenu as mr,
-  SimpleTooltip as mt,
+  fromModel as mt,
   Countdown_default as n,
   isObservableMap$1 as na,
   debounce_default as ni,
-  SimpleTooltip$1 as nn,
-  compare as no,
-  HEAVY_TANK as nr,
-  KeyButton as nt,
+  useScrollBounding as nn,
+  format$2 as no,
+  themes$1 as nr,
+  toggleThemes as nt,
   TooltipDecorator as o,
   observable$1 as oa,
   usePrevious as oi,
-  DefaultScroll as on,
-  now as oo,
+  usePopover as on,
+  greaterThanOrEqual as oo,
   runView as or,
-  toggleSizes as ot,
-  columnBehaviours as p,
+  useHoverState as ot,
+  TableProvider as p,
   filter as pa,
   observable as pi,
-  useScrollBounding as pn,
-  SoundsRClassProvider as po,
+  integer as pn,
+  require_react as po,
   useClickOutside as pr,
-  BackportTooltip as pt,
-  isEmptyObject as q,
+  fromAccountModel as pt,
+  overlayTypes as q,
   mouse$1 as qa,
   computed$1 as qi,
-  roles$1 as qn,
+  Alignment$1 as qn,
   useKeydownListener as qr,
-  VehicleType as qt,
+  Area as qt,
   CountdownStyle as r,
   isObservableObject$1 as ra,
   throttle_default as ri,
-  Base$30 as rn,
-  days as ro,
-  LIGHT_TANK as rr,
-  DragAndDrop as rt,
-  Alignment as s,
+  useHorizontalScroll as rn,
+  compare as ro,
+  CloseButton as rr,
+  Input as rt,
+  Reward as s,
   observe$1 as sa,
   Reaction as si,
-  Bar as sn,
-  seconds as so,
+  observer as sn,
+  now as so,
   JSXBuilder as sr,
-  toggleThemes as st,
+  Sprite as st,
   TextButton as t,
   isObservableArray$1 as ta,
   useDebounce as ti,
-  themes$1 as tn,
-  format$2 as to,
-  AT_SPG as tr,
-  Background as tt,
-  Table as u,
+  Area$1 as tn,
+  getRealFormat as to,
+  defineStyledComponent as tr,
+  toggleSizes as tt,
+  isValidBreakpoint as u,
   runInAction$1 as ua,
   configure as ui,
-  dragDirections as un,
-  clsx as uo,
+  createParser as un,
+  easings$1 as uo,
   initializeModelWithContext as ur,
-  placeholderVisibility as ut,
-  useMeasure as v,
+  Tooltip$1 as ut,
+  createColumnHelper as v,
   get as va,
   MediaWrapper as vi,
-  Image$1 as vn,
-  concatWithPath as vo,
+  object as vn,
+  logBySeverity as vo,
   useSoundsOptional as vr,
-  fromAccountModel as vt,
-  ImageSize as w,
+  UnknownVehicleImage as vt,
+  getRewardValueType as w,
   reduce as wa,
   readKey as wi,
-  FormatText$1 as wn,
+  union as wn,
   useSimpleTooltip as wr,
-  VehicleImage as wt,
-  getRewardImage as x,
+  imageSizes$2 as wt,
+  formatPrintf as x,
   map as xa,
   require_jsx_runtime as xi,
-  renderResolvedString as xn,
+  pipe as xn,
   createTargetOverrides as xr,
-  roles as xt,
-  Reward as y,
+  Currency as xt,
+  measureTypes as y,
   groupMapBy as ya,
   MediaWrapperElement as yi,
-  defineStyledComponent as yn,
-  resources as yo,
+  optional as yn,
+  concatWithPath as yo,
   createMultipleTargetOverrides as yr,
-  fromModel as yt,
-  FormatText as z,
+  VehicleImage as yt,
+  SceneWrapper as z,
   forceTriggerMouseMove$1 as za,
   assert$1 as zi,
-  union as zn,
+  types$5 as zn,
   useSpringRef as zr,
-  Accordion as zt,
+  useRouter as zt,
 };

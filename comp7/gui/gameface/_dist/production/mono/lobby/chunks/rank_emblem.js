@@ -1,14 +1,11 @@
 import { r as e } from "./rolldown-runtime.js";
 import { Na as a } from "./lib.js";
-import { i as n } from "./vendor.js";
+import { a as n } from "./vendor.js";
 import { r } from "./enums.js";
 import { n as m } from "./get_division_name.js";
 import { t as s } from "./get_rank_name.js";
-var i = [r.First, r.Second, r.Third, r.Fourth],
-  l = (e) => i.includes(e),
-  c = (e) => s[e],
-  o = e(n()),
-  t = (function (e) {
+var i = e(n()),
+  l = (function (e) {
     return (
       (e[(e.x22 = 22)] = "x22"),
       (e[(e.x40 = 40)] = "x40"),
@@ -25,10 +22,10 @@ var i = [r.First, r.Second, r.Third, r.Fourth],
       e
     );
   })({});
-function f(e, a) {
-  return a || e === t.x22;
+function c(e, a) {
+  return a || e === l.x22;
 }
-var b = {
+var o = {
     base: "RankEmblem_cd03f035",
     fadeIn: "RankEmblem_fadeIn_5ce355bf",
     fadeInThreeQuarters: "RankEmblem_fadeInThreeQuarters_5ce355bf",
@@ -45,17 +42,20 @@ var b = {
     blink: "RankEmblem_blink_5ce355bf",
     slideUpIn: "RankEmblem_slideUpIn_5ce355bf",
   },
+  t = (e) => s[e],
+  f = [r.First, r.Second, r.Third, r.Fourth],
+  b = (e) => f.includes(e),
   _ = e(a()),
-  d = ({ rank: e, size: a, division: n, seasonName: r, className: s, isSimplified: i }) => {
+  d = ({ rank: e, size: a, division: n, seasonName: r, className: s, isSimplified: l }) => {
     if (!e) return (console.warn(`RankEmblem received rank: ${e}`), null);
-    const t = c(e),
-      d = l(e) && void 0 !== n ? `${t}_${m(n)}` : t,
-      p = f(a, i)
+    const f = t(e),
+      d = b(e) && void 0 !== n ? `${f}_${m(n)}` : f,
+      p = c(a, l)
         ? `R.images.comp7.gui.maps.icons.ranks.c_${a}.${d}`
         : `R.images.comp7.gui.maps.icons.ranks.${r}.c_${a}.${d}`;
     return (0, _.jsx)("div", {
-      className: (0, o.default)(b.base, s),
+      className: (0, i.default)(o.base, s),
       style: { backgroundImage: `url(${p})`, "--imageSize": `${a}rem` },
     });
   };
-export { c as a, t as i, b as n, l as o, f as r, d as t };
+export { c as a, o as i, b as n, l as o, t as r, d as t };

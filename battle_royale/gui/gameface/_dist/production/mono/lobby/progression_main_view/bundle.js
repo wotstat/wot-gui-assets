@@ -39,9 +39,9 @@ import {
   gt as E,
   i as $,
   jr as F,
-  l as D,
-  mn as M,
-  mt as z,
+  mn as D,
+  mt as M,
+  n as z,
   nt as G,
   o as H,
   qr as q,
@@ -502,7 +502,7 @@ var Le = {
             classMix: ye.text,
             isTooltipEnable: !0,
             isTruncationAvailable: !0,
-            justifyContent: D.Center,
+            justifyContent: O.Center,
           }),
           Boolean(d) && (0, fe.jsx)(Pe, { ...l }),
         ],
@@ -597,7 +597,7 @@ var Le = {
             }),
             (0, fe.jsx)("div", {
               className: Qe.awardsList,
-              children: (0, fe.jsx)(Y, {
+              children: (0, fe.jsx)(A, {
                 data: i,
                 rewardItemClassMix: Qe.award,
                 count: l,
@@ -696,10 +696,10 @@ var Le = {
               className: Fe.countdown,
               children: [
                 (0, fe.jsx)("div", { className: Fe.countDownIcon }),
-                (0, fe.jsx)(H, {
+                (0, fe.jsx)($, {
                   duration: t,
-                  icon: O.None,
-                  style: A.Description,
+                  icon: L.None,
+                  style: H.Description,
                   classNames: { text: Fe.countDownText },
                   className: Fe.countdown,
                 }),
@@ -739,10 +739,10 @@ var Le = {
             children: [
               (0, fe.jsx)("div", { className: He, children: t }),
               (0, fe.jsx)("div", { className: qe }),
-              (0, fe.jsx)(H, {
-                icon: O.None,
+              (0, fe.jsx)($, {
+                icon: L.None,
                 duration: a,
-                style: A.Description,
+                style: H.Description,
                 classNames: { text: Ke },
               }),
             ],
@@ -861,7 +861,7 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
       n = s.prevProgressPoints.get(),
       i = s.curProgressPoints.get(),
       l = s.pointsForLevel.get(),
-      c = (0, ve.useRef)(L());
+      c = (0, ve.useRef)(K());
     e.current.moveProgressBars = (0, ve.useCallback)((e) => {
       c.current.update(e);
     }, []);
@@ -890,7 +890,7 @@ var us = R.views.battle_royale.mono.lobby.tooltips.leaderboard_reward_tooltip_vi
           (0, fe.jsx)("div", { className: vs.bg }),
           (0, fe.jsx)("div", {
             className: gs(vs, a, "progressWrapper"),
-            children: (0, fe.jsx)($, {
+            children: (0, fe.jsx)(z, {
               animationSettings: hs,
               deltaFrom: _,
               value: p,
@@ -1128,7 +1128,7 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
   Gs = { base: "Content_horizontalBar_e925daa8" },
   Hs = ae(function () {
     const { model: e } = ge(),
-      { api: s } = z(),
+      { api: s } = M(),
       [t, a] = (0, ve.useState)(!1),
       r = e.computes.animationState(),
       o = e.curProgressPoints.get(),
@@ -1211,7 +1211,7 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
       o = ve.useRef(null),
       n = s.computes.isProgressionCompleted(),
       i = s.computes.wasProgressionCompletedBeforeStart(),
-      { api: l } = z();
+      { api: l } = M();
     return (
       (0, ve.useEffect)(() => {
         const e = () => {
@@ -1286,8 +1286,8 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
             (0, fe.jsx)(E, {
               text: R.strings.battle_royale_extention.progressionView.seasonRange(),
               binding: {
-                startDate: (0, fe.jsx)(K, { datetime: t, format: f.ShortDate }),
-                endDate: (0, fe.jsx)(K, { datetime: r, format: f.ShortDate }),
+                startDate: (0, fe.jsx)(Y, { datetime: t, format: f.ShortDate }),
+                endDate: (0, fe.jsx)(Y, { datetime: r, format: f.ShortDate }),
               },
               classMix: Xs,
             }),
@@ -1313,7 +1313,7 @@ var Vs = ae(({ isCompleted: e, isActive: s, rewards: t }) => {
     const { model: e, controls: s } = ge(),
       { subMode: t } = e.eventInfo.get();
     return (
-      M(r.ESCAPE, s.onClose),
+      D(r.ESCAPE, s.onClose),
       (0, fe.jsxs)("div", {
         className: q(Zs.base, Zs[`base__${t}`]),
         children: [

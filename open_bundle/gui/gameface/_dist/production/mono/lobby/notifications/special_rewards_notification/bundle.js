@@ -1,25 +1,25 @@
 import {
   C as e,
-  S as s,
-  _ as a,
-  at as n,
-  b as t,
-  d as i,
-  h as o,
-  ht as r,
-  lt as c,
+  J as s,
+  S as a,
+  St as n,
+  _ as t,
+  b as i,
+  d as o,
+  gt as r,
+  h as c,
   n as l,
-  nt as d,
-  o as _,
-  ot as m,
-  p as u,
-  q as b,
+  o as d,
+  ot as _,
+  p as m,
+  r as u,
+  rt as b,
   s as p,
-  t as h,
-  v as x,
-  w,
-  x as f,
-  xt as g,
+  st as h,
+  ut as x,
+  v as w,
+  w as f,
+  x as g,
 } from "../../chunks/lib.js";
 import { n as j } from "../../chunks/base.js";
 import { t as N } from "../../chunks/vendor.js";
@@ -34,25 +34,25 @@ import {
   r as S,
   u as E,
 } from "../../chunks/reward.js";
-var [C, $] = w()(
+var [C, $] = f()(
     ({ observableModel: s }) => {
       const a = {
           root: s.object(),
           bonuses: s.array("bonuses"),
           ...s.primitives(["bundleType", "isButtonDisabled"]),
         },
-        t = e(() => n(a.bonuses.get(), 0)),
-        i = e(() => d(a.bonuses.get(), (e, s) => 0 !== s));
-      return { ...a, computes: { mainBonus: t, additionalBonuses: i } };
+        n = e(() => _(a.bonuses.get(), 0)),
+        t = e(() => b(a.bonuses.get(), (e, s) => 0 !== s));
+      return { ...a, computes: { mainBonus: n, additionalBonuses: t } };
     },
     ({ externalModel: e }) => ({
       showPreview: e.createCallback((e, s) => ({ bonusType: e, bonusId: s }), "onShowReward"),
     }),
   ),
   I = "Count_9e5d70af",
-  D = b();
+  D = s();
 function H({ count: e, className: s = "" }) {
-  return (0, D.jsx)(t, {
+  return (0, D.jsx)(i, {
     text: R.strings.open_bundle_lobby_default.notifications.specialReward.multiplier(),
     params: { count: e },
     className: r(I, s),
@@ -67,7 +67,7 @@ function z({ reward: e, className: s = "" }) {
     children:
       a === P.vehicles
         ? (0, D.jsx)(S, { reward: e, style: { nameHeight: "18rem" } })
-        : (0, D.jsx)(t, { split: !0, className: U, text: B(n) }),
+        : (0, D.jsx)(i, { split: !0, className: U, text: B(n) }),
   });
 }
 var O = {
@@ -83,24 +83,24 @@ var O = {
     base__crew_bonus_x3: "Reward_base__crew_bonus_x3_21f091ec",
     description: "Reward_description_66c1a2d7",
   },
-  q = "main",
-  Q = "additional",
-  Y = g.resolve("images"),
+  Q = "main",
+  Y = "additional",
+  q = n.resolve("images"),
   G = [p.EQUIPMENT_TROPHY_BASIC, p.EQUIPMENT_TROPHY_UPGRADED],
-  V = N(function ({ reward: e, type: s = Q, className: a = "" }) {
+  J = N(function ({ reward: e, type: s = Y, className: a = "" }) {
     const { count: n, name: t, icon: i, overlayType: o } = e,
-      c = s === Q ? A.Big : A.S180x135,
+      c = s === Y ? A.Big : A.S180x135,
       l = y.includes(t),
-      d = G.includes(t),
-      m = s !== Q || l,
+      _ = G.includes(t),
+      m = s !== Y || l,
       u = n > 1,
-      b = _(A.S180x135, o);
+      b = d(A.S180x135, o);
     return (0, D.jsxs)("div", {
-      className: r(O.base, O[`base__${s}`], O[`base__${i}`], d && O.base__trophy, a),
+      className: r(O.base, O[`base__${s}`], O[`base__${i}`], _ && O.base__trophy, a),
       children: [
         b &&
           (0, D.jsx)(v, {
-            image: Y.readOrEmpty(`quests.bonuses.${A.S180x135}.${b}_highlight`, "silent"),
+            image: q.readOrEmpty(`quests.bonuses.${A.S180x135}.${b}_highlight`, "silent"),
             className: O.highlight,
           }),
         (0, D.jsx)(v, { image: T(e, c), className: O.image }),
@@ -114,14 +114,14 @@ var O = {
       ],
     });
   }),
-  F = "AdditionalRewards_972e0751",
-  J = "AdditionalRewards_base__wide_7eba2b21",
+  V = "AdditionalRewards_972e0751",
+  F = "AdditionalRewards_base__wide_7eba2b21",
   K = N(function () {
     const { model: e } = $(),
       s = e.computes.additionalBonuses();
     return (0, D.jsx)("div", {
-      className: r(F, s.length >= 3 && J),
-      children: m(s, (e, s) => (0, D.jsx)(V, { reward: e }, `${e.name}_${s}`)),
+      className: r(V, s.length >= 3 && F),
+      children: h(s, (e, s) => (0, D.jsx)(J, { reward: e }, `${e.name}_${s}`)),
     });
   }),
   L = "Header_75ff486e";
@@ -129,7 +129,7 @@ function W({ bundleType: e }) {
   const { getText: s } = j(e);
   return (0, D.jsx)("div", {
     className: L,
-    children: (0, D.jsx)(t, {
+    children: (0, D.jsx)(i, {
       text: s("notifications.specialReward.title"),
       params: { eventName: s("bundle.name") },
     }),
@@ -141,9 +141,9 @@ var X = "Preview_d1fe5e07",
     const { model: s, controls: a } = $(),
       n = s.bundleType.get(),
       t = s.isButtonDisabled.get(),
-      { getText: c } = j(n),
-      l = s.computes.mainBonus(),
-      d = c(
+      { getText: i } = j(n),
+      d = s.computes.mainBonus(),
+      _ = i(
         ((e) => {
           switch (e) {
             case P.vehicles:
@@ -153,19 +153,19 @@ var X = "Preview_d1fe5e07",
             default:
               return "notifications.specialReward.showStyle";
           }
-        })(l.name),
+        })(d.name),
       );
     return (0, D.jsx)("div", {
       className: r(X, e),
-      children: (0, D.jsx)(i, {
+      children: (0, D.jsx)(o, {
         className: Z,
         disabled: t,
-        theme: u.secondary,
-        size: o.small,
+        theme: m.secondary,
+        size: c.small,
         onClick: function () {
-          a.showPreview(l.name, l.id);
+          a.showPreview(d.name, d.id);
         },
-        children: (0, D.jsx)(h, { text: d }),
+        children: (0, D.jsx)(l, { text: _ }),
       }),
     });
   }),
@@ -180,28 +180,28 @@ var X = "Preview_d1fe5e07",
   le = N(function () {
     const { model: e } = $(),
       { isPopUp: s } = e.root.get(),
-      n = e.bundleType.get(),
-      { getExtImage: t } = j(n),
+      a = e.bundleType.get(),
+      { getExtImage: n } = j(a),
       i = e.computes.mainBonus(),
       o = e.computes.additionalBonuses(),
-      d = Boolean(i),
-      _ = o.length > 0,
-      m = d && k(i);
-    return (0, D.jsxs)(l, {
-      className: r(ae, s && ne, !_ && te, !m && ie),
+      c = Boolean(i),
+      l = o.length > 0,
+      d = c && k(i);
+    return (0, D.jsxs)(u, {
+      className: r(ae, s && ne, !l && te, !d && ie),
       children: [
-        (0, D.jsx)(v, { image: t("specialRewardsNotification.background"), className: se }),
-        s && (0, D.jsx)(a, { size: x.small, onClose: c, className: oe }),
+        (0, D.jsx)(v, { image: n("specialRewardsNotification.background"), className: se }),
+        s && (0, D.jsx)(t, { size: w.small, onClose: x, className: oe }),
         (0, D.jsxs)("div", {
           className: re,
           children: [
-            (0, D.jsx)(W, { bundleType: n }),
-            d && (0, D.jsx)(V, { reward: i, type: q, className: ce }),
-            _ && (0, D.jsx)(K, {}),
-            m && (0, D.jsx)(ee, {}),
+            (0, D.jsx)(W, { bundleType: a }),
+            c && (0, D.jsx)(J, { reward: i, type: Q, className: ce }),
+            l && (0, D.jsx)(K, {}),
+            d && (0, D.jsx)(ee, {}),
           ],
         }),
       ],
     });
   });
-s((0, D.jsx)(C, { children: (0, D.jsx)(f, { children: (0, D.jsx)(le, {}) }) })).then(c);
+a((0, D.jsx)(C, { children: (0, D.jsx)(g, { children: (0, D.jsx)(le, {}) }) })).then(x);

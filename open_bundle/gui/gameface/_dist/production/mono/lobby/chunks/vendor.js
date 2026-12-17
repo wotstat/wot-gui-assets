@@ -1,14 +1,14 @@
 import { n as e, t } from "./rolldown-runtime.js";
-import { B as r, I as n, V as o, _t as i, gt as a, z as u } from "./lib.js";
-var s = e(i());
+import { B as r, H as n, L as o, V as i, _t as a, vt as u } from "./lib.js";
+var s = e(u());
 if (!s.useState) throw new Error("mobx-react-lite requires React with Hooks support");
-if (!o) throw new Error("mobx-react-lite@3 requires mobx at least version 6 to be available");
+if (!n) throw new Error("mobx-react-lite@3 requires mobx at least version 6 to be available");
 var l = a();
 function c(e) {
   e();
 }
 function f(e) {
-  return r(e);
+  return i(e);
 }
 var p,
   b,
@@ -88,7 +88,7 @@ var p,
     (null === (t = e.reaction) || void 0 === t || t.dispose(), (e.reaction = null));
   }),
   v = t((e) => {
-    var t = i();
+    var t = u();
     var r =
         "function" == typeof Object.is
           ? Object.is
@@ -97,8 +97,8 @@ var p,
             },
       n = t.useState,
       o = t.useEffect,
-      a = t.useLayoutEffect,
-      u = t.useDebugValue;
+      i = t.useLayoutEffect,
+      a = t.useDebugValue;
     function s(e) {
       var t = e.getSnapshot;
       e = e.value;
@@ -118,11 +118,11 @@ var p,
           }
         : function (e, t) {
             var r = t(),
-              i = n({ inst: { value: r, getSnapshot: t } }),
-              l = i[0].inst,
-              c = i[1];
+              u = n({ inst: { value: r, getSnapshot: t } }),
+              l = u[0].inst,
+              c = u[1];
             return (
-              a(
+              i(
                 function () {
                   ((l.value = r), (l.getSnapshot = t), s(l) && c({ inst: l }));
                 },
@@ -139,7 +139,7 @@ var p,
                 },
                 [e],
               ),
-              u(r),
+              a(r),
               r
             );
           };
@@ -149,12 +149,12 @@ var p,
     t.exports = v();
   })();
 function w(e) {
-  e.reaction = new n("observer".concat(e.name), function () {
+  e.reaction = new o("observer".concat(e.name), function () {
     var t;
     ((e.stateVersion = Symbol()), null === (t = e.onStoreChange) || void 0 === t || t.call(e));
   });
 }
-function g(e, t) {
+function h(e, t) {
   void 0 === t && (t = "observed");
   var r = s.useRef(null);
   if (!r.current) {
@@ -201,7 +201,7 @@ function g(e, t) {
     throw i;
   return o;
 }
-var h = "function" == typeof Symbol && Symbol.for,
+var g = "function" == typeof Symbol && Symbol.for,
   S =
     null !==
       (b =
@@ -210,13 +210,13 @@ var h = "function" == typeof Symbol && Symbol.for,
           : p.configurable) &&
     void 0 !== b &&
     b,
-  j = h
+  j = g
     ? Symbol.for("react.forward_ref")
     : "function" == typeof s.forwardRef &&
       (0, s.forwardRef)(function (e) {
         return null;
       }).$$typeof,
-  O = h
+  O = g
     ? Symbol.for("react.memo")
     : "function" == typeof s.memo &&
       (0, s.memo)(function (e) {
@@ -236,7 +236,7 @@ function x(e, t) {
   var a,
     u,
     l = function (e, t) {
-      return g(function () {
+      return h(function () {
         return o(e, t);
       }, i);
     };
@@ -257,6 +257,6 @@ function x(e, t) {
 var E,
   P,
   R = { $$typeof: !0, render: !0, compare: !0, type: !0, displayName: !0 };
-((P = l.unstable_batchedUpdates) || (P = c), u({ reactionScheduler: P }));
+((P = l.unstable_batchedUpdates) || (P = c), r({ reactionScheduler: P }));
 E = m.finalizeAllImmediately;
 export { x as t };

@@ -1,36 +1,36 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
-  $ as s,
-  A as t,
+  $ as t,
+  A as s,
   J as a,
   M as r,
   O as n,
   Q as i,
   R as l,
   T as c,
-  X as o,
-  Y as d,
+  X as d,
+  Y as o,
   Z as _,
   at as u,
   b as m,
   et as h,
   ft as v,
-  i as A,
-  j as E,
-  k as f,
-  mt as x,
-  pt as b,
-  r as I,
-  st as w,
+  g as A,
+  h as E,
+  j as f,
+  k as b,
+  mt as w,
+  pt as I,
+  st as x,
   ut as g,
   y as N,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
-import { r as L } from "../chunks/vendor.js";
-/* empty css               */ import { n as S, r as j, t as C } from "../chunks/footer.js";
-import { t as p } from "../chunks/enums.js";
-var T = e(v(), 1),
-  D = (function (e) {
+import { n as L, t as p } from "../chunks/enums.js";
+import { r as S } from "../chunks/vendor.js";
+/* empty css               */ import { n as j, r as T, t as C } from "../chunks/footer.js";
+var D = e(v(), 1),
+  V = (function (e) {
     return (
       (e.ACTIVE = "ACTIVE"),
       (e.NOT_AVAILABLE = "NOT_AVAILABLE"),
@@ -41,18 +41,19 @@ var T = e(v(), 1),
       e
     );
   })({}),
-  [V, y] = r()(
+  [y, O] = r()(
     ({ observableModel: e }) => {
-      const s = { root: e.object(), rewards: e.arrayClone("rewards") },
-        t = E.model(() => {
-          const e = s.root.get().eventMode;
+      const t = { root: e.object(), rewards: e.arrayClone("rewards") },
+        s = f.model(() => {
+          const e = t.root.get().eventMode;
           return e === p.TWO_PARALLEL_PRODUCTS
-            ? _(s.rewards.get(), ({ rewardId: e }) => e === s.root.get().currentRewardId)
+            ? _(t.rewards.get(), ({ rewardId: e }) => e === t.root.get().currentRewardId)
             : e === p.SEQUENTIAL_PRODUCT || e === p.ONE_SERIAL_PRODUCT
-              ? _(s.rewards.get(), ({ state: e }) => e === D.ACTIVE)
+              ? _(t.rewards.get(), ({ state: e }) => e === V.ACTIVE)
               : void 0;
-        });
-      return { ...s, computes: { selectedReward: t } };
+        }),
+        a = f.primitive(() => h(t.rewards.get(), ({ productType: e }) => e === L.ATTACHMENT));
+      return { ...t, computes: { selectedReward: s, hasAttachmentReward: a } };
     },
     ({ externalModel: e }) => ({
       preview: e.createCallback((e) => ({ rewardId: e }), "onPreview"),
@@ -62,464 +63,480 @@ var T = e(v(), 1),
       showHangar: e.createCallbackNoArgs("onHangarShow"),
     }),
   ),
-  O = "Footer_affirmative_416d3b79",
-  k = d(),
-  U = L(function () {
-    const { model: e, controls: s } = y(),
-      { progression: t, progressionState: r, eventMode: n } = e.root.get(),
+  k = "Footer_affirmative_416d3b79",
+  U = o(),
+  P = S(function () {
+    const { model: e, controls: t } = O(),
+      { progression: s, progressionState: r, eventMode: n } = e.root.get(),
       i = e.computes.selectedReward(),
       l = i?.rewardId,
-      d = a({ buttonSize: "medium" }, { large: { buttonSize: "large" } }),
-      _ = (0, T.useCallback)(() => l && s.contributeResources(l), [s, l]),
-      u = (0, T.useCallback)(() => l && s.returnResources(l), [s, l]),
+      o = a({ buttonSize: "medium" }, { large: { buttonSize: "large" } }),
+      _ = (0, D.useCallback)(() => l && t.contributeResources(l), [t, l]),
+      u = (0, D.useCallback)(() => l && t.returnResources(l), [t, l]),
       m = e.rewards.get(),
       h =
-        !o(m, (e) => e.state === D.SOLD_OUT) &&
-        o(m, (e) => [D.ALREADY_IN_GARAGE, D.ALREADY_RECEIVED, D.SOLD_OUT].includes(e.state));
-    return n === p.TWO_PARALLEL_PRODUCTS && r !== j.Forbidden && h
-      ? (0, k.jsx)(c, {
-          className: O,
-          onClick: s.showHangar,
-          size: d.buttonSize,
+        !d(m, (e) => e.state === V.SOLD_OUT) &&
+        d(m, (e) => [V.ALREADY_IN_GARAGE, V.ALREADY_RECEIVED, V.SOLD_OUT].includes(e.state));
+    return n === p.TWO_PARALLEL_PRODUCTS && r !== T.Forbidden && h
+      ? (0, U.jsx)(c, {
+          className: k,
+          onClick: t.showHangar,
+          size: o.buttonSize,
           theme: "primary",
           children: R.strings.resource_well.mainView.affirmative.button(),
         })
-      : (0, k.jsx)(C, {
+      : (0, U.jsx)(C, {
           variant: "main",
           progressionState: r,
           vehicleInfo: i?.vehicleInfo,
           onResourcesSelect: _,
-          onHangarShow: s.showHangar,
+          onHangarShow: t.showHangar,
           onResourcesReturn: u,
           eventMode: n,
-          progressValue: t,
+          progressValue: s,
         });
   }),
-  P = {
+  G = {
     content: "Timer_content_23e8ba68",
     text: "Timer_text_6ee5dd6c",
     time: "Timer_time_7dd62be4",
     content__endingSoon: "Timer_content__endingSoon_6ee5dd6c",
     timer: "Timer_2dc5a913",
   },
-  G = R.strings.resource_well,
-  Y = w,
-  B = ({ endDate: e = 0, isEventEndingSoon: s = !1, timeLeft: t = 0 }) => {
+  Y = R.strings.resource_well,
+  M = x,
+  B = ({ endDate: e = 0, isEventEndingSoon: t = !1, timeLeft: s = 0 }) => {
     const r = a({ iconSize: "x24x24" }, { large: { iconSize: "x32x32" } });
-    return (0, k.jsx)("div", {
-      className: g(P.content, s ? P.content__endingSoon : P.content__daysLeft),
-      children: s
-        ? (0, k.jsxs)(k.Fragment, {
+    return (0, U.jsx)("div", {
+      className: g(G.content, t ? G.content__endingSoon : G.content__daysLeft),
+      children: t
+        ? (0, U.jsxs)(U.Fragment, {
             children: [
-              (0, k.jsx)("div", { className: P.text, children: G.mainView.timer.leftTime() }),
-              (0, k.jsx)(A, { className: P.timer, start: t, size: r.iconSize }),
+              (0, U.jsx)("div", { className: G.text, children: Y.mainView.timer.leftTime() }),
+              (0, U.jsx)(A, { className: G.timer, start: s, size: r.iconSize }),
             ],
           })
-        : (0, k.jsxs)(k.Fragment, {
+        : (0, U.jsxs)(U.Fragment, {
             children: [
-              (0, k.jsx)("div", { className: P.text, children: G.mainView.timer.lastUntil() }),
-              (0, k.jsx)("span", { className: P.text, children: " " }),
-              (0, k.jsx)("div", { className: P.time, children: Y(e, x.DayMonthFullTime) }),
+              (0, U.jsx)("div", { className: G.text, children: Y.mainView.timer.lastUntil() }),
+              (0, U.jsx)("span", { className: G.text, children: " " }),
+              (0, U.jsx)("div", { className: G.time, children: M(e, w.DayMonthFullTime) }),
             ],
           }),
     });
   },
-  M = "Header_5380af7a",
-  z = "Header_subTitle_3e27bdfc",
-  W = "Header_title_c278441",
-  $ = "Header_subTitle__empty_65f475ba",
-  F = "Header_description_d01fbd5",
-  H = "Header_br_b2b829d8",
-  Q = R.strings.resource_well,
-  q = L(function ({ className: e }) {
-    const { model: t } = y(),
+  z = "Header_5380af7a",
+  W = "Header_subTitle_3e27bdfc",
+  H = "Header_title_c278441",
+  F = "Header_subTitle__empty_65f475ba",
+  $ = "Header_description_d01fbd5",
+  Q = "Header_br_b2b829d8",
+  q = R.strings.resource_well,
+  J = S(function ({ className: e }) {
+    const { model: s } = O(),
       {
         eventMode: a,
         progressionState: r,
         endDate: n,
         timeLeft: i,
         isEventEndingSoon: l,
-      } = t.root.get(),
-      c = t.rewards.get(),
-      d = s(
+      } = s.root.get(),
+      c = s.rewards.get(),
+      o = t(
         c,
-        (e, s) => (
-          s.hasStyle
-            ? (e.withStyleCount = s.vehiclesLimit)
-            : (e.withoutStyleCount = s.vehiclesLimit),
+        (e, t) => (
+          t.hasStyle
+            ? (e.withStyleCount = t.vehiclesLimit)
+            : (e.withoutStyleCount = t.vehiclesLimit),
           e
         ),
         { withStyleCount: 0, withoutStyleCount: 0 },
       ),
       _ = !(
-        o(c, (e) => [D.ALREADY_IN_GARAGE, D.ALREADY_RECEIVED].includes(e.state)) ||
+        d(c, (e) => [V.ALREADY_IN_GARAGE, V.ALREADY_RECEIVED].includes(e.state)) ||
         h(
           c,
           (e) =>
-            [D.ALREADY_IN_GARAGE, D.ALREADY_RECEIVED].includes(e.state) &&
-            h(c, (s) => e.rewardId !== s.rewardId && 0 === s.vehiclesLeftCount),
+            [V.ALREADY_IN_GARAGE, V.ALREADY_RECEIVED].includes(e.state) &&
+            h(c, (t) => e.rewardId !== t.rewardId && 0 === t.vehiclesLeftCount),
         )
       ),
       u = () =>
-        o(c, (e) => e.state === D.ALREADY_RECEIVED)
+        d(c, (e) => e.state === V.ALREADY_RECEIVED)
           ? {
-              title: Q.eventInfo.header.title.allVehiclesReceived(),
-              subTitle: Q.eventInfo.header.subTitle.eventOver(),
+              title: q.eventInfo.header.title.allVehiclesReceived(),
+              subTitle: q.eventInfo.header.subTitle.eventOver(),
             }
           : h(
                 c,
                 (e) =>
-                  e.state === D.ALREADY_RECEIVED &&
+                  e.state === V.ALREADY_RECEIVED &&
                   h(
                     c,
-                    (s) =>
-                      s.rewardId !== e.rewardId &&
-                      (0 === s.vehiclesLeftCount || s.state === D.ALREADY_IN_GARAGE),
+                    (t) =>
+                      t.rewardId !== e.rewardId &&
+                      (0 === t.vehiclesLeftCount || t.state === V.ALREADY_IN_GARAGE),
                   ),
               )
             ? {
-                title: Q.eventInfo.header.title.vehicleReceived(),
-                subTitle: Q.eventInfo.header.subTitle.eventOver(),
+                title: q.eventInfo.header.title.vehicleReceived(),
+                subTitle: q.eventInfo.header.subTitle.eventOver(),
               }
-            : { title: Q.commonTexts.eventTitle(), subTitle: "" };
-    return (0, k.jsxs)("div", {
-      className: g(M, e),
+            : { title: q.commonTexts.eventTitle(), subTitle: "" };
+    return (0, U.jsxs)("div", {
+      className: g(z, e),
       children: [
         _
-          ? (0, k.jsx)(B, { endDate: n, isEventEndingSoon: l, timeLeft: i })
-          : (0, k.jsx)("div", { className: g(z, !u().subTitle && $), children: u().subTitle }),
-        (0, k.jsx)("div", { className: W, children: u().title }),
+          ? (0, U.jsx)(B, { endDate: n, isEventEndingSoon: l, timeLeft: i })
+          : (0, U.jsx)("div", { className: g(W, !u().subTitle && F), children: u().subTitle }),
+        (0, U.jsx)("div", { className: H, children: u().title }),
         a === p.SEQUENTIAL_PRODUCT &&
-          (0, k.jsx)(N, {
-            className: F,
-            text: Q.eventInfo.description.sequentialEventMode(),
+          (0, U.jsx)(N, {
+            className: $,
+            text: s.computes.hasAttachmentReward()
+              ? q.eventInfo.description.sequentialAttachmentEventMode()
+              : q.eventInfo.description.sequentialEventMode(),
             params: {
-              styleTanksCount: b.formatNumber("integral", d.withStyleCount),
-              withoutStyleTanksCount: b.formatNumber("integral", d.withoutStyleCount),
-              br: H,
+              styleTanksCount: I.formatNumber("integral", o.withStyleCount),
+              withoutStyleTanksCount: I.formatNumber("integral", o.withoutStyleCount),
+              br: Q,
             },
             upgradeLegacy: !0,
           }),
         a === p.TWO_PARALLEL_PRODUCTS &&
-          r !== j.Forbidden &&
-          h(c, (e) => e.state === D.ACTIVE && Boolean(e.vehiclesLeftCount)) &&
-          (0, k.jsx)("div", {
-            className: F,
-            children: Q.eventInfo.description.inParallelEventMode(),
+          r !== T.Forbidden &&
+          h(c, (e) => e.state === V.ACTIVE && Boolean(e.vehiclesLeftCount)) &&
+          (0, U.jsx)("div", {
+            className: $,
+            children: q.eventInfo.description.inParallelEventMode(),
           }),
         a === p.ONE_SERIAL_PRODUCT &&
-          (0, k.jsx)("div", {
-            className: F,
-            children: Q.eventInfo.description.oneSerialEventMode(),
+          (0, U.jsx)("div", {
+            className: $,
+            children: s.computes.hasAttachmentReward()
+              ? q.eventInfo.description.oneSerialAttachmentEventMode()
+              : q.eventInfo.description.oneSerialEventMode(),
           }),
       ],
     });
   }),
-  J = "VehicleReceivedState_title_bfc8d322",
-  X = "VehicleReceivedState_9b6d7966",
-  Z = R.strings.resource_well,
-  K = ({ state: e, className: s }) => {
-    const t = {
-      [D.ALREADY_RECEIVED]: Z.eventInfo.tanksAlreadyReceived(),
-      [D.ALREADY_IN_GARAGE]: Z.eventInfo.tanksAlreadyInGarage(),
+  X = "VehicleReceivedState_title_bfc8d322",
+  Z = "VehicleReceivedState_9b6d7966",
+  K = R.strings.resource_well,
+  ee = ({ state: e, className: t }) => {
+    const s = {
+      [V.ALREADY_RECEIVED]: K.eventInfo.tanksAlreadyReceived(),
+      [V.ALREADY_IN_GARAGE]: K.eventInfo.tanksAlreadyInGarage(),
     }[e];
-    return (0, k.jsx)("div", {
-      className: g(X, s),
-      children: (0, k.jsx)("div", { className: J, children: t }),
+    return (0, U.jsx)("div", {
+      className: g(Z, t),
+      children: (0, U.jsx)("div", { className: X, children: s }),
     });
   },
-  ee = "Counter_counterBackground_8ac9070",
+  te = "Counter_counterBackground_8ac9070",
   se = "Counter_202f6dcc",
-  te = "Counter_8743d17f",
-  ae = "Counter_counter__glow_5214be6e",
-  re = "Counter_counter__over_76b00b88",
-  ne = "Counter_counterNumber_202f6dcc",
-  ie = ({ vehiclesLeftCount: e, showCounterGlow: s }) =>
-    (0, k.jsx)("div", {
+  ae = "Counter_8743d17f",
+  re = "Counter_counter__glow_5214be6e",
+  ne = "Counter_counter__over_76b00b88",
+  ie = "Counter_counterNumber_202f6dcc",
+  le = ({ vehiclesLeftCount: e, showCounterGlow: t }) =>
+    (0, U.jsx)("div", {
       className: se,
       children: e
-        ? (0, k.jsx)(S, {
+        ? (0, U.jsx)(j, {
             body: R.strings.resource_well.tooltips.counter.warning.text(),
-            children: (0, k.jsxs)("div", {
-              className: g(te, s && ae),
+            children: (0, U.jsxs)("div", {
+              className: g(ae, t && re),
               children: [
-                (0, k.jsx)("div", { className: ee }),
-                (0, k.jsx)("div", { className: ne, children: b.formatNumber("integral", e) }),
+                (0, U.jsx)("div", { className: te }),
+                (0, U.jsx)("div", { className: ie, children: I.formatNumber("integral", e) }),
               ],
             }),
           })
-        : (0, k.jsxs)("div", {
-            className: g(te, re),
+        : (0, U.jsxs)("div", {
+            className: g(ae, ne),
             children: [
-              (0, k.jsx)("div", { className: ee }),
-              (0, k.jsx)("div", {
-                className: ne,
+              (0, U.jsx)("div", { className: te }),
+              (0, U.jsx)("div", {
+                className: ie,
                 children: R.strings.resource_well.eventInfo.tanksOver(),
               }),
             ],
           }),
     }),
-  le = "ActiveState_d9c278e5",
-  ce = "ActiveState_base__disabled_6e0d27c8",
+  ce = "ActiveState_d9c278e5",
+  de = "ActiveState_base__disabled_6e0d27c8",
   oe = "ActiveState_title_ee54ad73",
-  de = "ActiveState_title__withGlow_8235d582",
-  _e = "ActiveState_button_37561140",
-  ue = R.strings.resource_well,
-  me = L(function ({ reward: e, className: s, disabled: t }) {
-    const { model: r, controls: n } = y(),
+  _e = "ActiveState_title__withGlow_8235d582",
+  ue = "ActiveState_button_37561140",
+  me = R.strings.resource_well,
+  he = S(function ({ reward: e, className: t, disabled: s }) {
+    const { model: r, controls: n } = O(),
       { eventMode: i, progressionState: l } = r.root.get(),
-      o = r.computes.selectedReward()?.rewardId,
-      { rewardId: d, vehiclesLeftCount: _, state: u, hasStyle: m } = e,
+      d = r.computes.selectedReward()?.rewardId,
+      { rewardId: o, vehiclesLeftCount: _, state: u, hasStyle: m } = e,
       { selectReward: h } = n,
       v = a({ buttonSize: "small" }, { large: { buttonSize: "medium" } }),
       A =
         i === p.TWO_PARALLEL_PRODUCTS &&
-        u === D.ACTIVE &&
-        o !== d &&
-        l !== j.Forbidden &&
+        u === V.ACTIVE &&
+        d !== o &&
+        l !== T.Forbidden &&
         Boolean(_),
-      E = ([p.ONE_SERIAL_PRODUCT, p.SEQUENTIAL_PRODUCT].includes(i) && m) || _ <= 1e4,
-      f =
+      R = ([p.ONE_SERIAL_PRODUCT, p.SEQUENTIAL_PRODUCT].includes(i) && m) || _ <= 1e4,
+      E =
         i === p.TWO_PARALLEL_PRODUCTS
-          ? ue.eventInfo.inParallelEventMode.tanksLeftText()
+          ? me.eventInfo.inParallelEventMode.tanksLeftText()
           : m
-            ? ue.eventInfo.top.tanksLeftText()
-            : ue.eventInfo.withoutStyle.tanksLeftText();
-    return (0, k.jsxs)(k.Fragment, {
+            ? me.eventInfo.top.tanksLeftText()
+            : me.eventInfo.withoutStyle.tanksLeftText();
+    return (0, U.jsxs)(U.Fragment, {
       children: [
-        (0, k.jsxs)("div", {
-          className: g(le, t && ce, s),
+        (0, U.jsxs)("div", {
+          className: g(ce, s && de, t),
           children: [
-            (0, k.jsx)(ie, { vehiclesLeftCount: _, showCounterGlow: E }),
-            Boolean(_) && (0, k.jsx)("div", { className: g(oe, E && de), children: f }),
+            (0, U.jsx)(le, { vehiclesLeftCount: _, showCounterGlow: R }),
+            Boolean(_) && (0, U.jsx)("div", { className: g(oe, R && _e), children: E }),
           ],
         }),
         A &&
-          (0, k.jsx)(S, {
-            body: ue.tooltips.mainView.selectVehicle.button(),
-            children: (0, k.jsx)(c, {
-              onClick: () => h(d),
+          (0, U.jsx)(j, {
+            body: me.tooltips.mainView.selectVehicle.button(),
+            children: (0, U.jsx)(c, {
+              onClick: () => h(o),
               size: v.buttonSize,
-              className: _e,
+              className: ue,
               theme: "secondary",
-              children: ue.counterStates.activeState.selectVehicleButton(),
+              children: me.counterStates.activeState.selectVehicleButton(),
             }),
           }),
       ],
     });
   }),
-  he = "DisabledState_text_9bc58d8f",
-  ve = "DisabledState_48b5ef99",
-  Ae = ({ vehiclesLeftCount: e, className: s }) =>
-    (0, k.jsx)("div", {
-      className: g(ve, s),
-      children: (0, k.jsx)(N, {
-        className: he,
+  ve = "DisabledState_text_9bc58d8f",
+  Ae = "DisabledState_48b5ef99",
+  Re = ({ vehiclesLeftCount: e, className: t }) =>
+    (0, U.jsx)("div", {
+      className: g(Ae, t),
+      children: (0, U.jsx)(N, {
+        className: ve,
         text: R.strings.resource_well.eventInfo.withoutStyle.blocked.textInfo(),
-        params: { regularRewardVehiclesCount: b.formatNumber("integral", e) },
+        params: { regularRewardVehiclesCount: I.formatNumber("integral", e) },
         upgradeLegacy: !0,
       }),
     }),
   Ee = "ErrorState_icon_f0d58ac7",
   fe = "ErrorState_c264cc6b",
-  Re = ({ className: e }) =>
-    (0, k.jsx)(S, {
+  be = ({ className: e }) =>
+    (0, U.jsx)(j, {
       body: R.strings.resource_well.tooltips.counter.error.text(),
-      children: (0, k.jsx)("div", {
+      children: (0, U.jsx)("div", {
         className: g(fe, e),
-        children: (0, k.jsx)("div", { className: Ee }),
+        children: (0, U.jsx)("div", { className: Ee }),
       }),
     }),
-  xe = "CounterStates_activeState_9bffc64d",
-  be = "CounterStates_activeState__wide_9c62b467",
-  Ie = "CounterStates_errorState_3d3df3cb",
-  we = "CounterStates_disabledState_7a829f15",
-  ge = "CounterStates_vehicleReceivedState_b586d061",
-  Ne = ({ reward: e, eventMode: s, disabled: t }) => {
+  we = "CounterStates_activeState_9bffc64d",
+  Ie = "CounterStates_activeState__wide_9c62b467",
+  xe = "CounterStates_errorState_3d3df3cb",
+  ge = "CounterStates_disabledState_7a829f15",
+  Ne = "CounterStates_vehicleReceivedState_b586d061",
+  Le = ({ reward: e, eventMode: t, disabled: s }) => {
     const { vehiclesLeftCount: a, state: r } = e;
-    return (0, k.jsx)(k.Fragment, {
+    return (0, U.jsx)(U.Fragment, {
       children: (() => {
         switch (!0) {
-          case r === D.COUNT_NOT_AVAILABLE:
-            return (0, k.jsx)(Re, { className: Ie });
-          case r === D.ALREADY_RECEIVED || r === D.ALREADY_IN_GARAGE:
-            return (0, k.jsx)(K, { state: r, className: ge });
-          case r === D.NOT_AVAILABLE:
-            return (0, k.jsx)(Ae, { className: we, vehiclesLeftCount: a });
+          case r === V.COUNT_NOT_AVAILABLE:
+            return (0, U.jsx)(be, { className: xe });
+          case r === V.ALREADY_RECEIVED || r === V.ALREADY_IN_GARAGE:
+            return (0, U.jsx)(ee, { state: r, className: Ne });
+          case r === V.NOT_AVAILABLE:
+            return (0, U.jsx)(Re, { className: ge, vehiclesLeftCount: a });
           default: {
-            const a = [p.SEQUENTIAL_PRODUCT, p.ONE_SERIAL_PRODUCT].includes(s);
-            return (0, k.jsx)(me, { className: g(xe, a && be), reward: e, disabled: t });
+            const a = [p.SEQUENTIAL_PRODUCT, p.ONE_SERIAL_PRODUCT].includes(t);
+            return (0, U.jsx)(he, { className: g(we, a && Ie), reward: e, disabled: s });
           }
         }
       })(),
     });
   },
-  Le = "VehicleDust_27e6230e",
+  pe = "VehicleDust_27e6230e",
   Se = "VehicleDust_base__state--show_b8954185",
   je = "VehicleDust_particles_5e244cab",
-  Ce = ({ visible: e, classNames: s }) =>
-    (0, k.jsxs)("div", {
-      className: g(Le, e && Se, s?.base),
+  Te = ({ visible: e, classNames: t }) =>
+    (0, U.jsxs)("div", {
+      className: g(pe, e && Se, t?.base),
       children: [
-        (0, k.jsx)("img", {
-          className: g(je, s?.dust),
+        (0, U.jsx)("img", {
+          className: g(je, t?.dust),
           src: "swf://gui/flash/animations/resourceWell/DustAni_dust.swf",
         }),
-        (0, k.jsx)("img", {
-          className: g(je, s?.parts),
+        (0, U.jsx)("img", {
+          className: g(je, t?.parts),
           src: "swf://gui/flash/animations/resourceWell/DustAni_parts.swf",
         }),
       ],
     }),
-  pe = "VehicleImage_858e9dea",
-  Te = "VehicleImage_tankWrapper_58e4602c",
-  De = "VehicleImage_tank_9743a42f",
-  Ve = "VehicleImage_tank__state--show_96771558",
-  ye = "VehicleImage_tankLight_13a00a4d",
-  Oe = "VehicleImage_tankLight__state--show_96771558",
-  ke = ({
+  Ce = "VehicleImage_858e9dea",
+  De = "VehicleImage_tankWrapper_58e4602c",
+  Ve = "VehicleImage_tank_9743a42f",
+  ye = "VehicleImage_tank__state--show_96771558",
+  Oe = "VehicleImage_tankLight_13a00a4d",
+  ke = "VehicleImage_tankLight__state--show_96771558",
+  Ue = ({
     isVehicleActive: e,
-    activeVehicleImageSrc: s,
-    defaultVehicleImageSrc: t,
+    activeVehicleImageSrc: t,
+    defaultVehicleImageSrc: s,
     lightsImageSrc: a,
     isLightsActive: r,
   }) =>
-    (0, k.jsxs)("div", {
-      className: pe,
+    (0, U.jsxs)("div", {
+      className: Ce,
       children: [
-        (0, k.jsxs)("div", {
-          className: Te,
+        (0, U.jsxs)("div", {
+          className: De,
           children: [
-            (0, k.jsx)("div", {
-              className: g(De, e && Ve),
-              style: { backgroundImage: `url(${s})` },
-            }),
-            (0, k.jsx)("div", {
-              className: g(De, !e && Ve),
+            (0, U.jsx)("div", {
+              className: g(Ve, e && ye),
               style: { backgroundImage: `url(${t})` },
+            }),
+            (0, U.jsx)("div", {
+              className: g(Ve, !e && ye),
+              style: { backgroundImage: `url(${s})` },
             }),
           ],
         }),
-        (0, k.jsx)("div", { className: g(ye, r && Oe), style: { backgroundImage: `url(${a})` } }),
+        (0, U.jsx)("div", { className: g(Oe, r && ke), style: { backgroundImage: `url(${a})` } }),
       ],
     }),
-  Ue = "VehicleInfo_infoIcon_b4d1c36e",
-  Pe = "VehicleInfo_727cd5bd",
-  Ge = "VehicleInfo_base__disabled_4d7dc501",
-  Ye = "VehicleInfo_text_23c6f228",
+  Pe = "VehicleInfo_infoIcon_b4d1c36e",
+  Ge = "VehicleInfo_727cd5bd",
+  Ye = "VehicleInfo_base__disabled_4d7dc501",
+  Me = "VehicleInfo_text_23c6f228",
   Be = "VehicleInfo_type_1b1dad2c",
-  Me = "VehicleInfo_info_8032de6d",
-  ze = "VehicleInfo_infoWrapper_a3632c61",
-  We = "VehicleInfo_infoText_d365fb3c",
-  $e = ({ vehicleInfo: e, className: s, hasStyle: t, disabled: r, eventMode: i }) => {
-    const l = a({ typeSize: "x48x48" }, { large: { typeSize: "x64x64" } });
-    return (0, k.jsxs)("div", {
-      className: g(s, Pe, r && Ge),
+  ze = "VehicleInfo_info_8032de6d",
+  We = "VehicleInfo_infoWrapper_a3632c61",
+  He = "VehicleInfo_infoText_d365fb3c",
+  Fe = ({
+    vehicleInfo: e,
+    className: t,
+    hasStyle: s,
+    productType: r,
+    disabled: i,
+    eventMode: l,
+  }) => {
+    const c = a({ typeSize: "x48x48" }, { large: { typeSize: "x64x64" } });
+    return (0, U.jsxs)("div", {
+      className: g(t, Ge, i && Ye),
       children: [
-        (0, k.jsxs)(m, {
+        (0, U.jsxs)(m, {
           children: [
-            (0, k.jsx)(m.Level, { className: Ye, value: e.vehicleLvl }),
-            (0, k.jsx)(m.Type, {
+            (0, U.jsx)(m.Level, { className: Me, value: e.vehicleLvl }),
+            (0, U.jsx)(m.Type, {
               className: Be,
               type: e.vehicleType,
               premium: e.isElite,
-              size: l.typeSize,
+              size: c.typeSize,
             }),
-            (0, k.jsx)(m.Name, { className: Ye, children: e.vehicleName }),
+            (0, U.jsx)(m.Name, { className: Me, children: e.vehicleName }),
           ],
         }),
-        [p.SEQUENTIAL_PRODUCT, p.ONE_SERIAL_PRODUCT].includes(i) &&
-          (0, k.jsx)("div", {
-            className: Me,
-            children: t
-              ? (0, k.jsx)(n, {
+        [p.SEQUENTIAL_PRODUCT, p.ONE_SERIAL_PRODUCT].includes(l) &&
+          (0, U.jsx)("div", {
+            className: ze,
+            children: s
+              ? (0, U.jsx)(n, {
                   contentId:
                     R.views.resource_well.mono.lobby.tooltips.serial_number_tooltip("resId"),
-                  children: (0, k.jsxs)("div", {
-                    className: ze,
+                  args: { productType: r },
+                  children: (0, U.jsxs)("div", {
+                    className: We,
                     children: [
-                      (0, k.jsx)("div", {
-                        className: We,
+                      (0, U.jsx)("div", {
+                        className: He,
                         children: R.strings.resource_well.eventInfo.top.styleText(),
                       }),
-                      (0, k.jsx)("div", { className: Ue }),
+                      (0, U.jsx)("div", { className: Pe }),
                     ],
                   }),
                 })
-              : (0, k.jsx)("div", {
-                  className: We,
+              : (0, U.jsx)("div", {
+                  className: He,
                   children: R.strings.resource_well.eventInfo.withoutStyle.styleText(),
                 }),
           }),
       ],
     });
   },
-  Fe = {
+  $e = {
     base: "Rewards_ec437daa",
-    dust: "Rewards_dust_51cf4c77",
+    dust: "Rewards_dust_d5f2cdae",
     "index--0": "Rewards_index--0_6f1fad32",
     "index--1": "Rewards_index--1_507b16e2",
-    dustParts: "Rewards_dustParts_51cf4c77",
-    vehicleInfoWrapper: "Rewards_vehicleInfoWrapper_f394a3e3",
+    single: "Rewards_single_b95d5c8e",
+    dustParts: "Rewards_dustParts_d5f2cdae",
+    vehicleInfoWrapper: "Rewards_vehicleInfoWrapper_99d0c12b",
     preview: "Rewards_preview_fc0a7b9f",
     previewLabel: "Rewards_previewLabel_ac2fb8e8",
   },
-  He = R.images.resource_well.gui.maps.icons,
-  Qe = R.strings.resource_well,
-  qe = L(function () {
-    const { model: e, controls: s } = y(),
-      { eventMode: t } = e.root.get(),
+  Qe = R.images.resource_well.gui.maps.icons,
+  qe = R.strings.resource_well,
+  Je = S(function () {
+    const { model: e, controls: t } = O(),
+      { eventMode: s } = e.root.get(),
       a = e.rewards.get(),
-      r = e.computes.selectedReward()?.rewardId;
-    return (0, k.jsx)("div", {
-      className: Fe.base,
+      r = e.computes.selectedReward()?.rewardId,
+      n = 1 === a.length;
+    return (0, U.jsx)("div", {
+      className: $e.base,
       children: i(a, (e, a) => {
-        const { vehiclesLeftCount: n, rewardId: i, state: l } = e,
-          c = [D.ALREADY_RECEIVED, D.ALREADY_IN_GARAGE].includes(l),
-          o = Boolean(n) && l === D.ACTIVE && r === i,
-          d = (Boolean(n) && l === D.ACTIVE && !r) || (D.ACTIVE && r === i) || c,
-          _ = !c && 0 === n,
-          u =
-            t === p.TWO_PARALLEL_PRODUCTS &&
+        const { vehiclesLeftCount: i, rewardId: l, state: c } = e,
+          d = [V.ALREADY_RECEIVED, V.ALREADY_IN_GARAGE].includes(c),
+          o = Boolean(i) && c === V.ACTIVE && r === l,
+          _ = (Boolean(i) && c === V.ACTIVE && !r) || (c !== V.SOLD_OUT && r === l) || d,
+          u = !d && 0 === i,
+          m =
+            s === p.TWO_PARALLEL_PRODUCTS &&
             Boolean(r) &&
-            r !== i &&
-            ![D.ALREADY_IN_GARAGE, D.ALREADY_RECEIVED].includes(l),
-          m = _ || u;
-        return (0, k.jsxs)(
-          T.Fragment,
+            r !== l &&
+            ![V.ALREADY_IN_GARAGE, V.ALREADY_RECEIVED, V.SOLD_OUT].includes(c),
+          h = u || m,
+          v = n ? $e.single : $e[`index--${a}`];
+        return (0, U.jsxs)(
+          D.Fragment,
           {
             children: [
-              (0, k.jsx)(ke, {
-                isVehicleActive: d,
+              (0, U.jsx)(Ue, {
+                isVehicleActive: _,
                 isLightsActive: o,
-                activeVehicleImageSrc: He.tanksBg.$dyn(`tank_${a}_active`),
-                defaultVehicleImageSrc: He.tanksBg.$dyn(`tank_${a}_default`),
-                lightsImageSrc: He.tanksBg.$dyn(`tank_${a}_shine`),
+                activeVehicleImageSrc: Qe.tanksBg.$dyn(`tank_${a}_active`),
+                defaultVehicleImageSrc: Qe.tanksBg.$dyn(`tank_${a}_default`),
+                lightsImageSrc: Qe.tanksBg.$dyn(`tank_${a}_shine`),
               }),
-              (0, k.jsx)(Ce, {
+              (0, U.jsx)(Te, {
                 visible: o,
-                classNames: { base: Fe[`index--${a}`], parts: Fe.dustParts, dust: Fe.dust },
+                classNames: { base: v, parts: $e.dustParts, dust: $e.dust },
               }),
-              (0, k.jsxs)("div", {
-                className: g(Fe[`index--${a}`], Fe.vehicleInfoWrapper),
+              (0, U.jsxs)("div", {
+                className: g(v, $e.vehicleInfoWrapper),
                 children: [
-                  !c &&
-                    (0, k.jsx)(I, {
-                      className: Fe.preview,
+                  !d &&
+                    (0, U.jsx)(E, {
+                      className: $e.preview,
                       type: "preview",
-                      onClick: () => s.preview(e.rewardId),
-                      children: (0, k.jsx)("div", {
-                        className: Fe.previewLabel,
-                        children: Qe.mainView.preview.label(),
+                      onClick: () => t.preview(e.rewardId),
+                      children: (0, U.jsx)("div", {
+                        className: $e.previewLabel,
+                        children: qe.mainView.preview.label(),
                       }),
                     }),
-                  (0, k.jsx)($e, {
+                  (0, U.jsx)(Fe, {
                     vehicleInfo: e.vehicleInfo,
-                    eventMode: t,
+                    eventMode: s,
                     hasStyle: e.hasStyle,
-                    disabled: m,
+                    productType: e.productType,
+                    disabled: h,
                   }),
-                  (0, k.jsx)(Ne, { reward: e, eventMode: t, disabled: u }),
+                  (0, U.jsx)(Le, { reward: e, eventMode: s, disabled: m }),
                 ],
               }),
             ],
@@ -529,35 +546,35 @@ var T = e(v(), 1),
       }),
     });
   }),
-  Je = "App_92308d19",
-  Xe = "App_base__blur_683be9ab",
-  Ze = "App_background_6e019d9d",
-  Ke = "App_header_2af7bd70",
-  es = "App_solidBackground_ecec25af",
-  ss = L(function () {
-    const { model: e } = y(),
-      { showBlur: s } = e.root.get();
+  Xe = "App_92308d19",
+  Ze = "App_base__blur_683be9ab",
+  Ke = "App_background_6e019d9d",
+  et = "App_header_2af7bd70",
+  tt = "App_solidBackground_ecec25af",
+  st = S(function () {
+    const { model: e } = O(),
+      { showBlur: t } = e.root.get();
     return (
       l(),
-      (0, T.useLayoutEffect)(() => {
+      (0, D.useLayoutEffect)(() => {
         u(!0);
       }),
-      (0, k.jsxs)(k.Fragment, {
+      (0, U.jsxs)(U.Fragment, {
         children: [
-          (0, k.jsx)("div", { className: es }),
-          (0, k.jsxs)("div", {
-            className: g(Je, s && Xe),
+          (0, U.jsx)("div", { className: tt }),
+          (0, U.jsxs)("div", {
+            className: g(Xe, t && Ze),
             children: [
-              (0, k.jsx)("div", { className: Ze }),
-              (0, k.jsx)(q, { className: Ke }),
-              (0, k.jsx)(qe, {}),
-              (0, k.jsx)(U, {}),
+              (0, U.jsx)("div", { className: Ke }),
+              (0, U.jsx)(J, { className: et }),
+              (0, U.jsx)(Je, {}),
+              (0, U.jsx)(P, {}),
             ],
           }),
         ],
       })
     );
   });
-t((0, k.jsx)(f, { children: (0, k.jsx)(V, { children: (0, k.jsx)(ss, {}) }) }), {
+s((0, U.jsx)(b, { children: (0, U.jsx)(y, { children: (0, U.jsx)(st, {}) }) }), {
   fullScreen: !0,
 }).then(() => u(!1));

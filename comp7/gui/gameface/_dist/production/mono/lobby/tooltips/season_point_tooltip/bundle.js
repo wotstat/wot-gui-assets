@@ -1,11 +1,11 @@
 import { r as s } from "../../chunks/rolldown-runtime.js";
-import { Cs as e, Ho as t, Mr as a, Na as o, _i as p, fi as n, kr as i } from "../../chunks/lib.js";
+import { Er as e, Ho as t, Hr as a, Na as o, _i as p, fi as n, ws as i } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
 import { a as _, i as r } from "../../chunks/vendor.js";
 /* empty css                  */ import { t as c } from "../../chunks/tooltip_decorator.js";
 import { t as d } from "../../chunks/tooltips.module.js";
-e();
-var l = s(r(), 1),
+i();
+var l = s(_(), 1),
   [x, h] = p()(({ observableModel: s }) => ({ root: s.object() }), t),
   A = {
     base: "App_eaae4c68",
@@ -34,9 +34,9 @@ var l = s(r(), 1),
     slideUpIn: "App_slideUpIn_0",
   },
   f = s(o(), 1),
-  u = _(() => {
+  u = r(() => {
     const { model: s } = h(),
-      { ignoreState: e, state: t, seasonPointExchangeRate: o } = s.root.get();
+      { ignoreState: t, state: o, seasonPointExchangeRate: p } = s.root.get();
     return (0, f.jsxs)("div", {
       className: (0, l.default)(d.base, A.base),
       children: [
@@ -47,10 +47,10 @@ var l = s(r(), 1),
               text: R.strings.comp7_ext.seasonPointTooltip.header(),
               classMix: A.heading,
             }),
-            !e &&
+            !t &&
               (0, f.jsx)(a, {
-                text: `${R.strings.comp7_ext.seasonPointTooltip.status.$dyn(t)}`,
-                classMix: (0, l.default)(A.status, A[`status__${t}`]),
+                text: `${R.strings.comp7_ext.seasonPointTooltip.status.$dyn(o)}`,
+                classMix: (0, l.default)(A.status, A[`status__${o}`]),
               }),
           ],
         }),
@@ -65,11 +65,11 @@ var l = s(r(), 1),
               text: R.strings.comp7_ext.seasonPointTooltip.text.year(),
               classMix: A.text,
             }),
-            (0, f.jsx)(i, {
+            (0, f.jsx)(e, {
               text: R.strings.comp7_ext.seasonPointTooltip.text.compensate(),
               binding: {
                 bondsIcon: (0, f.jsx)("div", { className: A.bondsIcon }),
-                seasonPointExchangeRate: o,
+                seasonPointExchangeRate: p,
               },
               classMix: (0, l.default)(A.text),
             }),

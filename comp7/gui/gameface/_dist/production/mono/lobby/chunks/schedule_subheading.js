@@ -1,21 +1,21 @@
 import { r as s } from "./rolldown-runtime.js";
 import {
-  Ar as e,
-  Cs as a,
-  Mr as t,
-  Na as o,
-  Pr as n,
-  Ts as r,
-  cs as i,
-  kr as m,
-  ls as d,
-  us as l,
+  $r as e,
+  Er as a,
+  Es as t,
+  Hr as o,
+  Na as n,
+  O as r,
+  ds as i,
+  ls as m,
+  us as d,
+  ws as l,
 } from "./lib.js";
 import { a as c, i as x } from "./vendor.js";
 import { n as p } from "./schedule_model.js";
-import { t as g } from "./get_season_name.js";
-import { t as j } from "./use_server_time_polling.js";
-a();
+import { t as g } from "./use_server_time_polling.js";
+import { t as j } from "./get_season_name.js";
+l();
 var f = (s) => {
     const e = Math.floor(s);
     return {
@@ -26,27 +26,27 @@ var f = (s) => {
       totalDays: Math.floor(e / 86400),
     };
   },
-  h = s(o()),
-  u = (s, e, a = r.ShortDate) => ({
-    startDate: (0, h.jsx)(n, { datetime: s, format: a }),
-    endDate: (0, h.jsx)(n, { datetime: e, format: a }),
+  h = s(n()),
+  u = (s, e, a = t.ShortDate) => ({
+    startDate: (0, h.jsx)(r, { datetime: s, format: a }),
+    endDate: (0, h.jsx)(r, { datetime: e, format: a }),
   }),
   _ = (s, e, a) => {
-    const o = e - a,
+    const t = e - a,
       n = ((s, e) => f(s - e))(e, a);
-    return o >= 604800
-      ? (0, h.jsx)(t, { text: `${R.strings.comp7_ext.season.range()}`, binding: u(s, e) })
-      : o >= 86400
-        ? (0, h.jsx)(t, { text: R.strings.comp7_ext.season.daysLeft(), binding: n })
-        : o >= 3600
-          ? (0, h.jsx)(t, { text: R.strings.comp7_ext.season.hoursLeft(), binding: n })
-          : o >= 60
-            ? (0, h.jsx)(t, { text: R.strings.comp7_ext.season.minutesLeft(), binding: n })
-            : o >= 1
-              ? (0, h.jsx)(t, { text: R.strings.comp7_ext.season.secondsLeft(), binding: n })
+    return t >= 604800
+      ? (0, h.jsx)(o, { text: `${R.strings.comp7_ext.season.range()}`, binding: u(s, e) })
+      : t >= 86400
+        ? (0, h.jsx)(o, { text: R.strings.comp7_ext.season.daysLeft(), binding: n })
+        : t >= 3600
+          ? (0, h.jsx)(o, { text: R.strings.comp7_ext.season.hoursLeft(), binding: n })
+          : t >= 60
+            ? (0, h.jsx)(o, { text: R.strings.comp7_ext.season.minutesLeft(), binding: n })
+            : t >= 1
+              ? (0, h.jsx)(o, { text: R.strings.comp7_ext.season.secondsLeft(), binding: n })
               : void 0;
   },
-  v = s(x()),
+  v = s(c()),
   N = "ActiveSeasonState_7be3b725",
   S = "ActiveSeasonState_calendarIcon_59b8982c",
   b = "ActiveSeasonState_divider_82fcaca5",
@@ -66,41 +66,41 @@ var f = (s) => {
         className: N,
         children: [
           (0, h.jsx)("div", { className: (0, v.default)(S, i?.calendarIcon) }),
-          r && (0, h.jsxs)(h.Fragment, { children: [g(o), (0, h.jsx)("div", { className: b })] }),
+          r && (0, h.jsxs)(h.Fragment, { children: [j(o), (0, h.jsx)("div", { className: b })] }),
           _(s, a, t),
         ],
       }),
     }),
   I = "ScheduleSubheading_6a634a68",
-  M = c(({ className: s, classNames: e, hasSeasonName: a = !0 }) => {
-    const { model: t, controls: o } = p(),
-      n = t.season.startTimestamp.get(),
-      r = t.season.endTimestamp.get(),
-      i = t.season.serverTimestamp.get(),
-      d = t.season.name.get();
+  L = x(({ className: s, classNames: e, hasSeasonName: t = !0 }) => {
+    const { model: o, controls: n } = p(),
+      r = o.season.startTimestamp.get(),
+      i = o.season.endTimestamp.get(),
+      m = o.season.serverTimestamp.get(),
+      d = o.season.name.get();
     return (
-      j(i, r, o.pollServerTime),
+      g(m, i, n.pollServerTime),
       (0, h.jsx)("div", {
         className: (0, v.default)(I, s),
         children:
-          i < r
+          m < i
             ? (0, h.jsx)("div", {
                 className: e?.activeSeasonState,
                 children: (0, h.jsx)(T, {
-                  startTimestamp: n,
-                  endTimestamp: r,
-                  currentTimestamp: i,
+                  startTimestamp: r,
+                  endTimestamp: i,
+                  currentTimestamp: m,
                   seasonName: d,
-                  tooltipId: t.root.get().tooltipId,
-                  hasSeasonName: a,
+                  tooltipId: o.root.get().tooltipId,
+                  hasSeasonName: t,
                   classNames: e?.scheduleClassNames,
                 }),
               })
-            : (0, h.jsx)(m, {
+            : (0, h.jsx)(a, {
                 text: R.strings.comp7_ext.season.over(),
-                binding: { seasonName: g(d) },
+                binding: { seasonName: j(d) },
               }),
       })
     );
   });
-export { u as n, M as t };
+export { u as n, L as t };

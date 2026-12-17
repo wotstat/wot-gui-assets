@@ -1,16 +1,16 @@
-import { A as e, Co as r, M as o, j as n, k as s } from "./lib.js";
-var i = [o.Big, o.Small],
-  a = [o.S232x174, o.S296x222, o.S400x300, o.S600x450],
+import { Co as e, ni as r, ri as o, si as i, ti as n } from "./lib.js";
+var s = [i.Big, i.Small],
+  a = [i.S232x174, i.S296x222, i.S400x300, i.S600x450],
   t = R.images.comp7.gui.maps.icons.rewards,
-  d = (e, r) => "styleProgress" === e.name && i.includes(r),
+  d = (e, r) => "styleProgress" === e.name && s.includes(r),
   l = (e, r) =>
     "progressLevel" in e && d(e, r) ? `progressionStyleUpgraded_${e.progressLevel}` : e.overlayType,
   m = (e) => ("vehicles_rent" === e.name ? e.label : e.value),
-  p = ({ reward: r, rank: o, index: n }) => {
-    const { tooltipId: s, tooltipContentId: i } = r;
-    return e(
-      { tooltipId: s, ...(void 0 !== o && { rank: o }), ...(void 0 !== n && { index: n }) },
-      Number(i),
+  p = ({ reward: e, rank: o, index: i }) => {
+    const { tooltipId: n, tooltipContentId: s } = e;
+    return r(
+      { tooltipId: n, ...(void 0 !== o && { rank: o }), ...(void 0 !== i && { index: i }) },
+      Number(s),
       { ignoreShowDelay: !0 },
     );
   },
@@ -25,17 +25,17 @@ var i = [o.Big, o.Small],
     if (d(e, r)) return `R.images.gui.maps.icons.quests.bonuses.${r}.camouflage`;
     if ("customizations" === e.name && a.includes(r)) {
       const o = t.$dyn(r),
-        n = o?.$dyn(`style_${e.styleID}`) || o?.$dyn(e.icon);
-      if (n) return `${n}`;
+        i = o?.$dyn(`style_${e.styleID}`) || o?.$dyn(e.icon);
+      if (i) return `${i}`;
       console.info(`asset with styleID: ${e.styleID}, size:${r} was not found, using common icon`);
     }
-    return s(e, r);
+    return n(e, r);
   },
-  c = ({ reward: e, size: r, rank: s, index: i }) => {
+  c = ({ reward: e, size: r, rank: n, index: s }) => {
     const a = ((e, r) => {
       if ("dogTagComponents" === e.name) {
-        if (r === o.Big) return o.S80x80;
-        if (r === o.Small) return o.S48x48;
+        if (r === i.Big) return i.S80x80;
+        if (r === i.Small) return i.S48x48;
       }
       return r;
     })(e, r);
@@ -44,15 +44,15 @@ var i = [o.Big, o.Small],
       size: a,
       image: u(e, a),
       value: m(e),
-      valueType: n(e.name),
+      valueType: o(e.name),
       special: l(e, a),
-      tooltipArgs: p({ reward: e, rank: s, index: i }),
+      tooltipArgs: p({ reward: e, rank: n, index: s }),
       periodicIconTooltipArgs: {
         header: R.strings.tooltips.periodicReward.header(),
         body: R.strings.tooltips.periodicReward.comp7.body(),
       },
     };
   },
-  g = ({ rewards: e, size: o, rank: n, index: s }) =>
-    r(e, (e) => c({ reward: e, size: o, rank: n, index: s }));
+  g = ({ rewards: r, size: o, rank: i, index: n }) =>
+    e(r, (e) => c({ reward: e, size: o, rank: i, index: n }));
 export { g as n, c as t };

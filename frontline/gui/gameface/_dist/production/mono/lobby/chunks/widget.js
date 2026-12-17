@@ -1,26 +1,26 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
-  G as s,
+  Gn as s,
   Hi as t,
   Oi as a,
   Vi as o,
   _r as n,
   ao as r,
-  dr as i,
-  fo as c,
-  i as l,
-  io as d,
-  n as m,
-  no as p,
-  oo as _,
-  r as u,
-  ro as g,
-  so as h,
-  t as x,
-  uo as f,
-  ur as b,
-  xi as T,
-  yo as v,
+  bo as i,
+  co as c,
+  do as l,
+  dr as d,
+  i as m,
+  io as p,
+  n as _,
+  oo as u,
+  po as g,
+  r as h,
+  ro as x,
+  so as b,
+  t as f,
+  ur as T,
+  xi as v,
 } from "./lib.js";
 import { s as N } from "./vendor.js";
 var w = (function (e) {
@@ -28,7 +28,7 @@ var w = (function (e) {
 })({});
 (w.News, w.News, w.ShopPromo, Math.floor(Date.now() / 1e3));
 var y = {
-    getter: i({
+    getter: d({
       type: w.News,
       description:
         "Watch very interesting video, with very long, very very interesting and meaningful description!",
@@ -37,7 +37,7 @@ var y = {
     }),
     controls: () => t(o("onClick", "onClose")),
   },
-  [j, C] = b("TeaserModel")(
+  [j, C] = T("TeaserModel")(
     ({ observableModel: e }) =>
       e.primitives([
         "type",
@@ -53,7 +53,7 @@ var y = {
       onClose: e.createCallbackNoArgs("onClose"),
     }),
   ),
-  k = e(c(), 1),
+  k = e(g(), 1),
   W = {
     "media-wrapper": "Teaser_media-wrapper_3d4fdb7e",
     root: "Teaser_root_3d4fdb7e",
@@ -74,35 +74,35 @@ var y = {
     extendedText: "Teaser_extendedText_286b5b73",
     countdown: "Teaser_countdown_40e45fc1",
   },
-  M = T(),
+  M = v(),
   B = "Teaser:Base",
   E = N(function ({ className: e, classNames: t }) {
-    const { model: o, controls: i } = C(),
-      c = o.type.get() || w.News,
-      b = o.postCounter.get(),
-      T = o.text.get(),
+    const { model: o, controls: d } = C(),
+      g = o.type.get() || w.News,
+      T = o.postCounter.get(),
+      v = o.text.get(),
       N = o.description.get(),
       y = o.finishTime.get(),
       j = o.isVideo.get(),
       E = o.image.get(),
       P = n(),
-      S = v.resolve("strings");
+      S = i.resolve("strings");
     const V = (0, k.useCallback)(
         (e) => {
-          (e.stopPropagation(), i.onClose());
+          (e.stopPropagation(), d.onClose());
         },
-        [i],
+        [d],
       ),
       [$, A] = (0, k.useState)(null);
     (0, k.useLayoutEffect)(() => {
       let e;
-      const s = p(h(y || 0), _());
+      const s = x(c(y || 0), b());
       if (!y || s <= 0) return void A(null);
-      const t = Math.floor(d.seconds(s)),
-        o = r(h(y), g(1)) ? u.Extended : u.Long;
-      if ((A({ duration: t, style: o }), o === u.Extended)) {
-        const s = p(h(t + 1), g(1));
-        e = setTimeout(() => A((e) => ({ ...e, style: u.Long })), Math.min(s, a));
+      const t = Math.floor(r.seconds(s)),
+        o = u(c(y), p(1)) ? h.Extended : h.Long;
+      if ((A({ duration: t, style: o }), o === h.Extended)) {
+        const s = x(c(t + 1), p(1));
+        e = setTimeout(() => A((e) => ({ ...e, style: h.Long })), Math.min(s, a));
       }
       return () => {
         e && (clearTimeout(e), (e = void 0));
@@ -128,22 +128,22 @@ var y = {
       }, [E]),
       O
         ? (0, M.jsxs)("div", {
-            className: f(W.base, W[`base__${c}Type`], j && W.base__video, e),
+            className: l(W.base, W[`base__${g}Type`], j && W.base__video, e),
             onClick: function (e) {
-              (P.play("click", { target: B, original: e }), i.onClick());
+              (P.play("click", { target: B, original: e }), d.onClick());
             },
             onMouseEnter: function (e) {
               P.play("mouse-enter", { target: B, original: e });
             },
             children: [
               (0, M.jsx)("div", {
-                className: f(W.contentWrapper, t?.contentWrapper),
+                className: l(W.contentWrapper, t?.contentWrapper),
                 children: (0, M.jsx)("div", {
-                  className: f(W.imageWrapper, t?.imageWrapper),
+                  className: l(W.imageWrapper, t?.imageWrapper),
                   children:
                     L &&
                     (0, M.jsx)("div", {
-                      className: f(W.image, t?.image),
+                      className: l(W.image, t?.image),
                       style: {
                         backgroundImage: `url(${L.path})`,
                         height: `${L.height}rem`,
@@ -152,45 +152,45 @@ var y = {
                     }),
                 }),
               }),
-              (0, M.jsx)("div", { className: f(W.vignette, t?.vignette) }),
+              (0, M.jsx)("div", { className: l(W.vignette, t?.vignette) }),
               (0, M.jsxs)("div", {
-                className: f(W.contentWrapper, t?.contentWrapper),
+                className: l(W.contentWrapper, t?.contentWrapper),
                 children: [
                   (0, M.jsxs)("div", {
-                    className: f(W.title, t?.title),
+                    className: l(W.title, t?.title),
                     children: [
                       S.readOrEmpty("menu.promo.teaser.title"),
-                      Boolean(b) &&
-                        b > 0 &&
-                        (0, M.jsx)(l, {
-                          className: f(W.counter, t?.counter),
-                          value: b,
+                      Boolean(T) &&
+                        T > 0 &&
+                        (0, M.jsx)(m, {
+                          className: l(W.counter, t?.counter),
+                          value: T,
                           size: "small",
                         }),
                     ],
                   }),
-                  (0, M.jsx)(x, {
+                  (0, M.jsx)(f, {
                     type: "close",
                     side: "right",
-                    classNames: { base: f(W.closeButton, t?.closeButton) },
+                    classNames: { base: l(W.closeButton, t?.closeButton) },
                     onClick: V,
                     caption: "",
                   }),
-                  T && (0, M.jsx)("div", { className: f(W.text, t?.text), children: T }),
+                  v && (0, M.jsx)("div", { className: l(W.text, t?.text), children: v }),
                   (N || $) &&
                     (0, M.jsxs)("div", {
                       className: W.bottomContent,
                       children: [
                         N &&
                           (0, M.jsx)("div", {
-                            className: f(W.description, t?.description),
+                            className: l(W.description, t?.description),
                             children: (0, M.jsx)(s, {
                               classMix: W.extendedText,
                               text: N,
                               isTruncationAvailable: !0,
                             }),
                           }),
-                        $ && (0, M.jsx)(m, { className: f(W.countdown, t?.countdown), ...$ }),
+                        $ && (0, M.jsx)(_, { className: l(W.countdown, t?.countdown), ...$ }),
                       ],
                     }),
                 ],

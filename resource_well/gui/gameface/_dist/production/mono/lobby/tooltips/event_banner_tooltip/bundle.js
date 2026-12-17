@@ -1,77 +1,84 @@
 import {
   A as e,
   M as t,
-  Y as a,
-  i as s,
-  k as r,
-  mt as n,
-  n as c,
-  rt as o,
-  st as i,
-  ut as l,
+  Y as s,
+  g as a,
+  j as r,
+  k as n,
+  mt as c,
+  n as o,
+  rt as i,
+  st as l,
+  ut as p,
   y as _,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
-import { r as p } from "../../chunks/vendor.js";
-var [d, m] = t()(
-    ({ observableModel: e }) => ({ root: e.object(), rewards: e.array("rewards") }),
-    o,
-  ),
-  u = "Status_text_7a4f1433",
-  g = "Status_text__column_30d8e61f",
-  v = "Status_dateRange_6692af16",
-  x = "Status_timer_cc0b6c0f",
-  h = a(),
-  b = "full",
-  j = "numeric",
-  N = { [b]: n.DayMonthFull, [j]: n.DayMonthNumeric },
-  f = p(() => {
-    const { model: e } = m(),
-      { state: t, startDate: a, endDate: r } = e.root.get(),
-      n = i,
+import { n as m } from "../../chunks/enums.js";
+import { r as d } from "../../chunks/vendor.js";
+var [u, g] = t()(({ observableModel: e }) => {
+    const t = { root: e.object(), rewards: e.array("rewards") };
+    return {
+      ...t,
+      computes: {
+        isAttachment: r.primitive(() => t.rewards.get()[0]?.value.productType === m.ATTACHMENT),
+      },
+    };
+  }, i),
+  v = "Status_text_7a4f1433",
+  x = "Status_text__column_30d8e61f",
+  h = "Status_dateRange_6692af16",
+  j = "Status_timer_cc0b6c0f",
+  b = s(),
+  N = "full",
+  f = "numeric",
+  A = { [N]: c.DayMonthFull, [f]: c.DayMonthNumeric },
+  w = d(() => {
+    const { model: e } = g(),
+      { state: t, startDate: s, endDate: r } = e.root.get(),
+      n = l,
       c = Math.floor(Date.now() / 1e3);
     switch (t) {
       case "announce":
       case "intro":
-        return (0, h.jsx)(_, {
-          className: l(u, g),
+        return (0, b.jsx)(_, {
+          className: p(v, x),
           text: R.strings.resource_well.tooltips.eventBanner.status.announce(),
           upgradeLegacy: !0,
           params: {
-            dateRange: (0, h.jsx)(_, {
-              className: v,
+            dateRange: (0, b.jsx)(_, {
+              className: h,
               text: R.strings.resource_well.tooltips.eventBanner.status.dateRange(),
               upgradeLegacy: !0,
-              params: { startDate: n(a, N[b]), endDate: n(r, N[b]) },
+              params: { startDate: n(s, A[N]), endDate: n(r, A[N]) },
             }),
           },
         });
       case "inProgress":
-        return (0, h.jsx)(_, {
-          className: u,
+        return (0, b.jsx)(_, {
+          className: v,
           text: R.strings.resource_well.tooltips.eventBanner.status.inProgress(),
           upgradeLegacy: !0,
           params: {
-            timer: (0, h.jsx)(s, {
-              size: s.size.x24x24,
-              type: s.type.accent,
+            timer: (0, b.jsx)(a, {
+              size: a.size.x24x24,
+              type: a.type.accent,
               start: Math.max(r - c, 0),
-              format: s.format.default,
+              format: a.format.default,
             }),
           },
         });
       case "inactive":
-        return (0, h.jsx)(_, {
-          className: l(u, g),
+        return (0, b.jsx)(_, {
+          className: p(v, x),
           text: R.strings.resource_well.tooltips.eventBanner.status.inactive(),
           upgradeLegacy: !0,
           params: {
-            timer: (0, h.jsx)(s, {
-              size: s.size.x24x24,
-              type: s.type.cooldown,
-              start: Math.max(a - c, 0),
-              format: s.format.default,
-              className: x,
+            timer: (0, b.jsx)(a, {
+              size: a.size.x24x24,
+              type: a.type.cooldown,
+              start: Math.max(s - c, 0),
+              format: a.format.default,
+              className: j,
             }),
           },
         });
@@ -91,53 +98,52 @@ var [d, m] = t()(
     divider: "App_divider_629b2bb7",
     status: "App_status_59a9c25",
   },
-  w = p(() => {
-    const { model: e } = m(),
+  B = d(() => {
+    const { model: e } = g(),
       { state: t } = e.root.get(),
-      a = e.rewards.get(),
-      s = a[0]?.value.vehicleName,
-      r = a[1]?.value.vehicleName ?? null;
-    return (0, h.jsxs)("div", {
-      className: l(y.base, y[`base__${t}`]),
+      s = e.rewards.get(),
+      a = s[0]?.value.vehicleName,
+      r = s[1]?.value.vehicleName ?? null,
+      n = e.computes.isAttachment()
+        ? R.strings.resource_well.tooltips.eventBanner.description.singleVehicleAttachment()
+        : R.strings.resource_well.tooltips.eventBanner.description.singleVehicle();
+    return (0, b.jsxs)("div", {
+      className: p(y.base, y[`base__${t}`]),
       children: [
-        (0, h.jsx)("div", { className: y.eventImage }),
-        (0, h.jsx)("div", {
-          className: l(y.content, y.content__top),
-          children: (0, h.jsx)("div", {
+        (0, b.jsx)("div", { className: y.eventImage }),
+        (0, b.jsx)("div", {
+          className: p(y.content, y.content__top),
+          children: (0, b.jsx)("div", {
             className: y.title,
             children: R.strings.resource_well.tooltips.eventBanner.title(),
           }),
         }),
-        (0, h.jsxs)("div", {
-          className: l(y.content, y.content__bottom),
+        (0, b.jsxs)("div", {
+          className: p(y.content, y.content__bottom),
           children: [
-            (0, h.jsx)("div", {
+            (0, b.jsx)("div", {
               className: y.paragraph,
               children:
-                s && r && s !== r
-                  ? (0, h.jsx)(_, {
+                a && r && a !== r
+                  ? (0, b.jsx)(_, {
                       text: R.strings.resource_well.tooltips.eventBanner.description.severalVehicles(),
-                      params: { vehicleName1: s, vehicleName2: r },
+                      params: { vehicleName1: a, vehicleName2: r },
                       upgradeLegacy: !0,
                     })
-                  : (0, h.jsx)(_, {
-                      text: R.strings.resource_well.tooltips.eventBanner.description.singleVehicle(),
-                      params: { vehicleName: s },
-                      upgradeLegacy: !0,
-                    }),
+                  : (0, b.jsx)(_, { text: n, params: { vehicleName: a }, upgradeLegacy: !0 }),
             }),
-            (0, h.jsx)("div", { className: y.divider }),
-            (0, h.jsx)("div", { className: y.status, children: (0, h.jsx)(f, {}) }),
+            (0, b.jsx)("div", { className: y.divider }),
+            (0, b.jsx)("div", { className: y.status, children: (0, b.jsx)(w, {}) }),
           ],
         }),
       ],
     });
   });
 e(
-  (0, h.jsx)(r, {
-    children: (0, h.jsx)(d, {
-      children: (0, h.jsx)(c, {
-        children: (0, h.jsx)(c.Decorator, { children: (0, h.jsx)(w, {}) }),
+  (0, b.jsx)(n, {
+    children: (0, b.jsx)(u, {
+      children: (0, b.jsx)(o, {
+        children: (0, b.jsx)(o.Decorator, { children: (0, b.jsx)(B, {}) }),
       }),
     }),
   }),

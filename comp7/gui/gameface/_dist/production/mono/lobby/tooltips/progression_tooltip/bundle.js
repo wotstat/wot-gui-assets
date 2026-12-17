@@ -1,33 +1,36 @@
 import { r as a } from "../../chunks/rolldown-runtime.js";
 import {
-  $ as e,
-  Bo as i,
-  Cs as n,
-  Ho as t,
-  Mr as s,
-  Na as o,
-  _i as c,
-  fi as r,
-  gi as l,
-  kr as d,
-  q as _,
-  to as m,
-  yo as p,
+  Ar as e,
+  Bo as t,
+  Ds as i,
+  G as n,
+  Ho as s,
+  Hr as o,
+  Na as r,
+  Ss as c,
+  _i as l,
+  fi as d,
+  gi as m,
+  to as _,
+  yo as f,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
-import { a as f, i as u } from "../../chunks/vendor.js";
-/* empty css                  */ import { t as x } from "../../chunks/get_season_name.js";
-import { t as g } from "../../chunks/progress_bar.js";
-import { i as v, o as k, t as h } from "../../chunks/rank_emblem.js";
+import { i as u } from "../../chunks/vendor.js";
+/* empty css                  */ import {
+  n as p,
+  o as g,
+  t as v,
+} from "../../chunks/rank_emblem.js";
+import { t as x } from "../../chunks/qualification_emblem.js";
+import { t as k } from "../../chunks/base_event_state_model.js";
 import { n as j } from "../../chunks/get_division_name.js";
-import { n as b, r as I } from "../../chunks/get_rank_name.js";
-import { t as y } from "../../chunks/qualification_emblem.js";
-import { t as N } from "../../chunks/qualification_battle_item.js";
+import { n as h, r as b } from "../../chunks/get_rank_name.js";
+import { t as N } from "../../chunks/progress_bar.js";
+import { t as I } from "../../chunks/get_season_name.js";
+import { t as y } from "../../chunks/qualification_battle_item.js";
 import { t as C } from "../../chunks/tooltip_decorator.js";
-import { t as A } from "../../chunks/tooltips.module.js";
-n();
-var B = a(u(), 1),
-  [q, T] = c()(({ observableModel: a }) => {
+import { t as B } from "../../chunks/tooltips.module.js";
+var [q, T] = l("ProgressionTooltipModelProvider")(({ observableModel: a }) => {
     const e = {
         root: a.object(),
         divisionInfo: a.object("divisionInfo"),
@@ -37,17 +40,86 @@ var B = a(u(), 1),
         ),
         qualificationBattles: a.array("qualificationModel.battles"),
       },
-      n = l(
+      i = m(
         (a) => {
-          const i = p(e.qualificationBattles.get(), a);
-          if (!i) throw new Error(`qualification battle with index ${a} was not found`);
-          return { ...i };
+          const t = f(e.qualificationBattles.get(), a);
+          if (!t) throw new Error(`qualification battle with index ${a} was not found`);
+          return { ...t };
         },
-        { equals: i },
+        { equals: t },
       );
-    return { ...e, computes: { qualificationBattle: n } };
-  }, t),
-  w = {
+    return { ...e, computes: { qualificationBattle: i } };
+  }, s),
+  w = "ProgressContent_9b1c62e7",
+  A = "ProgressContent_divisionLabel_9609faa",
+  S = "ProgressContent_score_63ca9235",
+  P = "ProgressContent_scoreLabel_7d81661",
+  F = a(r(), 1),
+  Q = u(({ classNames: a }) => {
+    const t = i.resolve("intl"),
+      { model: n } = T(),
+      { rank: s, seasonName: o, currentScore: r } = n.root.get(),
+      { name: c } = n.divisionInfo.get(),
+      l = p(s);
+    return (0, F.jsxs)("div", {
+      className: w,
+      children: [
+        (0, F.jsx)("div", { className: a?.name, children: h(s) }),
+        (0, F.jsx)("div", {
+          className: a?.emblemContainer,
+          children: (0, F.jsx)(v, { seasonName: o, rank: s, size: g.x150, division: c }),
+        }),
+        l
+          ? (0, F.jsx)(e, {
+              text: R.strings.comp7_ext.progressionTooltip.division(),
+              params: { divisionName: j(c) },
+              className: A,
+            })
+          : (0, F.jsxs)(F.Fragment, {
+              children: [
+                (0, F.jsx)("div", { className: S, children: t.formatNumber("integral", r) }),
+                (0, F.jsx)("div", {
+                  className: P,
+                  children: R.strings.comp7_ext.progressionTooltip.ratingScore(),
+                }),
+              ],
+            }),
+      ],
+    });
+  }),
+  L = "GeneralRankContent_92727cfd",
+  G = "GeneralRankContent_formatTextString_df026d57",
+  D = "GeneralRankContent_currentScore_9c8e174f",
+  V = "GeneralRankContent_progressContainer_bd118b91",
+  E = "GeneralRankContent_progressValue_bb513d2f",
+  M = "GeneralRankContent_progressValue__left_7205b5ce",
+  H = "GeneralRankContent_progressValue__right_86d8e17",
+  z = ({ currentScore: a, from: t, to: s }) => {
+    const o = i.resolve("intl");
+    return (0, F.jsxs)("div", {
+      className: L,
+      children: [
+        (0, F.jsx)("div", { className: D, children: o.formatNumber("integral", a) }),
+        (0, F.jsxs)("div", {
+          className: V,
+          children: [
+            (0, F.jsx)("div", { className: c(E, M), children: o.formatNumber("integral", t) }),
+            (0, F.jsx)(N, { size: n.Small, value: a - t, maxValue: s - t }),
+            (0, F.jsx)("div", { className: c(E, H), children: o.formatNumber("integral", s) }),
+          ],
+        }),
+        (0, F.jsx)(e, {
+          text: R.strings.comp7_ext.progressionTooltip.divisionDescription(),
+          params: {
+            fromScore: o.formatNumber("integral", t),
+            toScore: o.formatNumber("integral", s),
+          },
+          className: G,
+        }),
+      ],
+    });
+  },
+  U = {
     base: "RankInactivityBlock_ae45f303",
     heading: "RankInactivityBlock_heading_6a5fa8b",
     inactivityIcon: "RankInactivityBlock_inactivityIcon_45c26c22",
@@ -73,258 +145,196 @@ var B = a(u(), 1),
     blink: "RankInactivityBlock_blink_4aecaefd",
     slideUpIn: "RankInactivityBlock_slideUpIn_4aecaefd",
   },
-  S = a(o(), 1),
-  Q = f(({ className: a }) => {
-    const { model: e } = T(),
-      { rankInactivityCount: i, rankInactivityPointsCount: n, hasRankInactivity: t } = e.root.get();
-    return (0, S.jsxs)("div", {
-      className: (0, B.default)(w.base, t && w.base__active, a),
+  W = u(({ className: a }) => {
+    const { model: t } = T(),
+      { rankInactivityCount: i, rankInactivityPointsCount: n, hasRankInactivity: s } = t.root.get();
+    return (0, F.jsxs)("div", {
+      className: c(U.base, s && U.base__active, a),
       children: [
-        (0, S.jsx)(d, {
+        (0, F.jsx)(e, {
           text: R.strings.comp7_ext.progressionTooltip.rankInactivity.header.active(),
-          binding: { icon: (0, S.jsx)("div", { className: w.inactivityIcon }) },
-          classMix: w.inactivityText,
+          params: { icon: (0, F.jsx)("div", { className: U.inactivityIcon }) },
+          className: U.inactivityText,
         }),
-        (0, S.jsx)(d, {
+        (0, F.jsx)(e, {
           text: R.strings.comp7_ext.progressionTooltip.rankInactivity.description.active(n),
-          binding: { count: n },
-          classMix: w.description,
+          params: { count: n },
+          className: U.description,
         }),
         0 === i
-          ? (0, S.jsx)("div", {
-              className: w.warning,
-              children: (0, S.jsxs)("div", {
-                className: w.warningText,
+          ? (0, F.jsx)("div", {
+              className: U.warning,
+              children: (0, F.jsxs)("div", {
+                className: U.warningText,
                 children: [
-                  (0, S.jsx)("div", { className: w.warningIcon }),
+                  (0, F.jsx)("div", { className: U.warningIcon }),
                   R.strings.comp7_ext.progressionTooltip.rankInactivity.warning(),
                 ],
               }),
             })
-          : (0, S.jsx)(d, {
+          : (0, F.jsx)(e, {
               text: R.strings.comp7_ext.progressionTooltip.rankInactivity.daysLeft(),
-              binding: {
-                rankInactivityCount: (0, S.jsx)("div", { className: w.daysLeftValue, children: i }),
+              params: {
+                rankInactivityCount: (0, F.jsx)("div", { className: U.daysLeftValue, children: i }),
               },
-              classMix: w.daysLeft,
+              className: U.daysLeft,
             }),
       ],
     });
   }),
-  M = "EliteRankContent_34a2bc68",
-  G = "EliteRankContent_score_c1d75b8d",
-  H = "EliteRankContent_scoreLabel_8db99086",
-  L = "EliteRankContent_formatTextString_42aa1ae3",
-  U = ({ rank: a, currentScore: e, fromScore: i, topPercentage: n }) =>
-    (0, S.jsxs)("div", {
-      className: M,
+  O = "ProgressFooter_c796f10",
+  $ = "ProgressFooter_content_dada0c43",
+  J = "ProgressFooter_content__generalRank_3fccd020",
+  K = "ProgressFooter_formatTextString_26053add",
+  X = "ProgressFooter_divider_11e2ccb1",
+  Y = u(() => {
+    const a = i.resolve("intl"),
+      { model: t } = T(),
+      { rank: n, currentScore: s, topPercentage: o, hasRankInactivity: r } = t.root.get(),
+      { from: l, to: d } = t.divisionInfo.get(),
+      m = p(n);
+    return (0, F.jsxs)("div", {
+      className: O,
       children: [
-        (0, S.jsx)("div", { className: G, children: (0, S.jsx)(_, { value: e }) }),
-        (0, S.jsx)("div", {
-          className: H,
-          children: R.strings.comp7_ext.progressionTooltip.ratingScore(),
+        (0, F.jsx)("div", {
+          className: c($, m && J),
+          children: m
+            ? (0, F.jsx)(z, { currentScore: s, from: l, to: d })
+            : (0, F.jsx)(e, {
+                text: b(R.strings.comp7_ext.progressionTooltip.info, n),
+                params: { fromScore: a.formatNumber("integral", l), topPercentage: o },
+                className: K,
+                split: !0,
+              }),
         }),
-        (0, S.jsx)(d, {
-          text: I(R.strings.comp7_ext.progressionTooltip.info, a),
-          binding: { fromScore: (0, S.jsx)(_, { value: i }), topPercentage: n },
-          classMix: L,
-        }),
+        r &&
+          (0, F.jsxs)(F.Fragment, {
+            children: [(0, F.jsx)("div", { className: c(B.divider, X) }), (0, F.jsx)(W, {})],
+          }),
       ],
-    }),
-  V = "GeneralRankContent_236f43e",
-  D = "GeneralRankContent_formatTextString_df026d57",
-  E = "GeneralRankContent_division_1cc026b1",
-  P = "GeneralRankContent_currentScore_9c8e174f",
-  W = "GeneralRankContent_progressContainer_bd118b91",
-  z = "GeneralRankContent_progressValue_bb513d2f",
-  O = "GeneralRankContent_progressValue__left_7205b5ce",
-  F = "GeneralRankContent_progressValue__right_86d8e17",
-  $ = ({ currentScore: a, name: i, from: n, to: t }) =>
-    (0, S.jsxs)("div", {
-      className: V,
-      children: [
-        (0, S.jsx)(s, {
-          text: R.strings.comp7_ext.progressionTooltip.division(),
-          binding: { divisionName: j(i) },
-          classMix: (0, B.default)(D, E),
-        }),
-        (0, S.jsx)("div", { className: P, children: (0, S.jsx)(_, { value: a }) }),
-        (0, S.jsxs)("div", {
-          className: W,
-          children: [
-            (0, S.jsx)("div", {
-              className: (0, B.default)(z, O),
-              children: (0, S.jsx)(_, { value: n }),
-            }),
-            (0, S.jsx)(g, { size: e.Small, value: a - n, maxValue: t - n }),
-            (0, S.jsx)("div", {
-              className: (0, B.default)(z, F),
-              children: (0, S.jsx)(_, { value: t }),
-            }),
-          ],
-        }),
-        (0, S.jsx)(d, {
-          text: R.strings.comp7_ext.progressionTooltip.divisionDescription(),
-          binding: { fromScore: (0, S.jsx)(_, { value: n }), toScore: (0, S.jsx)(_, { value: t }) },
-          classMix: D,
-        }),
-      ],
-    }),
-  J = f(({ index: a, className: e }) => {
-    const { model: i } = T();
-    return (0, S.jsx)(
-      N,
-      { state: i.computes.qualificationBattle(a).state, className: e, size: "x30" },
-      a,
-    );
+    });
   }),
-  K = "QualificationContent_a93ba15f",
-  X = "QualificationContent_qualificationEmblem_3cd08a67",
-  Y = "QualificationContent_counterContainer_53a980e8",
-  Z = "QualificationContent_battlesCount_b3248231",
-  aa = "QualificationContent_counterDivider_bfd76d34",
-  ea = "QualificationContent_counterDescription_d0121394",
-  ia = "QualificationContent_ratingCalculationDescription_33daecb6",
-  na = "QualificationContent_timerIcon_536d35a9",
-  ta = "QualificationContent_battles_e24cc168",
-  sa = "QualificationContent_battle_c53717b7",
-  oa = "QualificationContent_condition_c09fb775",
-  ca = f(({ classNames: a }) => {
+  Z = "QualificationContent_a93ba15f",
+  aa = "QualificationContent_counterContainer_53a980e8",
+  ea = "QualificationContent_battlesCount_b3248231",
+  ta = "QualificationContent_counterDivider_bfd76d34",
+  ia = "QualificationContent_counterDescription_32489b1e",
+  na = u(({ classNames: a }) => {
     const { model: e } = T(),
-      i = e.qualification.battlesCount.get(),
-      n = e.qualification.maxBattlesCount.get(),
-      t = e.qualification.isRatingCalculation.get();
-    return (0, S.jsxs)("div", {
-      className: K,
+      { state: t, seasonName: i } = e.root.get(),
+      n = e.qualification.battlesCount.get(),
+      s = e.qualification.maxBattlesCount.get(),
+      r = e.qualification.isRatingCalculation.get();
+    return (0, F.jsxs)("div", {
+      className: Z,
       children: [
-        (0, S.jsx)("div", {
+        (0, F.jsx)("div", {
           className: a?.name,
           children: R.strings.comp7_ext.progressionTooltip.qualificationName(),
         }),
-        (0, S.jsx)("div", {
+        (0, F.jsx)("div", {
           className: a?.emblemContainer,
-          children: (0, S.jsx)(y, {
-            size: v.x150,
-            seasonName: e.root.get().seasonName,
-            className: X,
-          }),
+          children: (0, F.jsx)(x, { size: g.x150, seasonName: i }),
         }),
-        t
-          ? (0, S.jsx)(s, {
-              text: R.strings.comp7_ext.qualification.ratingCalculationDescription(),
-              binding: { timerIcon: (0, S.jsx)("div", { className: na }) },
-              classMix: ia,
-            })
-          : (0, S.jsxs)(S.Fragment, {
-              children: [
-                (0, S.jsx)(s, {
-                  text: R.strings.comp7_ext.qualification.counter(),
-                  binding: {
-                    battlesCount: (0, S.jsx)("div", { className: Z, children: i }),
-                    divider: (0, S.jsx)("div", { className: aa, children: "/" }),
-                    maxBattlesCount: n,
-                  },
-                  classMix: Y,
-                }),
-                (0, S.jsx)(d, {
-                  text: R.strings.comp7_ext.qualification.counterWithDescription(),
-                  classMix: ea,
-                }),
-              ],
-            }),
-        (0, S.jsx)("div", {
-          className: ta,
-          children: m(e.qualificationBattles.get().length, (a) =>
-            (0, S.jsx)(J, { index: a, className: sa }, a),
-          ),
-        }),
-        !t &&
-          (0, S.jsx)("div", {
-            className: a?.content,
-            children: (0, S.jsx)(s, {
-              text: R.strings.comp7_ext.progressionTooltip.qualification.condition(n),
-              binding: { maxBattlesCount: n },
-              classMix: oa,
-            }),
+        (t === k.SeasonEnd || !r) &&
+          (0, F.jsxs)(F.Fragment, {
+            children: [
+              (0, F.jsx)(o, {
+                text: R.strings.comp7_ext.qualification.counter(),
+                binding: {
+                  battlesCount: (0, F.jsx)("div", { className: ea, children: n }),
+                  divider: (0, F.jsx)("div", { className: ta, children: "/" }),
+                  maxBattlesCount: s,
+                },
+                classMix: aa,
+              }),
+              (0, F.jsx)("div", {
+                className: ia,
+                children: R.strings.comp7_ext.qualification.counterWithDescription(),
+              }),
+            ],
           }),
       ],
     });
   }),
-  ra = {
-    base: "App_7a4328e3",
-    heading: "App_heading_b53f7586",
-    season: "App_season_b7da35e5",
-    rankName: "App_rankName_8672d675",
-    emblemContainer: "App_emblemContainer_393278d9",
-    emblem: "App_emblem_f0b59ee5",
-    content__generalRank: "App_content__generalRank_d6e091c2",
-    divider: "App_divider_2a25d307",
-    redHighlight: "App_redHighlight_71bf6853",
-    fadeIn: "App_fadeIn_0",
-    fadeInThreeQuarters: "App_fadeInThreeQuarters_0",
-    fadeInHalf: "App_fadeInHalf_0",
-    fadeOut: "App_fadeOut_0",
-    fadeInWithScale: "App_fadeInWithScale_0",
-    slideUp: "App_slideUp_0",
-    scale: "App_scale_0",
-    raysAppearance: "App_raysAppearance_0",
-    rotate: "App_rotate_0",
-    "reverse-rotate": "App_reverse-rotate_0",
-    glowAppearance: "App_glowAppearance_0",
-    highlightAppearance: "App_highlightAppearance_0",
-    blink: "App_blink_0",
-    slideUpIn: "App_slideUpIn_0",
-  },
-  la = { name: ra.rankName, content: ra.content, emblemContainer: ra.emblemContainer },
-  da = f(() => {
+  sa = u(({ index: a, className: e }) => {
+    const { model: t } = T();
+    return (0, F.jsx)(
+      y,
+      { state: t.computes.qualificationBattle(a).state, className: e, size: "x30" },
+      a,
+    );
+  }),
+  oa = "QualificationFooter_3f0d598b",
+  ra = "QualificationFooter_timerIcon_99c625bb",
+  ca = "QualificationFooter_ratingCalculationDescription_f0870656",
+  la = "QualificationFooter_battles_4499784f",
+  da = "QualificationFooter_battle_319d994b",
+  ma = "QualificationFooter_condition_3053f201",
+  _a = u(() => {
     const { model: a } = T(),
-      {
-        rank: e,
-        currentScore: i,
-        topPercentage: n,
-        seasonName: t,
-        hasRankInactivity: s,
-        rankInactivityCount: o,
-      } = a.root.get(),
-      { name: c, from: r, to: l } = a.divisionInfo.get(),
-      d = k(e);
-    return (0, S.jsxs)("div", {
-      className: ra.base,
+      t = a.qualification.maxBattlesCount.get(),
+      i = a.qualification.isRatingCalculation.get();
+    return (0, F.jsxs)("div", {
+      className: oa,
       children: [
-        (0, S.jsx)("div", { className: ra.heading, children: R.strings.comp7_ext.featureName() }),
-        (0, S.jsx)("div", { className: ra.season, children: x(t) }),
+        i &&
+          (0, F.jsx)(o, {
+            text: R.strings.comp7_ext.qualification.ratingCalculationDescription(),
+            binding: { timerIcon: (0, F.jsx)("div", { className: ra }) },
+            classMix: ca,
+          }),
+        (0, F.jsx)("div", {
+          className: la,
+          children: _(a.qualificationBattles.get().length, (a) =>
+            (0, F.jsx)(sa, { index: a, className: da }, a),
+          ),
+        }),
+        !i &&
+          (0, F.jsx)(e, {
+            text: R.strings.comp7_ext.progressionTooltip.qualification.condition(t),
+            params: { maxBattlesCount: t },
+            className: ma,
+          }),
+      ],
+    });
+  }),
+  fa = "App_background_6f5f51b6",
+  ua = "App_cf10d0de",
+  pa = "App_base__disabled_0",
+  ga = "App_heading_b53f7586",
+  va = "App_season_b7da35e5",
+  xa = "App_seasonEndLabel_bff07c7b",
+  ka = "App_redHighlight_71bf6853",
+  ja = { name: "App_rankName_8672d675", emblemContainer: "App_emblemContainer_393278d9" },
+  ha = u(() => {
+    const { model: a } = T(),
+      { state: e, seasonName: t, hasRankInactivity: i, rankInactivityCount: n } = a.root.get(),
+      s = e === k.SeasonEnd;
+    return (0, F.jsxs)("div", {
+      className: c(ua, s && pa),
+      children: [
+        (0, F.jsx)("div", { className: fa }),
+        (0, F.jsx)("div", { className: ga, children: R.strings.comp7_ext.featureName() }),
+        (0, F.jsx)("div", { className: va, children: I(t) }),
         a.qualification.isActive.get()
-          ? (0, S.jsx)(ca, { classNames: la })
-          : (0, S.jsxs)(S.Fragment, {
-              children: [
-                (0, S.jsx)("div", { className: ra.rankName, children: b(e) }),
-                (0, S.jsx)("div", {
-                  className: ra.emblemContainer,
-                  children: (0, S.jsx)(h, {
-                    seasonName: t,
-                    rank: e,
-                    size: v.x150,
-                    division: c,
-                    className: ra.emblem,
-                  }),
-                }),
-                (0, S.jsx)("div", {
-                  className: (0, B.default)(ra.content, d && ra.content__generalRank),
-                  children: d
-                    ? (0, S.jsx)($, { currentScore: i, name: c, from: r, to: l })
-                    : (0, S.jsx)(U, { rank: e, fromScore: r, currentScore: i, topPercentage: n }),
-                }),
-                s &&
-                  (0, S.jsxs)(S.Fragment, {
-                    children: [
-                      (0, S.jsx)("div", { className: (0, B.default)(A.divider, ra.divider) }),
-                      (0, S.jsx)(Q, {}),
-                    ],
-                  }),
-              ],
-            }),
-        s && 0 === o && (0, S.jsx)("div", { className: ra.redHighlight }),
+          ? (0, F.jsx)(na, { classNames: ja })
+          : (0, F.jsx)(Q, { classNames: ja }),
+        (() => {
+          switch (e) {
+            case k.SeasonEnd:
+              return (0, F.jsx)("div", {
+                className: xa,
+                children: R.strings.comp7_ext.entryPoint.seasonEnd(),
+              });
+            case k.Qualification:
+              return (0, F.jsx)(_a, {});
+            default:
+              return (0, F.jsx)(Y, {});
+          }
+        })(),
+        ((i && 0 === n) || s) && (0, F.jsx)("div", { className: ka }),
       ],
     });
   });
-r((0, S.jsx)(q, { children: (0, S.jsx)(C, { children: (0, S.jsx)(da, {}) }) }));
+d((0, F.jsx)(q, { children: (0, F.jsx)(C, { children: (0, F.jsx)(ha, {}) }) }));

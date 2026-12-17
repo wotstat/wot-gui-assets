@@ -1,0 +1,4 @@
+[
+    {"type": "Image", "id": "R.images.hot_n_cold.gui.maps.icons.battle.frost_vignette", "path": "img://hot_n_cold/gui/maps/icons/battle/frost_vignette.dds"},
+    {"type": "Image", "id": "R.images.hot_n_cold.gui.maps.icons.battle.hot_vignette", "path": "img://hot_n_cold/gui/maps/icons/battle/hot_vignette.dds"}
+]

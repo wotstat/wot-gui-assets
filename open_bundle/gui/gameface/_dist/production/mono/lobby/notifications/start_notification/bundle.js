@@ -1,14 +1,14 @@
 import {
-  S as e,
-  _ as s,
-  b as a,
+  J as e,
+  S as s,
+  _ as a,
+  b as t,
   d as n,
-  f as t,
-  ht as o,
-  lt as l,
-  n as r,
-  p,
-  q as i,
+  f as o,
+  gt as l,
+  p as r,
+  r as p,
+  ut as i,
   v as c,
   w as d,
   x as m,
@@ -20,44 +20,44 @@ var [_, x] = d()(
     ({ externalModel: e }) => ({ openBundle: e.createCallbackNoArgs("onOpenBundle") }),
   ),
   j = "App_image_95a6abe1",
-  h = "App_9e9b93b",
-  f = "App_wrapper_b2699a8e",
+  f = "App_9e9b93b",
+  h = "App_wrapper_b2699a8e",
   g = "App_base__popup_0",
   A = "App_text_5fad3fdf",
   N = "App_button_70ba73d9",
   v = "App_close_654073f5",
-  k = i(),
+  k = e(),
   y = u(function () {
-    const { model: e, controls: i } = x(),
+    const { model: e, controls: s } = x(),
       { bundleType: d, isPopUp: m, isButtonDisabled: u } = e.root.get(),
       { getExtImage: _, getText: y } = b(d);
-    return (0, k.jsxs)(r, {
-      className: o(h, m && g),
+    return (0, k.jsxs)(p, {
+      className: l(f, m && g),
       children: [
         (0, k.jsxs)("div", {
-          className: f,
+          className: h,
           children: [
             (0, k.jsx)("div", {
               className: j,
               style: { backgroundImage: `url(${_("entryPoint.notification")})` },
             }),
-            (0, k.jsx)(a, {
+            (0, k.jsx)(t, {
               text: y("entryPoint.title"),
               className: A,
               params: { eventName: y("bundle.name") },
             }),
             (0, k.jsx)(n, {
               className: N,
-              size: t.small,
-              onClick: i.openBundle,
-              theme: p.secondary,
+              size: o.small,
+              onClick: s.openBundle,
+              theme: r.secondary,
               disabled: u,
               children: y("entryPoint.button"),
             }),
           ],
         }),
-        m && (0, k.jsx)(s, { size: c.small, onClose: l, className: v }),
+        m && (0, k.jsx)(a, { size: c.small, onClose: i, className: v }),
       ],
     });
   });
-e((0, k.jsx)(_, { children: (0, k.jsx)(m, { children: (0, k.jsx)(y, {}) }) })).then(l);
+s((0, k.jsx)(_, { children: (0, k.jsx)(m, { children: (0, k.jsx)(y, {}) }) })).then(i);

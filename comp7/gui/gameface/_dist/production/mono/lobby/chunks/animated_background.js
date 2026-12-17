@@ -1,29 +1,29 @@
 import { r as a } from "./rolldown-runtime.js";
-import { Cs as s, Ho as e, Na as i, a as n, es as t, i as r, r as m } from "./lib.js";
-import { i as o } from "./vendor.js";
-s();
+import { Ho as s, Na as e, a as i, es as n, i as t, r, ws as m } from "./lib.js";
+import { a as o } from "./vendor.js";
+m();
 var c = a(o(), 1),
   d = "AnimatedBackground_f47e334b",
   h = "AnimatedBackground_rays_caf372e5",
   u = "AnimatedBackground_sunShineCanvas_21aff824",
   g = "AnimatedBackground_staticHighlight_4c4023e9",
-  l = a(i(), 1),
+  l = a(e(), 1),
   f = {
     width: 400,
     height: 400,
     frameCount: 50,
     chunk: { count: 2, rows: 5, columns: 5 },
-    getChunkPath: r("R.images.gui.maps.icons.sequence.sun_shine_big_sprite.sprite_"),
+    getChunkPath: t("R.images.gui.maps.icons.sequence.sun_shine_big_sprite.sprite_"),
   },
-  _ = n(f),
+  _ = i(f),
   j = ({ className: a }) =>
     (0, l.jsx)("div", {
       className: (0, c.default)(d, a),
-      children: t.isHigh()
+      children: n.isHigh()
         ? (0, l.jsxs)(l.Fragment, {
             children: [
-              (0, l.jsx)(m, {
-                onAnimationDone: e,
+              (0, l.jsx)(r, {
+                onAnimationDone: s,
                 width: f.width,
                 height: f.height,
                 frameCount: f.frameCount,

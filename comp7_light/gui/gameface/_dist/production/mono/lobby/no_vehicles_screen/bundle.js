@@ -1,11 +1,11 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
-import { Ai as s, Bo as l, Er as o, Kr as i, Zr as a, oa as c, wr as t } from "../chunks/lib.js";
+import { Ai as s, Er as l, Kr as o, Vo as i, Zr as a, oa as c, wr as t } from "../chunks/lib.js";
 import "../chunks/globals.js";
 import { a as r, o as n } from "../chunks/vendor.js";
 import { t as d } from "../chunks/get_roman_levels.js";
 import { t as m } from "../chunks/schedule_model.js";
 import { t as h } from "../chunks/schedule_subheading.js";
-l();
+i();
 var [_, p] = a()(
     ({ observableModel: e }) => ({ root: e.object(), vehicleLevels: e.array("vehicleLevels") }),
     ({ externalModel: e }) => ({ close: e.createCallbackNoArgs("onClose") }),
@@ -25,7 +25,7 @@ var [_, p] = a()(
       children: [
         (0, N.jsx)("div", {
           className: x,
-          children: o(R.strings.comp7_light.noVehicles.howTo.title(), { levels: e }),
+          children: l(R.strings.comp7_light.noVehicles.howTo.title(), { levels: e }),
         }),
         (0, N.jsx)("div", {
           className: g,
@@ -88,4 +88,4 @@ var [_, p] = a()(
       ],
     });
   });
-i((0, N.jsx)(_, { children: (0, N.jsx)(L, {}) }), { fullScreen: !0 });
+o((0, N.jsx)(_, { children: (0, N.jsx)(L, {}) }), { fullScreen: !0 });

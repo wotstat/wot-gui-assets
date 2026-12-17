@@ -1,59 +1,59 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
-  Bo as a,
-  Co as t,
-  Cs as s,
+  Ar as a,
+  Bo as t,
+  Co as s,
   Do as n,
-  Dr as r,
-  Er as i,
+  Es as r,
+  F as i,
   Fa as o,
-  Fr as c,
-  Gi as l,
-  H as d,
-  Ht as m,
-  Ir as _,
-  Ji as u,
-  K as h,
-  Lr as p,
-  Ma as g,
-  Mr as f,
-  Na as x,
-  Oa as b,
-  Pn as v,
-  Pr as N,
-  Qi as S,
-  Rn as j,
-  Rr as I,
-  So as w,
-  Ta as T,
-  Ts as O,
-  V as M,
-  _i as y,
-  fn as A,
-  fo as C,
-  gi as F,
+  Gi as c,
+  Hr as l,
+  I as d,
+  Ji as m,
+  M as _,
+  Ma as u,
+  Na as h,
+  O as p,
+  Oa as g,
+  Qi as f,
+  Qr as x,
+  So as b,
+  Ss as v,
+  Ta as N,
+  Ur as S,
+  Wr as j,
+  Y as I,
+  Yt as w,
+  _i as T,
+  ai as O,
+  bn as M,
+  ci as A,
+  fo as y,
+  gi as C,
+  gn as F,
   ho as D,
   is as L,
-  jn as z,
-  lr as k,
-  po as B,
-  rt as $,
+  j as z,
+  oi as k,
+  pn as B,
+  po as $,
   to as U,
   vo as W,
-  wt as H,
-  xs as P,
+  ws as H,
+  z as P,
   zi as Q,
 } from "./lib.js";
-import { a as E, t as G } from "./vendor.js";
+import { i as E, t as G } from "./vendor.js";
 import { t as q } from "./use_server_time_polling.js";
-import { n as K, t as V } from "./consts.js";
-import { t as J } from "./divine_glow.js";
-import { t as X } from "./animated_background.js";
-var Y = e(s(), 1),
+import { n as Y, t as J } from "./consts.js";
+import { t as K } from "./divine_glow.js";
+import { t as V } from "./animated_background.js";
+var X = e(H(), 1),
   Z = (function (e) {
     return ((e.OLS = "ols"), (e.WCI = "wci"), (e.NONE = ""), e);
   })({}),
-  ee = (0, Y.createContext)({
+  ee = (0, X.createContext)({
     mainBgPath: "",
     blurBgPath: "",
     prizeFrameBgPath: "",
@@ -70,7 +70,7 @@ var Y = e(s(), 1),
     winnerGlowComponent: null,
   }),
   ae = () => {
-    const e = (0, Y.useContext)(ee);
+    const e = (0, X.useContext)(ee);
     return (
       e ||
         console.error(
@@ -94,9 +94,9 @@ var Y = e(s(), 1),
   ne = (e) => {
     console.error(e.type + ": useKeydownListener hook :: Callback is not defined");
   };
-function re(e = c.NONE, a = ne, t = !1, s = !1) {
-  (0, Y.useEffect)(() => {
-    if (e !== c.NONE)
+function re(e = O.NONE, a = ne, t = !1, s = !1) {
+  (0, X.useEffect)(() => {
+    if (e !== O.NONE)
       return (
         window.addEventListener("keydown", n, t),
         () => {
@@ -105,8 +105,8 @@ function re(e = c.NONE, a = ne, t = !1, s = !1) {
       );
     function n(n) {
       if (n.keyCode === e) {
-        if (!s && _.view.isEventHandled()) return;
-        (_.view.setEventHandled(), a(n), t && n.stopPropagation());
+        if (!s && k.view.isEventHandled()) return;
+        (k.view.setEventHandled(), a(n), t && n.stopPropagation());
       }
     }
   }, [a, e, t, s]);
@@ -138,9 +138,9 @@ function ce(e) {
 }
 var le = "overview",
   de = "schedule",
-  [me, _e] = y()(
+  [me, _e] = T()(
     ({ observableModel: e }) => {
-      const t = {
+      const a = {
           ...e.primitives([
             "overviewState",
             "prizeFund",
@@ -155,37 +155,37 @@ var le = "overview",
           ]),
           schedule: e.arrayClone("schedule"),
           fundDistribution: e.arrayClone("fundDistribution"),
-          currentTab: T.box(le),
-          hasScheduleAnimated: T.box(!1),
+          currentTab: N.box(le),
+          hasScheduleAnimated: N.box(!1),
         },
-        s = F(
+        s = C(
           () => {
-            const e = t.overviewState.get() === te.Live ? 0 : 1,
-              a = 3 + e;
-            return B(t.schedule.get(), (e) => e.matchState === ie.NotStarted).slice(e, a);
+            const e = a.overviewState.get() === te.Live ? 0 : 1,
+              t = 3 + e;
+            return $(a.schedule.get(), (e) => e.matchState === ie.NotStarted).slice(e, t);
           },
-          { equals: a },
+          { equals: t },
         ),
-        r = F(
+        r = C(
           () => {
-            switch (t.overviewState.get()) {
+            switch (a.overviewState.get()) {
               case te.Live:
-                return D(t.schedule.get(), (e) => e.matchState === ie.Live);
+                return D(a.schedule.get(), (e) => e.matchState === ie.Live);
               case te.Schedule:
-                return D(t.schedule.get(), (e) => e.matchState === ie.NotStarted);
+                return D(a.schedule.get(), (e) => e.matchState === ie.NotStarted);
               case te.FinalResult:
-                return w(t.schedule.get());
+                return b(a.schedule.get());
               default:
                 return null;
             }
           },
-          { equals: a },
+          { equals: t },
         ),
-        i = F(
+        i = C(
           () => {
             const e = new Map();
             return (
-              W(t.schedule.get(), (a) => {
+              W(a.schedule.get(), (a) => {
                 const t = new Date(1e3 * a.startOfMatchTimestamp);
                 t.setHours(0, 0, 0, 0);
                 const s = Math.floor(t.getTime() / 1e3);
@@ -194,13 +194,13 @@ var le = "overview",
               Array.from(e.entries()).map(([e, a]) => ({
                 dayTimestamp: e,
                 matches: a,
-                isCompleted: C(a, ({ matchState: e }) => e === ie.Completed),
+                isCompleted: y(a, ({ matchState: e }) => e === ie.Completed),
               }))
             );
           },
-          { equals: a },
+          { equals: t },
         );
-      return { ...t, computes: { closestMatches: s, scheduleByDate: i, overviewMainMatch: r } };
+      return { ...a, computes: { closestMatches: s, scheduleByDate: i, overviewMainMatch: r } };
     },
     ({ model: e, externalModel: a }) => ({
       watchStreamingOne: a.createCallbackNoArgs("onWatchStreamingOne"),
@@ -225,25 +225,25 @@ var le = "overview",
   pe = "Error_comeBack_b7a2fb47",
   ge = "Error_refreshIcon_7f41dcf9",
   fe = "Error_refreshIcon__refreshing_412c83fa",
-  xe = e(x(), 1),
+  xe = e(h(), 1),
   be = E(function () {
     const { model: e, controls: a } = _e(),
       t = e.isRefreshing.get(),
-      { mediaSize: s } = g();
+      { mediaSize: s } = u();
     return (0, xe.jsxs)("div", {
       className: ue,
       children: [
         (0, xe.jsx)("div", { className: he }),
         R.strings.comp7_ext.tournament.error(),
         (0, xe.jsx)("div", { className: pe, children: R.strings.comp7_ext.tournament.comeBack() }),
-        (0, xe.jsxs)(I, {
-          theme: I.themes.secondary,
+        (0, xe.jsxs)(j, {
+          theme: j.themes.secondary,
           onClick: a.refresh,
-          size: s >= o.Large ? I.sizes.medium : I.sizes.small,
+          size: s >= o.Large ? j.sizes.medium : j.sizes.small,
           autoAlignContent: !1,
           disabled: t,
           children: [
-            (0, xe.jsx)("div", { className: P(ge, t && fe) }),
+            (0, xe.jsx)("div", { className: v(ge, t && fe) }),
             t
               ? R.strings.comp7_ext.tournament.refreshing()
               : R.strings.comp7_ext.tournament.refresh(),
@@ -337,13 +337,13 @@ var le = "overview",
         }
       })(a, t, o);
     return (0, xe.jsxs)("div", {
-      className: P(Ie.base, Ie[`base__${t}`], r),
+      className: v(Ie.base, Ie[`base__${t}`], r),
       children: [
         (0, xe.jsx)("div", { className: Ie.image, style: { backgroundImage: `url(${c})` } }),
         n &&
-          (0, xe.jsx)(f, {
+          (0, xe.jsx)(l, {
             text: e || R.strings.comp7_ext.tournament.teamPlaceholder(),
-            classMix: P(Ie.teamName, i?.teamName),
+            classMix: v(Ie.teamName, i?.teamName),
           }),
         s &&
           (0, xe.jsx)("div", {
@@ -384,12 +384,12 @@ var le = "overview",
     slideUpIn: "FundDistribution_slideUpIn_30dbd93f",
   },
   Me = { teamName: Oe.teamName },
-  ye = E(function () {
+  Ae = E(function () {
     const { model: e } = _e(),
       a = e.overviewState.get(),
-      s = e.fundDistribution.get(),
+      t = e.fundDistribution.get(),
       { currencyText: n } = ae(),
-      { logoSize: r } = b(
+      { logoSize: r } = g(
         { logoSize: we.x28 },
         {
           medium: { logoSize: we.x28 },
@@ -398,29 +398,29 @@ var le = "overview",
         },
       );
     return (0, xe.jsxs)("div", {
-      className: P(Oe.base, Oe[`base__${a}`]),
+      className: v(Oe.base, Oe[`base__${a}`]),
       children: [
         (0, xe.jsx)(je, {}),
-        (0, xe.jsx)(f, {
+        (0, xe.jsx)(l, {
           text: R.strings.comp7_ext.tournament.fundDistribution(),
           classMix: Oe.heading,
         }),
         (0, xe.jsx)("div", {
           className: Oe.schedule,
-          children: t(
-            s,
+          children: s(
+            t,
             (
               { teamName: e, logos: a, prize: t, sharedPositionFrom: s, sharedPositionTo: i },
               o,
             ) => {
               const c =
                 i > s
-                  ? p(R.strings.comp7_ext.tournament.placement(), { firstPlace: s, secondPlace: i })
+                  ? S(R.strings.comp7_ext.tournament.placement(), { firstPlace: s, secondPlace: i })
                   : s;
               return (0, xe.jsxs)(
                 "div",
                 {
-                  className: P(Oe.team, Oe[`team__position${s}`]),
+                  className: v(Oe.team, Oe[`team__position${s}`]),
                   children: [
                     (0, xe.jsx)("div", { className: Oe.border }),
                     (0, xe.jsxs)("div", {
@@ -437,7 +437,7 @@ var le = "overview",
                       className: Oe.logo,
                       classNames: Me,
                     }),
-                    (0, xe.jsx)(f, { text: n, binding: { amount: t }, classMix: Oe.prize }),
+                    (0, xe.jsx)(l, { text: n, binding: { amount: t }, classMix: Oe.prize }),
                   ],
                 },
                 o,
@@ -448,7 +448,7 @@ var le = "overview",
       ],
     });
   }),
-  Ae = {
+  ye = {
     base: "LiveMatchFooter_b8275269",
     base__overview: "LiveMatchFooter_base__overview_cb95aa8",
     streamingIcon: "LiveMatchFooter_streamingIcon_27192270",
@@ -473,26 +473,26 @@ var le = "overview",
     blink: "LiveMatchFooter_blink_67aa606f",
     slideUpIn: "LiveMatchFooter_slideUpIn_67aa606f",
   },
-  Ce = E(function ({ buttonSize: e = I.sizes.extraSmall, showSeparator: a = !1 }) {
+  Ce = E(function ({ buttonSize: e = j.sizes.extraSmall, showSeparator: a = !1 }) {
     const { model: t, controls: s } = _e(),
       n = t.streamingWithDrops.get(),
       r = t.streamingWithoutDrops.get(),
       i = t.currentTab.get();
     return (0, xe.jsxs)("div", {
-      className: P(Ae.base, Ae[`base__${i}`]),
+      className: v(ye.base, ye[`base__${i}`]),
       children: [
         (0, xe.jsxs)("div", {
-          className: Ae.streamingOneContainer,
+          className: ye.streamingOneContainer,
           children: [
             (0, xe.jsx)("div", {
-              className: Ae.buttonWrapper,
-              children: (0, xe.jsxs)(I, {
+              className: ye.buttonWrapper,
+              children: (0, xe.jsxs)(j, {
                 onClick: s.watchStreamingOne,
                 size: e,
                 autoAlignContent: !1,
                 children: [
                   (0, xe.jsx)("div", {
-                    className: Ae.streamingIcon,
+                    className: ye.streamingIcon,
                     style: {
                       backgroundImage: `url(${R.images.comp7.gui.maps.icons.tournaments.$dyn(`${n}`)})`,
                     },
@@ -502,33 +502,33 @@ var le = "overview",
               }),
             }),
             (0, xe.jsxs)("div", {
-              className: Ae.streamingOne,
+              className: ye.streamingOne,
               children: [
                 (0, xe.jsx)("div", {
-                  className: Ae.box,
+                  className: ye.box,
                   style: {
                     backgroundImage: `url(${R.images.comp7.gui.maps.icons.tournaments.$dyn(`${n}_box`)})`,
                   },
                 }),
-                (0, xe.jsx)(f, { text: `${R.strings.comp7_ext.tournament.dropsShort.$dyn(n)}` }),
+                (0, xe.jsx)(l, { text: `${R.strings.comp7_ext.tournament.dropsShort.$dyn(n)}` }),
               ],
             }),
           ],
         }),
         a &&
           (0, xe.jsx)("div", {
-            className: Ae.text,
+            className: ye.text,
             children: R.strings.comp7_ext.tournament.separator(),
           }),
-        (0, xe.jsxs)(I, {
+        (0, xe.jsxs)(j, {
           onClick: s.watchStreamingTwo,
-          theme: I.themes.secondary,
+          theme: j.themes.secondary,
           size: e,
           autoAlignContent: !1,
-          className: P(!a && Ae.button),
+          className: v(!a && ye.button),
           children: [
             (0, xe.jsx)("div", {
-              className: Ae.streamingIcon,
+              className: ye.streamingIcon,
               style: {
                 backgroundImage: `url(${R.images.comp7.gui.maps.icons.tournaments.$dyn(`${r}`)})`,
               },
@@ -554,12 +554,12 @@ var le = "overview",
       n = s.overviewState.get(),
       r = s.streamingWithDrops.get(),
       i = e.score > a.score,
-      { size: o } = b(
-        { size: I.sizes.small },
+      { size: o } = g(
+        { size: j.sizes.small },
         {
-          medium: { size: I.sizes.small },
-          large: { size: I.sizes.medium },
-          extraLarge: { size: I.sizes.large },
+          medium: { size: j.sizes.small },
+          large: { size: j.sizes.medium },
+          extraLarge: { size: j.sizes.large },
         },
       );
     switch (n) {
@@ -573,7 +573,7 @@ var le = "overview",
                 backgroundImage: `url(${R.images.comp7.gui.maps.icons.tournaments.$dyn(`${r}_box`)})`,
               },
             }),
-            (0, xe.jsx)(f, { text: `${R.strings.comp7_ext.tournament.drops.$dyn(r)}` }),
+            (0, xe.jsx)(l, { text: `${R.strings.comp7_ext.tournament.drops.$dyn(r)}` }),
           ],
         });
       case te.Live:
@@ -586,7 +586,7 @@ var le = "overview",
               logos: e.logos,
               teamName: e.teamName,
               size: we.x68,
-              className: P(Ue, !i && We),
+              className: v(Ue, !i && We),
             }),
             (0, xe.jsxs)("div", {
               className: ke,
@@ -594,12 +594,12 @@ var le = "overview",
                 (0, xe.jsxs)("div", {
                   className: Re,
                   children: [
-                    (0, xe.jsx)("div", { className: P(Be, i && $e), children: e.score }),
+                    (0, xe.jsx)("div", { className: v(Be, i && $e), children: e.score }),
                     (0, xe.jsx)("div", { className: ze }),
-                    (0, xe.jsx)("div", { className: P(Be, !i && $e), children: a.score }),
+                    (0, xe.jsx)("div", { className: v(Be, !i && $e), children: a.score }),
                   ],
                 }),
-                (0, xe.jsx)(f, {
+                (0, xe.jsx)(l, {
                   text: R.strings.comp7_ext.tournament.bestOf(),
                   binding: { number: t },
                   classMix: Be,
@@ -610,7 +610,7 @@ var le = "overview",
               logos: a.logos,
               teamName: a.teamName,
               size: we.x68,
-              className: P(Ue, i && We),
+              className: v(Ue, i && We),
             }),
           ],
         });
@@ -620,7 +620,7 @@ var le = "overview",
   }),
   Pe = ({ phase: e, round: a, matchStage: t, className: s }) => {
     const { roundRobinText: n } = ae();
-    return (0, xe.jsx)(f, {
+    return (0, xe.jsx)(l, {
       text: t === oe.RoundRobin ? n : `${R.strings.comp7_ext.tournament.$dyn(t)}`,
       binding: { phase: e, round: a },
       classMix: s,
@@ -654,24 +654,24 @@ var le = "overview",
     phase: t,
     round: s,
     startOfMatchTimestamp: n,
-    matchStage: r,
-    overviewState: i,
-    className: o,
+    matchStage: i,
+    overviewState: o,
+    className: c,
   }) {
-    const c = e.score > a.score;
-    switch (i) {
+    const d = e.score > a.score;
+    switch (o) {
       case te.Schedule:
         return (0, xe.jsxs)("div", {
-          className: P(Qe.base, o),
+          className: v(Qe.base, c),
           children: [
-            (0, xe.jsx)(Pe, { matchStage: r, phase: t, round: s, className: Qe.round }),
+            (0, xe.jsx)(Pe, { matchStage: i, phase: t, round: s, className: Qe.round }),
             (0, xe.jsxs)("div", {
               className: Qe.date,
               children: [
-                (0, xe.jsx)(N, { datetime: n, format: O.DayMonthAbbreviated }),
+                (0, xe.jsx)(p, { datetime: n, format: r.DayMonthAbbreviated }),
                 (0, xe.jsx)("div", {
                   className: Qe.time,
-                  children: (0, xe.jsx)(N, { datetime: n, format: O.ShortTime }),
+                  children: (0, xe.jsx)(p, { datetime: n, format: r.ShortTime }),
                 }),
               ],
             }),
@@ -679,21 +679,21 @@ var le = "overview",
         });
       case te.Live:
         return (0, xe.jsxs)("div", {
-          className: P(Qe.base, o),
+          className: v(Qe.base, c),
           children: [
-            (0, xe.jsx)(Pe, { matchStage: r, phase: t, round: s, className: Qe.round }),
+            (0, xe.jsx)(Pe, { matchStage: i, phase: t, round: s, className: Qe.round }),
             (0, xe.jsx)("div", { className: Qe.live }),
           ],
         });
       case te.FinalResult:
         return (0, xe.jsxs)("div", {
-          className: P(Qe.base, Qe.base__finalResult, o),
+          className: v(Qe.base, Qe.base__finalResult, c),
           children: [
-            (0, xe.jsx)(f, {
+            (0, xe.jsx)(l, {
               text: R.strings.comp7_ext.tournament.finalResult(),
               classMix: Qe.round,
             }),
-            (0, xe.jsx)("div", { className: Qe.winner, children: c ? e.teamName : a.teamName }),
+            (0, xe.jsx)("div", { className: Qe.winner, children: d ? e.teamName : a.teamName }),
           ],
         });
       default:
@@ -726,7 +726,7 @@ var le = "overview",
     const { model: s } = _e(),
       { winnerGlowComponent: n } = ae(),
       r = s.overviewState.get(),
-      [i, o] = b(
+      [i, o] = g(
         { logoSize: [we.x192, we.x262] },
         {
           medium: { logoSize: [we.x192, we.x366] },
@@ -735,7 +735,7 @@ var le = "overview",
         },
       ).logoSize;
     return (0, xe.jsx)("div", {
-      className: P(Ge.base, Ge[`base__${r}`]),
+      className: v(Ge.base, Ge[`base__${r}`]),
       children:
         r === te.FinalResult
           ? (0, xe.jsxs)("div", {
@@ -754,7 +754,7 @@ var le = "overview",
                 (0, xe.jsx)(Te, { logos: e.logos, teamName: e.teamName, size: i }),
                 (0, xe.jsx)("div", {
                   className: Ge.textWrapper,
-                  children: (0, xe.jsx)(f, {
+                  children: (0, xe.jsx)(l, {
                     text: R.strings.comp7_ext.tournament.vsBestOf(),
                     binding: { number: t },
                     classMix: Ge.bestOf,
@@ -765,7 +765,7 @@ var le = "overview",
             }),
     });
   }),
-  Ke = {
+  Ye = {
     base: "MatchDetails_9e0f98f8",
     header: "MatchDetails_header_89346ded",
     base__live: "MatchDetails_base__live_bf32d099",
@@ -788,7 +788,7 @@ var le = "overview",
     blink: "MatchDetails_blink_bf32d099",
     slideUpIn: "MatchDetails_slideUpIn_bf32d099",
   },
-  Ve = E(function () {
+  Je = E(function () {
     const { model: e } = _e(),
       a = e.overviewState.get(),
       t = e.computes.overviewMainMatch(),
@@ -796,16 +796,16 @@ var le = "overview",
     if (a === te.Error || !t) return (0, xe.jsx)(be, {});
     const { team1: r, team2: i, bestOf: o } = t;
     return (0, xe.jsxs)("div", {
-      className: P(Ke.base, Ke[`base__${a}`]),
+      className: v(Ye.base, Ye[`base__${a}`]),
       children: [
         (0, xe.jsx)("div", {
-          className: P(Ke.bg, Ke[`bg__${s}`]),
+          className: v(Ye.bg, Ye[`bg__${s}`]),
           style: { backgroundImage: `url('${n}')` },
         }),
         (0, xe.jsxs)("div", {
-          className: Ke.content,
+          className: Ye.content,
           children: [
-            (0, xe.jsx)(Ee, { ...t, overviewState: a, className: Ke.header }),
+            (0, xe.jsx)(Ee, { ...t, overviewState: a, className: Ye.header }),
             (0, xe.jsx)(qe, { team1: r, team2: i, bestOf: o }),
             (0, xe.jsx)(He, { team1: r, team2: i, bestOf: o }),
           ],
@@ -813,9 +813,9 @@ var le = "overview",
       ],
     });
   }),
-  Je = "NextMatch_761307a6",
-  Xe = "NextMatch_date_324e5a0a",
-  Ye = "NextMatch_time_73b66f84",
+  Ke = "NextMatch_761307a6",
+  Ve = "NextMatch_date_324e5a0a",
+  Xe = "NextMatch_time_73b66f84",
   Ze = "NextMatch_teams_d8219813",
   ea = "NextMatch_teamName_df96bd91",
   aa = "NextMatch_textWrapper_6dd0aab3",
@@ -825,16 +825,16 @@ var le = "overview",
   ra = { teamName: ea },
   ia = function ({
     startOfMatchTimestamp: e,
-    team1: a,
-    team2: t,
-    bestOf: s,
-    matchStage: n,
-    phase: r,
-    round: i,
-    className: o,
+    team1: t,
+    team2: s,
+    bestOf: n,
+    matchStage: i,
+    phase: o,
+    round: c,
+    className: l,
   }) {
-    const { topMatchGlowPath: c } = ae(),
-      { logoSize: l } = b(
+    const { topMatchGlowPath: d } = ae(),
+      { logoSize: m } = g(
         { logoSize: we.x48 },
         {
           medium: { logoSize: we.x48 },
@@ -843,37 +843,37 @@ var le = "overview",
         },
       );
     return (0, xe.jsxs)("div", {
-      className: P(Je, o),
-      style: { backgroundImage: na.includes(n) ? `url(${c})` : "" },
+      className: v(Ke, l),
+      style: { backgroundImage: na.includes(i) ? `url(${d})` : "" },
       children: [
         (0, xe.jsxs)("div", {
-          className: Xe,
+          className: Ve,
           children: [
-            (0, xe.jsx)(N, { datetime: e, format: O.DayMonthAbbreviated }),
+            (0, xe.jsx)(p, { datetime: e, format: r.DayMonthAbbreviated }),
             (0, xe.jsx)("div", {
-              className: Ye,
-              children: (0, xe.jsx)(N, { datetime: e, format: O.ShortTime }),
+              className: Xe,
+              children: (0, xe.jsx)(p, { datetime: e, format: r.ShortTime }),
             }),
           ],
         }),
         (0, xe.jsxs)("div", {
           className: Ze,
           children: [
-            (0, xe.jsx)(Te, { teamName: a.teamName, logos: a.logos, size: l, classNames: ra }),
+            (0, xe.jsx)(Te, { teamName: t.teamName, logos: t.logos, size: m, classNames: ra }),
             (0, xe.jsx)("div", {
               className: aa,
-              children: (0, xe.jsx)(k, {
+              children: (0, xe.jsx)(a, {
                 text: R.strings.comp7_ext.tournament.vsBestOf(),
-                params: { number: s },
+                params: { number: n },
                 className: ta,
                 upgradeLegacy: !0,
               }),
             }),
-            (0, xe.jsx)(Te, { teamName: t.teamName, logos: t.logos, size: l, classNames: ra }),
+            (0, xe.jsx)(Te, { teamName: s.teamName, logos: s.logos, size: m, classNames: ra }),
           ],
         }),
         (0, xe.jsx)("div", {
-          children: (0, xe.jsx)(Pe, { matchStage: n, phase: r, round: i, className: sa }),
+          children: (0, xe.jsx)(Pe, { matchStage: i, phase: o, round: c, className: sa }),
         }),
       ],
     });
@@ -908,9 +908,9 @@ var le = "overview",
     const { model: a, controls: t } = _e(),
       s = a.overviewState.get(),
       n = a.computes.closestMatches(),
-      { mediaSize: r } = g();
+      { mediaSize: r } = u();
     return (0, xe.jsxs)("div", {
-      className: P(oa.base, oa[`base__${s}`], e),
+      className: v(oa.base, oa[`base__${s}`], e),
       children: [
         (0, xe.jsx)(je, {}),
         s === te.Error
@@ -932,22 +932,22 @@ var le = "overview",
                 (0, xe.jsxs)("div", {
                   className: oa.heading,
                   children: [
-                    (0, xe.jsx)(f, {
+                    (0, xe.jsx)(l, {
                       text: R.strings.comp7_ext.tournament.comingSoon(),
                       classMix: oa.comingSoon,
                       binding: {
                         addition:
                           n.length > 0 &&
-                          (0, xe.jsx)(h, {
+                          (0, xe.jsx)(P, {
                             content: R.strings.comp7_ext.tournament.comingSoonAddition(),
                             className: oa.addition,
                           }),
                       },
                     }),
-                    (0, xe.jsx)(I, {
-                      theme: I.themes.secondary,
+                    (0, xe.jsx)(j, {
+                      theme: j.themes.secondary,
                       onClick: () => t.updateCurrentTabId(de),
-                      size: r >= o.Large ? I.sizes.medium : I.sizes.small,
+                      size: r >= o.Large ? j.sizes.medium : j.sizes.small,
                       autoAlignContent: !1,
                       children: R.strings.comp7_ext.tournament.viewFull(),
                     }),
@@ -963,9 +963,9 @@ var le = "overview",
                             const a = n[e];
                             return (
                               a &&
-                              (0, Y.createElement)(ia, {
+                              (0, X.createElement)(ia, {
                                 ...a,
-                                className: P(e < 2 && oa.match),
+                                className: v(e < 2 && oa.match),
                                 key: e,
                               })
                             );
@@ -989,8 +989,8 @@ var le = "overview",
   ha = E(() => {
     const { controls: e } = _e(),
       { shopFramePath: a, visitShopHeading: t, visitShopDescription: s } = ae(),
-      { mediaSize: n } = g(),
-      { shopIcon: r } = b(
+      { mediaSize: n } = u(),
+      { shopIcon: r } = g(
         { shopIcon: a.extraSmall },
         {
           small: { shopIcon: a.small },
@@ -1008,14 +1008,14 @@ var le = "overview",
           className: ma,
           children: [
             (0, xe.jsxs)("div", {
-              children: [t, n >= o.Large && (0, xe.jsx)(f, { text: s, classMix: _a })],
+              children: [t, n >= o.Large && (0, xe.jsx)(l, { text: s, classMix: _a })],
             }),
             (0, xe.jsx)("div", {
               className: ua,
-              children: (0, xe.jsx)(I, {
+              children: (0, xe.jsx)(j, {
                 onClick: e.goToShop,
                 autoAlignContent: !1,
-                size: n >= o.Large ? I.sizes.medium : I.sizes.small,
+                size: n >= o.Large ? j.sizes.medium : j.sizes.small,
                 children: R.strings.comp7_ext.tournament.toShop(),
               }),
             }),
@@ -1061,11 +1061,11 @@ var le = "overview",
   Sa = "TokenStore_buttonWrapper_a751996c",
   ja = E(({ className: e }) => {
     const { model: a, controls: t } = _e(),
-      { mediaSize: s } = g(),
+      { mediaSize: s } = u(),
       n = a.serverTimestamp.get(),
-      c = a.tokenStoreAvailabilityTimestamp.get(),
-      d = c - n,
-      m = S(d > 0, {
+      r = a.tokenStoreAvailabilityTimestamp.get(),
+      l = r - n,
+      m = f(l > 0, {
         from: { opacity: 0 },
         enter: { opacity: 1 },
         leave: { opacity: 0 },
@@ -1073,9 +1073,9 @@ var le = "overview",
         exitBeforeEnter: !0,
       });
     return (
-      q(n, c, t.pollServerTime),
+      q(n, r, t.pollServerTime),
       (0, xe.jsxs)("div", {
-        className: P(ga, e),
+        className: v(ga, e),
         children: [
           (0, xe.jsx)(je, {}),
           (0, xe.jsx)("div", { className: fa }),
@@ -1085,22 +1085,22 @@ var le = "overview",
               R.strings.comp7_ext.tournament.tokenStore.ols(),
               m((e, a) =>
                 a
-                  ? (0, xe.jsxs)(l.div, {
+                  ? (0, xe.jsxs)(c.div, {
                       className: ba,
                       style: e,
                       children: [
                         R.strings.comp7_ext.tournament.tokenStore.unavailable(),
                         (0, xe.jsx)("div", { className: va }),
-                        (0, xe.jsx)(i, { duration: d, icon: r.None, classNames: { text: Na } }),
+                        (0, xe.jsx)(i, { duration: l, icon: d.None, classNames: { text: Na } }),
                       ],
                     })
                   : (0, xe.jsx)("div", {
                       className: Sa,
-                      children: (0, xe.jsx)(I, {
+                      children: (0, xe.jsx)(j, {
                         onClick: t.goToTokenStore,
                         autoAlignContent: !1,
-                        theme: I.themes.secondary,
-                        size: s >= o.Large ? I.sizes.medium : I.sizes.small,
+                        theme: j.themes.secondary,
+                        size: s >= o.Large ? j.sizes.medium : j.sizes.small,
                         children: R.strings.comp7_ext.tournament.tokenStore.button.ols(),
                       }),
                     }),
@@ -1145,11 +1145,11 @@ var le = "overview",
       a = e.overviewState.get(),
       t = e.isDynamicPrizePool.get(),
       s = e.lastPrizePoolUpdate.get(),
-      { prizeFrameBgPath: n, tournamentName: r, currencySign: i } = ae();
+      { prizeFrameBgPath: n, tournamentName: i, currencySign: o } = ae();
     return (0, xe.jsxs)("div", {
-      className: P(Ia.base, Ia[`base__${a}`]),
+      className: v(Ia.base, Ia[`base__${a}`]),
       children: [
-        (0, xe.jsx)("div", { className: Ia.matchDetails, children: (0, xe.jsx)(Ve, {}) }),
+        (0, xe.jsx)("div", { className: Ia.matchDetails, children: (0, xe.jsx)(Je, {}) }),
         (0, xe.jsxs)("div", {
           className: Ia.eventDetails,
           children: [
@@ -1162,35 +1162,35 @@ var le = "overview",
                     className: Ia.frameBg,
                     style: { backgroundImage: `url('${n}')` },
                   }),
-                  (0, xe.jsx)(f, {
+                  (0, xe.jsx)(l, {
                     text: R.strings.comp7_ext.tournament.prize(),
                     binding: {
                       addition: (0, xe.jsxs)("div", {
                         className: Ia.prizeAddition,
                         children: [
-                          (0, xe.jsx)(h, {
+                          (0, xe.jsx)(P, {
                             content: R.strings.comp7_ext.tournament.prizeAddition(),
                             className: Ia.addition,
                           }),
                           t &&
-                            (0, xe.jsx)(m, {
-                              body: $(R.strings.comp7_ext.tournament.lastPrizePoolUpdate(), {
-                                lastPrizePoolUpdate: L(s, O.ShortTime),
+                            (0, xe.jsx)(x, {
+                              body: I(R.strings.comp7_ext.tournament.lastPrizePoolUpdate(), {
+                                lastPrizePoolUpdate: L(s, r.ShortTime),
                               }),
                               children: (0, xe.jsx)("div", { className: Ia.tooltipIcon }),
                             }),
                         ],
                       }),
                     },
-                    classMix: P(Ia.text, Ia.text__overflow),
+                    classMix: v(Ia.text, Ia.text__overflow),
                   }),
                   a === te.Error
                     ? (0, xe.jsx)("div", {
                         className: Ia.text,
                         children: R.strings.comp7_ext.dash(),
                       })
-                    : (0, xe.jsx)(f, {
-                        text: i,
+                    : (0, xe.jsx)(l, {
+                        text: o,
                         binding: { amount: e.prizeFund.get() },
                         classMix: Ia.text,
                       }),
@@ -1200,11 +1200,11 @@ var le = "overview",
               className: Ia.container,
               children: [
                 (0, xe.jsx)(ha, {}),
-                r === Z.OLS && (0, xe.jsx)(ja, { className: Ia.tokenStore }),
+                i === Z.OLS && (0, xe.jsx)(ja, { className: Ia.tokenStore }),
               ],
             }),
             a === te.FinalResult
-              ? (0, xe.jsx)(ye, {})
+              ? (0, xe.jsx)(Ae, {})
               : (0, xe.jsx)(ca, { className: Ia.schedule }),
           ],
         }),
@@ -1214,8 +1214,8 @@ var le = "overview",
   Ta = "Counter_a16c7d25",
   Oa = "Counter_5b6ef903",
   Ma = "Counter_score_198f54c8",
-  ya = "Counter_score__winner_fdc5bffa",
-  Aa = "Counter_separator_b7ec0c4a",
+  Aa = "Counter_score__winner_fdc5bffa",
+  ya = "Counter_separator_b7ec0c4a",
   Ca = "Counter_bestOf_4929e990",
   Fa = E(function ({ isCompleted: e, team1Score: a, team2Score: t, bestOf: s }) {
     const n = a > t;
@@ -1226,12 +1226,12 @@ var le = "overview",
           (0, xe.jsxs)("div", {
             className: Oa,
             children: [
-              (0, xe.jsx)("div", { className: P(Ma, n && ya), children: a }),
-              (0, xe.jsx)("div", { className: Aa }),
-              (0, xe.jsx)("div", { className: P(Ma, !n && ya), children: t }),
+              (0, xe.jsx)("div", { className: v(Ma, n && Aa), children: a }),
+              (0, xe.jsx)("div", { className: ya }),
+              (0, xe.jsx)("div", { className: v(Ma, !n && Aa), children: t }),
             ],
           }),
-        (0, xe.jsx)(f, {
+        (0, xe.jsx)(l, {
           text: e
             ? R.strings.comp7_ext.tournament.bestOf()
             : R.strings.comp7_ext.tournament.vsBestOf(),
@@ -1256,8 +1256,8 @@ var le = "overview",
   Ea = "MatchByDate_time_11f525f2",
   Ga = "MatchByDate_loser_90c34627",
   qa = [oe.GrandFinals, oe.UBFinals, oe.LBFinals],
-  Ka = { teamName: Qa },
-  Va = (e, a) => {
+  Ya = { teamName: Qa },
+  Ja = (e, a) => {
     switch (e) {
       case ie.Completed:
         return (0, xe.jsx)("div", {
@@ -1269,13 +1269,13 @@ var le = "overview",
       case ie.NotStarted:
         return (0, xe.jsx)("div", {
           className: Ea,
-          children: (0, xe.jsx)(N, { datetime: a, format: O.ShortTime }),
+          children: (0, xe.jsx)(p, { datetime: a, format: r.ShortTime }),
         });
       default:
         return null;
     }
   },
-  Ja = function ({ match: e }) {
+  Ka = function ({ match: e }) {
     const {
         startOfMatchTimestamp: a,
         team1: t,
@@ -1291,7 +1291,7 @@ var le = "overview",
       m = r === ie.Live,
       { liveBgPath: _, winnerGlowPath: u, topMatchGlowPath: h } = ae(),
       p = r === ie.NotStarted && qa.includes(i),
-      { logoSize: g, liveImage: f } = b(
+      { logoSize: f, liveImage: x } = g(
         { logoSize: m ? we.x68 : we.x48, liveImage: _.small },
         {
           medium: { logoSize: m ? we.x68 : we.x48, liveImage: _.medium },
@@ -1302,14 +1302,14 @@ var le = "overview",
     return (0, xe.jsx)("div", {
       className: Da,
       children: (0, xe.jsxs)("div", {
-        className: P(La, p && za, m && ka),
-        style: { backgroundImage: (p && `url('${h}')`) || (m && `url('${f}')`) || "" },
+        className: v(La, p && za, m && ka),
+        style: { backgroundImage: (p && `url('${h}')`) || (m && `url('${x}')`) || "" },
         children: [
           (0, xe.jsx)("div", { className: Ra }),
           (0, xe.jsxs)("div", {
             className: Ha,
             children: [
-              Va(r, a),
+              Ja(r, a),
               (0, xe.jsxs)("div", {
                 className: Ba,
                 children: [
@@ -1319,10 +1319,10 @@ var le = "overview",
                   (0, xe.jsx)(Te, {
                     teamName: t.teamName,
                     logos: t.logos,
-                    size: g,
+                    size: f,
                     showIsWinner: d && l,
-                    className: P(!d && l && Ga),
-                    classNames: Ka,
+                    className: v(!d && l && Ga),
+                    classNames: Ya,
                   }),
                 ],
               }),
@@ -1341,10 +1341,10 @@ var le = "overview",
                   (0, xe.jsx)(Te, {
                     teamName: s.teamName,
                     logos: s.logos,
-                    size: g,
+                    size: f,
                     showIsWinner: !d && l,
-                    className: P(d && l && Ga),
-                    classNames: Ka,
+                    className: v(d && l && Ga),
+                    classNames: Ya,
                   }),
                 ],
               }),
@@ -1356,39 +1356,39 @@ var le = "overview",
       }),
     });
   },
-  Xa = "DailySchedule_date_a677e43d",
-  Ya = "DailySchedule_arrow_79f2d923",
+  Va = "DailySchedule_date_a677e43d",
+  Xa = "DailySchedule_arrow_79f2d923",
   Za = function ({
     isCompleted: e,
     dayTimestamp: a,
-    matches: s,
+    matches: t,
     isLastDay: n,
-    setNearestMatchRef: r,
-    onAnimationEnd: i,
-    immediate: o,
+    setNearestMatchRef: i,
+    onAnimationEnd: o,
+    immediate: c,
   }) {
-    const [c, l] = (0, Y.useState)(!e);
-    return (0, xe.jsxs)(A, {
-      opened: c,
+    const [l, d] = (0, X.useState)(!e);
+    return (0, xe.jsxs)(w, {
+      opened: l,
       children: [
-        (0, xe.jsxs)(A.Summary, {
-          className: Xa,
-          onClick: () => l(!c),
+        (0, xe.jsxs)(w.Summary, {
+          className: Va,
+          onClick: () => d(!l),
           children: [
-            (0, xe.jsx)(A.Arrow, { className: Ya }),
-            (0, xe.jsx)(N, { datetime: a, format: O.FullDate }),
+            (0, xe.jsx)(w.Arrow, { className: Xa }),
+            (0, xe.jsx)(p, { datetime: a, format: r.FullDate }),
           ],
         }),
-        (0, xe.jsx)(A.AnimatedDetails, {
-          animationSettings: { immediate: o, onRest: i },
-          opened: c,
-          children: t(s, (e, a) => {
-            const t = n && a === s.length - 1;
+        (0, xe.jsx)(w.AnimatedDetails, {
+          animationSettings: { immediate: c, onRest: o },
+          opened: l,
+          children: s(t, (e, a) => {
+            const s = n && a === t.length - 1;
             return (0, xe.jsx)(
               "div",
               {
-                ref: e.matchState !== ie.Completed || t ? r : null,
-                children: (0, xe.jsx)(Ja, { match: e }),
+                ref: e.matchState !== ie.Completed || s ? i : null,
+                children: (0, xe.jsx)(Ka, { match: e }),
               },
               a,
             );
@@ -1401,16 +1401,16 @@ var le = "overview",
   at = "ScheduleTabContent_base__withMask_fbcb0d72",
   tt = E(function () {
     const { model: e, controls: a } = _e(),
-      s = e.overviewState.get(),
+      t = e.overviewState.get(),
       n = e.computes.scheduleByDate(),
       r = e.hasScheduleAnimated.get(),
-      i = (0, Y.useRef)(null),
-      [o, c] = (0, Y.useState)(s === te.FinalResult),
-      d = u(V),
-      m = Q(),
-      [_, h] = (0, Y.useState)(!0),
-      { api: p } = j(),
-      g = (0, Y.useCallback)(() => {
+      i = (0, X.useRef)(null),
+      [o, l] = (0, X.useState)(t === te.FinalResult),
+      d = m(J),
+      _ = Q(),
+      [u, h] = (0, X.useState)(!0),
+      { api: p } = M(),
+      g = (0, X.useCallback)(() => {
         const e = p.getWrapperSize(),
           a = p.contentRef,
           t = p.animationScroll.scrollPosition.get(),
@@ -1426,14 +1426,14 @@ var le = "overview",
           s.getBoundingClientRect().height / 2;
         (0 === t && n < 0) || t === n || p.applyScroll(n, { immediate: r });
       }, [p, r]),
-      f = (0, Y.useCallback)((e) => {
+      f = (0, X.useCallback)((e) => {
         e && !i.current && (i.current = e);
       }, []),
-      x = (0, Y.useCallback)(() => {
-        (p.recalculateContent(), o || (m.run(() => g()), a.setScheduleAnimated(), c(!0)));
-      }, [p, a, m, o, g]);
+      x = (0, X.useCallback)(() => {
+        (p.recalculateContent(), o || (_.run(() => g()), a.setScheduleAnimated(), l(!0)));
+      }, [p, a, _, o, g]);
     return (
-      (0, Y.useEffect)(() => {
+      (0, X.useEffect)(() => {
         const e = (e) => {
           const a = e.value.scrollPosition;
           if (void 0 !== a) {
@@ -1448,11 +1448,11 @@ var le = "overview",
           }
         );
       }, [p]),
-      (0, xe.jsx)(l.div, {
-        className: P(et, _ && at),
+      (0, xe.jsx)(c.div, {
+        className: v(et, u && at),
         style: d,
-        children: (0, xe.jsx)(v, {
-          children: t(n, ({ dayTimestamp: e, matches: a, isCompleted: t }, s) =>
+        children: (0, xe.jsx)(F, {
+          children: s(n, ({ dayTimestamp: e, matches: a, isCompleted: t }, s) =>
             (0, xe.jsx)(
               Za,
               {
@@ -1498,32 +1498,32 @@ var le = "overview",
       t = e.currentTab.get(),
       s = e.overviewState.get(),
       n = e.pageState.get(),
-      r = u(K),
+      r = m(Y),
       { blurBgPath: i } = ae(),
-      o = b({ tabSize: d.small }, { large: { tabSize: d.medium } });
-    var m;
+      o = g({ tabSize: _.small }, { large: { tabSize: _.medium } });
+    var l;
     return (
-      (m = a.close),
-      re(c.ESCAPE, m),
+      (l = a.close),
+      re(O.ESCAPE, l),
       (0, xe.jsx)("div", {
         className: st.base,
         style: { backgroundImage: `url('${i}')` },
-        children: (0, xe.jsx)(l.div, {
-          className: P(st.page, st[`base__${s}`]),
+        children: (0, xe.jsx)(c.div, {
+          className: v(st.page, st[`base__${s}`]),
           style: { ...r },
           children:
             n === se.Loading
-              ? (0, xe.jsx)(H, { message: R.strings.comp7_ext.waitingSpinner.message() })
-              : (0, xe.jsxs)(M, {
+              ? (0, xe.jsx)(A, { message: R.strings.comp7_ext.waitingSpinner.message() })
+              : (0, xe.jsxs)(z, {
                   active: t,
                   theme: "primary",
                   size: o.tabSize,
                   onActiveChange: a.updateCurrentTabId,
                   children: [
-                    (0, xe.jsxs)(M.Switcher, {
+                    (0, xe.jsxs)(z.Switcher, {
                       children: [
                         (0, xe.jsx)(
-                          M.Tab,
+                          z.Tab,
                           {
                             tabId: le,
                             className: st.tab,
@@ -1532,7 +1532,7 @@ var le = "overview",
                           `tab_${le}`,
                         ),
                         (0, xe.jsx)(
-                          M.Tab,
+                          z.Tab,
                           {
                             tabId: de,
                             className: st.tab,
@@ -1542,7 +1542,7 @@ var le = "overview",
                         ),
                       ],
                     }),
-                    (0, xe.jsx)(M.Content, {
+                    (0, xe.jsx)(z.Content, {
                       children: (e) => {
                         switch (e) {
                           case le:
@@ -1550,7 +1550,7 @@ var le = "overview",
                           case de:
                             return s === te.Error
                               ? (0, xe.jsx)(be, {})
-                              : (0, xe.jsx)(z, { children: (0, xe.jsx)(tt, {}) });
+                              : (0, xe.jsx)(B, { children: (0, xe.jsx)(tt, {}) });
                           default:
                             return (console.error("Unreachable branch in tabs"), null);
                         }
@@ -1564,9 +1564,9 @@ var le = "overview",
   }),
   rt = "WinnerGlow_wciWinnerGlow_7c899fb",
   it = "WinnerGlow_olsWinnerGlow_9d477dc8",
-  ot = () => (0, xe.jsx)(X, { className: rt }),
+  ot = () => (0, xe.jsx)(V, { className: rt }),
   ct = () => {
-    const e = u(V);
-    return (0, xe.jsx)(l.div, { className: it, style: e, children: (0, xe.jsx)(J, {}) });
+    const e = m(J);
+    return (0, xe.jsx)(c.div, { className: it, style: e, children: (0, xe.jsx)(K, {}) });
   };
 export { Z as a, me as i, ot as n, ee as o, nt as r, ct as t };

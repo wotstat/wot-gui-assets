@@ -2,8 +2,8 @@ import { r as e } from "../../chunks/rolldown-runtime.js";
 import {
   Bt as t,
   Ma as s,
-  Wn as a,
-  Za as i,
+  Qa as a,
+  Wn as i,
   _r as n,
   fr as r,
   g as o,
@@ -71,7 +71,7 @@ var f = e(m(), 1),
           ],
         });
       case "inactive":
-        return (0, j.jsx)(a, {
+        return (0, j.jsx)(i, {
           text: v.ceasefire(),
           params: {
             timer: (0, j.jsx)(o, {
@@ -95,17 +95,17 @@ var f = e(m(), 1),
                   width: 16,
                   height: 16,
                 }),
-                (0, j.jsx)(a, {
+                (0, j.jsx)(i, {
                   className: b.inactiveDescription,
                   text: R.strings.user_missions.common.daterange.divider(),
-                  params: { startDate: e(c, i.DayMonthFull), endDate: e(m, i.DayMonthFull) },
+                  params: { startDate: e(c, a.DayMonthFull), endDate: e(m, a.DayMonthFull) },
                 }),
               ],
             }),
           ],
         });
       default:
-        return (0, j.jsx)(a, {
+        return (0, j.jsx)(i, {
           text: v.progress(),
           params: {
             timer: (0, j.jsx)(o, {
@@ -120,11 +120,11 @@ var f = e(m(), 1),
   }),
   g = d(() => {
     const { model: e } = x(),
-      { assetsPointer: s, modeState: i } = e.root.get(),
+      { assetsPointer: s, modeState: a } = e.root.get(),
       n = e.performance.get(),
       { dynamicTexts: r } = l(null, { assetsPointer: s });
     return (0, j.jsxs)("div", {
-      className: (0, f.default)(b.base, b[`base__${i}`], b[`base__${n.performanceRisk}`]),
+      className: (0, f.default)(b.base, b[`base__${a}`], b[`base__${n.performanceRisk}`]),
       children: [
         (0, j.jsx)("img", {
           className: b.topContentBg,
@@ -138,8 +138,8 @@ var f = e(m(), 1),
         (0, j.jsxs)("div", {
           className: b.bottomContent,
           children: [
-            (0, j.jsx)(a, { text: r.entryPoint.tooltip.description(), className: b.paragraph }),
-            (0, j.jsx)(a, {
+            (0, j.jsx)(i, { text: r.entryPoint.tooltip.description(), className: b.paragraph }),
+            (0, j.jsx)(i, {
               text: R.strings.fun_random.entryPoint.tooltip.modeDescription(),
               params: {
                 mode: (0, j.jsx)("div", {

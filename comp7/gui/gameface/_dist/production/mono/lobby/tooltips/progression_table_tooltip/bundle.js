@@ -2,45 +2,49 @@ import { r as e } from "../../chunks/rolldown-runtime.js";
 import {
   Bo as a,
   Co as s,
-  Cs as t,
+  Er as t,
   Ho as n,
-  Lr as i,
-  Mr as r,
-  Na as c,
+  Hr as i,
+  Na as r,
+  Ur as c,
   _i as o,
   fi as l,
   gi as d,
   go as _,
-  kr as m,
+  ii as m,
   mo as p,
-  q as b,
-  to as v,
-  xa as k,
-  yo as f,
+  to as b,
+  ws as v,
+  xa as f,
+  yo as k,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
 import { a as x, i as h } from "../../chunks/vendor.js";
-/* empty css                  */ import { r as u } from "../../chunks/enums.js";
-import { i as g, o as I, t as j } from "../../chunks/rank_emblem.js";
+import { r as u } from "../../chunks/enums.js";
+/* empty css                  */ import {
+  n as g,
+  o as I,
+  t as j,
+} from "../../chunks/rank_emblem.js";
 import { t as T } from "../../chunks/get_division_name.js";
 import { i as y, n as w } from "../../chunks/get_rank_name.js";
 import { n as N, t as A } from "../../chunks/get_division_points_step.js";
 import { t as B } from "../../chunks/tooltip_decorator.js";
-var H = e(h(), 1),
-  [U, C] = o("ProgressionTableTooltipModel")(({ observableModel: e }) => {
+var H = e(x(), 1),
+  [U, E] = o("ProgressionTableTooltipModel")(({ observableModel: e }) => {
     const t = { root: e.object(), items: e.array("items") },
       n = d(
         (e) => {
-          const a = f(t.items.get(), e);
+          const a = k(t.items.get(), e);
           if (!a) throw new Error(`progression item with index ${e} was not found`);
           const { hasRankInactivity: s, rank: n, from: i, to: r } = a;
           return { hasRankInactivity: s, rank: n, from: i, to: r };
         },
-        { equals: k.shallow },
+        { equals: f.shallow },
       ),
       i = d(
         (e) => {
-          const a = f(t.items.get(), e);
+          const a = k(t.items.get(), e);
           if (!a) throw new Error(`progression item with index ${e} was not found`);
           return s(a.divisions, (e) => ({ ...e }));
         },
@@ -53,15 +57,15 @@ var H = e(h(), 1),
             s = _(a, (e) => e.state === N.Current);
           return { name: "number" == typeof s ? a[s]?.name : void 0, index: s };
         },
-        { equals: k.shallow },
+        { equals: f.shallow },
       );
     return { ...t, computes: { item: n, divisions: i, currentDivision: r } };
   }, n),
-  M = {
+  S = {
     base: "RankInactivityBlock_d683def8",
     heading: "RankInactivityBlock_heading_82d158ec",
     description: "RankInactivityBlock_description_6907b70d",
-    daysLeft: "RankInactivityBlock_daysLeft_5f9e9940",
+    daysLeft: "RankInactivityBlock_daysLeft_5ade53df",
     fadeIn: "RankInactivityBlock_fadeIn_4aecaefd",
     fadeInThreeQuarters: "RankInactivityBlock_fadeInThreeQuarters_4aecaefd",
     fadeInHalf: "RankInactivityBlock_fadeInHalf_4aecaefd",
@@ -77,44 +81,44 @@ var H = e(h(), 1),
     blink: "RankInactivityBlock_blink_4aecaefd",
     slideUpIn: "RankInactivityBlock_slideUpIn_4aecaefd",
   },
-  S = e(c(), 1),
-  E = x(({ className: e }) => {
-    const { model: a } = C(),
-      { rankInactivityCount: s, rankInactivityPointsCount: t, currentItemIndex: n } = a.root.get(),
-      r = a.computes.item(n).hasRankInactivity;
-    return (0, S.jsx)("div", {
-      className: (0, H.default)(M.base, r && M.base__active, e),
+  C = e(r(), 1),
+  M = h(({ className: e }) => {
+    const { model: a } = E(),
+      { rankInactivityCount: s, rankInactivityPointsCount: n, currentItemIndex: i } = a.root.get(),
+      r = a.computes.item(i).hasRankInactivity;
+    return (0, C.jsx)("div", {
+      className: (0, H.default)(S.base, r && S.base__active, e),
       children: r
-        ? (0, S.jsxs)(S.Fragment, {
+        ? (0, C.jsxs)(C.Fragment, {
             children: [
-              (0, S.jsx)("div", {
-                className: M.heading,
+              (0, C.jsx)("div", {
+                className: S.heading,
                 children:
                   R.strings.comp7_ext.progressionTableTooltip.rankInactivity.header.active(),
               }),
-              (0, S.jsx)(m, {
+              (0, C.jsx)(t, {
                 text: R.strings.comp7_ext.progressionTableTooltip.rankInactivity.description.active(
-                  t,
+                  n,
                 ),
-                binding: { count: t },
-                classMix: M.description,
+                binding: { count: n },
+                classMix: S.description,
               }),
-              (0, S.jsx)(m, {
+              (0, C.jsx)(t, {
                 text: R.strings.comp7_ext.progressionTableTooltip.rankInactivity.daysLeft(),
                 binding: { rankInactivityCount: s },
-                classMix: M.daysLeft,
+                classMix: S.daysLeft,
               }),
             ],
           })
-        : (0, S.jsxs)(S.Fragment, {
+        : (0, C.jsxs)(C.Fragment, {
             children: [
-              (0, S.jsx)("div", {
-                className: M.heading,
+              (0, C.jsx)("div", {
+                className: S.heading,
                 children:
                   R.strings.comp7_ext.progressionTableTooltip.rankInactivity.header.notActive(),
               }),
-              (0, S.jsx)(m, {
-                text: i(
+              (0, C.jsx)(t, {
+                text: c(
                   R.strings.comp7_ext.progressionTableTooltip.rankInactivity.description.notActive(),
                   {
                     rankList: p(
@@ -124,37 +128,37 @@ var H = e(h(), 1),
                     ).join(R.strings.comp7_ext.listSeparator()),
                   },
                 ),
-                classMix: M.description,
+                classMix: S.description,
               }),
             ],
           }),
     });
   }),
-  L = "TableHeader_35da86a5",
-  D = "TableHeader_container_fb71aa54",
-  F = "TableHeader_cell_56183287",
+  D = "TableHeader_35da86a5",
+  F = "TableHeader_container_fb71aa54",
+  L = "TableHeader_cell_56183287",
   $ = "TableHeader_cell__rank_fb9e8504",
-  q = x(({ className: e }) => {
-    const { model: a } = C(),
+  O = h(({ className: e }) => {
+    const { model: a } = E(),
       s = a.computes.divisions(0);
-    return (0, S.jsx)("div", {
-      className: (0, H.default)(L, e),
-      children: (0, S.jsxs)("div", {
-        className: D,
+    return (0, C.jsx)("div", {
+      className: (0, H.default)(D, e),
+      children: (0, C.jsxs)("div", {
+        className: F,
         children: [
-          (0, S.jsx)("div", {
-            className: (0, H.default)(F, $),
+          (0, C.jsx)("div", {
+            className: (0, H.default)(L, $),
             children: R.strings.comp7_ext.progressionTableTooltip.table.heading.rank(),
           }),
-          v(s.length, (e) =>
-            (0, S.jsx)("div", { className: F, children: s[e] ? T(s[e].name) : "" }, e),
+          b(s.length, (e) =>
+            (0, C.jsx)("div", { className: L, children: s[e] ? T(s[e].name) : "" }, e),
           ),
         ],
       }),
     });
   }),
-  O =
-    (t(),
+  P =
+    (v(),
     {
       base: "TableRow_42854519",
       base__active: "TableRow_base__active_48eb2f3",
@@ -182,45 +186,45 @@ var H = e(h(), 1),
       blink: "TableRow_blink_94d4bc08",
       slideUpIn: "TableRow_slideUpIn_94d4bc08",
     }),
-  P = x(({ itemIndex: e }) => {
-    const { model: a } = C(),
+  Q = h(({ itemIndex: e }) => {
+    const { model: a } = E(),
       { topPercentage: s } = a.root.get(),
-      { rank: t, from: n, to: i } = a.computes.item(e),
+      { rank: t, from: n, to: r } = a.computes.item(e),
       c = a.computes.divisions(e),
       o = a.computes.currentDivision();
     switch (t) {
       case u.Sixth:
-        return (0, S.jsx)("div", {
-          className: (0, H.default)(O.cell, O.cell__united),
-          children: (0, S.jsx)(r, {
+        return (0, C.jsx)("div", {
+          className: (0, H.default)(P.cell, P.cell__united),
+          children: (0, C.jsx)(i, {
             text: R.strings.comp7_ext.progressionTableTooltip.topRank(),
             binding: { topPercentage: s },
           }),
         });
       case u.Fifth:
-        return (0, S.jsx)("div", {
-          className: (0, H.default)(O.cell, O.cell__united),
-          children: (0, S.jsx)(r, {
+        return (0, C.jsx)("div", {
+          className: (0, H.default)(P.cell, P.cell__united),
+          children: (0, C.jsx)(i, {
             text: R.strings.comp7_ext.progressionTableTooltip.pointsFrom(),
-            binding: { from: (0, S.jsx)(b, { value: n }) },
+            binding: { from: (0, C.jsx)(m, { value: n }) },
           }),
         });
       default:
-        return (0, S.jsx)(S.Fragment, {
-          children: v(c.length, (e) => {
-            const a = A(n, i, c.length),
+        return (0, C.jsx)(C.Fragment, {
+          children: b(c.length, (e) => {
+            const a = A(n, r, c.length),
               s = n + a * e;
-            return (0, S.jsx)(
+            return (0, C.jsx)(
               "div",
               {
-                className: (0, H.default)(O.cell, O.cell__range),
-                children: (0, S.jsx)(r, {
+                className: (0, H.default)(P.cell, P.cell__range),
+                children: (0, C.jsx)(i, {
                   text: R.strings.comp7_ext.progressionTableTooltip.pointsRange(),
                   binding: {
-                    from: (0, S.jsx)(b, { value: s }),
-                    to: (0, S.jsx)(b, { value: s + a - 1 }),
+                    from: (0, C.jsx)(m, { value: s }),
+                    to: (0, C.jsx)(m, { value: s + a - 1 }),
                   },
-                  classMix: (0, H.default)(O.text, e === o.index && O.text__active),
+                  classMix: (0, H.default)(P.text, e === o.index && P.text__active),
                 }),
               },
               `${e}_${s}`,
@@ -229,43 +233,43 @@ var H = e(h(), 1),
         });
     }
   }),
-  Q = x(({ itemIndex: e, className: a, hasDivider: s = !0 }) => {
-    const { model: t } = C(),
+  W = h(({ itemIndex: e, className: a, hasDivider: s = !0 }) => {
+    const { model: t } = E(),
       { seasonName: n, currentItemIndex: i } = t.root.get(),
       { rank: r } = t.computes.item(e);
-    return (0, S.jsxs)("div", {
-      className: (0, H.default)(O.base, i === e && O.base__active, a),
+    return (0, C.jsxs)("div", {
+      className: (0, H.default)(P.base, i === e && P.base__active, a),
       children: [
-        (0, S.jsxs)("div", {
-          className: O.container,
+        (0, C.jsxs)("div", {
+          className: P.container,
           children: [
-            (0, S.jsxs)("div", {
-              className: (0, H.default)(O.cell, O.cell__rank),
+            (0, C.jsxs)("div", {
+              className: (0, H.default)(P.cell, P.cell__rank),
               children: [
-                (0, S.jsx)(j, { rank: r, size: g.x22, seasonName: n, className: O.rankEmblem }),
-                (0, S.jsx)("div", { className: O.rankName, children: y(r) }),
+                (0, C.jsx)(j, { rank: r, size: I.x22, seasonName: n, className: P.rankEmblem }),
+                (0, C.jsx)("div", { className: P.rankName, children: y(r) }),
               ],
             }),
-            (0, S.jsx)(P, { itemIndex: e }),
+            (0, C.jsx)(Q, { itemIndex: e }),
           ],
         }),
-        s && (0, S.jsx)("div", { className: O.divider }),
+        s && (0, C.jsx)("div", { className: P.divider }),
       ],
     });
   }),
-  W = "Table_24abbb5a",
-  z = x(({ className: e }) => {
-    const { model: a } = C(),
+  q = "Table_24abbb5a",
+  z = h(({ className: e }) => {
+    const { model: a } = E(),
       s = a.items.get().length - 1;
-    return (0, S.jsxs)("div", {
-      className: (0, H.default)(W, e),
+    return (0, C.jsxs)("div", {
+      className: (0, H.default)(q, e),
       children: [
-        (0, S.jsx)(q, {}),
-        v(a.items.get().length, (e) => (0, S.jsx)(Q, { itemIndex: e, hasDivider: e < s }, e)),
+        (0, C.jsx)(O, {}),
+        b(a.items.get().length, (e) => (0, C.jsx)(W, { itemIndex: e, hasDivider: e < s }, e)),
       ],
     });
   }),
-  G = "App_98200e88",
+  G = "App_58e661a6",
   J = "App_timer_c376641d",
   K = "App_timer__active_d318a2be",
   V = "App_container_ec045390",
@@ -278,8 +282,8 @@ var H = e(h(), 1),
   te = "App_rankText_edc4b160",
   ne = "App_division_aae1175d",
   ie = "App_table_a2ca34a1",
-  re = x(() => {
-    const { model: e } = C(),
+  re = h(() => {
+    const { model: e } = E(),
       {
         seasonName: a,
         currentItemIndex: s,
@@ -288,46 +292,46 @@ var H = e(h(), 1),
       } = e.root.get(),
       i = e.computes.item(s),
       r = e.computes.currentDivision(),
-      c = I(i.rank),
+      c = g(i.rank),
       o = w(i.rank) + (c ? `${R.strings.common.common.dot()} ` : "");
-    return (0, S.jsxs)("div", {
+    return (0, C.jsxs)("div", {
       className: G,
       children: [
-        (0, S.jsx)("div", { className: (0, H.default)(J, i.hasRankInactivity && n <= 3 && K) }),
-        (0, S.jsxs)("div", {
+        (0, C.jsx)("div", { className: (0, H.default)(J, i.hasRankInactivity && n <= 3 && K) }),
+        (0, C.jsxs)("div", {
           className: V,
           children: [
-            (0, S.jsxs)("div", {
+            (0, C.jsxs)("div", {
               className: X,
               children: [
-                (0, S.jsx)(j, {
+                (0, C.jsx)(j, {
                   rank: i.rank,
-                  size: g.x150,
+                  size: I.x150,
                   seasonName: a,
                   division: r.name,
                   className: ee,
                 }),
-                (0, S.jsxs)("div", {
+                (0, C.jsxs)("div", {
                   className: ae,
                   children: [
-                    (0, S.jsx)("div", { className: se, children: (0, S.jsx)(b, { value: t }) }),
-                    (0, S.jsxs)("div", {
+                    (0, C.jsx)("div", { className: se, children: (0, C.jsx)(m, { value: t }) }),
+                    (0, C.jsxs)("div", {
                       className: te,
                       children: [
-                        (0, S.jsx)("div", { children: o }),
-                        c && r.name && (0, S.jsx)("div", { className: ne, children: T(r.name) }),
+                        (0, C.jsx)("div", { children: o }),
+                        c && r.name && (0, C.jsx)("div", { className: ne, children: T(r.name) }),
                       ],
                     }),
                   ],
                 }),
               ],
             }),
-            (0, S.jsx)("div", { className: Z }),
-            (0, S.jsx)("div", { className: Y, children: (0, S.jsx)(E, {}) }),
+            (0, C.jsx)("div", { className: Z }),
+            (0, C.jsx)("div", { className: Y, children: (0, C.jsx)(M, {}) }),
           ],
         }),
-        (0, S.jsx)(z, { className: ie }),
+        (0, C.jsx)(z, { className: ie }),
       ],
     });
   });
-l((0, S.jsx)(U, { children: (0, S.jsx)(B, { children: (0, S.jsx)(re, {}) }) }));
+l((0, C.jsx)(U, { children: (0, C.jsx)(B, { children: (0, C.jsx)(re, {}) }) }));

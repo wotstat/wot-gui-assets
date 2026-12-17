@@ -16,5 +16,11 @@
     {"type": "Video", "id": "R.videos.comp7.yearly_style_sixth", "path": "video://comp7/gui/videos/comp7/yearly_style_sixth.webm"},
     {"type": "Video", "id": "R.videos.comp7.yearly_style_sixth_loop", "path": "video://comp7/gui/videos/comp7/yearly_style_sixth_loop.webm"},
     {"type": "Video", "id": "R.videos.comp7.yearly_style_third", "path": "video://comp7/gui/videos/comp7/yearly_style_third.webm"},
-    {"type": "Video", "id": "R.videos.comp7.yearly_style_third_loop", "path": "video://comp7/gui/videos/comp7/yearly_style_third_loop.webm"}
+    {"type": "Video", "id": "R.videos.comp7.yearly_style_third_loop", "path": "video://comp7/gui/videos/comp7/yearly_style_third_loop.webm"},
+    {"type": "Video", "id": "R.videos.hangarEventBanners.event.Comp7EntryPoint.bg_big", "path": "video://comp7/gui/videos/hangarEventBanners/event/Comp7EntryPoint/bg_big.webm"},
+    {"type": "Video", "id": "R.videos.hangarEventBanners.event.Comp7EntryPoint.bg_medium", "path": "video://comp7/gui/videos/hangarEventBanners/event/Comp7EntryPoint/bg_medium.webm"},
+    {"type": "Video", "id": "R.videos.hangarEventBanners.event.Comp7EntryPoint.bg_small", "path": "video://comp7/gui/videos/hangarEventBanners/event/Comp7EntryPoint/bg_small.webm"},
+    {"type": "Video", "id": "R.videos.hangarEventBanners.event.Comp7EntryPoint.adaptive.bg_big", "path": "video://comp7/gui/videos/hangarEventBanners/event/Comp7EntryPoint/adaptive/bg_big.webm"},
+    {"type": "Video", "id": "R.videos.hangarEventBanners.event.Comp7EntryPoint.adaptive.bg_medium", "path": "video://comp7/gui/videos/hangarEventBanners/event/Comp7EntryPoint/adaptive/bg_medium.webm"},
+    {"type": "Video", "id": "R.videos.hangarEventBanners.event.Comp7EntryPoint.adaptive.bg_small", "path": "video://comp7/gui/videos/hangarEventBanners/event/Comp7EntryPoint/adaptive/bg_small.webm"}
 ]

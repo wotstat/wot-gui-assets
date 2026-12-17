@@ -4,7 +4,7 @@ import {
   Nn as t,
   On as a,
   Tn as n,
-  Ya as i,
+  Xa as i,
   _r as o,
   fr as r,
   ga as d,
@@ -104,7 +104,7 @@ var [h, w] = o()(({ observableModel: e }) => {
   O = "Rewards_rewardBase_fc0065c2",
   z = "Rewards_reward_445a79f1",
   U = "Rewards_reward__small_74754faa",
-  Y = R.strings.fun_random.metaProgressionTooltip.reward.header,
+  X = R.strings.fun_random.metaProgressionTooltip.reward.header,
   G = N(() => {
     const { model: e } = w(),
       { status: s } = e.progressionState.get(),
@@ -125,7 +125,7 @@ var [h, w] = o()(({ observableModel: e }) => {
         (0, y.jsx)("div", {
           className: Q,
           children: (0, y.jsx)(t, {
-            text: d ? Y.infinite() : Y.common(),
+            text: d ? X.infinite() : X.common(),
             binding: { stagePoints: a },
           }),
         }),
@@ -216,7 +216,7 @@ var [h, w] = o()(({ observableModel: e }) => {
       ],
     });
   }),
-  X = {
+  Y = {
     base: "CompletedModeContent_6f4f7052",
     noRewardSubTitle: "CompletedModeContent_noRewardSubTitle_9917a1cf",
     noRewardTitle: "CompletedModeContent_noRewardTitle_ae00a2e9",
@@ -229,10 +229,10 @@ var [h, w] = o()(({ observableModel: e }) => {
         assetsPointer: e.assetsPointer.get(),
       });
     return (0, y.jsxs)("div", {
-      className: (0, C.default)(X.base, X[`base__${s}`]),
+      className: (0, C.default)(Y.base, Y[`base__${s}`]),
       children: [
-        (0, y.jsx)("div", { className: X.noRewardSubTitle, children: a.subheader() }),
-        (0, y.jsx)("div", { className: X.noRewardTitle, children: t.header.$dyn(s) }),
+        (0, y.jsx)("div", { className: Y.noRewardSubTitle, children: a.subheader() }),
+        (0, y.jsx)("div", { className: Y.noRewardTitle, children: t.header.$dyn(s) }),
         (0, y.jsx)(J, {}),
       ],
     });

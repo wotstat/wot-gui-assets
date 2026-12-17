@@ -1,0 +1,4 @@
+[
+    {"type": "Layout", "id": "R.views.hot_n_cold.mono.battle_hud.main", "path": "coui://hot_n_cold/gui/gameface/_dist/production/mono/battle_hud/main/main.html", "parameters": {"entrance": "main", "impl": "gameface"}},
+    {"type": "Layout", "id": "R.views.hot_n_cold.mono.lobby.tooltips.modifiers_tooltip", "path": "coui://hot_n_cold/gui/gameface/_dist/production/mono/lobby/tooltips/modifiers_tooltip/modifiers_tooltip.html", "parameters": {"entrance": "modifiers_tooltip", "impl": "gameface"}}
+]

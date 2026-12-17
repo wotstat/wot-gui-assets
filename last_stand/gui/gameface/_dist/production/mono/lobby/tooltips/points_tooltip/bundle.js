@@ -1,21 +1,21 @@
 import { r as s } from "../../chunks/rolldown-runtime.js";
 import {
-  $a as t,
-  Ia as i,
-  To as a,
-  Zn as o,
-  cr as l,
-  hi as e,
-  pr as n,
-  s as d,
-  xo as r,
+  Ba as t,
+  Oo as i,
+  _r as a,
+  fr as o,
+  o as l,
+  ro as e,
+  tr as n,
+  wo as d,
+  yi as r,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
 import { o as p, s as c } from "../../chunks/vendor.js";
-import { t as m } from "../../chunks/string-utils.js";
-import { n as _, t as j } from "../../chunks/story_point.js";
+import { t as _ } from "../../chunks/string-utils.js";
+import { n as m, t as j } from "../../chunks/story_point.js";
 var h = s(c(), 1),
-  [x, v] = n()(({ observableModel: s }) => ({ root: s.object() }), i),
+  [x, v] = a()(({ observableModel: s }) => ({ root: s.object() }), t),
   N = "PointsTooltipApp_84924c5f",
   b = "PointsTooltipApp_header_7f7425e6",
   g = "PointsTooltipApp_icon_908416d9",
@@ -23,112 +23,112 @@ var h = s(c(), 1),
   f = "PointsTooltipApp_description_64355c48",
   A = "PointsTooltipApp_subMenu_7ef1d6f3",
   T = "PointsTooltipApp_itemsHeader_dcd1570",
-  P = "PointsTooltipApp_items_3d5bc950",
-  y = "PointsTooltipApp_item_970f9779",
+  y = "PointsTooltipApp_items_3d5bc950",
+  P = "PointsTooltipApp_item_970f9779",
   D = "PointsTooltipApp_itemValue_b7cb40ec",
   k = "PointsTooltipApp_bottom_158350f5",
   E = "PointsTooltipApp_info_260d1667",
-  G = "PointsTooltipApp_bottomText_b9270a2",
-  O = e(),
-  $ = a.resolve("strings"),
-  w = (s) => (s > 0 ? `+${s}` : s),
-  M = p(function () {
+  O = "PointsTooltipApp_bottomText_b9270a2",
+  w = r(),
+  G = i.resolve("strings"),
+  M = (s) => (s > 0 ? `+${s}` : s),
+  $ = p(function () {
     const { model: s } = v(),
       {
-        isPostBattle: i,
-        endDate: a,
-        effective: l,
-        obelisk: e,
-        missionDaily: n,
-        vehicleDaily: d,
+        isPostBattle: t,
+        endDate: i,
+        effective: a,
+        obelisk: o,
+        missionDaily: l,
+        vehicleDaily: r,
         bundleKey: p,
       } = s.root.get();
-    return (0, O.jsxs)("div", {
+    return (0, w.jsxs)("div", {
       className: (0, h.default)(N),
       lang: R.strings.settings.LANGUAGE_CODE(),
       children: [
-        (0, O.jsx)("div", {
+        (0, w.jsx)("div", {
           className: b,
           children: R.strings.last_stand_tooltips.points.header(),
         }),
-        (0, O.jsx)(j, { size: _.s80x80, classNames: { base: g } }),
-        (0, O.jsx)(o, {
+        (0, w.jsx)(j, { size: m.s80x80, classNames: { base: g } }),
+        (0, w.jsx)(n, {
           className: f,
           text: R.strings.last_stand_tooltips.points.body(),
-          params: { bundle_name: $.readOrEmpty(`R.strings.last_stand_lobby.bundle.name.${p}`) },
+          params: { bundle_name: G.readOrEmpty(`R.strings.last_stand_lobby.bundle.name.${p}`) },
         }),
-        (0, O.jsx)("div", { className: u }),
-        i
-          ? (0, O.jsxs)("div", {
+        (0, w.jsx)("div", { className: u }),
+        t
+          ? (0, w.jsxs)("div", {
               className: A,
               children: [
-                (0, O.jsx)("div", {
+                (0, w.jsx)("div", {
                   className: T,
                   children: R.strings.last_stand_tooltips.points.accrued(),
                 }),
-                (0, O.jsxs)("div", {
-                  className: P,
+                (0, w.jsxs)("div", {
+                  className: y,
                   children: [
-                    l > 0 &&
-                      (0, O.jsxs)("div", {
-                        className: y,
+                    a > 0 &&
+                      (0, w.jsxs)("div", {
+                        className: P,
                         children: [
                           R.strings.last_stand_tooltips.points.effective(),
-                          (0, O.jsxs)("div", { className: D, children: [w(l), " "] }),
+                          (0, w.jsxs)("div", { className: D, children: [M(a), " "] }),
                         ],
                       }),
-                    e > 0 &&
-                      (0, O.jsxs)("div", {
-                        className: y,
+                    o > 0 &&
+                      (0, w.jsxs)("div", {
+                        className: P,
                         children: [
                           R.strings.last_stand_tooltips.points.obelisk(),
-                          (0, O.jsxs)("div", { className: D, children: [w(e), " "] }),
+                          (0, w.jsxs)("div", { className: D, children: [M(o), " "] }),
                         ],
                       }),
-                    n > 0 &&
-                      (0, O.jsxs)("div", {
-                        className: y,
+                    l > 0 &&
+                      (0, w.jsxs)("div", {
+                        className: P,
                         children: [
                           R.strings.last_stand_tooltips.points.missionDaily(),
-                          (0, O.jsxs)("div", { className: D, children: [w(n), " "] }),
+                          (0, w.jsxs)("div", { className: D, children: [M(l), " "] }),
                         ],
                       }),
-                    d > 0 &&
-                      (0, O.jsxs)("div", {
-                        className: y,
+                    r > 0 &&
+                      (0, w.jsxs)("div", {
+                        className: P,
                         children: [
                           R.strings.last_stand_tooltips.points.vehicleDaily(),
-                          (0, O.jsxs)("div", { className: D, children: [w(d), " "] }),
+                          (0, w.jsxs)("div", { className: D, children: [M(r), " "] }),
                         ],
                       }),
                   ],
                 }),
               ],
             })
-          : (0, O.jsx)(O.Fragment, {
-              children: (0, O.jsxs)("div", {
+          : (0, w.jsx)(w.Fragment, {
+              children: (0, w.jsxs)("div", {
                 className: A,
                 children: [
-                  (0, O.jsx)("div", {
+                  (0, w.jsx)("div", {
                     className: T,
                     children: R.strings.last_stand_tooltips.points.howToEarn(),
                   }),
-                  (0, O.jsxs)("div", {
-                    className: P,
+                  (0, w.jsxs)("div", {
+                    className: y,
                     children: [
-                      (0, O.jsx)("div", {
-                        className: y,
+                      (0, w.jsx)("div", {
+                        className: P,
                         children: R.strings.last_stand_tooltips.points.battles(),
                       }),
-                      (0, O.jsx)("div", {
-                        className: y,
+                      (0, w.jsx)("div", {
+                        className: P,
                         children: R.strings.last_stand_tooltips.points.completeMissionDaily(),
                       }),
-                      (0, O.jsx)(o, {
-                        className: y,
+                      (0, w.jsx)(n, {
+                        className: P,
                         text: R.strings.last_stand_tooltips.points.gold(),
                         params: {
-                          bundle_name: $.readOrEmpty(`R.strings.last_stand_lobby.bundle.name.${p}`),
+                          bundle_name: G.readOrEmpty(`R.strings.last_stand_lobby.bundle.name.${p}`),
                         },
                       }),
                     ],
@@ -136,16 +136,16 @@ var h = s(c(), 1),
                 ],
               }),
             }),
-        (0, O.jsx)("div", { className: u }),
-        (0, O.jsxs)("div", {
+        (0, w.jsx)("div", { className: u }),
+        (0, w.jsxs)("div", {
           className: k,
           children: [
-            (0, O.jsx)("div", { className: E }),
-            (0, O.jsx)("div", {
-              className: G,
+            (0, w.jsx)("div", { className: E }),
+            (0, w.jsx)("div", {
+              className: O,
               lang: R.strings.settings.LANGUAGE_CODE(),
-              children: m(R.strings.last_stand_tooltips.points.bottom(), {
-                date: t(a, r.ShortDateTime),
+              children: _(R.strings.last_stand_tooltips.points.bottom(), {
+                date: e(i, d.ShortDateTime),
               }),
             }),
           ],
@@ -153,4 +153,4 @@ var h = s(c(), 1),
       ],
     });
   });
-l((0, O.jsx)(x, { children: (0, O.jsx)(d, { children: (0, O.jsx)(M, {}) }) }));
+o((0, w.jsx)(x, { children: (0, w.jsx)(l, { children: (0, w.jsx)($, {}) }) }));

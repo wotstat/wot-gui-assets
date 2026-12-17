@@ -1,23 +1,23 @@
 import { r as e } from "../../chunks/rolldown-runtime.js";
 import {
-  Cs as s,
-  Ho as a,
-  Hr as i,
-  Mr as n,
-  Na as t,
-  _i as r,
-  fi as o,
-  q as p,
+  Ho as s,
+  Hr as a,
+  Na as i,
+  _i as n,
+  di as t,
+  fi as r,
+  ii as o,
+  ws as d,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
-import { a as c, i as d } from "../../chunks/vendor.js";
-/* empty css                  */ import { o as _ } from "../../chunks/enums.js";
-import { i as l, t as x } from "../../chunks/rank_emblem.js";
+import { a as p, i as c } from "../../chunks/vendor.js";
+import { o as _ } from "../../chunks/enums.js";
+/* empty css                  */ import { o as l, t as x } from "../../chunks/rank_emblem.js";
 import { t as g } from "../../chunks/diff.js";
 import { t as h } from "../../chunks/tooltip_decorator.js";
-s();
-var f = e(d(), 1),
-  [m, A] = r()(({ observableModel: e }) => ({ root: e.object() }), a),
+d();
+var f = e(p(), 1),
+  [m, A] = n()(({ observableModel: e }) => ({ root: e.object() }), s),
   j = {
     base: "App_1452e781",
     base__day: "App_base__day_d1e1e777",
@@ -48,19 +48,19 @@ var f = e(d(), 1),
     blink: "App_blink_0",
     slideUpIn: "App_slideUpIn_0",
   },
-  u = e(t(), 1),
+  u = e(i(), 1),
   b = { [_.Day]: "day", [_.Season]: "season" },
   k = c(function () {
     const { model: e } = A(),
       {
         statisticsMode: s,
-        seasonName: a,
-        rank: i,
+        seasonName: i,
+        rank: n,
         division: t,
         ratingPoints: r,
-        diff: o,
-        maxAchievedRatingPoints: c,
-        dayOfMaxRatingIndex: d,
+        diff: d,
+        maxAchievedRatingPoints: p,
+        dayOfMaxRatingIndex: c,
       } = e.root.get();
     return (0, u.jsxs)("div", {
       className: (0, f.default)(j.base, j[`base__${b[s]}`]),
@@ -68,24 +68,24 @@ var f = e(d(), 1),
         (0, u.jsxs)("div", {
           className: (0, f.default)(j.section, j.section__centered, j.section__rank),
           children: [
-            (0, u.jsx)(x, { rank: i, division: t, seasonName: a, size: l.x150 }),
+            (0, u.jsx)(x, { rank: n, division: t, seasonName: i, size: l.x150 }),
             (0, u.jsx)("div", {
               className: j.indicatorValue,
-              children: (0, u.jsx)(p, { value: s === _.Season ? c : r }),
+              children: (0, u.jsx)(o, { value: s === _.Season ? p : r }),
             }),
             s === _.Season
-              ? (0, u.jsx)(n, {
+              ? (0, u.jsx)(a, {
                   text: R.strings.comp7_ext.rankIndicatorTooltip.season.ratingDescription(),
                   binding: {
-                    dayOfRecord: (0, u.jsx)(n, {
+                    dayOfRecord: (0, u.jsx)(a, {
                       text: R.strings.comp7_ext.rankIndicatorTooltip.season.dayOfRecord(),
-                      binding: { day: d + 1 },
+                      binding: { day: c + 1 },
                       classMix: j.dayText,
                     }),
                   },
                   classMix: (0, f.default)(j.description, j.description__centered),
                 })
-              : (0, u.jsx)(n, {
+              : (0, u.jsx)(a, {
                   text: R.strings.comp7_ext.rankIndicatorTooltip.day.ratingDescription(),
                   classMix: j.ratingDescription,
                 }),
@@ -97,12 +97,12 @@ var f = e(d(), 1),
               (0, u.jsxs)("div", {
                 className: j.bgSection,
                 children: [
-                  (0, u.jsx)(n, {
+                  (0, u.jsx)(a, {
                     text: R.strings.comp7_ext.rankIndicatorTooltip.day.ratingDiff(),
-                    binding: { diff: (0, u.jsx)(g, { value: o }) },
+                    binding: { diff: (0, u.jsx)(g, { value: d }) },
                     classMix: j.heading,
                   }),
-                  (0, u.jsx)(n, {
+                  (0, u.jsx)(a, {
                     text: R.strings.comp7_ext.rankIndicatorTooltip.day.ratingDiffDescription(),
                     classMix: j.description,
                   }),
@@ -111,17 +111,17 @@ var f = e(d(), 1),
               (0, u.jsxs)("div", {
                 className: j.section,
                 children: [
-                  (0, u.jsx)(n, {
+                  (0, u.jsx)(a, {
                     text: R.strings.comp7_ext.rankIndicatorTooltip.day.ratingRecord(),
                     binding: {
                       maxAchievedRatingPoints: (0, u.jsx)("div", {
                         className: j.highlightedValue,
-                        children: (0, u.jsx)(p, { value: c }),
+                        children: (0, u.jsx)(o, { value: p }),
                       }),
                     },
                     classMix: j.heading,
                   }),
-                  (0, u.jsx)(n, {
+                  (0, u.jsx)(a, {
                     text: R.strings.comp7_ext.rankIndicatorTooltip.day.ratingRecordDescription(),
                     classMix: j.description,
                   }),
@@ -132,8 +132,8 @@ var f = e(d(), 1),
       ],
     });
   });
-o(
+r(
   (0, u.jsx)(m, {
-    children: (0, u.jsx)(i, { children: (0, u.jsx)(h, { children: (0, u.jsx)(k, {}) }) }),
+    children: (0, u.jsx)(t, { children: (0, u.jsx)(h, { children: (0, u.jsx)(k, {}) }) }),
   }),
 );

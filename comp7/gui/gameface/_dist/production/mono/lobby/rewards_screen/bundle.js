@@ -3,52 +3,57 @@ import {
   $i as a,
   Bo as s,
   Co as n,
-  Cs as r,
-  F as t,
+  Cr as r,
+  Er as t,
   Fa as d,
   Gi as i,
   Hr as o,
   Ji as l,
   Ki as c,
   Li as _,
-  Lr as p,
-  M as u,
-  Ma as m,
-  Mr as f,
-  Na as h,
-  O as w,
-  Oo as g,
-  Qi as b,
-  Qo as S,
-  Rr as x,
-  _i as k,
-  ca as y,
+  Ma as p,
+  Na as u,
+  Oo as m,
+  Qi as f,
+  Qo as h,
+  Ur as w,
+  Wr as g,
+  Xr as b,
+  Yr as S,
+  _i as x,
+  ca as k,
+  di as y,
   fi as j,
   gi as A,
-  j as N,
-  ko as v,
-  kr as I,
-  li as C,
-  ro as L,
-  to as T,
+  ko as N,
+  ri as v,
+  ro as I,
+  si as C,
+  to as L,
+  ws as T,
   yo as B,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
 import { a as M, i as Q, n as $ } from "../chunks/vendor.js";
-/* empty css               */ import { t as H } from "../chunks/get_button_size.js";
-import { n as U } from "../chunks/get_season_name.js";
-import { r as V } from "../chunks/enums.js";
-import { a as E, i as P, o as Y, t as O } from "../chunks/rank_emblem.js";
-import { n as q, t as W } from "../chunks/get_division_name.js";
-import { i as z, n as D, r as F } from "../chunks/get_rank_name.js";
-import { t as K } from "../chunks/qualification_emblem.js";
-import { n as G, t as J } from "../chunks/vehicle_name.js";
-import { t as X } from "../chunks/qualification_battle_item.js";
-import { t as Z } from "../chunks/get_comp7_reward.js";
-import { t as ee } from "../chunks/animation_api_factory.js";
-import { t as ae } from "../chunks/lace_divider.js";
-import { t as se } from "../chunks/animated_background.js";
-import { t as ne } from "../chunks/close_button.js";
+import { t as H } from "../chunks/close_button.js";
+import { r as U } from "../chunks/enums.js";
+import { t as V } from "../chunks/get_comp7_reward.js";
+import { t as E } from "../chunks/get_button_size.js";
+import { n as P, t as Y } from "../chunks/vehicle_name.js";
+/* empty css               */ import {
+  n as O,
+  o as W,
+  r as q,
+  t as z,
+} from "../chunks/rank_emblem.js";
+import { t as D } from "../chunks/qualification_emblem.js";
+import { n as F, t as K } from "../chunks/get_division_name.js";
+import { i as G, n as J, r as X } from "../chunks/get_rank_name.js";
+import { n as Z } from "../chunks/get_season_name.js";
+import { t as ee } from "../chunks/qualification_battle_item.js";
+import { t as ae } from "../chunks/animation_api_factory.js";
+import { t as se } from "../chunks/lace_divider.js";
+import { t as ne } from "../chunks/animated_background.js";
 var re = (function (e) {
     return (
       (e[(e.Rank = 0)] = "Rank"),
@@ -76,10 +81,10 @@ var re = (function (e) {
       e
     );
   })({}),
-  ie = e(r(), 1),
-  oe = e(Q(), 1),
+  ie = e(T(), 1),
+  oe = e(M(), 1),
   le = [re.RankRewards, re.QualificationRewards],
-  [ce, _e] = k()(
+  [ce, _e] = x()(
     ({ observableModel: e }) => {
       const a = {
           root: e.object(),
@@ -103,13 +108,13 @@ var re = (function (e) {
           },
           { equals: s },
         ),
-        d = A(() => g(a.seasonsResults.get(), (e, a) => e + a.seasonPointsCount, 0)),
+        d = A(() => m(a.seasonsResults.get(), (e, a) => e + a.seasonPointsCount, 0)),
         i = A(() => {
           const { type: e, shopInfoType: s } = a.root.get();
           return le.includes(e) && s !== te.None;
         }),
         o = A(() =>
-          n(a.rankList.get(), (e) => z(e)).join(
+          n(a.rankList.get(), (e) => G(e)).join(
             R.strings.comp7_ext.rewardsScreen.subtitle.qualificationRewardsSeparator(),
           ),
         ),
@@ -138,15 +143,15 @@ var re = (function (e) {
   ),
   pe = "DivisionAchievement_baac6f31",
   ue = "DivisionAchievement_backLayer_419ba39d",
-  me = e(h(), 1),
-  fe = M(({ rankClassname: e }) => {
+  me = e(u(), 1),
+  fe = Q(({ rankClassname: e }) => {
     const { model: a } = _e(),
       { rank: s, division: n, seasonName: r } = a.root.get();
     return (0, me.jsxs)("div", {
       className: pe,
       children: [
-        (0, me.jsx)(se, { className: ue }),
-        (0, me.jsx)(O, { seasonName: r, rank: s, division: n, size: P.x600, className: e }),
+        (0, me.jsx)(ne, { className: ue }),
+        (0, me.jsx)(z, { seasonName: r, rank: s, division: n, size: W.x600, className: e }),
       ],
     });
   }),
@@ -182,12 +187,12 @@ var re = (function (e) {
     [je]: "comp_7_rank_legend",
   },
   Ne = {
-    [V.First]: { start: 0, end: 2 },
-    [V.Second]: { start: 2, end: 4 },
-    [V.Third]: { start: 4, end: 6 },
-    [V.Fourth]: { start: 6, end: 9 },
-    [V.Fifth]: { start: 9, end: 12 },
-    [V.Sixth]: { start: 12, end: 15 },
+    [U.First]: { start: 0, end: 2 },
+    [U.Second]: { start: 2, end: 4 },
+    [U.Third]: { start: 4, end: 6 },
+    [U.Fourth]: { start: 6, end: 9 },
+    [U.Fifth]: { start: 9, end: 12 },
+    [U.Sixth]: { start: 12, end: 15 },
   },
   ve = {
     [re.Rank]: "rank",
@@ -207,64 +212,64 @@ var re = (function (e) {
   Be = "RankAnimation_rankEmblemGhost_667d48b7",
   Me = "RankAnimation_rankEmblemGhost__visible_ec12c9bd",
   Qe = new Set(),
-  $e = M(
+  $e = Q(
     ({
       playerRef: e,
       onKeyframesLoaded: s,
       onAnimationComplete: n,
-      className: r,
-      classNames: t,
+      className: t,
+      classNames: d,
     }) => {
-      const { model: d } = _e(),
-        { rank: i, division: o, seasonName: l } = d.root.get(),
-        c = Ne[i],
-        _ = Y(i),
-        [p, u] = (0, ie.useState)(!1),
-        m = (0, ie.useRef)(!1),
-        f = (0, ie.useCallback)(() => {
-          (e.current?.goToAndStop(c.end), u(!0), n?.(), (m.current = !0));
-        }, [n, e, c.end]),
-        [h, w] = a(() => !e.current?.getCachedKeyframes()?.length || (s?.(), !1));
+      const { model: i } = _e(),
+        { rank: o, division: l, seasonName: c } = i.root.get(),
+        _ = Ne[o],
+        p = O(o),
+        [u, m] = (0, ie.useState)(!1),
+        f = (0, ie.useRef)(!1),
+        w = (0, ie.useCallback)(() => {
+          (e.current?.goToAndStop(_.end), m(!0), n?.(), (f.current = !0));
+        }, [n, e, _.end]),
+        [g, b] = a(() => !e.current?.getCachedKeyframes()?.length || (s?.(), !1));
       return (
-        y(() => (h(), w)),
+        k(() => (g(), b)),
         (0, ie.useEffect)(() => {
           e.current?.onChangeTime((e) => {
-            if (m && !m.current) {
+            if (f && !f.current) {
               const a = Math.trunc(e.currentTime),
                 s = Ae[a];
-              if (a >= c.end) return void f();
-              s && !Qe.has(s) && (S.sound(s), Qe.add(s));
+              if (a >= _.end) return void w();
+              s && !Qe.has(s) && (h.sound(s), Qe.add(s));
             }
           });
-        }, [f, e, c.end]),
+        }, [w, e, _.end]),
         (0, ie.useEffect)(() => {
-          p && S.sound(R.sounds.comp_7_ranks_shine());
-        }, [p]),
+          u && h.sound(R.sounds.comp_7_ranks_shine());
+        }, [u]),
         (0, me.jsxs)("div", {
-          className: (0, oe.default)(Ie, r),
+          className: (0, oe.default)(Ie, t),
           children: [
-            (0, me.jsx)(se, { className: (0, oe.default)(Le, p && Te, t?.backLayer) }),
-            (0, me.jsx)(C, {
-              className: (0, oe.default)(Ce, t?.rank),
-              src: String(R.videos.comp7.$dyn(`rankAnimation_${l}`)),
+            (0, me.jsx)(ne, { className: (0, oe.default)(Le, u && Te, d?.backLayer) }),
+            (0, me.jsx)(r, {
+              className: (0, oe.default)(Ce, d?.rank),
+              src: String(R.videos.comp7.$dyn(`rankAnimation_${c}`)),
               ref: e,
               autoplay: !1,
               preload: "auto",
             }),
-            _ &&
-              (0, me.jsx)(O, {
-                seasonName: l,
-                rank: i,
-                division: o,
-                size: P.x600,
-                className: (0, oe.default)(Ce, Be, p && Me, t?.rank),
+            p &&
+              (0, me.jsx)(z, {
+                seasonName: c,
+                rank: o,
+                division: l,
+                size: W.x600,
+                className: (0, oe.default)(Ce, Be, u && Me, d?.rank),
               }),
           ],
         })
       );
     },
   ),
-  He = M(({ className: e }) => {
+  He = Q(({ className: e }) => {
     const { model: a } = _e(),
       { rank: s } = a.root.get(),
       n = (0, ie.useRef)(null);
@@ -279,10 +284,10 @@ var re = (function (e) {
   Ee = "Achievement_container__withNotice_f69304b3",
   Pe = "Achievement_rank_8fc6e94",
   Ye = "Achievement_notice_17bb36b",
-  Oe = M(() => {
+  Oe = Q(() => {
     const { model: e } = _e(),
       { type: a, hasRankInactivity: s } = e.root.get();
-    (0, ie.useEffect)(() => S.sound(R.sounds.comp_7_new_rank()), []);
+    (0, ie.useEffect)(() => h.sound(R.sounds.comp_7_new_rank()), []);
     const n = l({
       from: { opacity: 0 },
       to: { opacity: 1 },
@@ -313,20 +318,17 @@ var re = (function (e) {
       ],
     });
   }),
-  qe = "AppContainer_a6708fb6",
-  We = "AppContainer_close_8c51fefb",
-  ze = M(
+  We = "AppContainer_a6708fb6",
+  qe = "AppContainer_close_8c51fefb",
+  ze = Q(
     ie.forwardRef(({ children: e, className: a, classNames: s, closeCallback: n }, r) => {
       const { controls: t } = _e();
       return (0, me.jsxs)("div", {
-        className: (0, oe.default)(qe, a),
+        className: (0, oe.default)(We, a),
         ref: r,
         children: [
           e,
-          (0, me.jsx)(ne, {
-            className: (0, oe.default)(We, s?.closeButton),
-            onClick: n ?? t.close,
-          }),
+          (0, me.jsx)(H, { className: (0, oe.default)(qe, s?.closeButton), onClick: n ?? t.close }),
         ],
       });
     }),
@@ -348,28 +350,28 @@ var re = (function (e) {
   Ze = (e) => `${R.strings.comp7_ext.rewardsScreen.subtitle.$dyn(ve[e])}`,
   ea = "Buttons_38c48650",
   aa = "Buttons_button_9889e05c",
-  sa = M(
+  sa = Q(
     ({
       className: e,
       mainButtonText: a = R.strings.comp7_ext.rewardsScreen.button(),
       onClick: s,
     }) => {
       const { model: n, controls: r } = _e(),
-        { mediaSize: t } = m(),
-        d = H(t);
+        { mediaSize: t } = p(),
+        d = E(t);
       return (0, me.jsxs)("div", {
         className: (0, oe.default)(ea, e),
         children: [
-          (0, me.jsx)(x, {
-            theme: x.themes.primary,
+          (0, me.jsx)(g, {
+            theme: g.themes.primary,
             size: d,
             onClick: s ?? r.close,
             className: aa,
             children: a,
           }),
           n.computes.hasShopInfo() &&
-            (0, me.jsx)(x, {
-              theme: x.themes.secondary,
+            (0, me.jsx)(g, {
+              theme: g.themes.secondary,
               size: d,
               onClick: r.openShop,
               className: aa,
@@ -400,14 +402,14 @@ var re = (function (e) {
       }),
     }),
   oa = (e, a) => {
-    const s = R.images.comp7.gui.maps.icons.backgrounds.$dyn(e)?.$dyn(E(a));
+    const s = R.images.comp7.gui.maps.icons.backgrounds.$dyn(e)?.$dyn(q(a));
     return s
       ? `${s}`
       : (console.error(`no background was found for rank ${a}, season ${e}`), R.invalid());
   },
   la = "DivisionApp_achievement_826bdec5",
   ca = "DivisionApp_content_1a0c9a1e",
-  _a = M(() => {
+  _a = Q(() => {
     const { model: e } = _e(),
       { type: a, seasonName: s, rank: n, division: r } = e.root.get();
     return (0, me.jsxs)(ze, {
@@ -418,8 +420,8 @@ var re = (function (e) {
           children: [
             (0, me.jsx)(Je, {
               description: `${R.strings.comp7_ext.rewardsScreen.description.season.$dyn(s)}`,
-              title: (0, me.jsx)(f, { text: Xe(a), binding: { division: q(r) } }),
-              subTitle: (0, me.jsx)(I, { text: Ze(a), binding: { rank: z(n) } }),
+              title: (0, me.jsx)(o, { text: Xe(a), binding: { division: F(r) } }),
+              subTitle: (0, me.jsx)(t, { text: Ze(a), binding: { rank: G(n) } }),
             }),
             (0, me.jsx)("div", { className: la, children: (0, me.jsx)(Oe, {}) }),
             (0, me.jsx)(sa, {}),
@@ -438,7 +440,7 @@ var re = (function (e) {
     ShowHeader: { name: "showHeader", delay: 1e3 },
     ShowFooter: { name: "showFooter", delay: 700 },
   },
-  ua = ee({
+  ua = ae({
     steps: [
       pa.OpeningContent,
       pa.ShowBattlesList,
@@ -468,7 +470,7 @@ var re = (function (e) {
   Ra = "QualificationBackground_rankBg__blurred_e4de0e50",
   ga = "QualificationBackground_rankBg__active_bbd82e51",
   ba = "QualificationBackground_qualification_a4d51d94",
-  Sa = M(() => {
+  Sa = Q(() => {
     const { model: e } = _e(),
       { seasonName: a, rank: s, type: n } = e.root.get(),
       [r, t] = (0, ie.useState)(!1),
@@ -509,15 +511,15 @@ var re = (function (e) {
   })({}),
   ka = "BattleItem_14e04a96",
   ya = "BattleItem_item_b8e00cd3",
-  ja = M(({ index: e, className: a }) => {
+  ja = Q(({ index: e, className: a }) => {
     const { model: s } = _e(),
-      { mediaSize: n } = m(),
+      { mediaSize: n } = p(),
       r = fa(),
       t = 100 * e,
       o = _(),
       l = s.computes.qualificationBattleState(e),
-      [p, u] = (0, ie.useState)("notPlayed"),
-      f = b(p, {
+      [u, m] = (0, ie.useState)("notPlayed"),
+      w = f(u, {
         from: { opacity: 0 },
         enter: { opacity: 1 },
         leave: { opacity: 0 },
@@ -529,7 +531,7 @@ var re = (function (e) {
         const e = (e) => {
           e === pa.FillBattles &&
             o.run(() => {
-              (S.sound(
+              (h.sound(
                 ((e) => {
                   switch (e) {
                     case xa.Victory:
@@ -541,7 +543,7 @@ var re = (function (e) {
                   }
                 })(l),
               ),
-                u(l));
+                m(l));
             }, t);
         };
         return (
@@ -553,11 +555,11 @@ var re = (function (e) {
       }, [r.events, l, o, t]),
       (0, me.jsx)("div", {
         className: (0, oe.default)(ka, a),
-        children: f((e, a) =>
+        children: w((e, a) =>
           (0, me.jsx)(i.div, {
             style: e,
             className: ya,
-            children: (0, me.jsx)(X, { state: a, size: n >= d.Medium ? "x234" : "x173" }),
+            children: (0, me.jsx)(ee, { state: a, size: n >= d.Medium ? "x234" : "x173" }),
           }),
         ),
       })
@@ -570,7 +572,7 @@ var re = (function (e) {
   Ca = "QualificationRank_battleItem_ddd308eb",
   La = "QualificationRank_notice_6d3c429d",
   Ta = { rank: va },
-  Ba = M(() => {
+  Ba = Q(() => {
     const { model: e } = _e(),
       { hasRankInactivity: a } = e.root.get(),
       s = (0, ie.useRef)(null),
@@ -580,7 +582,7 @@ var re = (function (e) {
         const e = (e) => {
           switch (e) {
             case pa.OpeningContent:
-              S.sound(R.sounds.comp_7_rank_appear());
+              h.sound(R.sounds.comp_7_rank_appear());
               break;
             case pa.ShowRank:
               s.current?.goToAndPlay(0);
@@ -607,7 +609,7 @@ var re = (function (e) {
           }),
           (0, me.jsx)("div", {
             className: Ia,
-            children: T(e.qualificationBattles.get().length, (e) =>
+            children: L(e.qualificationBattles.get().length, (e) =>
               (0, me.jsx)(ja, { index: e, className: Ca }, e),
             ),
           }),
@@ -637,7 +639,7 @@ var re = (function (e) {
     blink: "QualificationApp_blink_fcf3f670",
     slideUpIn: "QualificationApp_slideUpIn_fcf3f670",
   },
-  Qa = M(() => {
+  Qa = Q(() => {
     const { model: e } = _e(),
       { type: a, rank: s, division: n } = e.root.get();
     return (0, me.jsxs)(me.Fragment, {
@@ -645,11 +647,11 @@ var re = (function (e) {
         (0, me.jsx)(Je, {
           className: Ma.header,
           description: R.strings.comp7_ext.rewardsScreen.description.qualificationEnded(),
-          title: (0, me.jsx)(I, {
+          title: (0, me.jsx)(t, {
             text: Xe(a),
-            binding: { rankUpperName: F(R.strings.comp7_ext.rankUpper, s) },
+            binding: { rankUpperName: X(R.strings.comp7_ext.rankUpper, s) },
           }),
-          subTitle: Y(s) ? W(n) : void 0,
+          subTitle: O(s) ? K(n) : void 0,
         }),
         (0, me.jsx)("div", { className: Ma.qualificationRank, children: (0, me.jsx)(Ba, {}) }),
       ],
@@ -676,7 +678,7 @@ var re = (function (e) {
   },
   Ha = (e, a = 0) => ({ appear: a + 400 + 200 * e, enter: 600 }),
   Ua = () => {
-    S.sound(R.sounds.bp_reward());
+    h.sound(R.sounds.bp_reward());
   },
   Va = ({ rewardIndex: e, delay: a = 0, children: s }) => {
     const n = (0, ie.useRef)(null);
@@ -694,26 +696,26 @@ var re = (function (e) {
   Pa = "AdditionalRewards_reward_f7b41ae4",
   Ya = "AdditionalRewards_vehiclesRentBase_3afa6e1a",
   Oa = "AdditionalRewards_vehiclesRentLabel_bed51da4",
-  qa = ({ delay: e, onAnimationComplete: a, className: s, classNames: r }) => {
+  Wa = ({ delay: e, onAnimationComplete: a, className: s, classNames: r }) => {
     const { model: t } = _e(),
-      { mediaSize: i } = m(),
-      o = i >= d.Medium ? u.Big : u.Small,
+      { mediaSize: i } = p(),
+      o = i >= d.Medium ? C.Big : C.Small,
       l = t.additionalRewards.get().length,
       c = l > 10;
-    const { appear: _, enter: f } = Ha(Math.min(t.additionalRewards.get().length, 10), e),
-      h = f + _;
+    const { appear: _, enter: u } = Ha(Math.min(t.additionalRewards.get().length, 10), e),
+      m = u + _;
     (0, ie.useEffect)(
       () =>
-        L(() => {
+        I(() => {
           a?.();
-        }, h),
-      [h, a],
+        }, m),
+      [m, a],
     );
-    const g = c ? [...v(t.additionalRewards.get(), 0, 8)] : t.additionalRewards.get();
+    const f = c ? [...N(t.additionalRewards.get(), 0, 8)] : t.additionalRewards.get();
     return (0, me.jsxs)("div", {
       className: (0, oe.default)(Ea, s),
       children: [
-        n(g, (a, s) => {
+        n(f, (a, s) => {
           const n = "vehicles_rent" === a.name;
           return (0, me.jsx)(
             Va,
@@ -722,8 +724,8 @@ var re = (function (e) {
               delay: e,
               children: (0, me.jsx)("div", {
                 className: (0, oe.default)(Pa, r?.reward),
-                children: (0, me.jsx)(w, {
-                  ...Z({ reward: a, size: o }),
+                children: (0, me.jsx)(b, {
+                  ...V({ reward: a, size: o }),
                   className: (0, oe.default)(n && Ya),
                   classNames: { info: (0, oe.default)(n && Oa) },
                 }),
@@ -734,15 +736,15 @@ var re = (function (e) {
         }),
         c &&
           (0, me.jsx)(Va, {
-            rewardIndex: g.length,
+            rewardIndex: f.length,
             delay: e,
             children: (0, me.jsx)("div", {
               className: Pa,
-              children: (0, me.jsx)(w, {
+              children: (0, me.jsx)(b, {
                 name: "",
                 image: `R.images.gui.maps.icons.quests.bonuses.${o}.default`,
                 size: o,
-                value: p(R.strings.tooltips.quests.awards.additional.bottom(), {
+                value: w(R.strings.tooltips.quests.awards.additional.bottom(), {
                   count: l - 10 + 1,
                 }),
                 tooltipArgs: {
@@ -755,7 +757,7 @@ var re = (function (e) {
       ],
     });
   },
-  Wa = {
+  qa = {
     base: "MainRewards_c825d49e",
     ribbon: "MainRewards_ribbon_47967960",
     fadeIn: "MainRewards_fadeIn_56da68ed",
@@ -785,47 +787,47 @@ var re = (function (e) {
     blink: "MainRewards_blink_56da68ed",
     slideUpIn: "MainRewards_slideUpIn_56da68ed",
   },
-  za = { periodicIcon: Wa.rewardTimer, info: Wa.rewardInfo },
-  Da = M(({ className: e, classNames: a, rewardClassNames: s, onAnimationComplete: r }) => {
+  za = { periodicIcon: qa.rewardTimer, info: qa.rewardInfo },
+  Da = Q(({ className: e, classNames: a, rewardClassNames: s, onAnimationComplete: r }) => {
     const { model: t } = _e(),
       i = t.mainRewards.get(),
-      { mediaSize: o } = m(),
+      { mediaSize: o } = p(),
       l = ((e, a, s) =>
         1 !== a || s
           ? e >= d.Large
-            ? u.S400x300
+            ? C.S400x300
             : e >= d.Small
-              ? u.S296x222
-              : u.S232x174
+              ? C.S296x222
+              : C.S232x174
           : e >= d.Large
-            ? u.S600x450
-            : u.S400x300)(o, i.length, t.computes.hasShopInfo()),
+            ? C.S600x450
+            : C.S400x300)(o, i.length, t.computes.hasShopInfo()),
       { appear: c } = Ha(i.length);
     return (
-      (0, ie.useEffect)(() => L(() => r?.(), c), [c, r]),
+      (0, ie.useEffect)(() => I(() => r?.(), c), [c, r]),
       (0, me.jsxs)("div", {
-        className: (0, oe.default)(Wa.base, e, Wa[`base__${t.computes.styleModifier()}`]),
+        className: (0, oe.default)(qa.base, e, qa[`base__${t.computes.styleModifier()}`]),
         children: [
-          (0, me.jsx)("div", { className: (0, oe.default)(Wa.ribbon, a?.ribbon) }),
+          (0, me.jsx)("div", { className: (0, oe.default)(qa.ribbon, a?.ribbon) }),
           n(i, (e, n) => {
-            const r = N(e.name);
+            const r = v(e.name);
             return (0, me.jsx)(
               Va,
               {
                 rewardIndex: n,
                 children: (0, me.jsxs)("div", {
-                  className: Wa.rewardWrapper,
+                  className: qa.rewardWrapper,
                   children: [
-                    (0, me.jsx)(w, {
-                      ...Z({ reward: e, size: l }),
-                      className: Wa.reward,
+                    (0, me.jsx)(b, {
+                      ...V({ reward: e, size: l }),
+                      className: qa.reward,
                       classNames: { ...za, ...s },
                     }),
                     (0, me.jsx)("div", {
                       className: (0, oe.default)(
-                        Wa.rewardLabel,
-                        Wa[`rewardLabel__${e.name}`],
-                        Wa[`rewardLabel__${r}`],
+                        qa.rewardLabel,
+                        qa[`rewardLabel__${e.name}`],
+                        qa[`rewardLabel__${r}`],
                         a?.rewardLabel,
                       ),
                       children: e.label,
@@ -863,7 +865,7 @@ var re = (function (e) {
     blink: "ShopInfo_blink_5bddd9f",
     slideUpIn: "ShopInfo_slideUpIn_5bddd9f",
   },
-  Ka = M(({ className: e }) => {
+  Ka = Q(({ className: e }) => {
     const { model: a } = _e(),
       { shopInfoType: s } = a.root.get();
     return (0, me.jsxs)("div", {
@@ -890,7 +892,7 @@ var re = (function (e) {
   Ja = "RewardList_additional_5346cd7f",
   Xa = "RewardList_additionalTitle_73a7506c",
   Za = "RewardList_shopInfoContainer_df512c7a",
-  es = M(
+  es = Q(
     ({
       className: e,
       mainRewardsClassName: a,
@@ -909,22 +911,22 @@ var re = (function (e) {
         u = Ha(c.length),
         m = Ha(Math.min(10, _)),
         f = u.enter + u.appear,
-        h = f + (m.enter + m.appear);
+        w = f + (m.enter + m.appear);
       return (
-        (0, ie.useEffect)(() => L(() => S.sound(R.sounds.gui_reward_screen_general()), 400), []),
+        (0, ie.useEffect)(() => I(() => h.sound(R.sounds.gui_reward_screen_general()), 400), []),
         (0, ie.useEffect)(
           () =>
-            L(() => {
-              p && S.sound(R.sounds.comp_7_shop_info());
-            }, h - 300),
-          [p, h],
+            I(() => {
+              p && h.sound(R.sounds.comp_7_shop_info());
+            }, w - 300),
+          [p, w],
         ),
         (0, me.jsxs)("div", {
           className: (0, oe.default)(Ga, e),
           style: {
             "--additionalTitleDelay": `${f}ms`,
             "--additionalTitleDuration": "300ms",
-            "--shopInfoDelay": `${h}ms`,
+            "--shopInfoDelay": `${w}ms`,
             "--shopInfoDuration": "300ms",
           },
           children: [
@@ -944,7 +946,7 @@ var re = (function (e) {
                       className: (0, oe.default)(Xa, t),
                       children: R.strings.comp7_ext.rewardsScreen.additionalRewards(),
                     }),
-                    (0, me.jsx)(qa, { delay: f, classNames: d, onAnimationComplete: o }),
+                    (0, me.jsx)(Wa, { delay: f, classNames: d, onAnimationComplete: o }),
                   ],
                 }),
             }),
@@ -975,7 +977,7 @@ var re = (function (e) {
     blink: "BaseRewardList_blink_c549e72e",
     slideUpIn: "BaseRewardList_slideUpIn_c549e72e",
   },
-  ss = M(() => {
+  ss = Q(() => {
     const { model: e } = _e();
     return (0, me.jsx)(es, {
       className: (0, oe.default)(as.base, as[`base__${e.computes.styleModifier()}`]),
@@ -983,7 +985,7 @@ var re = (function (e) {
       additionalTitleClassName: as.additionalTitle,
     });
   }),
-  ns = M(() => {
+  ns = Q(() => {
     const { model: e } = _e(),
       { type: a } = e.root.get();
     return (0, me.jsxs)(me.Fragment, {
@@ -992,7 +994,7 @@ var re = (function (e) {
           className: Ma.header,
           description: String(R.strings.comp7_ext.rewardsScreen.description.qualificationEnded()),
           title: Xe(a),
-          subTitle: (0, me.jsx)(I, {
+          subTitle: (0, me.jsx)(t, {
             text: String(R.strings.comp7_ext.rewardsScreen.subtitle.qualificationRewards()),
             binding: { ranks: e.computes.ranksList() },
           }),
@@ -1007,7 +1009,7 @@ var re = (function (e) {
       ],
     });
   }),
-  rs = M(() => {
+  rs = Q(() => {
     const { model: e, controls: a } = _e(),
       { type: s } = e.root.get(),
       n = fa(),
@@ -1045,32 +1047,32 @@ var re = (function (e) {
     blink: "RankApp_blink_f89d8164",
     slideUpIn: "RankApp_slideUpIn_f89d8164",
   },
-  ds = M(() => {
+  ds = Q(() => {
     const { model: e } = _e(),
       { type: a, rank: s, division: n, seasonName: r } = e.root.get();
     return (0, me.jsxs)(me.Fragment, {
       children: [
         (0, me.jsx)(Je, {
           description: `${R.strings.comp7_ext.rewardsScreen.description.season.$dyn(r)}`,
-          title: (0, me.jsx)(I, {
+          title: (0, me.jsx)(t, {
             text: Xe(a),
-            binding: { rankUpperName: F(R.strings.comp7_ext.rankUpper, s) },
+            binding: { rankUpperName: X(R.strings.comp7_ext.rankUpper, s) },
           }),
-          subTitle: Y(s) ? W(n) : void 0,
+          subTitle: O(s) ? K(n) : void 0,
         }),
         (0, me.jsx)("div", { className: ts.achievement, children: (0, me.jsx)(Oe, {}) }),
       ],
     });
   }),
-  is = M(() => {
+  is = Q(() => {
     const { model: e } = _e(),
       { type: a, rank: s, seasonName: n } = e.root.get();
     return (0, me.jsxs)(me.Fragment, {
       children: [
         (0, me.jsx)(Je, {
           description: `${R.strings.comp7_ext.rewardsScreen.description.season.$dyn(n)}`,
-          title: (0, me.jsx)(I, { text: Xe(a) }),
-          subTitle: (0, me.jsx)(I, { text: Ze(a), binding: { rank: z(s) } }),
+          title: (0, me.jsx)(t, { text: Xe(a) }),
+          subTitle: (0, me.jsx)(t, { text: Ze(a), binding: { rank: G(s) } }),
         }),
         (0, me.jsx)("div", {
           className: (0, oe.default)(
@@ -1082,7 +1084,7 @@ var re = (function (e) {
       ],
     });
   }),
-  os = M(() => {
+  os = Q(() => {
     const { model: e } = _e(),
       { type: a, seasonName: s, rank: n } = e.root.get();
     return (0, me.jsxs)(ze, {
@@ -1125,12 +1127,12 @@ var re = (function (e) {
     blink: "SelectedRewardsApp_blink_c67bf1e4",
     slideUpIn: "SelectedRewardsApp_slideUpIn_c67bf1e4",
   },
-  cs = M(() => {
+  cs = Q(() => {
     const { model: e } = _e(),
       a = e.mainRewards.get().length;
     return (
-      y(() => {
-        S.sound(R.sounds.comp_7_shop_purchase_module());
+      k(() => {
+        h.sound(R.sounds.comp_7_shop_purchase_module());
       }),
       (0, me.jsxs)(ze, {
         children: [
@@ -1183,7 +1185,7 @@ var re = (function (e) {
     blink: "TokensRewardsApp_blink_98129126",
     slideUpIn: "TokensRewardsApp_slideUpIn_98129126",
   },
-  ps = M(() => {
+  ps = Q(() => {
     const { model: e, controls: a } = _e(),
       { type: s, tokensCount: n, hasNextScreen: r } = e.root.get();
     return (0, me.jsxs)(ze, {
@@ -1195,7 +1197,7 @@ var re = (function (e) {
             (0, me.jsx)(Je, {
               description: R.strings.comp7_ext.featureNameCapitalized(),
               title: Xe(s),
-              subTitle: (0, me.jsx)(I, {
+              subTitle: (0, me.jsx)(t, {
                 text: String(R.strings.comp7_ext.rewardsScreen.subtitle.tokensRewards(n)),
                 binding: { tokensCount: n },
               }),
@@ -1240,10 +1242,10 @@ var re = (function (e) {
     ],
   },
   hs = { steps: [us.ShowHeader, us.ShowYearlyRewardsContent, us.ShowButtons] },
-  ws = M(({ children: e }) => {
+  ws = Q(({ children: e }) => {
     const { model: a } = _e(),
       { showSeasonResults: s } = a.root.get(),
-      n = ee(s ? fs : hs)();
+      n = ae(s ? fs : hs)();
     return (0, me.jsx)(ms.Provider, { value: n, children: e });
   }),
   Rs = "Header_laceBase_1a1853de",
@@ -1252,7 +1254,7 @@ var re = (function (e) {
   Ss = ({ className: e }) =>
     (0, me.jsx)(Je, {
       description: R.strings.comp7_ext.featureNameCapitalized(),
-      title: (0, me.jsx)(ae, {
+      title: (0, me.jsx)(se, {
         className: Rs,
         classNames: { lace: gs },
         children: (0, me.jsx)("div", {
@@ -1271,8 +1273,8 @@ var re = (function (e) {
   vs = "SeasonResult_container_2287c7c2",
   Is = "SeasonResult_result_72f16a1e",
   Cs = "SeasonResult_seasonName_d5602aaa",
-  Ls = P.x40,
-  Ts = M(({ index: e, className: a }) => {
+  Ls = W.x40,
+  Ts = Q(({ index: e, className: a }) => {
     const { model: s } = _e(),
       { rank: n, seasonName: r, seasonPointsCount: t } = s.computes.seasonResult(e),
       d = 0 === t;
@@ -1283,8 +1285,8 @@ var re = (function (e) {
           className: ks,
           children: [
             d
-              ? (0, me.jsx)(K, { size: Ls, seasonName: r, className: ys })
-              : (0, me.jsx)(O, { rank: n, size: Ls, seasonName: r, className: ys }),
+              ? (0, me.jsx)(D, { size: Ls, seasonName: r, className: ys })
+              : (0, me.jsx)(z, { rank: n, size: Ls, seasonName: r, className: ys }),
             (0, me.jsxs)("div", {
               className: js,
               children: [
@@ -1304,9 +1306,9 @@ var re = (function (e) {
           children: [
             (0, me.jsx)("div", {
               className: Is,
-              children: d ? R.strings.comp7_ext.rewardsScreen.noSeasonResult() : D(n),
+              children: d ? R.strings.comp7_ext.rewardsScreen.noSeasonResult() : J(n),
             }),
-            (0, me.jsx)("div", { className: Cs, children: U(r) }),
+            (0, me.jsx)("div", { className: Cs, children: Z(r) }),
           ],
         }),
       ],
@@ -1318,7 +1320,7 @@ var re = (function (e) {
   $s = "YearResult_icon_d50fb6a2",
   Hs = "YearResult_iconBg_cdb73af4",
   Us = "YearResult_description_cb2502d5",
-  Vs = M(({ className: e }) => {
+  Vs = Q(({ className: e }) => {
     const { model: a } = _e(),
       s = a.computes.seasonPointsAmount();
     return (0, me.jsxs)("div", {
@@ -1333,7 +1335,7 @@ var re = (function (e) {
         }),
         (0, me.jsx)("div", {
           className: Us,
-          children: (0, me.jsx)(I, {
+          children: (0, me.jsx)(t, {
             text: R.strings.comp7_ext.rewardsScreen.seasonPointsAmount(),
           }),
         }),
@@ -1344,13 +1346,13 @@ var re = (function (e) {
   Ps = "SeasonsResultsHeading_plus_1622f752",
   Ys = "SeasonsResultsHeading_divider_a2d049dc",
   Os = "SeasonsResultsHeading_yearResult_272164c1",
-  qs = M(({ className: e }) => {
+  Ws = Q(({ className: e }) => {
     const { model: a } = _e(),
       s = a.seasonsResults.get().length;
     return (0, me.jsxs)("div", {
       className: (0, oe.default)(Es, e),
       children: [
-        T(s, (e) =>
+        L(s, (e) =>
           (0, me.jsxs)(
             ie.Fragment,
             {
@@ -1367,7 +1369,7 @@ var re = (function (e) {
       ],
     });
   }),
-  Ws = {
+  qs = {
     content: "SharedStyles_content_546bae26",
     header: "SharedStyles_header_c8489435",
     close: "SharedStyles_close_ad38a864",
@@ -1406,7 +1408,7 @@ var re = (function (e) {
       : a
         ? R.strings.comp7_ext.rewardsScreen.buttonToSelectedRewards()
         : R.strings.comp7_ext.rewardsScreen.button(),
-  Ds = M(() => {
+  Ds = Q(() => {
     const [e, a] = (0, ie.useState)(!1),
       { model: s, controls: n } = _e(),
       { hasYearlyVehicle: r, showSeasonResults: t, hasNextScreen: d } = s.root.get(),
@@ -1426,14 +1428,14 @@ var re = (function (e) {
         const s = (s) => {
           switch (s) {
             case us.ShowHeader:
-              S.sound(R.sounds.comp_7_ranks_shine());
+              h.sound(R.sounds.comp_7_ranks_shine());
               break;
             case us.ShowSeasonPoints:
-              S.sound(R.sounds.comp_7_annual_reward_rank_points());
+              h.sound(R.sounds.comp_7_annual_reward_rank_points());
               break;
             case us.YearResult:
               e = window.setTimeout(
-                () => S.sound(R.sounds.comp_7_annual_reward_rank_points()),
+                () => h.sound(R.sounds.comp_7_annual_reward_rank_points()),
                 300,
               );
               break;
@@ -1451,38 +1453,38 @@ var re = (function (e) {
       (0, me.jsxs)(ze, {
         ref: i.rootRef,
         closeCallback: l,
-        classNames: { closeButton: Ws.close },
+        classNames: { closeButton: qs.close },
         children: [
           (0, me.jsx)("div", {
-            className: Ws.background,
+            className: qs.background,
             children: (0, me.jsx)("div", {
-              className: Ws.backgroundImage,
+              className: qs.backgroundImage,
               style: {
                 backgroundImage: `url(${R.images.comp7.gui.maps.icons.backgrounds.yearly_rewards_screen_bg()})`,
               },
             }),
           }),
           (0, me.jsxs)("div", {
-            className: Ws.content,
+            className: qs.content,
             children: [
-              (0, me.jsx)(Ss, { className: Ws.header }),
-              t && (0, me.jsx)(qs, {}),
+              (0, me.jsx)(Ss, { className: qs.header }),
+              t && (0, me.jsx)(Ws, {}),
               e &&
                 (0, me.jsx)(es, {
                   className: (0, oe.default)(
-                    Ws.rewardList,
-                    Ws[`rewardList__${s.computes.styleModifier()}`],
+                    qs.rewardList,
+                    qs[`rewardList__${s.computes.styleModifier()}`],
                   ),
-                  mainRewardsClassName: Ws.mainRewards,
-                  mainRewardsClassNames: { ribbon: Ws.ribbon },
-                  rewardClassNames: { info: Ws.rewardInfo },
-                  additionalContainerClassName: Ws.additionalRewardsContainer,
-                  additionalTitleClassName: Ws.additionalTitle,
+                  mainRewardsClassName: qs.mainRewards,
+                  mainRewardsClassNames: { ribbon: qs.ribbon },
+                  rewardClassNames: { info: qs.rewardInfo },
+                  additionalContainerClassName: qs.additionalRewardsContainer,
+                  additionalTitleClassName: qs.additionalTitle,
                   onMainRewardsAnimationComplete: o ? void 0 : i.resume,
                   onAdditionalRewardsAnimationComplete: o ? i.resume : void 0,
                 }),
               (0, me.jsx)(sa, {
-                className: Ws.buttons,
+                className: qs.buttons,
                 mainButtonText: zs(r, d),
                 onClick: r ? () => n.changeType(re.YearlyVehicle) : n.close,
               }),
@@ -1513,10 +1515,10 @@ var re = (function (e) {
     autoStart: !1,
   },
   Xs = { steps: [Fs.ShowHeader, Fs.ShowContent, Fs.ShowCrew, Fs.ShowButtons], autoStart: !1 },
-  Zs = M(({ children: e }) => {
+  Zs = Q(({ children: e }) => {
     const { model: a } = _e(),
       { showSeasonResults: s } = a.root.get(),
-      n = ee(s ? Js : Xs)();
+      n = ae(s ? Js : Xs)();
     return (0, me.jsx)(Ks.Provider, { value: n, children: e });
   }),
   en = 16 / 9,
@@ -1524,15 +1526,15 @@ var re = (function (e) {
   sn = "VehicleVideo_video_c308965d",
   nn = "VehicleVideo_loopedVideo_bd56ccea",
   rn = "VehicleVideo_loopedVideo__visible_179edfc0",
-  tn = M(({ rank: e, playerRef: s, className: n, onEnded: r, ...d }) => {
-    const { model: i, controls: o } = _e(),
-      { videoState: l } = i.root.get(),
-      c = Gs(),
-      _ = (0, ie.useRef)(null),
-      { screenWidthRem: p, screenHeightRem: u } = m(),
-      f = `yearly_style_${E(e)}`,
-      h = l === de.Ended,
-      w = (0, ie.useMemo)(
+  tn = Q(({ rank: e, playerRef: s, className: n, onEnded: r, ...t }) => {
+    const { model: d, controls: i } = _e(),
+      { videoState: o } = d.root.get(),
+      l = Gs(),
+      c = (0, ie.useRef)(null),
+      { screenWidthRem: _, screenHeightRem: u } = p(),
+      m = `yearly_style_${q(e)}`,
+      f = o === de.Ended,
+      h = (0, ie.useMemo)(
         () =>
           (({ screenWidthRem: e, screenHeightRem: a }) => {
             let s, n;
@@ -1540,78 +1542,78 @@ var re = (function (e) {
               e / a > 1.7777777777777777 ? ((s = e), (n = e / en)) : ((s = a * en), (n = a)),
               { width: `${s}rem`, height: `${n}rem` }
             );
-          })({ screenWidthRem: p, screenHeightRem: u }),
-        [u, p],
+          })({ screenWidthRem: _, screenHeightRem: u }),
+        [u, _],
       ),
+      w = (0, ie.useCallback)(() => {
+        (s.current?.play(), i.changeVideoState(de.Started));
+      }, [i, s]),
       g = (0, ie.useCallback)(() => {
-        (s.current?.play(), o.changeVideoState(de.Started));
-      }, [o, s]),
+        i.changeVideoState(de.Ended);
+      }, [i]),
       b = (0, ie.useCallback)(() => {
-        o.changeVideoState(de.Ended);
-      }, [o]),
-      S = (0, ie.useCallback)(() => {
         s.current?.pause();
       }, [s]),
       x = (0, ie.useCallback)(() => {
         s.current?.play();
       }, [s]),
-      k = (0, ie.useCallback)(
+      y = (0, ie.useCallback)(
         (e) => {
-          (r?.(e), b(), _.current?.play());
+          (r?.(e), g(), c.current?.play());
         },
-        [b, r],
+        [g, r],
       ),
-      [j, A] = a(() => !s.current?.getCachedKeyframes()?.length || (g(), !1));
+      [j, A] = a(() => !s.current?.getCachedKeyframes()?.length || (w(), !1));
     return (
-      y(() => (j(), A)),
+      k(() => (j(), A)),
       (0, ie.useLayoutEffect)(() => {
-        switch (l) {
+        switch (o) {
           case de.Paused:
-            return S();
+            return b();
           case de.Resumed:
             return x();
         }
-      }, [S, x, l]),
+      }, [b, x, o]),
       (0, ie.useLayoutEffect)(() => {
-        const e = (e) => (e ? S() : x());
+        const e = (e) => (e ? b() : x());
         return (
           engine.on("clientMinimized", e),
           () => {
             engine.off("clientMinimized", e);
           }
         );
-      }, [S, x]),
+      }, [b, x]),
       (0, ie.useEffect)(() => {
-        h && c.start();
-      }, [h, c]),
+        f && l.start();
+      }, [f, l]),
       (0, me.jsxs)("div", {
         className: (0, oe.default)(an, n),
         children: [
-          !h &&
-            (0, me.jsx)(t, {
-              ...d,
+          !f &&
+            (0, me.jsx)(S, {
+              ...t,
               className: sn,
               ref: s,
               autoplay: !1,
               preload: "auto",
-              src: String(R.videos.comp7.$dyn(f)),
-              style: w,
-              onEnded: k,
+              src: String(R.videos.comp7.$dyn(m)),
+              style: h,
+              onEnded: y,
             }),
-          (0, me.jsx)(t, {
-            className: (0, oe.default)(nn, h && rn),
+          (0, me.jsx)(S, {
+            className: (0, oe.default)(nn, f && rn),
             autoplay: !1,
-            ref: _,
+            ref: c,
             loop: !0,
             preload: "auto",
-            src: String(R.videos.comp7.$dyn(`${f}_loop`)),
-            style: w,
+            src: String(R.videos.comp7.$dyn(`${m}_loop`)),
+            style: h,
           }),
         ],
       })
     );
   }),
-  dn = M(() => {
+  dn = Q(() => {
     const [e, a] = (0, ie.useState)(!1),
       { model: s, controls: n } = _e(),
       { showSeasonResults: r, hasNextScreen: t, rank: d } = s.root.get(),
@@ -1632,11 +1634,11 @@ var re = (function (e) {
         const e = (e) => {
           switch (e) {
             case Fs.ShowHeader:
-              S.sound(R.sounds.comp_7_ranks_shine());
+              h.sound(R.sounds.comp_7_ranks_shine());
               break;
             case Fs.ShowPoints:
             case Fs.ShowContent:
-              S.sound(R.sounds.comp_7_annual_reward_rank_points());
+              h.sound(R.sounds.comp_7_annual_reward_rank_points());
               break;
             case Fs.ShowCrew:
               a(!0);
@@ -1652,46 +1654,46 @@ var re = (function (e) {
       (0, me.jsxs)(ze, {
         ref: l.rootRef,
         closeCallback: c,
-        classNames: { closeButton: Ws.close },
+        classNames: { closeButton: qs.close },
         children: [
           (0, me.jsx)("div", {
-            className: Ws.background,
+            className: qs.background,
             children: (0, me.jsx)(tn, { rank: d, playerRef: o }),
           }),
           (0, me.jsxs)("div", {
-            className: Ws.content,
+            className: qs.content,
             children: [
-              (0, me.jsx)(Ss, { className: Ws.header }),
-              r && (0, me.jsx)(qs, {}),
+              (0, me.jsx)(Ss, { className: qs.header }),
+              r && (0, me.jsx)(Ws, {}),
               (0, me.jsxs)("div", {
-                className: Ws.yearlyVehicleContent,
+                className: qs.yearlyVehicleContent,
                 children: [
-                  (0, me.jsx)(J, {
+                  (0, me.jsx)(Y, {
                     ...i,
-                    size: G.x48,
-                    className: Ws.vehicleName,
+                    size: P.x48,
+                    className: qs.vehicleName,
                     tooltipArgs: { vehicleCD: i.vehicleCD, tooltipId: "shopVehicle" },
                     role: i.roleKey,
                     vehicleCD: i.vehicleCD,
                   }),
                   (0, me.jsx)("div", {
-                    className: Ws.additionalTitle,
+                    className: qs.additionalTitle,
                     children: R.strings.comp7_ext.rewardsScreen.yearlyVehicleCrew(),
                   }),
                   (0, me.jsx)("div", {
-                    className: Ws.yearlyVehicleAdditionalRewards,
+                    className: qs.yearlyVehicleAdditionalRewards,
                     children:
                       e &&
-                      (0, me.jsx)(qa, {
+                      (0, me.jsx)(Wa, {
                         delay: 0,
                         onAnimationComplete: l.resume,
-                        classNames: { reward: Ws.reward },
+                        classNames: { reward: qs.reward },
                       }),
                   }),
                 ],
               }),
               (0, me.jsx)(sa, {
-                className: Ws.buttons,
+                className: qs.buttons,
                 mainButtonText: t
                   ? R.strings.comp7_ext.rewardsScreen.selectEquipment()
                   : R.strings.comp7_ext.rewardsScreen.button(),
@@ -1703,7 +1705,7 @@ var re = (function (e) {
       })
     );
   }),
-  on = M(() => {
+  on = Q(() => {
     const { model: e } = _e(),
       { type: a } = e.root.get();
     switch (a) {
@@ -1730,4 +1732,4 @@ var re = (function (e) {
         );
     }
   });
-j((0, me.jsx)(o, { children: (0, me.jsx)(ce, { children: (0, me.jsx)(on, {}) }) }));
+j((0, me.jsx)(y, { children: (0, me.jsx)(ce, { children: (0, me.jsx)(on, {}) }) }));

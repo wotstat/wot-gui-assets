@@ -1,50 +1,50 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
-  D as a,
-  E as s,
-  F as t,
-  H as n,
-  L as i,
-  T as l,
-  U as c,
-  Y as o,
-  b as d,
-  g as r,
-  h as _,
-  m as u,
-  p as g,
-  w as p,
+  Bn as a,
+  Bt as s,
+  Kn as t,
+  Mt as n,
+  Vt as i,
+  a as l,
+  cn as c,
+  hn as o,
+  i as r,
+  r as d,
+  wt as _,
+  x as u,
+  zn as p,
+  zt as g,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
 import { t as m } from "../chunks/vendor.js";
-var x = e(o()),
+var x = e(t()),
   h = e(m()),
   b = "PageButton_bgTexture_3def5334",
   j = "PageButton_bgColor_a8383c6",
   f = "PageButton_selectedBg_6e395bfc",
   N = "PageButton_f54e0361",
-  v = "PageButton_base__selected_c5a12366",
-  P = "PageButton_bgTexture__selected_335fa90c",
-  k = "PageButton_content_1c7257d8",
+  P = "PageButton_base__selected_c5a12366",
+  k = "PageButton_bgTexture__selected_335fa90c",
+  v = "PageButton_content_1c7257d8",
   B = "PageButton_content__selected_19b2d705",
-  A = t();
-function H({ index: e, isSelected: a, onClick: s }) {
-  return (0, A.jsxs)(r, {
-    className: (0, h.default)(N, a && v),
+  A = c();
+function w({ index: e, isSelected: a, onClick: s }) {
+  return (0, A.jsxs)(u, {
+    className: (0, h.default)(N, a && P),
     onClick: () => s(e),
     children: [
-      (0, A.jsx)("div", { className: (0, h.default)(b, a && P) }),
+      (0, A.jsx)("div", { className: (0, h.default)(b, a && k) }),
       (0, A.jsx)("div", { className: j }),
       a && (0, A.jsx)("div", { className: f }),
-      (0, A.jsx)("div", { className: (0, h.default)(k, a && B), children: e + 1 }),
+      (0, A.jsx)("div", { className: (0, h.default)(v, a && B), children: e + 1 }),
     ],
   });
 }
-function w({ totalPages: e, currentSelected: a, onClick: s }) {
+function H({ totalPages: e, currentSelected: a, onClick: s }) {
   return 0 === e
     ? null
-    : i(e, (e) =>
-        (0, A.jsx)(H, { index: e, onClick: s, isSelected: e === a }, `pagination_button_${e}`),
+    : o(e, (e) =>
+        (0, A.jsx)(w, { index: e, onClick: s, isSelected: e === a }, `pagination_button_${e}`),
       );
 }
 var C = {
@@ -57,24 +57,24 @@ var C = {
   y = (function (e) {
     return ((e.Back = "back"), (e.Forward = "forward"), e);
   })({});
-function S({ onClick: e, direction: a, isDisabled: s, className: t }) {
+function S({ onClick: e, direction: s, isDisabled: t, className: n }) {
   return (0, A.jsx)("div", {
-    className: (0, h.default)(C.base, s && C.base__locked, t),
+    className: (0, h.default)(C.base, t && C.base__locked, n),
     children: (0, A.jsx)("div", {
-      className: (0, h.default)(C.icon, C[`icon__${a}`]),
+      className: (0, h.default)(C.icon, C[`icon__${s}`]),
       onClick: () => {
-        s || (e(), c.click());
+        t || (e(), a.click());
       },
       onMouseEnter: () => {
-        s || c.highlight();
+        t || a.highlight();
       },
     }),
   });
 }
 var $ = "Pagination_d31f1b4d",
-  D = "Pagination_content_7ee97a52",
-  F = "Pagination_pages_7ee97a52";
-function I({ className: e, selectedIndex: a, children: s }) {
+  z = "Pagination_content_7ee97a52",
+  M = "Pagination_pages_7ee97a52";
+function D({ className: e, selectedIndex: a, children: s }) {
   const [t, n] = (0, x.useState)(a || 0),
     i = (function (e) {
       return null == e || !1 === e ? [] : Array.isArray(e) ? e : [e];
@@ -83,7 +83,7 @@ function I({ className: e, selectedIndex: a, children: s }) {
     className: (0, h.default)($, e),
     children: [
       (0, A.jsxs)("div", {
-        className: D,
+        className: z,
         children: [
           (0, A.jsx)(S, { onClick: () => n(t - 1), direction: y.Back, isDisabled: 0 === t }),
           (0, A.jsx)("div", { children: i[t] }),
@@ -95,83 +95,83 @@ function I({ className: e, selectedIndex: a, children: s }) {
         ],
       }),
       (0, A.jsx)("div", {
-        className: F,
-        children: (0, A.jsx)(w, { totalPages: i.length, currentSelected: t, onClick: (e) => n(e) }),
+        className: M,
+        children: (0, A.jsx)(H, { totalPages: i.length, currentSelected: t, onClick: (e) => n(e) }),
       }),
     ],
   });
 }
-var M = "HintSlide_e291e2ca",
-  T = "HintSlide_hintIcon_3212061",
-  z = "HintSlide_text_18405b82",
+var F = "HintSlide_e291e2ca",
+  I = "HintSlide_hintIcon_3212061",
+  T = "HintSlide_text_18405b82",
   E = "HintSlide_title_8f035c0d",
-  L = "HintSlide_description_29ae5c05",
-  U = (0, x.memo)(function ({ sourceCount: e, className: a, bgPath: s, localePath: t }) {
+  K = "HintSlide_description_29ae5c05",
+  V = (0, x.memo)(function ({ sourceCount: e, className: a, bgPath: s, localePath: t }) {
     return (0, A.jsxs)("div", {
-      className: (0, h.default)(M, a),
+      className: (0, h.default)(F, a),
       children: [
-        (0, A.jsx)("div", { className: T, style: { backgroundImage: `url(${s}${e})` } }),
+        (0, A.jsx)("div", { className: I, style: { backgroundImage: `url(${s}${e})` } }),
         (0, A.jsxs)("div", {
-          className: z,
+          className: T,
           children: [
-            (0, A.jsx)(g, { classMix: E, text: t.$dyn(`title_${e}`) }),
-            (0, A.jsx)(g, { classMix: L, text: t.$dyn(`description_${e}`) }),
+            (0, A.jsx)(d, { classMix: E, text: t.$dyn(`title_${e}`) }),
+            (0, A.jsx)(d, { classMix: K, text: t.$dyn(`description_${e}`) }),
           ],
         }),
       ],
     });
   }),
-  Y = "HelpApp_a4ec8984",
-  q = "HelpApp_header_51c3d04b",
-  G = "HelpApp_title_d3c67fc8",
-  J = "HelpApp_close_291dac86",
-  K = "HelpApp_content_d73325a4",
-  O = "HelpApp_pagination_b9109639",
-  Q = "HelpApp_slide_10c12dfe",
-  V = "HelpApp_sizer_1fa63daa",
-  W = "HelpApp_bottomBg_7e66c3a1",
-  X = R.strings.last_stand_battle.help,
+  q = "HelpApp_a4ec8984",
+  G = "HelpApp_header_51c3d04b",
+  J = "HelpApp_title_d3c67fc8",
+  L = "HelpApp_close_291dac86",
+  O = "HelpApp_content_44886ec2",
+  Q = "HelpApp_pagination_b9109639",
+  U = "HelpApp_slide_10c12dfe",
+  W = "HelpApp_sizer_1fa63daa",
+  X = "HelpApp_bottomBg_7e66c3a1",
+  Y = R.strings.last_stand_battle.help,
   Z = R.strings.last_stand_battle.help.title();
 function ee({
   hintsNum: e = 4,
-  bgPath: t = "R.images.last_stand.gui.maps.icons.battle.eventLoading.tips.c_1024x600.tipBg_",
-  localePath: i = X,
-  title: c = Z,
+  bgPath: a = "R.images.last_stand.gui.maps.icons.battle.help_screen_tips.tipBg_",
+  localePath: t = Y,
+  title: n = Z,
 }) {
-  a(() => n.close());
-  const o = new Array(e).fill(0),
-    d = s({ from: { opacity: 0 }, to: { opacity: 1 }, delay: 300, config: { duration: 200 } });
-  return (0, A.jsx)(l.div, {
-    className: Y,
-    style: d,
+  i(() => p.close());
+  const c = new Array(e).fill(0),
+    o = s({ from: { opacity: 0 }, to: { opacity: 1 }, delay: 300, config: { duration: 200 } });
+  return (0, A.jsx)(g.div, {
+    className: q,
+    style: o,
     children: (0, A.jsxs)("div", {
-      className: K,
+      className: O,
       children: [
         (0, A.jsxs)("div", {
-          className: q,
+          className: G,
           children: [
-            (0, A.jsx)("span", { className: G, children: c }),
-            (0, A.jsx)(u, { size: _.small, className: J, onClose: () => n.close() }),
+            (0, A.jsx)("span", { className: J, children: n }),
+            (0, A.jsx)(r, { size: l.small, className: L, onClose: () => p.close() }),
           ],
         }),
-        (0, A.jsx)(I, {
-          className: O,
-          children: o.map((e, a) =>
+        (0, A.jsx)(D, {
+          className: Q,
+          children: c.map((e, s) =>
             (0, A.jsxs)(
               x.Fragment,
               {
                 children: [
-                  (0, A.jsx)(U, { sourceCount: a, className: Q, bgPath: t, localePath: i }),
-                  (0, A.jsx)("div", { className: V }),
+                  (0, A.jsx)(V, { sourceCount: s, className: U, bgPath: a, localePath: t }),
+                  (0, A.jsx)("div", { className: W }),
                 ],
               },
-              `hint_${a}`,
+              `hint_${s}`,
             ),
           ),
         }),
-        (0, A.jsx)("div", { className: W }),
+        (0, A.jsx)("div", { className: X }),
       ],
     }),
   });
 }
-d((0, A.jsx)(p, { children: (0, A.jsx)(ee, {}) }));
+_((0, A.jsx)(n, { children: (0, A.jsx)(ee, {}) }));

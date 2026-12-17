@@ -2826,31 +2826,34 @@
   height: auto;
 }
 
-.HangarScreen_mainMenu_df15cee4 {
+.HangarScreen_mainMenu_22eda62c {
   position: absolute;
-  top: calc(var(--external-padding-top) + 70rem);
+  top: calc(var(--external-padding-top) + 39rem);
   left: var(--base-padding-horizontal);
 }
-.mediaMedium .HangarScreen_mainMenu_df15cee4 {
+.mediaMedium .HangarScreen_mainMenu_22eda62c {
   top: calc(var(--external-padding-top) + 78rem);
 }
-.mediaLarge .HangarScreen_mainMenu_df15cee4 {
+.mediaLarge .HangarScreen_mainMenu_22eda62c {
   top: calc(var(--external-padding-top) + 86rem);
 }
-.mediaExtraLarge .HangarScreen_mainMenu_df15cee4 {
-  top: calc(var(--external-padding-top) + 128rem);
+.mediaExtraLarge .HangarScreen_mainMenu_22eda62c {
+  top: calc(var(--external-padding-top) + 87rem);
 }
 
-.HangarScreen_hangarWidget_81fee245 {
+.HangarScreen_hangarWidget_43b6fb77 {
   position: absolute;
-  top: calc(var(--external-padding-top) + 30rem);
+  top: calc(var(--external-padding-top) + 23rem);
   right: var(--base-padding-horizontal);
 }
-.mediaMedium .HangarScreen_hangarWidget_81fee245 {
-  top: calc(var(--external-padding-top) + 50rem);
+.mediaMedium .HangarScreen_hangarWidget_43b6fb77 {
+  top: calc(var(--external-padding-top) + 61rem);
 }
-.mediaExtraLarge .HangarScreen_hangarWidget_81fee245 {
-  top: calc(var(--external-padding-top) + 70rem);
+.mediaLarge .HangarScreen_hangarWidget_43b6fb77 {
+  top: calc(var(--external-padding-top) + 72rem);
+}
+.mediaExtraLarge .HangarScreen_hangarWidget_43b6fb77 {
+  top: calc(var(--external-padding-top) + 73rem);
 } /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable scss/dollar-variable-pattern */

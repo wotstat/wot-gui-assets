@@ -1,5 +1,5 @@
-import { go as s, hi as e, to as _ } from "./lib.js";
-var i = {
+import { Qn as s, yi as e, yo as _ } from "./lib.js";
+var a = {
     base: "StoryPoint_c7387a68",
     base__size16x16: "StoryPoint_base__size16x16_43e66d80",
     base__size24x24: "StoryPoint_base__size24x24_e4512cc2",
@@ -10,7 +10,7 @@ var i = {
     base__size256x256: "StoryPoint_base__size256x256_c0526b14",
     label: "StoryPoint_label_35ab4bc4",
   },
-  a = e(),
+  i = e(),
   o = {
     s16x16: "16x16",
     s24x24: "24x24",
@@ -20,20 +20,15 @@ var i = {
     s186x186: "186x186",
     s256x256: "256x256",
   };
-function t({ size: e, classNames: o, modifier: t = 0, withTimesSymbol: b = !1 }) {
-  return (0, a.jsx)("div", {
-    className: s(i.base, i[`base__size${e}`], o?.base),
+function t({ size: e, classNames: o, modifier: t = 0 }) {
+  return (0, i.jsx)("div", {
+    className: _(a.base, a[`base__size${e}`], o?.base),
     style: { backgroundImage: `url('R.images.last_stand.gui.maps.icons.story_points.sp_${e}')` },
     children:
       t > 0 &&
-      (0, a.jsx)("div", {
-        className: s(i.label, o?.modifier),
-        children: _(
-          b
-            ? R.strings.last_stand_lobby.common.modifierInlineTimes()
-            : R.strings.last_stand_lobby.common.modifierInline(),
-          { value: t },
-        ),
+      (0, i.jsx)("div", {
+        className: _(a.label, o?.modifier),
+        children: s(R.strings.last_stand_lobby.common.modifierInlineTimes(), { value: t }),
       }),
   });
 }

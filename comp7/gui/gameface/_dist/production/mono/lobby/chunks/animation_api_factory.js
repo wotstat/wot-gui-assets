@@ -1,48 +1,48 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Cs as r, Li as t, ca as n, da as s, zi as a } from "./lib.js";
-var o = e(r()),
+import { Li as r, ca as t, da as n, ws as s, zi as a } from "./lib.js";
+var o = e(s()),
   u = (e) => () => {
-    const { steps: r, autoStart: u = !0 } = e,
+    const { steps: s, autoStart: u = !0 } = e,
       i = (0, o.useRef)(null),
       l = (0, o.useRef)("idle"),
-      d = s(),
-      c = t(),
+      d = n(),
+      c = r(),
       f = a(),
       p = (0, o.useMemo)(() => {
-        const e = r[Symbol.iterator](),
-          t = () => {
-            const r = e.next();
-            if (r.done) return ((l.current = "end"), void d.trigger("end"));
+        const e = s[Symbol.iterator](),
+          r = () => {
+            const t = e.next();
+            if (t.done) return ((l.current = "end"), void d.trigger("end"));
             (c.run(() => {
               if (i.current) {
                 if (
-                  (i.current.classList.add(r.value.name),
-                  d.trigger("change", r.value),
-                  r.value.stopNextSteps)
+                  (i.current.classList.add(t.value.name),
+                  d.trigger("change", t.value),
+                  t.value.stopNextSteps)
                 )
                   return ((l.current = "paused"), void d.trigger("pause"));
-                t();
+                r();
               } else
-                console.error(`${r.value.name} step don't know on what rootRef it should be set`);
-            }, r.value.delay),
+                console.error(`${t.value.name} step don't know on what rootRef it should be set`);
+            }, t.value.delay),
               (l.current = "running"));
           };
         return {
           rootRef: i,
           stateRef: l,
-          steps: r,
+          steps: s,
           delayUntilStep: (e) => {
-            let t = 0;
-            for (let n = 0; n < r.length; n++) if (((t += r[n].delay), r[n] === e)) return t;
+            let r = 0;
+            for (let t = 0; t < s.length; t++) if (((r += s[t].delay), s[t] === e)) return r;
             throw new Error(`delayUntilStep didn't find step: ${e.name}`);
           },
           events: { on: d.on, off: d.off },
           start: () => {
-            (t(), d.trigger("start"));
+            (r(), d.trigger("start"));
           },
           resume: () => {
             "paused" === l.current
-              ? (t(), d.trigger("resume"))
+              ? (r(), d.trigger("resume"))
               : console.warn(
                   "api.resume() should be called only after paused animation, ignore resume() call",
                 );
@@ -50,7 +50,7 @@ var o = e(r()),
           skipAll: () => {
             (c.clear(),
               f.run(() => {
-                (r.forEach((e) => {
+                (s.forEach((e) => {
                   i.current
                     ? i.current.classList.add(e.name)
                     : console.error(`${e} tried to be set, but rootRef was not received in api`);
@@ -60,9 +60,9 @@ var o = e(r()),
               }));
           },
         };
-      }, [c, d, f, r]);
+      }, [c, d, f, s]);
     return (
-      n(() => {
+      t(() => {
         u && p.start();
       }),
       p

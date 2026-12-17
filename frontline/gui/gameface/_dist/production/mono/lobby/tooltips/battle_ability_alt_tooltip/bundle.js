@@ -1,9 +1,9 @@
 import { r as t } from "../../chunks/rolldown-runtime.js";
-import { Ia as s, a as e, fo as i, or as a, ur as l, wn as o, xi as r } from "../../chunks/lib.js";
+import { Ia as s, Qn as e, a as i, or as a, po as l, ur as o, xi as r } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
 import { s as d } from "../../chunks/vendor.js";
-i();
-var [n, c] = l()(
+l();
+var [n, c] = o()(
     ({ observableModel: t }) => ({ ...t.primitives(["name", "videoName", "description"]) }),
     s,
   ),
@@ -15,12 +15,12 @@ var [n, c] = l()(
   x = r(),
   A = d(function () {
     const { model: t } = c();
-    return (0, x.jsx)(e, {
-      children: (0, x.jsx)(e.Decorator, {
+    return (0, x.jsx)(i, {
+      children: (0, x.jsx)(i.Decorator, {
         children: (0, x.jsxs)("div", {
           className: m,
           children: [
-            (0, x.jsx)(o, { text: t.name.get(), className: p }),
+            (0, x.jsx)(e, { text: t.name.get(), className: p }),
             (0, x.jsx)("div", {
               className: j,
               children: (0, x.jsx)("video", {
@@ -30,7 +30,7 @@ var [n, c] = l()(
                 autoPlay: !0,
               }),
             }),
-            (0, x.jsx)(o, { text: t.description.get(), className: b }),
+            (0, x.jsx)(e, { text: t.description.get(), className: b }),
           ],
         }),
       }),

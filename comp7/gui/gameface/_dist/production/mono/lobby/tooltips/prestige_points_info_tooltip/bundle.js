@@ -1,53 +1,61 @@
 import { r as s } from "../../chunks/rolldown-runtime.js";
-import { Hr as i, Na as t, fi as o } from "../../chunks/lib.js";
+import { Br as e, Ho as i, K as a, Na as r, _i as t, fi as c } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
-/* empty css                  */ import { t as e } from "../../chunks/tooltip_decorator.js";
-var p = "App_c6f34e00",
-  l = "App_header_775ebd33",
-  r = "App_icon_a918e6b4",
-  n = "App_divider_8b5ac59e",
-  _ = "App_bulletLine_aa4edbb",
-  c = "App_bullet_581f55cf",
-  a = s(t(), 1),
-  d = () =>
-    (0, a.jsxs)("div", {
-      className: p,
+import { i as o } from "../../chunks/vendor.js";
+var [p, l] = t("PrestigePointsInfoTooltipProvider")(
+    ({ observableModel: s }) => ({ prestigePoints: s.dict("prestigePoints") }),
+    i,
+  ),
+  n = "App_35c4289b",
+  d = "App_header_aa4edbb",
+  m = "App_icon_46913f51",
+  h = "App_headerLabel_fac38708",
+  _ = "App_descriptionLabel_d32a417a",
+  j = "App_items_b72f85c1",
+  x = "App_item_cb654453",
+  b = "App_itemHeaderLabel_c6261d25",
+  g = "App_itemDescriptionLabel_3d808df9",
+  v = s(r(), 1),
+  f = R.strings.comp7_ext.pbs.tooltip.prestigePointsInfoTooltip,
+  A = ["causingDamage", "reconAssist", "battleAssist", "support", "tacticalActivity"],
+  u = o(function () {
+    const { model: s } = l();
+    return (0, v.jsxs)("div", {
+      className: n,
       children: [
-        (0, a.jsxs)("div", {
-          className: l,
+        (0, v.jsxs)("div", {
+          className: d,
           children: [
-            (0, a.jsx)("div", { className: r }),
-            (0, a.jsx)("div", {
-              children: R.strings.comp7_ext.pbs.tooltip.prestige_points_info_tooltip.header(),
+            (0, v.jsx)(e, {
+              path: "R.images.comp7.gui.maps.icons.prestigePoints.s48x48",
+              className: m,
             }),
+            (0, v.jsx)("div", { className: h, children: f.header() }),
           ],
         }),
-        (0, a.jsx)("div", { className: n }),
-        (0, a.jsx)("div", {
-          children: R.strings.comp7_ext.pbs.tooltip.prestige_points_info_tooltip.listHeader(),
-        }),
-        R.strings.comp7_ext.pbs.tooltip.prestige_points_info_tooltip
-          .listContent()
-          .split("\n")
-          .map((s) =>
-            (0, a.jsxs)(
+        (0, v.jsx)("div", { className: _, children: f.description() }),
+        (0, v.jsx)("div", {
+          className: j,
+          children: A.map((e) =>
+            (0, v.jsxs)(
               "div",
               {
-                className: _,
+                className: x,
                 children: [
-                  (0, a.jsx)("div", {
-                    className: c,
-                    children: R.strings.comp7_ext.pbs.tooltip.prestige_points_info_tooltip.bullet(),
-                  }),
-                  (0, a.jsx)("div", { children: s }),
+                  (0, v.jsx)("div", { className: b, children: s.prestigePoints.get(e) }),
+                  (0, v.jsx)("div", { className: g, children: f.items[e]() }),
                 ],
               },
-              s,
+              e,
             ),
           ),
-        (0, a.jsx)("div", {
-          children: R.strings.comp7_ext.pbs.tooltip.prestige_points_info_tooltip.footer(),
         }),
+        (0, v.jsx)("div", { children: f.footer() }),
       ],
     });
-o((0, a.jsx)(i, { children: (0, a.jsx)(e, { children: (0, a.jsx)(d, {}) }) }));
+  });
+c(
+  (0, v.jsx)(p, {
+    children: (0, v.jsx)(a, { children: (0, v.jsx)(a.Decorator, { children: (0, v.jsx)(u, {}) }) }),
+  }),
+);

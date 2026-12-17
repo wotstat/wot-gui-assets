@@ -11264,22 +11264,62 @@
   }
 }
 /* should be percentage of screen width */
-.RatingDelta_fafce50d {
+.RatingDelta_96c3497c {
   display: flex;
-  font-size: 80rem;
   font-weight: 700;
   line-height: 1;
 }
-.mediaMedium .RatingDelta_fafce50d {
+.RatingDelta_base__XS_d768142 {
+  font-size: 70rem;
+}
+.mediaMedium .RatingDelta_base__XS_d768142 {
+  font-size: 80rem;
+}
+.RatingDelta_base__S_be9402cc {
+  font-size: 80rem;
+}
+.mediaMedium .RatingDelta_base__S_be9402cc {
+  font-size: 90rem;
+}
+.RatingDelta_base__M_f92c9ee4 {
+  font-size: 90rem;
+}
+.mediaMedium .RatingDelta_base__M_f92c9ee4 {
+  font-size: 110rem;
+}
+.RatingDelta_base__L_78c96aa6 {
   font-size: 100rem;
 }
+.mediaMedium .RatingDelta_base__L_78c96aa6 {
+  font-size: 130rem;
+}
 
-.RatingDelta_sign_3dcbed1e {
+.RatingDelta_sign_f93e881 {
   margin-bottom: 3rem;
+}
+.RatingDelta_base__XS_d768142 .RatingDelta_sign_f93e881 {
+  font-size: 50rem;
+}
+.mediaMedium .RatingDelta_base__XS_d768142 .RatingDelta_sign_f93e881 {
   font-size: 60rem;
 }
-.mediaMedium .RatingDelta_sign_3dcbed1e {
+.RatingDelta_base__S_be9402cc .RatingDelta_sign_f93e881 {
+  font-size: 60rem;
+}
+.mediaMedium .RatingDelta_base__S_be9402cc .RatingDelta_sign_f93e881 {
+  font-size: 70rem;
+}
+.RatingDelta_base__M_f92c9ee4 .RatingDelta_sign_f93e881 {
+  font-size: 70rem;
+}
+.mediaMedium .RatingDelta_base__M_f92c9ee4 .RatingDelta_sign_f93e881 {
+  font-size: 90rem;
+}
+.RatingDelta_base__L_78c96aa6 .RatingDelta_sign_f93e881 {
   font-size: 80rem;
+}
+.mediaMedium .RatingDelta_base__L_78c96aa6 .RatingDelta_sign_f93e881 {
+  font-size: 110rem;
 }
 
 .RatingDelta_valueWrapper_883d3dce {
@@ -11438,23 +11478,23 @@
   align-items: center;
 }
 
-.HighRank_rating_7432f7e0 {
+.HighRank_rating_bb6e01d7 {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   margin-right: 33rem;
 }
-.mediaMedium .HighRank_rating_7432f7e0 {
+.mediaMedium .HighRank_rating_bb6e01d7 {
   margin-right: 38rem;
 }
 
-.HighRank_score_e8a3842f {
-  margin-top: -9rem;
+.HighRank_score_92d47ec1 {
+  margin: -9rem 4rem 0 0;
   color: var(--color-general-secondary);
   font-size: 22rem;
 }
-.mediaMedium .HighRank_score_e8a3842f {
-  margin-top: -11rem;
+.mediaMedium .HighRank_score_92d47ec1 {
+  margin: -11rem 5rem 0 0;
 }
 
 .HighRank_title_d6c6d2ff {

@@ -1,0 +1,128 @@
+/* stylelint-disable selector-no-qualifying-type */
+/* stylelint-disable selector-no-qualifying-type */
+.WelcomeScreenApp_background_e0378c69 {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+/* stylelint-disable scss/dollar-variable-pattern */
+.WelcomeScreenApp_619feaff {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.WelcomeScreenApp_background_e0378c69 {
+  background: url("R.images.last_stand.gui.maps.icons.backgrounds.intro_bg") no-repeat 50%/100% 100%;
+  pointer-events: none;
+}
+
+.WelcomeScreenApp_container_46dff9fd {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 768rem;
+}
+.mediaMedium .WelcomeScreenApp_container_46dff9fd {
+  height: 900rem;
+}
+.mediaLarge .WelcomeScreenApp_container_46dff9fd {
+  height: 1080rem;
+}
+.mediaExtraLarge .WelcomeScreenApp_container_46dff9fd {
+  height: 1440rem;
+}
+
+.WelcomeScreenApp_content_d9e7d1bd {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  margin-top: 6rem;
+}
+.mediaMedium .WelcomeScreenApp_content_d9e7d1bd {
+  margin-top: 16rem;
+}
+.mediaLarge .WelcomeScreenApp_content_d9e7d1bd {
+  margin-top: 18rem;
+}
+.mediaExtraLarge .WelcomeScreenApp_content_d9e7d1bd {
+  margin-top: 6rem;
+}
+
+.WelcomeScreenApp_header_bd630db4 {
+  font-size: 36rem;
+  font-weight: 700;
+  line-height: 1.3em;
+  width: 100%;
+  height: 40rem;
+  margin-top: 46rem;
+  color: rgba(var(--color-general-primary-rgb), 0.9);
+  font-size: 46rem;
+  font-weight: 600;
+}
+.mediaMedium .WelcomeScreenApp_header_bd630db4 {
+  width: 100%;
+  height: 64rem;
+  margin-top: 54rem;
+  font-size: 56rem;
+}
+.mediaLarge .WelcomeScreenApp_header_bd630db4 {
+  height: 84rem;
+  margin-top: 61rem;
+  font-size: 64rem;
+}
+.mediaExtraLarge .WelcomeScreenApp_header_bd630db4 {
+  width: 100%;
+  height: 104rem;
+  margin-top: 87rem;
+  font-size: 80rem;
+}
+
+.WelcomeScreenApp_bottomContainer_87e6987c {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 0);
+}
+
+.WelcomeScreenApp_topContainer_ebcadcf2 {
+  width: 100%;
+  text-align: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.WelcomeScreenApp_btn_42c8c76c {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%);
+  bottom: 60rem;
+}
+.mediaMedium .WelcomeScreenApp_btn_42c8c76c {
+  bottom: 70rem;
+}
+.mediaLarge .WelcomeScreenApp_btn_42c8c76c {
+  bottom: 80rem;
+}
+.mediaExtraLarge .WelcomeScreenApp_btn_42c8c76c {
+  bottom: 110rem;
+}
+
+.WelcomeScreenApp_closeBtn_58155783 {
+  position: absolute;
+  top: 30rem;
+  right: 30rem;
+  z-index: 1;
+}

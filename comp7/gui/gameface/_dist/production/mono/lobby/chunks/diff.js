@@ -1,12 +1,12 @@
 import { r as a } from "./rolldown-runtime.js";
-import { Cs as e, Na as s } from "./lib.js";
-import { i } from "./vendor.js";
-e();
+import { Na as e, ws as s } from "./lib.js";
+import { a as i } from "./vendor.js";
+s();
 var r = a(i()),
   f = "Diff_8f04feea",
   l = "Diff_base__negative_ebb1426",
   t = "Diff_base__positive_36979f4d",
-  d = a(s());
+  d = a(e());
 function o({ value: a, className: e }) {
   return a < 0
     ? (0, d.jsx)("div", { className: (0, r.default)(f, l, e), children: `${a}` })

@@ -1,7 +1,7 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Cs as a, Na as o, Qo as s, ta as n } from "./lib.js";
-import { i as f } from "./vendor.js";
-a();
+import { Na as a, Qo as o, ta as s, ws as n } from "./lib.js";
+import { a as f } from "./vendor.js";
+n();
 var r = e(f()),
   c = "CloseButton_49a682e7",
   l = "CloseButton_icon_b31f68a5",
@@ -24,11 +24,11 @@ var r = e(f()),
     blink: "Page_blink_fefb19c8",
     slideUpIn: "Page_slideUpIn_fefb19c8",
   },
-  i = e(o()),
+  i = e(a()),
   d = ({
     onClick: e,
     className: a,
-    classNames: o,
+    classNames: n,
     onMouseEnter: f,
     onMouseLeave: d,
     onMouseDown: g,
@@ -36,25 +36,25 @@ var r = e(f()),
     soundHover: p = "highlight",
     soundClick: b = "play",
   }) => {
-    n(e);
+    s(e);
     return (0, i.jsxs)("div", {
       className: (0, r.default)(c, t.close, a),
       onMouseEnter: (e) => {
-        (f?.(e), s.sound(p));
+        (f?.(e), o.sound(p));
       },
       onMouseLeave: (e) => {
         d?.(e);
       },
       onMouseDown: (e) => {
-        (g?.(e), s.sound(b));
+        (g?.(e), o.sound(b));
       },
       onMouseUp: (e) => {
         u?.(e);
       },
       onClick: e,
       children: [
-        (0, i.jsx)("div", { className: (0, r.default)(l, o?.icon) }),
-        (0, i.jsx)("div", { className: (0, r.default)(_, o?.iconHover) }),
+        (0, i.jsx)("div", { className: (0, r.default)(l, n?.icon) }),
+        (0, i.jsx)("div", { className: (0, r.default)(_, n?.iconHover) }),
       ],
     });
   };

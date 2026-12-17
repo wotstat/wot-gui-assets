@@ -126,48 +126,57 @@
   }
 }
 /* should be percentage of screen width */
-.App_c6f34e00 {
-  width: 328rem;
-  padding: 7rem 19rem 28rem;
-  color: #8c8c7e;
-  font-size: 14rem;
-  line-height: 1.3;
+.App_35c4289b {
+  font-size: 18rem;
+  font-weight: 400;
+  line-height: 1.3em;
+  width: 398rem;
+  padding: 7rem 19rem 19rem;
+  color: rgba(var(--color-general-primary-rgb), 0.5);
+  line-height: 20rem;
 }
 
-.App_header_775ebd33 {
+.App_header_aa4edbb {
   display: flex;
   align-items: center;
-  height: 68rem;
-  margin-bottom: 1rem;
-  padding-left: 70rem;
-  color: #e9e2bf;
-  font-size: 18rem;
-  font-weight: 700;
-  line-height: 1.1;
-  position: relative;
 }
 
-.App_icon_a918e6b4 {
+.App_icon_46913f51 {
   width: 48rem;
   height: 48rem;
   margin-right: 8rem;
-  background: url("R.images.comp7.gui.maps.icons.prestigePoints.s48x48") no-repeat center/contain;
-  position: absolute;
-  top: 11rem;
 }
 
-.App_divider_8b5ac59e {
-  width: 100%;
-  height: 9rem;
-  margin-bottom: 10rem;
-  background: url("R.images.gui.maps.icons.library.efficiency.divider") no-repeat center/contain;
+.App_headerLabel_fac38708 {
+  font-size: 20rem;
+  font-weight: 700;
+  line-height: 1.3em;
+  color: rgba(var(--color-general-primary-rgb), 0.9);
+  font-weight: 600;
 }
 
-.App_bulletLine_aa4edbb {
+.App_descriptionLabel_d32a417a {
+  margin: 5rem 0 10rem;
+}
+
+.App_items_b72f85c1 {
   display: flex;
-  align-items: center;
+  row-gap: 11rem;
+  flex-direction: column;
+  margin: 15rem 0 25rem;
 }
 
-.App_bullet_581f55cf {
-  margin-right: 4rem;
+.App_item_cb654453 {
+  display: flex;
+}
+
+.App_itemHeaderLabel_c6261d25 {
+  width: 52rem;
+  color: rgba(var(--color-general-primary-rgb), 0.9);
+  text-align: right;
+}
+
+.App_itemDescriptionLabel_3d808df9 {
+  flex: 1;
+  margin-left: 12rem;
 }

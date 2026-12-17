@@ -1,31 +1,31 @@
 import { r as e } from "../../chunks/rolldown-runtime.js";
 import {
-  $t as s,
-  Cn as a,
-  D as i,
-  G as l,
-  Gt as o,
-  Kr as t,
-  Qt as c,
-  Xa as n,
-  Za as r,
-  Zt as d,
-  fo as m,
+  $n as s,
+  Gn as a,
+  Jn as l,
+  Kr as i,
+  Xa as o,
+  Xn as c,
+  Yn as n,
+  Za as t,
+  Zn as r,
+  ar as d,
+  bo as m,
   ja as _,
-  or as p,
-  qr as u,
-  s as f,
-  tn as b,
-  ur as h,
-  vn as x,
-  wr as g,
-  xa as y,
-  xi as j,
-  yo as v,
+  nr as p,
+  or as u,
+  po as b,
+  qn as f,
+  qr as h,
+  rr as x,
+  ur as g,
+  wr as y,
+  xa as j,
+  xi as v,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
-import { i as N, s as C } from "../../chunks/vendor.js";
-var [k, T] = h()(
+import { o as N, s as C } from "../../chunks/vendor.js";
+var [k, T] = g()(
     ({ observableModel: e }) => ({
       ...e.primitives([
         "price",
@@ -49,30 +49,30 @@ var [k, T] = h()(
   ),
   A = "Buttons_5fa91684",
   M = "Buttons_closeButton_186f67f0",
-  E = j(),
-  B = v.resolve("strings"),
+  E = v(),
+  B = m.resolve("strings"),
   $ = C(function () {
     const { controls: e, model: a } = T(),
-      i = !a.isEnoughMoney.get(),
-      l = g({ body: B.readOrEmpty("fl_tooltips.battleAbilities.button.notEnough") }),
-      o = () => !i && e.submit();
+      l = !a.isEnoughMoney.get(),
+      o = y({ body: B.readOrEmpty("fl_tooltips.battleAbilities.button.notEnough") }),
+      c = () => !l && e.submit();
     return (
-      u(_.ENTER, o, !0),
-      t(e.close),
+      h(_.ENTER, c, !0),
+      i(e.close),
       (0, E.jsxs)("div", {
         className: A,
         children: [
           (0, E.jsx)(s, {
-            ...(i && l),
-            theme: b.primary,
-            onClick: o,
-            disabled: i,
+            ...(l && o),
+            theme: p.primary,
+            onClick: c,
+            disabled: l,
             children: B.read(
               "fl_dialogs.confirm.btn." + (a.isBuy.get() ? "buyAndMount" : "install"),
             ),
           }),
           (0, E.jsx)(s, {
-            theme: b.secondary,
+            theme: p.secondary,
             onClick: e.cancel,
             classNames: { base: M },
             children: B.read("dialogs.dialogTemplates.cancel"),
@@ -81,25 +81,25 @@ var [k, T] = h()(
       })
     );
   }),
-  I = (m(), e(N(), 1)),
+  I = (b(), e(N(), 1)),
   S = "Checkbox_f97c63a7",
   F = "Checkbox_label_da2dcae0",
   O = "Checkbox_vehicleIcon_a13f4af0",
   w = "Checkbox_vehicleIcon__checked_22656aaa",
-  q = v.resolve("strings"),
-  G = ({ vehicleType: e, isTypeSelected: s, onCheckBoxBtnClick: i }) => {
-    const l = g({ body: q.read(`fl_tooltips.battleAbilities.checkbox.${e}`) });
+  q = m.resolve("strings"),
+  G = ({ vehicleType: e, isTypeSelected: s, onCheckBoxBtnClick: a }) => {
+    const i = y({ body: q.read(`fl_tooltips.battleAbilities.checkbox.${e}`) });
     return (0, E.jsx)("div", {
       className: S,
-      ...l,
-      children: (0, E.jsx)(d, {
+      ...i,
+      children: (0, E.jsx)(l, {
         checked: s,
-        onCheckedChange: i,
-        size: c.small,
-        children: (0, E.jsx)(a, {
+        onCheckedChange: a,
+        size: n.small,
+        children: (0, E.jsx)(r, {
           path: "fl_battle_abilities_setup.dealPanel.applyToType",
           params: {
-            icon: (0, E.jsx)(x, {
+            icon: (0, E.jsx)(c, {
               path: `vehicleTypes.c_24x24.${e}`,
               className: (0, I.default)(O, s && w),
             }),
@@ -111,53 +111,53 @@ var [k, T] = h()(
     });
   },
   W = "Content_4f01e2b5",
-  Z = "Content_base__singleAbility_9ff38f7a",
-  z = "Content_names_24f05b3a",
-  D = v.resolve("strings"),
-  K = C(function () {
+  X = "Content_base__singleAbility_9ff38f7a",
+  Z = "Content_names_24f05b3a",
+  z = m.resolve("strings"),
+  J = C(function () {
     const { model: e, controls: s } = T();
     return (0, E.jsxs)("div", {
-      className: (0, I.default)(W, !e.isMultipleAbilities.get() && Z),
+      className: (0, I.default)(W, !e.isMultipleAbilities.get() && X),
       children: [
         e.isMultipleAbilities.get() &&
           (0, E.jsx)("div", {
-            className: z,
-            children: y(e.names.get(), (e) =>
-              n(D.readOrEmpty("fl_dialogs.confirm.quotedName"), { name: e }),
+            className: Z,
+            children: j(e.names.get(), (e) =>
+              o(z.readOrEmpty("fl_dialogs.confirm.quotedName"), { name: e }),
             ).join(", "),
           }),
         (0, E.jsx)(G, {
-          vehicleType: r(e.vehicleType.get()),
+          vehicleType: t(e.vehicleType.get()),
           isTypeSelected: e.isTypeSelected.get(),
           onCheckBoxBtnClick: s.toggleCheckbox,
         }),
       ],
     });
   }),
-  P = "FooterMoney_1ea76c0a",
-  Q = "FooterMoney_label_8b351dd7",
-  X = "FooterMoney_priceWrapper_570d739a",
-  H = "FooterMoney_price_5c2438b2",
-  J = "FooterMoney_price__notEnough_1126d1b4",
+  K = "FooterMoney_1ea76c0a",
+  P = "FooterMoney_label_8b351dd7",
+  Y = "FooterMoney_priceWrapper_570d739a",
+  D = "FooterMoney_price_5c2438b2",
+  H = "FooterMoney_price__notEnough_1126d1b4",
   L = "FooterMoney_iconWrapper_f7f8aac7",
-  U = "FooterMoney_icon_e7df9413",
-  V = "FooterMoney_iconGlow_fa0721d4",
-  Y = ({ price: e, isEnoughMoney: s }) =>
+  Q = "FooterMoney_icon_e7df9413",
+  U = "FooterMoney_iconGlow_fa0721d4",
+  V = ({ price: e, isEnoughMoney: s }) =>
     (0, E.jsx)("div", {
-      className: P,
-      children: (0, E.jsx)(a, {
-        className: Q,
+      className: K,
+      children: (0, E.jsx)(r, {
+        className: P,
         path: "fl_dialogs.confirm.price",
         params: {
           price: (0, E.jsxs)("div", {
-            className: X,
+            className: Y,
             children: [
-              (0, E.jsx)("div", { className: (0, I.default)(H, !s && J), children: e }),
+              (0, E.jsx)("div", { className: (0, I.default)(D, !s && H), children: e }),
               (0, E.jsxs)("div", {
                 className: L,
                 children: [
-                  (0, E.jsx)("div", { className: V }),
                   (0, E.jsx)("div", { className: U }),
+                  (0, E.jsx)("div", { className: Q }),
                 ],
               }),
             ],
@@ -166,37 +166,37 @@ var [k, T] = h()(
       }),
     }),
   ee = "Info_label_f2371de3",
-  se = v.resolve("strings"),
+  se = m.resolve("strings"),
   ae = ({ bonus: e }) =>
-    (0, E.jsx)(l, {
+    (0, E.jsx)(a, {
       text: se.readOrEmpty("fl_dialogs.confirm.modificationBonus"),
       binding: { bonus: String(e) },
       classMix: ee,
       justifyContent: f.Center,
     }),
-  ie = C(function ({ className: e }) {
+  le = C(function ({ className: e }) {
     const { model: s } = T();
     return (0, E.jsx)("div", {
       className: e,
       children: s.isBuy.get()
-        ? (0, E.jsx)(Y, { price: s.price.get(), isEnoughMoney: s.isEnoughMoney.get() })
+        ? (0, E.jsx)(V, { price: s.price.get(), isEnoughMoney: s.isEnoughMoney.get() })
         : (0, E.jsx)(ae, { bonus: s.bonus.get() }),
     });
   }),
-  le = "Icons_c833489",
+  ie = "Icons_c833489",
   oe = "Icons_glow_d6bff6ed",
-  te = "Icons_icon_6f345bd5",
-  ce = C(function ({ className: e }) {
+  ce = "Icons_icon_6f345bd5",
+  ne = C(function ({ className: e }) {
     const { model: s } = T();
     return (0, E.jsxs)("div", {
-      className: (0, I.default)(le, e),
+      className: (0, I.default)(ie, e),
       children: [
         (0, E.jsx)("div", { className: oe }),
-        y(s.icons.get(), (e, s) =>
+        j(s.icons.get(), (e, s) =>
           (0, E.jsx)(
             "div",
             {
-              className: te,
+              className: ce,
               style: {
                 backgroundImage: `url(${R.images.frontline.gui.maps.icons.loadout.battleAbilities.c_180x135.$dyn(e)})`,
               },
@@ -207,34 +207,34 @@ var [k, T] = h()(
       ],
     });
   }),
-  ne = "Title_556c79c2",
+  te = "Title_556c79c2",
   re = "Title_61890975",
   de = "Title_iconContainer_a9bcfaca",
   me = "Title_vehicleIcon_3c17128e",
-  _e = v.resolve("strings");
+  _e = m.resolve("strings");
 function pe(e, s, a) {
-  const i = a ? "buy" : "install",
-    l = e ? ".forAllOfType" : "",
+  const l = a ? "buy" : "install",
+    i = e ? ".forAllOfType" : "",
     o = s || e ? "items" : "item";
-  return _e.readOrEmpty(`fl_dialogs.confirm.title.${i + l}.${o}`);
+  return _e.readOrEmpty(`fl_dialogs.confirm.title.${l + i}.${o}`);
 }
 var ue = C(function ({ className: e }) {
     const { model: s } = T(),
-      a = r(s.vehicleType.get()),
+      l = t(s.vehicleType.get()),
       i = s.isMultipleAbilities.get();
     return (0, E.jsx)("div", {
-      className: (0, I.default)(ne, e),
-      children: (0, E.jsx)(l, {
+      className: (0, I.default)(te, e),
+      children: (0, E.jsx)(a, {
         text: pe(s.isTypeSelected.get(), i, s.isBuy.get()),
         binding: {
-          vehicleType: _e.read(`fl_dialogs.confirm.vehicleType.${a}`),
-          abilityName: n(_e.readOrEmpty("fl_dialogs.confirm.quotedName"), {
+          vehicleType: _e.read(`fl_dialogs.confirm.vehicleType.${l}`),
+          abilityName: o(_e.readOrEmpty("fl_dialogs.confirm.quotedName"), {
             name: s.selectedSkillName.get(),
           }),
           type: _e.read(`fl_dialogs.confirm.${i ? "items" : "item"}.battleAbility`),
           vehicleIcon: (0, E.jsx)("div", {
             className: de,
-            children: (0, E.jsx)(x, { path: `vehicleTypes.c_64x64.${a}`, className: me }),
+            children: (0, E.jsx)(c, { path: `vehicleTypes.c_64x64.${l}`, className: me }),
           }),
         },
         justifyContent: f.Center,
@@ -242,8 +242,8 @@ var ue = C(function ({ className: e }) {
       }),
     });
   }),
-  fe = "App_b2d024fd",
-  be = "App_closeButton_f5179698",
+  be = "App_b2d024fd",
+  fe = "App_closeButton_f5179698",
   he = "App_container_22c6647f",
   xe = "App_icon_55418d40",
   ge = "App_title_63864cbe",
@@ -252,21 +252,21 @@ var ue = C(function ({ className: e }) {
 function ve() {
   const { controls: e } = T();
   return (0, E.jsxs)("div", {
-    className: fe,
+    className: be,
     children: [
-      (0, E.jsx)(i, { onClose: e.close, className: be }),
+      (0, E.jsx)(x, { onClose: e.close, className: fe }),
       (0, E.jsxs)("div", {
         className: he,
         children: [
-          (0, E.jsx)(ce, { className: xe }),
+          (0, E.jsx)(ne, { className: xe }),
           (0, E.jsx)(ue, { className: ge }),
-          (0, E.jsx)(K, {}),
+          (0, E.jsx)(J, {}),
           (0, E.jsx)("div", { className: je }),
-          (0, E.jsx)(ie, { className: ye }),
+          (0, E.jsx)(le, { className: ye }),
           (0, E.jsx)($, {}),
         ],
       }),
     ],
   });
 }
-p((0, E.jsx)(o, { children: (0, E.jsx)(k, { children: (0, E.jsx)(ve, {}) }) }));
+u((0, E.jsx)(d, { children: (0, E.jsx)(k, { children: (0, E.jsx)(ve, {}) }) }));

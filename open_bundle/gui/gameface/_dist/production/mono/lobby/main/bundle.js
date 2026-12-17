@@ -6,52 +6,52 @@ import {
   D as s,
   E as l,
   F as n,
-  H as i,
-  K as o,
-  L as c,
-  M as d,
+  I as i,
+  J as o,
+  M as c,
+  N as d,
   O as _,
-  P as m,
-  Q as u,
-  R as p,
-  S as b,
-  T as f,
+  R as m,
+  S as u,
+  St as p,
+  T as b,
+  U as f,
   X as h,
-  Y as g,
-  _t as x,
+  Z as g,
+  at as x,
   b as w,
-  ct as y,
-  d as v,
-  dt as N,
-  f as j,
-  ft as C,
-  h as k,
-  ht as S,
-  i as I,
-  it as T,
-  j as O,
-  k as A,
-  lt as $,
-  m as E,
-  mt as P,
-  nt as L,
-  ot as H,
-  pt as W,
-  q as z,
-  rt as B,
-  s as M,
-  st as D,
-  tt as Y,
-  ut as X,
-  w as F,
-  x as V,
-  xt as Q,
-  yt as U,
+  bt as y,
+  ct as v,
+  d as N,
+  dt as j,
+  et as C,
+  f as k,
+  ft as S,
+  gt as I,
+  h as T,
+  ht as O,
+  i as A,
+  it as $,
+  j as E,
+  k as P,
+  lt as L,
+  m as H,
+  mt as W,
+  nt as z,
+  pt as M,
+  q as B,
+  rt as D,
+  s as F,
+  st as X,
+  ut as Y,
+  vt as V,
+  w as Q,
+  x as U,
+  z as G,
 } from "../chunks/lib.js";
-import { n as G, r as q } from "../chunks/base.js";
-import { t as K } from "../chunks/usePreloadImages.js";
-import { t as J } from "../chunks/vendor.js";
-import { t as Z } from "../chunks/background.js";
+import { n as q, r as J } from "../chunks/base.js";
+import { t as Z } from "../chunks/vendor.js";
+import { t as K } from "../chunks/background.js";
 import { n as ee, t as ae } from "../chunks/arrow.js";
 import { a as te, d as re, l as se, n as le, o as ne, s as ie, t as oe } from "../chunks/reward.js";
 var ce = "check",
@@ -134,10 +134,10 @@ var { default: he, pulse: ge, shine_in: xe, shine_out: we, check: ye } = me,
     randomOrder() {
       if (1 === this.availableList.length) return this.availableList;
       let e = [this.last];
-      const t = u(je.steps.min, je.steps.max);
+      const t = a(je.steps.min, je.steps.max);
       for (; e.length < t;) {
-        const t = a(this.availableList);
-        e[e.length - 1].name !== t.name && e.push(t);
+        const a = C(this.availableList);
+        e[e.length - 1].name !== a.name && e.push(a);
       }
       return e.reverse();
     }
@@ -180,7 +180,7 @@ var Te = { maxX: 12, maxY: 5 },
   He = "available",
   We = "received",
   ze = "newlyReceived",
-  [Be, Me] = F()(
+  [Me, Be] = Q()(
     ({ observableModel: e }) => {
       const a = {
           root: e.object(),
@@ -188,12 +188,12 @@ var Te = { maxX: 12, maxY: 5 },
           fixedRewards: e.array("fixedReward"),
           stepPrice: e.object("stepPrice"),
           ...e.primitives(["isInterrupted"]),
-          viewState: i.box(Oe),
-          probabilityHidden: i.box(!1),
-          cellSelectAnimationState: i.box(""),
+          viewState: f.box(Oe),
+          probabilityHidden: f.box(!1),
+          cellSelectAnimationState: f.box(""),
         },
         t = r((e) => {
-          const t = B(a.cells.get(), (a) => a.name === e);
+          const t = $(a.cells.get(), (a) => a.name === e);
           return (t || console.warn(`Cell "${e}" not found!`), t);
         }),
         s = r(() => {
@@ -202,7 +202,7 @@ var Te = { maxX: 12, maxY: 5 },
             let t = a.maxX,
               r = a.maxY;
             for (let s = 0; s < e.length; s++) {
-              const l = D(e, s);
+              const l = v(e, s);
               l.bonuses.length !== Number(l.template.slice(1)) &&
                 console.warn(`The length of ${l.name} is not corrected.`);
               const { start: n, end: i } = l.coordinates;
@@ -213,7 +213,7 @@ var Te = { maxX: 12, maxY: 5 },
                 (n.x >= i.x || n.y >= i.y) &&
                   console.warn(`Cell ${l.name} has incorrect coordinates`));
               for (let a = s + 1; a < e.length; a++) {
-                const t = D(e, a);
+                const t = v(e, a);
                 Ie(l, t) && console.warn(`Cell ${l.name} intersects with cell ${t.name}!`);
               }
             }
@@ -224,39 +224,39 @@ var Te = { maxX: 12, maxY: 5 },
           })(e, Te);
           let t = { x: 0, y: 0 };
           return (
-            T(e, (e) => {
+            x(e, (e) => {
               const { end: a } = e.coordinates;
               ((t.x = Math.max(a.x, t.x)), (t.y = Math.max(a.y, t.y)));
             }),
             t
           );
         }),
-        l = r(() => L(a.cells.get(), (e) => e.state !== We));
+        l = r(() => D(a.cells.get(), (e) => e.state !== We));
       return { ...a, computes: { cell: t, gridSize: s, availableCells: l } };
     },
     ({ externalModel: e, model: a, cleanup: t }) => {
       const r = e.createCallback((e) => ({ cellName: e }), "onItemShown"),
         s = e.createCallbackNoArgs("resetInterruption"),
-        l = c((e) => {
+        l = m((e) => {
           a.viewState.set(e);
         }),
-        n = c((e) => {
+        n = m((e) => {
           a.probabilityHidden.set(e);
         }),
-        i = c((e) => {
+        i = m((e) => {
           a.cellSelectAnimationState.set(e);
         }),
-        o = p(() => {
+        o = G(() => {
           a.isInterrupted.get() && (l($e), s());
         }),
-        d = p(() => {
+        c = G(() => {
           const e = a.computes.availableCells();
-          a.viewState.get() !== $e || e.length || (W.sound(q.completed), l(Le));
+          a.viewState.get() !== $e || e.length || (W.sound(J.completed), l(Le));
         });
-      let _;
-      const m = p(() => {
+      let d;
+      const _ = G(() => {
         if (a.viewState.get() !== Ee) return;
-        const e = B(a.cells.get(), (e) => e.state === ze);
+        const e = $(a.cells.get(), (e) => e.state === ze);
         if (e) {
           l(Pe);
           const t = a.computes.availableCells(),
@@ -265,7 +265,7 @@ var Te = { maxX: 12, maxY: 5 },
               const { name: a, duration: o } = s.next();
               if (!a) return (l(t.length ? $e : Le), i(""), void r(e.name));
               (i(a),
-                (_ = setTimeout(() => {
+                (d = setTimeout(() => {
                   n();
                 }, o)));
             };
@@ -274,7 +274,7 @@ var Te = { maxX: 12, maxY: 5 },
       });
       return (
         t(() => {
-          (m(), d(), o(), clearTimeout(_));
+          (_(), c(), o(), clearTimeout(d));
         }),
         {
           goPreview: e.createCallback((e) => e, "showPreview"),
@@ -286,69 +286,81 @@ var Te = { maxX: 12, maxY: 5 },
     },
   ),
   De = "AltInfo_ebdfc674",
-  Ye = "AltInfo_icon_d580c4b3",
+  Fe = "AltInfo_icon_d580c4b3",
   Xe = "AltInfo_description_a11db082",
-  Fe = z();
+  Ye = o();
 function Ve({ bundleType: e, className: a = "" }) {
-  const { getText: t, getExtImage: r } = G(e);
-  return (0, Fe.jsxs)("div", {
+  const { getText: t, getExtImage: r } = q(e);
+  return (0, Ye.jsxs)("div", {
     ...l({ header: t("main.alt.tooltip.header"), body: t("main.alt.tooltip.body") }),
-    className: S(De, a),
+    className: I(De, a),
     children: [
-      (0, Fe.jsx)("div", { className: Ye, style: { backgroundImage: `url(${r("main.alt")})` } }),
-      (0, Fe.jsx)("div", { className: Xe, children: t("main.alt.description") }),
+      (0, Ye.jsx)("div", { className: Fe, style: { backgroundImage: `url(${r("main.alt")})` } }),
+      (0, Ye.jsx)("div", { className: Xe, children: t("main.alt.description") }),
     ],
   });
 }
 var Qe = "Loader_86bc8253",
   Ue = "Loader_image_36fd996";
 function Ge({ bundleType: e, className: a = "" }) {
-  const { getExtImage: t } = G(e);
-  return (0, Fe.jsx)("div", {
-    className: S(Qe, a),
-    children: (0, Fe.jsx)("div", {
+  const { getExtImage: t } = q(e);
+  return (0, Ye.jsx)("div", {
+    className: I(Qe, a),
+    children: (0, Ye.jsx)("div", {
       className: Ue,
       style: { backgroundImage: `url(${t("main.footer.loading")})` },
     }),
   });
 }
-var qe = e(x()),
-  Ke = "Parallax_642396e4",
-  Je = "Parallax_layer_cdf6ae01",
-  Ze = [
+var qe = e(V()),
+  Je = [
+    { path: "parallax.l_1", speedX: -0.012, speedY: -0.0032 },
+    { path: "parallax.l_2", speedX: -0.025, speedY: -0.0064 },
+    { path: "parallax.l_3", speedX: -0.037, speedY: -0.023 },
+    { path: "parallax.l_4", speedX: -0.053, speedY: -0.04 },
+  ],
+  Ze = { default_config: Je },
+  Ke = (e) => {
+    const a = Ze[e] || Je,
+      { getExtImage: t } = q(e);
+    return a.map((e) => ({ ...e, path: t(e.path) }));
+  },
+  ea = "Parallax_642396e4",
+  aa = "Parallax_layer_cdf6ae01",
+  ta = [
     R.images.open_bundle.gui.maps.icons.bundles.default.parallax.l_2(),
     R.images.open_bundle.gui.maps.icons.bundles.default.parallax.l_3(),
   ],
-  ea = ({ parallaxConfig: e, className: a }) => {
-    const { screenWidthRem: r } = o(),
+  ra = ({ parallaxConfig: e, className: a }) => {
+    const { screenWidthRem: r } = B(),
       s = e.reduce((e, a) => {
         const t = Math.abs(a.speedX);
         return t > e ? t : e;
       }, 0),
       l = (0, qe.createRef)(),
       n = s * r,
-      [i] = A(l),
-      c = O({
+      [i] = t(l),
+      o = c({
         from: { transform: "scale(1)" },
         to: [{ transform: "scale(1.1)" }, { transform: "scale(1)" }],
         config: { duration: 3e4 },
         loop: !0,
       });
-    return (0, Fe.jsx)("div", {
+    return (0, Ye.jsx)("div", {
       ref: l,
-      className: S(Ke, a),
+      className: I(ea, a),
       children: e.map((e, a) =>
-        (0, Fe.jsx)(
-          t.div,
+        (0, Ye.jsx)(
+          E.div,
           {
-            className: Je,
+            className: aa,
             style: {
               width: `${r + 2 * n}rem`,
               left: -n + "rem",
               x: i.x.to((a) => a * e.speedX),
               y: i.y.to((a) => a * e.speedY),
               backgroundImage: `url(${e.path})`,
-              ...(Ze.includes(e.path) && c),
+              ...(ta.includes(e.path) && o),
             },
           },
           a,
@@ -356,89 +368,78 @@ var qe = e(x()),
       ),
     });
   },
-  aa = [
-    { path: "parallax.l_1", speedX: -0.012, speedY: -0.0032 },
-    { path: "parallax.l_2", speedX: -0.025, speedY: -0.0064 },
-    { path: "parallax.l_3", speedX: -0.037, speedY: -0.023 },
-    { path: "parallax.l_4", speedX: -0.053, speedY: -0.04 },
-  ],
-  ta = { default_config: aa },
-  ra = "Background_3b6d25c7",
-  sa = "Background_parallax_6e34f438",
-  la = "Background_lowQualityAsset_b8b64d56",
-  na = J(function ({ className: e = "" }) {
-    const { model: a } = Me(),
-      { bundleType: r } = a.root.get(),
-      { getExtImage: s } = G(r),
-      l = ((e) => {
-        const a = ta[e] || aa,
-          { getExtImage: t } = G(e);
-        return a.map((e) => ({ ...e, path: t(e.path) }));
-      })(r),
-      n = O({ to: { opacity: K(l.map((e) => e.path)) ? 1 : 0 }, config: { duration: 300 } });
-    return (0, Fe.jsx)("div", {
-      className: S(ra, e),
-      children: P.isLow()
-        ? (0, Fe.jsx)("div", {
-            className: la,
-            style: { backgroundImage: `url(${s("parallax.lowQualityImage")})` },
+  sa = "Background_3b6d25c7",
+  la = "Background_parallax_6e34f438",
+  na = "Background_lowQualityAsset_b8b64d56",
+  ia = Z(function ({ className: e = "" }) {
+    const { model: a } = Be(),
+      { bundleType: t } = a.root.get(),
+      { getExtImage: r } = q(t),
+      s = Ke(t),
+      l = c({ from: { opacity: 0 }, to: { opacity: 1 }, config: { duration: 300 } });
+    return (0, Ye.jsx)("div", {
+      className: I(sa, e),
+      children: O.isLow()
+        ? (0, Ye.jsx)("div", {
+            className: na,
+            style: { backgroundImage: `url(${r("parallax.lowQualityImage")})` },
           })
-        : (0, Fe.jsx)(t.div, {
-            className: S(sa, e),
-            style: n,
-            children: (0, Fe.jsx)(ea, { parallaxConfig: l }),
+        : (0, Ye.jsx)(E.div, {
+            className: I(la, e),
+            style: l,
+            children: (0, Ye.jsx)(ra, { parallaxConfig: s }),
           }),
     });
   }),
-  ia = "CompletionInfo_f2ab1b8c",
-  oa = "CompletionInfo_iconWrapper_b302caee",
-  ca = "CompletionInfo_icon_b3acdd8c",
-  da = "CompletionInfo_text_b5f1a286",
-  _a = J(function ({ className: e = "" }) {
-    const { model: a } = Me(),
+  oa = "CompletionInfo_f2ab1b8c",
+  ca = "CompletionInfo_iconWrapper_b302caee",
+  da = "CompletionInfo_icon_b3acdd8c",
+  _a = "CompletionInfo_text_b5f1a286",
+  ma = Z(function ({ className: e = "" }) {
+    const { model: a } = Be(),
       { bundleType: t } = a.root.get(),
-      { getText: r, getExtImage: s } = G(t);
-    return (0, Fe.jsxs)("div", {
-      className: S(ia, e),
+      { getText: r, getExtImage: s } = q(t);
+    return (0, Ye.jsxs)("div", {
+      className: I(oa, e),
       children: [
-        (0, Fe.jsx)("div", {
-          className: oa,
-          children: (0, Fe.jsx)("div", {
-            className: ca,
+        (0, Ye.jsx)("div", {
+          className: ca,
+          children: (0, Ye.jsx)("div", {
+            className: da,
             style: { backgroundImage: `url(${s("main.done")})` },
           }),
         }),
-        (0, Fe.jsx)(w, { text: r("main.completed"), className: da }),
+        (0, Ye.jsx)(w, { text: r("main.completed"), className: _a }),
       ],
     });
   });
-var ma = {
-  [g.extraSmall]: { width: 93, height: 93, margin: 8 },
-  [g.small]: { width: 93, height: 93, margin: 8 },
-  [g.medium]: { width: 93, height: 93, margin: 8 },
-  [g.large]: { width: 110, height: 110, margin: 10 },
-  [g.extraLarge]: { width: 145, height: 145, margin: 15 },
+var ua = {
+  [h.extraSmall]: { width: 93, height: 93, margin: 8 },
+  [h.small]: { width: 93, height: 93, margin: 8 },
+  [h.medium]: { width: 93, height: 93, margin: 8 },
+  [h.large]: { width: 110, height: 110, margin: 10 },
+  [h.extraLarge]: { width: 145, height: 145, margin: 15 },
 };
-function ua() {
-  const { breakpoint: e } = o();
-  return ma[e.name];
+function pa() {
+  const { breakpoint: e } = B();
+  return ua[e.name];
 }
-var pa = "RewardBlock_45a3b5d0",
-  ba = "RewardBlock_info_1b4df6a4",
-  fa = "RewardBlock_fixed_33228e1a",
-  ha = "RewardBlock_random_f29eb048",
-  ga = "RewardBlock_randomIcon_abf9c098",
-  xa = "RewardBlock_currency_759a6c1b";
-function wa({ bundleType: e, bonuses: a, tooltipDisabled: t = !1 }) {
-  const { getText: r, getExtImage: l } = G(e),
-    n = H(a, (e, a) =>
+var ba = "RewardBlock_45a3b5d0",
+  fa = "RewardBlock_info_1b4df6a4",
+  ha = "RewardBlock_fixed_33228e1a",
+  ga = "RewardBlock_random_f29eb048",
+  xa = "RewardBlock_randomIcon_abf9c098",
+  wa = "RewardBlock_currency_759a6c1b";
+function ya({ bundleType: e, bonuses: a, tooltipDisabled: t = !1 }) {
+  const { getText: r, getExtImage: l } = q(e),
+    n = X(a, (e, a) =>
       te.includes(e.name)
-        ? (0, Fe.jsx)(
-            E,
+        ? (0, Ye.jsx)(
+            H,
             {
               type: e.name,
               reverse: !0,
-              children: (0, Fe.jsx)("div", { className: xa, children: e.label }),
+              children: (0, Ye.jsx)("div", { className: wa, children: e.label }),
             },
             `${e.name}_${a}`,
           )
@@ -448,21 +449,21 @@ function wa({ bundleType: e, bonuses: a, tooltipDisabled: t = !1 }) {
       contentId: R.views.open_bundle.mono.lobby.tooltips.fixed_rewards("resId"),
       disabled: t,
     });
-  return (0, Fe.jsxs)("div", {
-    className: pa,
+  return (0, Ye.jsxs)("div", {
+    className: ba,
     children: [
-      (0, Fe.jsx)(w, { className: fa, text: r("main.footer.receive"), params: { item: n } }),
-      (0, Fe.jsx)("div", {
+      (0, Ye.jsx)(w, { className: ha, text: r("main.footer.receive"), params: { item: n } }),
+      (0, Ye.jsx)("div", {
         ...i,
-        className: ba,
+        className: fa,
         style: { backgroundImage: `url(${l("main.footer.info")})` },
       }),
-      (0, Fe.jsx)(w, {
-        className: ha,
+      (0, Ye.jsx)(w, {
+        className: ga,
         text: r("main.footer.random"),
         params: {
-          icon: (0, Fe.jsx)("div", {
-            className: ga,
+          icon: (0, Ye.jsx)("div", {
+            className: xa,
             style: { backgroundImage: `url(${l("main.footer.random")})` },
           }),
         },
@@ -470,64 +471,64 @@ function wa({ bundleType: e, bonuses: a, tooltipDisabled: t = !1 }) {
     ],
   });
 }
-var [ya, va] = F()(
+var [va, Na] = Q()(
     ({ observableModel: e }) => ({ ...e.primitives(["name", "value", "isEnough"]) }),
-    $,
+    Y,
   ),
-  Na = "Price_156340df";
-var ja = J(function () {
-  const { model: e } = va();
-  return (0, Fe.jsx)(E, {
-    className: Na,
+  ja = "Price_156340df";
+var Ca = Z(function () {
+  const { model: e } = Na();
+  return (0, Ye.jsx)(H, {
+    className: ja,
     type: e.name.get(),
     reverse: !0,
-    size: k.medium,
+    size: T.medium,
     children: e.value.get(),
   });
 });
-function Ca({ context: e = "model.stepPrice" }) {
-  return (0, Fe.jsx)(V, {
-    children: (0, Fe.jsx)(ya, {
+function ka({ context: e = "model.stepPrice" }) {
+  return (0, Ye.jsx)(U, {
+    children: (0, Ye.jsx)(va, {
       options: (0, qe.useMemo)(() => ({ context: e }), [e]),
-      children: (0, Fe.jsx)(ja, {}),
+      children: (0, Ye.jsx)(Ca, {}),
     }),
   });
 }
-var ka = "Footer_efb5a1ea",
-  Ra = "Footer_purchase_9a12df3",
-  Sa = "Footer_button_3c789754",
-  Ia = "Footer_glow_3d092842",
-  Ta = J(function ({ className: e = "" }) {
-    const { model: a, controls: t } = Me(),
+var Ra = "Footer_efb5a1ea",
+  Sa = "Footer_purchase_9a12df3",
+  Ia = "Footer_button_3c789754",
+  Ta = "Footer_glow_3d092842",
+  Oa = Z(function ({ className: e = "" }) {
+    const { model: a, controls: t } = Be(),
       { bundleType: r } = a.root.get(),
       { isEnough: s } = a.stepPrice.get(),
       l = a.fixedRewards.get(),
-      i = a.cellSelectAnimationState.get(),
-      { getText: c } = G(r),
-      d = ua().margin / 2,
-      _ = (function (e) {
-        const { breakpoint: a } = o();
-        return a.weight >= h[e].weight;
-      })(g.large),
-      m = () => {
+      n = a.cellSelectAnimationState.get(),
+      { getText: o } = q(r),
+      c = pa().margin / 2,
+      d = (function (e) {
+        const { breakpoint: a } = B();
+        return a.weight >= g[e].weight;
+      })(h.large),
+      _ = () => {
         (s && t.setViewState(Ee), t.play());
       };
     return (
-      n(y.SPACE, m),
-      (0, Fe.jsxs)("div", {
-        style: { marginLeft: `${d}rem`, marginRight: `${d}rem` },
-        className: S(ka, e),
+      i(L.SPACE, _),
+      (0, Ye.jsxs)("div", {
+        style: { marginLeft: `${c}rem`, marginRight: `${c}rem` },
+        className: I(Ra, e),
         children: [
-          (0, Fe.jsx)(wa, { bundleType: r, bonuses: l, tooltipDisabled: Boolean(i) }),
-          (0, Fe.jsxs)("div", {
-            className: Ra,
+          (0, Ye.jsx)(ya, { bundleType: r, bonuses: l, tooltipDisabled: Boolean(n) }),
+          (0, Ye.jsxs)("div", {
+            className: Sa,
             children: [
-              (0, Fe.jsx)(Ca, {}),
-              (0, Fe.jsxs)(v, {
-                className: Sa,
-                size: _ ? j.large : j.medium,
-                onClick: m,
-                children: [c("main.footer.button"), (0, Fe.jsx)("div", { className: Ia })],
+              (0, Ye.jsx)(ka, {}),
+              (0, Ye.jsxs)(N, {
+                className: Ia,
+                size: d ? k.large : k.medium,
+                onClick: _,
+                children: [o("main.footer.button"), (0, Ye.jsx)("div", { className: Ta })],
               }),
             ],
           }),
@@ -535,33 +536,33 @@ var ka = "Footer_efb5a1ea",
       })
     );
   }),
-  Oa = "Header_bbfb94eb",
-  Aa = "Header_a98c2191",
-  $a = "Header_title_7baaac5a",
-  Ea = "Header_description_1988f442",
-  Pa = J(function ({ className: e = "" }) {
-    const { model: a } = Me(),
+  Aa = "Header_bbfb94eb",
+  $a = "Header_a98c2191",
+  Ea = "Header_title_7baaac5a",
+  Pa = "Header_description_1988f442",
+  La = Z(function ({ className: e = "" }) {
+    const { model: a } = Be(),
       { startTime: t, finishTime: r, bundleType: s } = a.root.get(),
-      { getText: l, getExtImage: n } = G(s),
-      i = Q.resolve("intl");
-    return (0, Fe.jsxs)("div", {
-      className: S(Oa, e),
+      { getText: l, getExtImage: n } = q(s),
+      i = p.resolve("intl");
+    return (0, Ye.jsxs)("div", {
+      className: I(Aa, e),
       children: [
-        (0, Fe.jsxs)("div", {
-          className: Aa,
+        (0, Ye.jsxs)("div", {
+          className: $a,
           children: [
-            (0, Fe.jsx)(ae, { image: n("main.header.arrow") }),
-            (0, Fe.jsx)("div", { className: $a, children: l("bundle.name_uppercased") }),
-            (0, Fe.jsx)(ae, { image: n("main.header.arrow"), side: ee.right }),
+            (0, Ye.jsx)(ae, { image: n("main.header.arrow") }),
+            (0, Ye.jsx)("div", { className: Ea, children: l("bundle.name_uppercased") }),
+            (0, Ye.jsx)(ae, { image: n("main.header.arrow"), side: ee.right }),
           ],
         }),
-        (0, Fe.jsx)("div", {
-          className: Ea,
-          children: (0, Fe.jsx)(w, {
+        (0, Ye.jsx)("div", {
+          className: Pa,
+          children: (0, Ye.jsx)(w, {
             text: l("main.header.description"),
             params: {
-              startDate: i.formatDateTime(U.DayMonthFull, t),
-              endDate: i.formatDateTime(U.DayMonthFull, r),
+              startDate: i.formatDateTime(y.DayMonthFull, t),
+              endDate: i.formatDateTime(y.DayMonthFull, r),
               bundleName: l("bundle.name"),
             },
           }),
@@ -569,25 +570,25 @@ var ka = "Footer_efb5a1ea",
       ],
     });
   });
-var La = "Check_b4dac75a";
-function Ha({ bundleType: e, className: a = "" }) {
-  const { getExtImage: t } = G(e);
-  return (0, Fe.jsx)("div", {
-    className: S(La, a),
+var Ha = "Check_b4dac75a";
+function Wa({ bundleType: e, className: a = "" }) {
+  const { getExtImage: t } = q(e);
+  return (0, Ye.jsx)("div", {
+    className: I(Ha, a),
     style: { backgroundImage: `url(${t("main.cell.check")})` },
   });
 }
-var Wa = "AnimatedWrapper_b296db6e",
-  za = t("div");
+var za = "AnimatedWrapper_b296db6e",
+  Ma = E("div");
 function Ba({ springApi: e, style: a = {}, className: t = "", children: r = null }) {
-  const s = O({
+  const s = c({
     ref: e,
     from: { opacity: 0, scale: 1 },
     to: { opacity: 1, scale: 1 },
     config: { duration: 200 },
   });
-  return (0, Fe.jsx)(za, {
-    className: S(Wa, t),
+  return (0, Ye.jsx)(Ma, {
+    className: I(za, t),
     style: {
       ...a,
       ...s,
@@ -596,33 +597,33 @@ function Ba({ springApi: e, style: a = {}, className: t = "", children: r = null
     children: r,
   });
 }
-var Ma = "SelectLayer_background_c822d679",
-  Da = "SelectLayer_border_561ccf64",
-  Ya = "SelectLayer_sparkles_27f2b41",
-  Xa = "SelectLayer_3e1e8fc0";
-function Fa({ bundleType: e, className: a = "" }) {
-  const { getExtImage: t } = G(e);
-  return (0, Fe.jsxs)("div", {
-    className: S(Xa, a),
+var Da = "SelectLayer_background_c822d679",
+  Fa = "SelectLayer_border_561ccf64",
+  Xa = "SelectLayer_sparkles_27f2b41",
+  Ya = "SelectLayer_3e1e8fc0";
+function Va({ bundleType: e, className: a = "" }) {
+  const { getExtImage: t } = q(e);
+  return (0, Ye.jsxs)("div", {
+    className: I(Ya, a),
     children: [
-      (0, Fe.jsx)(Z, { className: Ma, image: t("main.cell.select_background") }),
-      (0, Fe.jsx)("div", {
-        className: Ya,
+      (0, Ye.jsx)(K, { className: Da, image: t("main.cell.select_background") }),
+      (0, Ye.jsx)("div", {
+        className: Xa,
         style: { borderImageSource: `url(${t("main.cell.sparkles")})` },
       }),
-      (0, Fe.jsx)("div", { className: Da }),
+      (0, Ye.jsx)("div", { className: Fa }),
     ],
   });
 }
-var Va = "AnimationState_baf2b851",
-  Qa = "AnimationState_layer_86e6059d",
-  Ua = "AnimationState_shine_b8faf88d",
-  Ga = "AnimationState_checkWrapper_64e1a229",
-  qa = "AnimationState_check_318875f3",
-  Ka = f(q.cell_select),
-  Ja = f(q.cell_glow_appears);
-var Za = "Border_c9da0750";
-var et = {
+var Qa = "AnimationState_baf2b851",
+  Ua = "AnimationState_layer_86e6059d",
+  Ga = "AnimationState_shine_b8faf88d",
+  qa = "AnimationState_checkWrapper_64e1a229",
+  Ja = "AnimationState_check_318875f3",
+  Za = b(J.cell_select),
+  Ka = b(J.cell_glow_appears);
+var et = "Border_c9da0750";
+var at = {
     base: "CellReward_6831b000",
     glowVideo: "CellReward_glowVideo_f5640de9",
     base__l: "CellReward_base__l_8b97a0ba",
@@ -661,23 +662,23 @@ var et = {
     check: "CellReward_check_2d5c6d11",
     check__shifted: "CellReward_check__shifted_618a4e81",
   },
-  at = [M.EQUIPMENT_TROPHY_BASIC, M.EQUIPMENT_TROPHY_UPGRADED];
-var tt = "ProbabilityState_8609ca4f",
-  rt = "ProbabilityState_text_8fe0e1c8",
-  st = "ProbabilityState_value_d81d7252";
-var lt = "ReceivedState_gradient_7bc7efa5",
-  nt = "ReceivedState_a76e8db6",
-  it = "ReceivedState_icon_6ab8eabf";
-var ot = "Cell_4eaa0f36",
-  ct = (0, qe.forwardRef)(function (
+  tt = [F.EQUIPMENT_TROPHY_BASIC, F.EQUIPMENT_TROPHY_UPGRADED];
+var rt = "ProbabilityState_8609ca4f",
+  st = "ProbabilityState_text_8fe0e1c8",
+  lt = "ProbabilityState_value_d81d7252";
+var nt = "ReceivedState_gradient_7bc7efa5",
+  it = "ReceivedState_a76e8db6",
+  ot = "ReceivedState_icon_6ab8eabf";
+var ct = "Cell_4eaa0f36",
+  dt = (0, qe.forwardRef)(function (
     { cell: e, showProbabilities: a, style: t = {}, className: r = "", ...s },
     l,
   ) {
     const { start: n, end: i } = e.coordinates,
-      o = ua();
-    return (0, Fe.jsx)("div", {
+      o = pa();
+    return (0, Ye.jsx)("div", {
       ref: l,
-      className: S(ot, r),
+      className: I(ct, r),
       style: {
         left: o.width * n.x + "rem",
         top: o.height * n.y + "rem",
@@ -689,14 +690,14 @@ var ot = "Cell_4eaa0f36",
       children: s.children,
     });
   });
-((ct.Border = function ({ bundleType: e, style: a = {}, className: t = "" }) {
-  const { getExtImage: r } = G(e);
-  return (0, Fe.jsx)("div", {
-    className: S(Za, t),
+((dt.Border = function ({ bundleType: e, style: a = {}, className: t = "" }) {
+  const { getExtImage: r } = q(e);
+  return (0, Ye.jsx)("div", {
+    className: I(et, t),
     style: { borderImageSource: `url(${r("main.cell.border")})`, ...a },
   });
 }),
-  (ct.AnimationState = function ({
+  (dt.AnimationState = function ({
     template: e,
     bundleType: a,
     animationType: t,
@@ -709,24 +710,24 @@ var ot = "Cell_4eaa0f36",
       o = fe(l),
       c = fe(n),
       _ = fe(i),
-      { getExtImage: m } = G(a);
+      { getExtImage: m } = q(a);
     return (
       (0, qe.useEffect)(() => {
         switch (t) {
           case Ce:
             !(async function () {
-              (Ka(), await o.fade_in(me.default), await o.fade_out(me.default, ue.default));
+              (Za(), await o.fade_in(me.default), await o.fade_out(me.default, ue.default));
             })();
             break;
           case ke:
             !(async function () {
-              (Ka(), await o.fade_in(me.default), await o.fade_out(me.default, ue.select_long));
+              (Za(), await o.fade_in(me.default), await o.fade_out(me.default, ue.select_long));
             })();
             break;
           case Re:
             !(async function () {
-              (await o.pulse(pe, me.pulse, ue.default, Ka),
-                Ja(),
+              (await o.pulse(pe, me.pulse, ue.default, Za),
+                Ka(),
                 await c.scale_in(me.shine_in, [be.shine.from, be.shine.to], ue.shine),
                 await Promise.all([
                   o.fade_out(me.shine_out, ue.shine),
@@ -736,14 +737,14 @@ var ot = "Cell_4eaa0f36",
             })();
         }
       }, [t]),
-      (0, Fe.jsxs)("div", {
-        className: S(Va, r),
+      (0, Ye.jsxs)("div", {
+        className: I(Qa, r),
         children: [
-          (0, Fe.jsx)(
+          (0, Ye.jsx)(
             Ba,
             {
               springApi: n,
-              className: Ua,
+              className: Ga,
               style: {
                 backgroundImage: `url(${m("main.cell.sun")})`,
                 transform: "translate(-50%, -50%)",
@@ -753,18 +754,18 @@ var ot = "Cell_4eaa0f36",
             },
             _e,
           ),
-          (0, Fe.jsx)(
+          (0, Ye.jsx)(
             Ba,
-            { springApi: l, className: Qa, children: (0, Fe.jsx)(Fa, { bundleType: a }) },
+            { springApi: l, className: Ua, children: (0, Ye.jsx)(Va, { bundleType: a }) },
             de,
           ),
-          (0, Fe.jsx)(
+          (0, Ye.jsx)(
             Ba,
             {
               style: { transform: "translate(-50%, 50%)" },
               springApi: i,
-              className: Ga,
-              children: (0, Fe.jsx)(Ha, { bundleType: a, className: qa }),
+              className: qa,
+              children: (0, Ye.jsx)(Wa, { bundleType: a, className: Ja }),
             },
             ce,
           ),
@@ -772,35 +773,35 @@ var ot = "Cell_4eaa0f36",
       })
     );
   }),
-  (ct.ProbabilityState = function ({ bundleType: e, value: a, className: t = "" }) {
-    const { getText: r } = G(e);
-    return (0, Fe.jsx)("div", {
-      className: S(tt, t),
-      children: (0, Fe.jsx)(w, {
+  (dt.ProbabilityState = function ({ bundleType: e, value: a, className: t = "" }) {
+    const { getText: r } = q(e);
+    return (0, Ye.jsx)("div", {
+      className: I(rt, t),
+      children: (0, Ye.jsx)(w, {
         text: r("main.cell.probability"),
-        className: rt,
+        className: st,
         params: {
-          num: (0, Fe.jsx)("div", {
-            className: st,
+          num: (0, Ye.jsx)("div", {
+            className: lt,
             children:
               ((s = a),
-              Number.isInteger(s) ? String(s) : Q.resolve("intl").formatReal("fractional", s)),
+              Number.isInteger(s) ? String(s) : p.resolve("intl").formatReal("fractional", s)),
           }),
         },
       }),
     });
     var s;
   }),
-  (ct.ReceivedState = function ({ bundleType: e, className: a = "" }) {
-    return (0, Fe.jsxs)("div", {
-      className: S(nt, a),
+  (dt.ReceivedState = function ({ bundleType: e, className: a = "" }) {
+    return (0, Ye.jsxs)("div", {
+      className: I(it, a),
       children: [
-        (0, Fe.jsx)("div", { className: lt }),
-        (0, Fe.jsx)(Ha, { bundleType: e, className: it }),
+        (0, Ye.jsx)("div", { className: nt }),
+        (0, Ye.jsx)(Wa, { bundleType: e, className: ot }),
       ],
     });
   }),
-  (ct.Reward = function ({
+  (dt.Reward = function ({
     bundleType: e,
     reward: a,
     cell: t,
@@ -808,7 +809,7 @@ var ot = "Cell_4eaa0f36",
     animated: s = !1,
     className: l = "",
   }) {
-    const { getExtImage: n, getExtVideo: i } = G(e),
+    const { getExtImage: n, getExtVideo: i } = q(e),
       {
         assetSize: o,
         multiTextSize: c,
@@ -833,62 +834,62 @@ var ot = "Cell_4eaa0f36",
     }, [s, a.isInHangar]);
     const C = a.name === se.vehicles,
       k = a.name === se.attachment,
-      T = at.includes(v);
-    return (0, Fe.jsxs)("div", {
-      className: S(et.base, et[`base__${f}`], l),
+      S = tt.includes(v);
+    return (0, Ye.jsxs)("div", {
+      className: I(at.base, at[`base__${f}`], l),
       children: [
-        w && (0, Fe.jsx)(I, { className: et.glowVideo, src: N || j, loop: !0, autoplay: !0 }),
-        (0, Fe.jsxs)(oe, {
+        w && (0, Ye.jsx)(A, { className: at.glowVideo, src: N || j, loop: !0, autoplay: !0 }),
+        (0, Ye.jsxs)(oe, {
           reward: a,
           template: t.template,
           tooltipDisabled: s,
-          className: S(et.reward, b && et.reward__received, (!x || (g && h)) && et.reward__centred),
+          className: I(at.reward, b && at.reward__received, (!x || (g && h)) && at.reward__centred),
           children: [
-            v && (0, Fe.jsx)(oe.Highlight, { special: v, size: m, className: et.rewardHighlight }),
-            (0, Fe.jsx)(oe.Image, {
+            v && (0, Ye.jsx)(oe.Highlight, { special: v, size: m, className: at.rewardHighlight }),
+            (0, Ye.jsx)(oe.Image, {
               template: t.template,
               showCounter: y,
               count: u,
               image: re(a, o),
               currencySize: _,
-              className: S(y && h && et.rewardImage),
+              className: I(y && h && at.rewardImage),
             }),
             v &&
-              (0, Fe.jsx)(oe.Overlay, {
+              (0, Ye.jsx)(oe.Overlay, {
                 name: a.name,
                 special: v,
                 size: m,
-                className: S(
-                  et.rewardOverlay,
-                  et[`rewardOverlay__${m}`],
-                  k && et[`rewardOverlay__attachment-${m}`],
-                  T && et[`rewardOverlay__trophy-${m}`],
+                className: I(
+                  at.rewardOverlay,
+                  at[`rewardOverlay__${m}`],
+                  k && at[`rewardOverlay__attachment-${m}`],
+                  S && at[`rewardOverlay__trophy-${m}`],
                 ),
               }),
             x &&
-              (0, Fe.jsxs)(Fe.Fragment, {
+              (0, Ye.jsxs)(Ye.Fragment, {
                 children: [
-                  (0, Fe.jsx)(oe.Name, {
+                  (0, Ye.jsx)(oe.Name, {
                     reward: a,
                     fontSize: _,
                     nameHeight: _,
                     multiTextSize: g ? d : c,
                     template: f,
-                    className: et.label,
+                    className: at.label,
                   }),
                   r.enabled &&
-                    (0, Fe.jsx)("div", {
-                      className: et.loupe,
-                      children: (0, Fe.jsx)(oe.LoupeButton, {
-                        className: et.loupeHover,
+                    (0, Ye.jsx)("div", {
+                      className: at.loupe,
+                      children: (0, Ye.jsx)(oe.LoupeButton, {
+                        className: at.loupeHover,
                         icon: {
                           img: R.images.open_bundle.gui.maps.icons.bundles.default.main.previewIcon(),
                         },
                         onMouseEnter: () => {
-                          W.sound(q.highlight);
+                          W.sound(J.highlight);
                         },
                         onClick: () => {
-                          (W.sound(q.play),
+                          (W.sound(J.play),
                             r.open({
                               bonusType: a.name,
                               bonusId: a.id,
@@ -903,14 +904,14 @@ var ot = "Cell_4eaa0f36",
           ],
         }),
         b &&
-          (0, Fe.jsx)("div", {
-            className: S(et.check, C && et.check__shifted),
+          (0, Ye.jsx)("div", {
+            className: I(at.check, C && at.check__shifted),
             style: { backgroundImage: `url(${n("main.cell.in_hangar")})` },
           }),
       ],
     });
   }));
-var dt = {
+var _t = {
     received: "CellWrapper_received_4524beef",
     probability: "CellWrapper_probability_62845a51",
     cellSelection: "CellWrapper_cellSelection_79e1c16",
@@ -930,12 +931,12 @@ var dt = {
     "fade-out": "CellWrapper_fade-out_4524beef",
     rotate: "CellWrapper_rotate_4524beef",
   },
-  _t = [Ee, Pe],
-  mt = J(function ({ showProbabilities: e, name: a, className: t = "" }) {
+  mt = [Ee, Pe],
+  ut = Z(function ({ showProbabilities: e, name: a, className: t = "" }) {
     const [r, s] = (0, qe.useState)(""),
-      { model: l, controls: n } = Me(),
+      { model: l, controls: n } = Be(),
       { bundleType: i } = l.root.get(),
-      { getExtImage: o } = G(i),
+      { getExtImage: o } = q(i),
       c = l.cellSelectAnimationState.get(),
       d = l.viewState.get(),
       _ = l.computes.cell(a),
@@ -958,46 +959,46 @@ var dt = {
       }
     }, [c, a]);
     const b = m
-        ? (0, Fe.jsx)(ct.ReceivedState, { bundleType: i, className: dt.received })
+        ? (0, Ye.jsx)(dt.ReceivedState, { bundleType: i, className: _t.received })
         : r
-          ? (0, Fe.jsx)(
-              ct.AnimationState,
+          ? (0, Ye.jsx)(
+              dt.AnimationState,
               {
                 template: _.template,
                 bundleType: i,
-                className: dt.cellSelection,
+                className: _t.cellSelection,
                 animationType: r,
               },
               a,
             )
           : e
-            ? (0, Fe.jsx)(ct.ProbabilityState, {
+            ? (0, Ye.jsx)(dt.ProbabilityState, {
                 bundleType: i,
                 value: _.probability,
-                className: dt.probability,
+                className: _t.probability,
               })
             : void 0,
       { pulse: f, shine_in: h, shine_out: g } = me,
       { default: x } = ue,
       w = { "--final-animation-delay": `${f + h + g + 3 * x}ms` };
-    return (0, Fe.jsxs)(ct, {
+    return (0, Ye.jsxs)(dt, {
       cell: _,
       showProbabilities: e,
-      className: S(dt.base, dt[`base__${r}`], m && dt.base__disabled, t),
+      className: I(_t.base, _t[`base__${r}`], m && _t.base__disabled, t),
       children: [
-        (0, Fe.jsx)(Z, { image: o("main.cell.background"), className: dt.background, style: w }),
-        (0, Fe.jsx)(ct.Border, { bundleType: i, className: dt.border, style: w }),
-        (0, Fe.jsx)("div", {
-          className: S(dt.content, p === ne.S && dt.content__small),
+        (0, Ye.jsx)(K, { image: o("main.cell.background"), className: _t.background, style: w }),
+        (0, Ye.jsx)(dt.Border, { bundleType: i, className: _t.border, style: w }),
+        (0, Ye.jsx)("div", {
+          className: I(_t.content, p === ne.S && _t.content__small),
           style: w,
-          children: H(u, (e, a) =>
-            (0, Fe.jsx)(
-              ct.Reward,
+          children: X(u, (e, a) =>
+            (0, Ye.jsx)(
+              dt.Reward,
               {
                 bundleType: i,
                 reward: e,
                 preview: { open: n.goPreview, enabled: !c && le(e) },
-                animated: _t.includes(d),
+                animated: mt.includes(d),
                 cell: _,
               },
               e.name + a,
@@ -1008,22 +1009,22 @@ var dt = {
       ],
     });
   }),
-  ut = "Layout_d6de9028",
-  pt = "Layout_background_9acf7b39",
-  bt = "Layout_cell_e049b8ff",
-  ft = J(function ({ className: e = "" }) {
-    const { model: a } = Me(),
-      t = ua(),
+  pt = "Layout_d6de9028",
+  bt = "Layout_background_9acf7b39",
+  ft = "Layout_cell_e049b8ff",
+  ht = Z(function ({ className: e = "" }) {
+    const { model: a } = Be(),
+      t = pa(),
       { bundleType: r } = a.root.get(),
-      { getExtImage: s } = G(r),
+      { getExtImage: s } = q(r),
       { x: l, y: n } = a.computes.gridSize(),
       i = a.viewState.get(),
       o = a.probabilityHidden.get(),
-      c = (function (e = y.ESCAPE, a = !1, t = !1, r = !1) {
+      c = (function (e = L.ESCAPE, a = !1, t = !1, r = !1) {
         const [s, l] = (0, qe.useState)(a);
         return (
           (0, qe.useEffect)(() => {
-            if (e !== y.NONE && !r)
+            if (e !== L.NONE && !r)
               return (
                 window.addEventListener("keydown", a, t),
                 window.addEventListener("keyup", s, t),
@@ -1035,14 +1036,14 @@ var dt = {
             function a(a) {
               if (a.keyCode === e) {
                 if (a.repeat) return;
-                if (X()) return;
-                (l(!0), N(), t && a.stopPropagation());
+                if (j()) return;
+                (l(!0), S(), t && a.stopPropagation());
               }
             }
             function s(a) {
               if (a.keyCode === e) {
-                if (X()) return;
-                (l(!1), N(), t && a.stopPropagation());
+                if (j()) return;
+                (l(!1), S(), t && a.stopPropagation());
               }
             }
           }, [e, t, r]),
@@ -1051,27 +1052,27 @@ var dt = {
           }, [s, r]),
           s
         );
-      })(y.ALT, !1, !0, o),
+      })(L.ALT, !1, !0, o),
       d = i === $e && c;
     return (
       (0, qe.useEffect)(() => {
-        d && W.sound(q.alt_pressed);
+        d && W.sound(J.alt_pressed);
       }, [d]),
-      (0, Fe.jsxs)("div", {
+      (0, Ye.jsxs)("div", {
         style: { width: l * t.width + "rem", height: n * t.height + "rem" },
-        className: S(ut, e),
+        className: I(pt, e),
         children: [
-          (0, Fe.jsx)(Z, { image: s("main.layout_background"), className: pt }),
-          H(a.cells.get(), (e) =>
-            (0, Fe.jsx)(mt, { name: e.name, showProbabilities: d, className: bt }, e.name),
+          (0, Ye.jsx)(K, { image: s("main.layout_background"), className: bt }),
+          X(a.cells.get(), (e) =>
+            (0, Ye.jsx)(ut, { name: e.name, showProbabilities: d, className: ft }, e.name),
           ),
         ],
       })
     );
   }),
-  ht = {
+  gt = {
     background: "App_background_c4cf9ab7",
-    base: "App_6fa429f4",
+    base: "App_65fbd54",
     header: "App_header_92568c86",
     base__initial: "App_base__initial_0",
     base__appearance: "App_base__appearance_0",
@@ -1092,54 +1093,68 @@ var dt = {
     rotate: "App_rotate_0",
     glow: "App_glow_0",
   },
-  gt = [Ee, Pe],
-  xt = [$e, Ae],
-  wt = J(function () {
-    const { model: e, controls: a } = Me(),
+  xt = [Ee, Pe],
+  wt = [$e, Ae],
+  yt = Z(function () {
+    const { model: e, controls: a } = Be(),
       { bundleType: t } = e.root.get(),
       r = e.computes.availableCells(),
-      s = e.viewState.get();
-    (m(),
-      (0, qe.useEffect)(
-        () => (
-          Y(() => {
+      s = e.viewState.get(),
+      l =
+        "pending" !==
+        _(
+          (0, qe.useMemo)(
+            () =>
+              O.isLow() ? [q(t).getExtImage("parallax.lowQualityImage")] : Ke(t).map((e) => e.path),
+            [t],
+          ),
+        );
+    (n(),
+      (0, qe.useEffect)(() => {
+        if (!l) return;
+        const e = z(() => {
             a.setViewState(Ae);
           }, 300),
-          Y(() => {
+          t = z(() => {
             a.setViewState($e);
-          }, 600)
-        ),
-        [a],
-      ));
-    const l = _(a.setProbabilityHidden, [], 500);
+          }, 600);
+        return () => {
+          (e(), t());
+        };
+      }, [a, l]));
+    const i = P(a.setProbabilityHidden, [], 500);
     (0, qe.useEffect)(() => {
-      C.onFocusUpdated((e) => {
-        l(!e);
+      M.onFocusUpdated((e) => {
+        i(!e);
       });
-    }, [l]);
-    const n = gt.includes(s)
-      ? (0, Fe.jsx)(Ge, { bundleType: t, className: ht.loader })
+    }, [i]);
+    const o = xt.includes(s)
+      ? (0, Ye.jsx)(Ge, { bundleType: t, className: gt.loader })
       : r.length && s !== Le
-        ? (0, Fe.jsx)(Ta, { className: ht.footer })
-        : (0, Fe.jsx)(_a, { className: ht.completed });
-    return (0, Fe.jsxs)("div", {
-      className: S(ht.base, ht[`base__${s}`]),
-      children: [
-        (0, Fe.jsx)(na, { className: ht.background }),
-        (0, Fe.jsxs)("div", {
-          className: ht.content,
+        ? (0, Ye.jsx)(Oa, { className: gt.footer })
+        : (0, Ye.jsx)(ma, { className: gt.completed });
+    return (0, Ye.jsx)("div", {
+      className: I(gt.base, gt[`base__${s}`]),
+      children:
+        l &&
+        (0, Ye.jsxs)(Ye.Fragment, {
           children: [
-            (0, Fe.jsx)(Pa, { className: ht.header }),
-            (0, Fe.jsxs)("div", {
-              className: ht.wrapper,
-              children: [(0, Fe.jsx)(ft, { className: ht.layout }), n],
+            (0, Ye.jsx)(ia, { className: gt.background }),
+            (0, Ye.jsxs)("div", {
+              className: gt.content,
+              children: [
+                (0, Ye.jsx)(La, { className: gt.header }),
+                (0, Ye.jsxs)("div", {
+                  className: gt.wrapper,
+                  children: [(0, Ye.jsx)(ht, { className: gt.layout }), o],
+                }),
+              ],
             }),
+            wt.includes(s) && r.length && (0, Ye.jsx)(Ve, { bundleType: t, className: gt.alt }),
           ],
         }),
-        xt.includes(s) && r.length && (0, Fe.jsx)(Ve, { bundleType: t, className: ht.alt }),
-      ],
     });
   });
-b((0, Fe.jsx)(Be, { children: (0, Fe.jsx)(V, { children: (0, Fe.jsx)(wt, {}) }) }), {
+u((0, Ye.jsx)(Me, { children: (0, Ye.jsx)(U, { children: (0, Ye.jsx)(yt, {}) }) }), {
   fullScreen: !0,
-}).then($);
+}).then(Y);

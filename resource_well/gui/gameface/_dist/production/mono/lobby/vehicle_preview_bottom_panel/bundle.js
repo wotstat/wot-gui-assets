@@ -15,9 +15,9 @@ import {
   y as u,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
-import { r as h } from "../chunks/vendor.js";
-/* empty css               */ import { t as v } from "../chunks/enums.js";
-var [_, b] = t()(
+import { t as h } from "../chunks/enums.js";
+import { r as v } from "../chunks/vendor.js";
+/* empty css               */ var [_, b] = t()(
     ({ observableModel: e }) => ({ root: e.object(), vehicleInfo: e.object("vehicleInfo") }),
     ({ externalModel: e }) => ({ selectResources: e.createCallbackNoArgs("onAction") }),
   ),
@@ -33,11 +33,11 @@ var [_, b] = t()(
   S = r(),
   T = R.strings.resource_well.tankPreview,
   k = {
-    [v.ONE_SERIAL_PRODUCT]: T.description.oneSerialProduct(),
-    [v.SEQUENTIAL_PRODUCT]: T.description.sequentialProduct(),
-    [v.TWO_PARALLEL_PRODUCTS]: T.description.twoParallelProducts(),
+    [h.ONE_SERIAL_PRODUCT]: T.description.oneSerialProduct(),
+    [h.SEQUENTIAL_PRODUCT]: T.description.sequentialProduct(),
+    [h.TWO_PARALLEL_PRODUCTS]: T.description.twoParallelProducts(),
   },
-  I = h(function () {
+  I = v(function () {
     const { model: e, controls: t } = b(),
       { isVisible: r, regularRewardsCount: n, topRewardsCount: h, eventMode: v } = e.root.get(),
       _ = e.vehicleInfo.get(),

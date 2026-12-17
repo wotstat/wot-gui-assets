@@ -1,0 +1,23 @@
+[
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.subtitle.single", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/subtitle/single"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.subtitle.plural", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/subtitle/plural"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.cold.title", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/cold/title"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.cold.desc", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/cold/desc"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.hot.title", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/hot/title"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.hot.desc", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/hot/desc"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.autocannonNote", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/autocannonNote"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.lifestealNote", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/lifestealNote"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.turretTraverse", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/turretTraverse"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.topSpeed", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/topSpeed"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.gunLoading", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/gunLoading"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.traverse", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/traverse"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.shellDamage", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/shellDamage"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.enginePower", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/enginePower"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.dispersion", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/dispersion"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.shellVelocity", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/shellVelocity"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.rammingDamage", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/rammingDamage"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.shellPenetration", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/shellPenetration"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.modifiersTooltip.modifier.lifeSteal", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "modifiersTooltip/modifier/lifeSteal"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.hud.heatLock.ally", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "hud/heatLock/ally"}},
+    {"type": "String", "id": "R.strings.hot_n_cold.hud.heatLock.enemy", "path": "hot_n_cold.hot_n_cold", "parameters": {"key": "hud/heatLock/enemy"}}
+]

@@ -8796,7 +8796,7 @@ var require_react_production = __commonJSMin((e) => {
                             if (0 < e) return t / e / 1e6;
                           }
                           return navigator.connection &&
-                            ((e = navigator.connection.downlink), "number" == typeof e)
+                            "number" == typeof (e = navigator.connection.downlink)
                             ? e
                             : 5;
                         })());
@@ -12241,6 +12241,9 @@ function format$1(e, t) {
 }
 function capitalize(e) {
   return e ? toUpperCase(e.charAt(0)) + e.slice(1) : "";
+}
+function snakeToCamelCase(e) {
+  return e.replace(/_([a-z])/g, (e, t) => t.toUpperCase());
 }
 function getRegionalDateTime$1(e, t, n = !0) {
   return window.regionalDateTime.getRegionalDateTime(e, t, n);
@@ -28521,19 +28524,19 @@ var base$61 = "HeadlessButton_df8536fc",
   }),
   background$10 = "Button_background_98ebcfb8",
   border$8 = "Button_border_7e6390d7",
-  overlay$4 = "Button_overlay_174632c8",
+  overlay$5 = "Button_overlay_174632c8",
   base$60 = "Button_70871946",
   base__enabled$1 = "Button_base__enabled_96634d40",
-  base__disabled$7 = "Button_base__disabled_b713e04a",
+  base__disabled$8 = "Button_base__disabled_b713e04a",
   content$14 = "Button_content_298de63f",
   content__fontAligned$1 = "Button_content__fontAligned_66115778",
   button_module_default = {
     background: background$10,
     border: border$8,
-    overlay: overlay$4,
+    overlay: overlay$5,
     base: base$60,
     base__enabled: base__enabled$1,
-    base__disabled: base__disabled$7,
+    base__disabled: base__disabled$8,
     "base__size-extraSmall": "Button_base__size-extraSmall_d0cdb5ed",
     "base__size-small": "Button_base__size-small_fc7095a4",
     "base__size-medium": "Button_base__size-medium_814d61f0",
@@ -28726,18 +28729,18 @@ var themes = { primary: "primary", custom: "custom" },
       children: a,
     });
   });
-function Tab({ tabId: e, classNames: t, className: n, children: r, ...a }) {
-  const o = useTabsContext();
+function Tab({ tabId: e, classNames: t, className: n, children: r, overlay: a, ...o }) {
+  const i = useTabsContext();
   return (0, import_jsx_runtime.jsxs)(HeadlessTab, {
     "data-test-id": `${e}Tab`,
-    ...a,
+    ...o,
     tabId: e,
-    theme: o.theme,
-    size: o.size,
-    active: o.active,
+    theme: i.theme,
+    size: i.size,
+    active: i.active,
     className: clsx(t?.base, n),
     onClick: (t) => {
-      (a.onClick?.(t), o.change(e));
+      (o.onClick?.(t), i.change(e));
     },
     children: [
       (0, import_jsx_runtime.jsx)("div", {
@@ -28754,6 +28757,7 @@ function Tab({ tabId: e, classNames: t, className: n, children: r, ...a }) {
         className: clsx(tab_module_default.content, t?.content),
         children: r,
       }),
+      a,
     ],
   });
 }
@@ -32269,7 +32273,7 @@ var Scroll = { Vertical: VerticalScroll_exports, Horizontal: HorizontalScroll_ex
   base__s600x450 = "Reward_base__s600x450_aba4634a",
   tooltipWrapper = "Reward_tooltipWrapper_5c2caa5a",
   icon$10 = "Reward_icon_ae345d69",
-  overlay$3 = "Reward_overlay_ff0a7872",
+  overlay$4 = "Reward_overlay_ff0a7872",
   base__normalize = "Reward_base__normalize_ab59d545",
   highlight = "Reward_highlight_ac5e429a",
   image = "Reward_image_d9c7ed84",
@@ -32296,7 +32300,7 @@ var Scroll = { Vertical: VerticalScroll_exports, Horizontal: HorizontalScroll_ex
     base__s600x450: base__s600x450,
     tooltipWrapper: tooltipWrapper,
     icon: icon$10,
-    overlay: overlay$3,
+    overlay: overlay$4,
     base__normalize: base__normalize,
     highlight: highlight,
     image: image,
@@ -32520,7 +32524,7 @@ var Scroll = { Vertical: VerticalScroll_exports, Horizontal: HorizontalScroll_ex
       ),
     }),
   base$49 = "Progresslineimpose_24e17c02",
-  base__disabled$6 = "Progresslineimpose_base__disabled_bcd461f4",
+  base__disabled$7 = "Progresslineimpose_base__disabled_bcd461f4",
   base__finished = "Progresslineimpose_base__finished_803677d6",
   base__withoutBounce$1 = "Progresslineimpose_base__withoutBounce_df0aed59",
   pattern$4 = "Progresslineimpose_pattern_491cb9c0",
@@ -32530,7 +32534,7 @@ var Scroll = { Vertical: VerticalScroll_exports, Horizontal: HorizontalScroll_ex
   glow__left = "Progresslineimpose_glow__left_c2e964b3",
   ProgressLineImpose_module_default = {
     base: base$49,
-    base__disabled: base__disabled$6,
+    base__disabled: base__disabled$7,
     base__finished: base__finished,
     base__withoutBounce: base__withoutBounce$1,
     pattern: pattern$4,
@@ -35371,7 +35375,7 @@ function Base$17({ settings: e, children: t }) {
 Area.Default = DefaultScroll;
 var background$5 = "Checkbox_background_ae1fc797",
   border$4 = "Checkbox_border_e1946121",
-  overlay$2 = "Checkbox_overlay_de55e0a5",
+  overlay$3 = "Checkbox_overlay_de55e0a5",
   base$41 = "Checkbox_e00b9a0",
   base__enabled = "Checkbox_base__enabled_5bfdfae9",
   label$2 = "Checkbox_label_58a00a56",
@@ -35383,7 +35387,7 @@ var background$5 = "Checkbox_background_ae1fc797",
   checkbox_module_default = {
     background: background$5,
     border: border$4,
-    overlay: overlay$2,
+    overlay: overlay$3,
     base: base$41,
     base__enabled: base__enabled,
     label: label$2,
@@ -35936,8 +35940,7 @@ function IconCounter({ className: e }) {
 }
 var base$32 = "ShortCounter_d2d7b370",
   text = "ShortCounter_text_ecf2e742",
-  count = "ShortCounter_count_d7a74fd8",
-  short_counter_module_default = { base: base$32, text: text, count: count },
+  short_counter_module_default = { base: base$32, text: text },
   ShortCounter = (0, import_react.forwardRef)(function (
     { time: e, wins: t, battles: n, classNames: r, ...a },
     o,
@@ -35967,9 +35970,9 @@ var base$32 = "ShortCounter_d2d7b370",
             path: u.path,
             count: u.count,
             params: {
-              count: (0, import_jsx_runtime.jsxs)("span", {
-                className: short_counter_module_default.count,
-                children: [i.formatNumber("integral", u.count), " "],
+              count: (0, import_jsx_runtime.jsx)("span", {
+                className: r?.count,
+                children: i.formatNumber("integral", u.count),
               }),
             },
           }),
@@ -36808,11 +36811,11 @@ var toggleThemes = { primary: "primary", custom: "custom" },
   base$30 = "Toggle_cdf77db0",
   base__fullSizeContent = "Toggle_base__fullSizeContent_1b52d9ec",
   base__activated = "Toggle_base__activated_d584e080",
-  base__disabled$5 = "Toggle_base__disabled_b564a69b",
+  base__disabled$6 = "Toggle_base__disabled_b564a69b",
   background$3 = "Toggle_background_78cd67c0",
   border$2 = "Toggle_border_3d0d0d39",
   bulb = "Toggle_bulb_fe6d0fba",
-  overlay$1 = "Toggle_overlay_e2999686",
+  overlay$2 = "Toggle_overlay_e2999686",
   content$8 = "Toggle_content_17eff4d2",
   toggle_module_default = {
     base: base$30,
@@ -36821,11 +36824,11 @@ var toggleThemes = { primary: "primary", custom: "custom" },
     base__fullSizeContent: base__fullSizeContent,
     "base__theme-primary": "Toggle_base__theme-primary_3e3de333",
     base__activated: base__activated,
-    base__disabled: base__disabled$5,
+    base__disabled: base__disabled$6,
     background: background$3,
     border: border$2,
     bulb: bulb,
-    overlay: overlay$1,
+    overlay: overlay$2,
     content: content$8,
   },
   Base$12 = defineStyledComponent("Toggle", toggle_module_default.base, {
@@ -37341,7 +37344,7 @@ var Tooltip$1 = createTooltipComponent(useTooltip, "Tooltip"),
   base__small$5 = "Cbutton_base__small_a71bc2a9",
   base__medium$4 = "Cbutton_base__medium_d82a1b14",
   base__large = "Cbutton_base__large_f02aee17",
-  base__disabled$4 = "Cbutton_base__disabled_96f239bb",
+  base__disabled$5 = "Cbutton_base__disabled_96f239bb",
   back = "Cbutton_back_ffaa618f",
   texture = "Cbutton_texture_f462b307",
   state = "Cbutton_state_bf8d0bab",
@@ -37363,7 +37366,7 @@ var Tooltip$1 = createTooltipComponent(useTooltip, "Tooltip"),
     base__small: base__small$5,
     base__medium: base__medium$4,
     base__large: base__large,
-    base__disabled: base__disabled$4,
+    base__disabled: base__disabled$5,
     back: back,
     texture: texture,
     state: state,
@@ -37576,12 +37579,12 @@ function useSwitcherContext() {
 }
 var background$1 = "Switcher_background_a88161d0",
   border$1 = "Switcher_border_a19f907",
-  overlay = "Switcher_overlay_de650936",
+  overlay$1 = "Switcher_overlay_de650936",
   selectedOverlay$1 = "Switcher_selectedOverlay_959b7a8f",
   selectedItemBackground = "Switcher_selectedItemBackground_f3f7ed7e",
   selectedItemBorder = "Switcher_selectedItemBorder_7a1a3dd5",
   base$21 = "Switcher_825add0a",
-  base__disabled$3 = "Switcher_base__disabled_863a5f47",
+  base__disabled$4 = "Switcher_base__disabled_863a5f47",
   content$5 = "Switcher_content_c83e02e5",
   content__fontAligned = "Switcher_content__fontAligned_9342bb29",
   item = "Switcher_item_ecea23cf",
@@ -37592,12 +37595,12 @@ var background$1 = "Switcher_background_a88161d0",
   switcher_module_default = {
     background: background$1,
     border: border$1,
-    overlay: overlay,
+    overlay: overlay$1,
     selectedOverlay: selectedOverlay$1,
     selectedItemBackground: selectedItemBackground,
     selectedItemBorder: selectedItemBorder,
     base: base$21,
-    base__disabled: base__disabled$3,
+    base__disabled: base__disabled$4,
     "base__size-small": "Switcher_base__size-small_df4dee40",
     "base__size-medium": "Switcher_base__size-medium_d287fe48",
     content: content$5,
@@ -39115,14 +39118,14 @@ function InteractiveArea(e) {
   });
 }
 var base$12 = "LimitationArea_2c45b7ff",
-  base__disabled$2 = "LimitationArea_base__disabled_fc664e1d",
+  base__disabled$3 = "LimitationArea_base__disabled_fc664e1d",
   wrapper = "LimitationArea_wrapper_d530fcbf",
   base__small$3 = "LimitationArea_base__small_87cf0441",
   pattern$1 = "LimitationArea_pattern_33f143bb",
   base__medium$2 = "LimitationArea_base__medium_87cf0441",
   limitation_area_module_default = {
     base: base$12,
-    base__disabled: base__disabled$2,
+    base__disabled: base__disabled$3,
     wrapper: wrapper,
     base__small: base__small$3,
     pattern: pattern$1,
@@ -39174,7 +39177,9 @@ var base$11 = "Thumb_94183346",
   base__medium$1 = "Thumb_base__medium_830942bb",
   grip = "Thumb_grip_b0aabe58",
   base__full = "Thumb_base__full_830942bb",
-  content$2 = "Thumb_content_efe659d0",
+  base__disabled$2 = "Thumb_base__disabled_830942bb",
+  overlay = "Thumb_overlay_8ecbbee2",
+  content$2 = "Thumb_content_db04f12",
   thumb_module_default = {
     base: base$11,
     base__small: base__small$2,
@@ -39182,6 +39187,8 @@ var base$11 = "Thumb_94183346",
     base__medium: base__medium$1,
     grip: grip,
     base__full: base__full,
+    base__disabled: base__disabled$2,
+    overlay: overlay,
     content: content$2,
   },
   Base$6 = defineStyledComponent("Base", thumb_module_default.base, {
@@ -39191,6 +39198,7 @@ var base$11 = "Thumb_94183346",
         medium: thumb_module_default.base__medium,
         full: thumb_module_default.base__full,
       },
+      disabled: { true: thumb_module_default.base__disabled },
     },
   });
 function HeadlessThumb({
@@ -39209,13 +39217,18 @@ function HeadlessThumb({
   return (0, import_jsx_runtime.jsx)(Base$6, {
     ...c,
     size: n,
+    disabled: r,
     className: t?.base,
     children: (0, import_jsx_runtime.jsx)(Button$1, {
       ref: l,
       disabled: r,
       theme: "primary",
       className: clsx(thumb_module_default.thumb, t?.thumb, thumb_module_default[`thumb__${n}`], e),
-      classNames: { ...s, content: clsx(thumb_module_default.content, s?.content) },
+      classNames: {
+        ...s,
+        overlay: clsx(thumb_module_default.overlay, s?.overlay),
+        content: clsx(thumb_module_default.content, s?.content),
+      },
       style: { left: 100 * a + "%" },
       onMouseDown: (e) => {
         (o(e), u?.(e));
@@ -40047,6 +40060,7 @@ var Lines = (0, import_react.memo)(
         const t = new ResizeObserver(() => {
           const t = e.scrollWidth,
             n = e.scrollHeight;
+          if (t <= 0 || n <= 0) return;
           (env.view.resize(t, n),
             (document.body.style.width = `${t}px`),
             (document.body.style.height = `${n}px`));
@@ -40058,7 +40072,7 @@ var Lines = (0, import_react.memo)(
             bottom: parseInt(r.getPropertyValue("padding-bottom"), 10),
           });
         });
-        return (t.observe(e), t.disconnect);
+        return (t.observe(e), () => t.disconnect());
       }),
       (0, import_jsx_runtime.jsx)("div", {
         ...r,
@@ -40093,17 +40107,18 @@ var Lines = (0, import_react.memo)(
       useRefResizeObserver(r, (e) => {
         const t = e.target;
         if (!(t instanceof HTMLElement)) return;
-        const n = t.scrollWidth,
-          r = t.scrollHeight;
-        (resize$1(n, r),
-          (document.body.style.width = `${n}px`),
-          (document.body.style.height = `${r}px`));
-        const a = window.getComputedStyle(t);
+        const n = t.getBoundingClientRect(),
+          r = Math.ceil(pxToRem$1(Math.max(t.scrollWidth, n.width))),
+          a = Math.ceil(pxToRem$1(Math.max(t.scrollHeight, n.height)));
+        (resize$1(r, a, "rem"),
+          (document.body.style.width = `${r}rem`),
+          (document.body.style.height = `${a}rem`));
+        const o = window.getComputedStyle(t);
         setSidePaddingsRem$1({
-          top: parseInt(a.getPropertyValue("padding-top"), 10),
-          left: parseInt(a.getPropertyValue("padding-left"), 10),
-          right: parseInt(a.getPropertyValue("padding-right"), 10),
-          bottom: parseInt(a.getPropertyValue("padding-bottom"), 10),
+          top: parseInt(o.getPropertyValue("padding-top"), 10),
+          left: parseInt(o.getPropertyValue("padding-left"), 10),
+          right: parseInt(o.getPropertyValue("padding-right"), 10),
+          bottom: parseInt(o.getPropertyValue("padding-bottom"), 10),
         });
       }),
       (0, import_jsx_runtime.jsx)(Base, {
@@ -40389,6 +40404,7 @@ var RewardComponent = ({ reward: e, size: t }) => {
   };
 export {
   useInput as $,
+  resources as $a,
   findIndexLast as $i,
   HEAVY_TANK as $n,
   debounce_default as $r,
@@ -40400,7 +40416,7 @@ export {
   useSimpleTooltip as Ar,
   Bar as At,
   roles as B,
-  days as Ba,
+  compare as Ba,
   Reaction$1 as Bi,
   defineStyledComponent as Bn,
   config$1 as Br,
@@ -40430,37 +40446,37 @@ export {
   useThrottle$1 as Fr,
   Area$1 as Ft,
   Sprite as G,
-  subtract as Ga,
+  seconds as Ga,
   makeObservable$1 as Gi,
   ColorizedPlayerNickname as Gn,
   useHandleKeydown as Gr,
   createParser as Gt,
   Accordion as H,
-  greaterThanOrEqual as Ha,
+  fromMs as Ha,
   autorun$1 as Hi,
   themes$1 as Hn,
   useTransition$1 as Hr,
   useRouter as Ht,
   SimpleTooltip as I,
-  MS_IN_SECOND$1 as Ia,
+  snakeToCamelCase as Ia,
   createLayoutReadyInEffect$1 as Ii,
   sizes$11 as In,
   useSkipFrame as Ir,
   useScrollBounding as It,
   Slottable as J,
-  require_react_dom as Ja,
+  clsx as Ja,
   every as Ji,
   Tooltip$2 as Jn,
   useIsFirstRender as Jr,
   integer as Jt,
   asMemoized as K,
-  easings$2 as Ka,
+  subtract as Ka,
   observable$1 as Ki,
   getPlayerThemesColor as Kn,
   useHandleKeyup as Kr,
   array as Kt,
   Tooltip$1 as L,
-  getRealFormat as La,
+  MS_IN_SECOND$1 as La,
   createMockControls as Li,
   themes as Ln,
   useScaleState$1 as Lr,
@@ -40490,13 +40506,13 @@ export {
   useTimeout as Pr,
   useScrollByDragElements as Pt,
   Input as Q,
-  resources as Qa,
+  DateTimeFormatsEnum as Qa,
   findIndex$2 as Qi,
   AT_SPG as Qn,
   useDebounce as Qr,
   number as Qt,
   fromModel as R,
-  format$2 as Ra,
+  getRealFormat as Ra,
   chunks as Ri,
   Button$1 as Rn,
   useResize as Rr,
@@ -40514,37 +40530,37 @@ export {
   useSoundsOptional as Tr,
   sizes$10 as Tt,
   Background as U,
-  now as Ua,
+  greaterThanOrEqual as Ua,
   configure$1 as Ui,
   FormatString as Un,
   useCallbackOnEsc as Ur,
   renderResolvedString as Ut,
   ScrollVelocityGuardContent as V,
-  fromMs as Va,
+  days as Va,
   action$1 as Vi,
   sizes$12 as Vn,
   useSpring$1 as Vr,
   ModelRouterProvider as Vt,
   useHoverState as W,
-  seconds as Wa,
+  now as Wa,
   getDependencyTree$1 as Wi,
   FormatText$1 as Wn,
   useKeydownListener as Wr,
   renderString as Wt,
   toggleSizes as X,
-  intl$3 as Xa,
+  require_react as Xa,
   filterMap as Xi,
   DateTime_default as Xn,
   useUnmount as Xr,
   minLength as Xt,
   Toggle as Y,
-  require_react as Ya,
+  require_react_dom as Ya,
   filter as Yi,
   require_classnames as Yn,
   useMount$1 as Yr,
   literal as Yt,
   toggleThemes as Z,
-  DateTimeFormatsEnum as Za,
+  intl$3 as Za,
   find as Zi,
   formatPrintf as Zn,
   useEmitter$1 as Zr,
@@ -40651,7 +40667,7 @@ export {
   JSXBuilder as pr,
   currencyTypes as pt,
   Slot$1 as q,
-  clsx as qa,
+  easings$2 as qa,
   runInAction$1 as qi,
   SimpleTooltip$1 as qn,
   useInsideEvent as qr,
@@ -40705,7 +40721,7 @@ export {
   useTransitionGroupRefs as yr,
   VehicleInfo as yt,
   perkStates as z,
-  compare as za,
+  format$2 as za,
   makeActions as zi,
   HeadlessButton as zn,
   animated$1 as zr,

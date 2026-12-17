@@ -28054,18 +28054,18 @@ var themes = { primary: "primary", custom: "custom" },
       children: a,
     });
   });
-function Tab({ tabId: e, classNames: t, className: n, children: r, ...a }) {
-  const o = useTabsContext();
+function Tab({ tabId: e, classNames: t, className: n, children: r, overlay: a, ...o }) {
+  const i = useTabsContext();
   return (0, import_jsx_runtime.jsxs)(HeadlessTab, {
     "data-test-id": `${e}Tab`,
-    ...a,
+    ...o,
     tabId: e,
-    theme: o.theme,
-    size: o.size,
-    active: o.active,
+    theme: i.theme,
+    size: i.size,
+    active: i.active,
     className: clsx(t?.base, n),
     onClick: (t) => {
-      (a.onClick?.(t), o.change(e));
+      (o.onClick?.(t), i.change(e));
     },
     children: [
       (0, import_jsx_runtime.jsx)("div", {
@@ -28082,6 +28082,7 @@ function Tab({ tabId: e, classNames: t, className: n, children: r, ...a }) {
         className: clsx(tab_module_default.content, t?.content),
         children: r,
       }),
+      a,
     ],
   });
 }
@@ -32735,6 +32736,130 @@ var base$4 = "RewardsList_b956755b",
       })
     );
   }),
+  DAYS_IN_WEEK = 7,
+  HOURS_IN_DAY = 24,
+  MS_IN_SECOND = 1e3,
+  ONE_MINUTE = 60,
+  ONE_HOUR = 3600,
+  ONE_DAY = 24 * ONE_HOUR,
+  ONE_WEEK = 7 * ONE_DAY,
+  NOW_IN_SECONDS = Date.now() / 1e3,
+  getRegionalDateTime = RegionalDateTime.getRegionalDateTime,
+  getFormattedDateTime = RegionalDateTime.getFormattedDateTime;
+function getTimeUnits(e = 0) {
+  let t = e;
+  const n = Math.trunc(t / ONE_DAY);
+  t -= n * ONE_DAY;
+  const r = Math.trunc(t / ONE_HOUR);
+  t -= r * ONE_HOUR;
+  const a = Math.trunc(t / 60);
+  return ((t -= 60 * a), { days: n, hours: r, minutes: a, seconds: t });
+}
+var getRoundedTimeUnitDescription = (e, t = !0) =>
+    e.days > 7 && t
+      ? format(R.strings.common.duration.days(), { days: e.days })
+      : e.days >= 1
+        ? 0 === e.hours
+          ? format(R.strings.common.duration.days(), { days: e.days })
+          : `${format(R.strings.common.duration.days(), { days: e.days })} ${format(R.strings.common.duration.hours(), { hours: e.hours })}`
+        : e.hours >= 1
+          ? 0 === e.minutes
+            ? format(R.strings.common.duration.hours(), { hours: e.hours })
+            : `${format(R.strings.common.duration.hours(), { hours: e.hours })} ${format(R.strings.common.duration.minutes(), { minutes: e.minutes })}`
+          : format(R.strings.common.duration.minutes(), { minutes: e.minutes || 1 }),
+  DateTime = ({
+    datetime: e,
+    format: t = DateTimeFormatsEnum.ShortDate,
+    isConvertedToLocal: n = !0,
+  }) =>
+    Object.values(DateTimeFormatsEnum).includes(t)
+      ? getRegionalDateTime(e, t, n)
+      : getFormattedDateTime(e, t, n),
+  DateTime_default = (0, import_react.memo)(DateTime),
+  blackReal = "Formattextwithcolortags_blackReal_55a1402e",
+  whiteReal = "Formattextwithcolortags_whiteReal_3cbb298b",
+  white = "Formattextwithcolortags_white_e509d98",
+  whiteOrange = "Formattextwithcolortags_whiteOrange_7338e183",
+  whiteSpanish = "Formattextwithcolortags_whiteSpanish_e4b7820a",
+  par = "Formattextwithcolortags_par_485c5228",
+  parSecondary = "Formattextwithcolortags_parSecondary_19563067",
+  parTertiary = "Formattextwithcolortags_parTertiary_f9aabcb9",
+  red = "Formattextwithcolortags_red_9f8bd43",
+  redDark = "Formattextwithcolortags_redDark_5f4161da",
+  yellow = "Formattextwithcolortags_yellow_cfb15b8d",
+  orange = "Formattextwithcolortags_orange_11869493",
+  cream = "Formattextwithcolortags_cream_12fdbea3",
+  brown = "Formattextwithcolortags_brown_e49e35ef",
+  greenBright = "Formattextwithcolortags_greenBright_93ef1ba5",
+  green = "Formattextwithcolortags_green_55b7d967",
+  greenDark = "Formattextwithcolortags_greenDark_2b347344",
+  blueBooster = "Formattextwithcolortags_blueBooster_837aca9f",
+  blueTeamkiller = "Formattextwithcolortags_blueTeamkiller_94b7ca24",
+  cred = "Formattextwithcolortags_cred_b30a4efa",
+  gold = "Formattextwithcolortags_gold_616e4d7",
+  bond = "Formattextwithcolortags_bond_b29091",
+  prom = "Formattextwithcolortags_prom_85aada4f",
+  parNoWidth = "Formattextwithcolortags_parNoWidth_bb0f73ce",
+  FormatTextWithColorTags_module_default = {
+    blackReal: blackReal,
+    whiteReal: whiteReal,
+    white: white,
+    whiteOrange: whiteOrange,
+    whiteSpanish: whiteSpanish,
+    par: par,
+    parSecondary: parSecondary,
+    parTertiary: parTertiary,
+    red: red,
+    redDark: redDark,
+    yellow: yellow,
+    orange: orange,
+    cream: cream,
+    brown: brown,
+    greenBright: greenBright,
+    green: green,
+    greenDark: greenDark,
+    blueBooster: blueBooster,
+    blueTeamkiller: blueTeamkiller,
+    cred: cred,
+    gold: gold,
+    bond: bond,
+    prom: prom,
+    parNoWidth: parNoWidth,
+  },
+  TAGGED_PHRASE_REGEXP =
+    /(?:%\(|{)\w*(?:_[Oo]pen|Start)(?:\)s|})?(.*?)(?:%\(|{)\w*(?:_[Cc]lose|End)(?:\)s|})?/g,
+  COLOR_REGEXP = /(?<=(?:%\(|{))(.*?)(?=(?:_[Oo]pen|Start))/,
+  WORDS_REGEXP = /(?<=(?:_[Oo]pen|Start)(?:\)s?|}))(.*?)(?=(?:%\(|{))/,
+  FormatTextWithColorTagsComponent = ({ text: e, binding: t, classMix: n }) => {
+    const r = (0, import_react.useCallback)((e) => ({ color: `#${e}` }), []),
+      a = (0, import_react.useMemo)(() => t || {}, [t]);
+    let o = TAGGED_PHRASE_REGEXP.exec(e),
+      i = e,
+      s = 0;
+    for (; o;) {
+      const n = o[0],
+        u = COLOR_REGEXP.exec(n),
+        l = WORDS_REGEXP.exec(n),
+        c = o[1];
+      if (u && l) {
+        const e = u[0],
+          o = e + s++ + e;
+        ((i = i.replace(n, `%(${o})`)),
+          (a[o] = FormatTextWithColorTags_module_default[e]
+            ? (0, import_jsx_runtime.jsx)("span", {
+                className: FormatTextWithColorTags_module_default[e],
+                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
+              })
+            : (0, import_jsx_runtime.jsx)("span", {
+                style: r(e),
+                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
+              })));
+      }
+      o = TAGGED_PHRASE_REGEXP.exec(e);
+    }
+    return (0, import_jsx_runtime.jsx)(FormatText$1, { text: i, classMix: n, binding: a });
+  },
+  FormatTextWithColorTags = (0, import_react.memo)(FormatTextWithColorTagsComponent),
   RewardComponent = ({ reward: e, size: t }) => {
     const n = e.RewardWrapper || null;
     return n
@@ -32820,37 +32945,6 @@ var base$4 = "RewardsList_b956755b",
   IS_SPLIT_BY_SYMBOL = SPLIT_BY_SYMBOL_LANGUAGE_CODES.includes(
     R.strings.settings.LANGUAGE_CODE().toLowerCase(),
   ),
-  DAYS_IN_WEEK = 7,
-  HOURS_IN_DAY = 24,
-  MS_IN_SECOND = 1e3,
-  ONE_MINUTE = 60,
-  ONE_HOUR = 3600,
-  ONE_DAY = 24 * ONE_HOUR,
-  ONE_WEEK = 7 * ONE_DAY,
-  NOW_IN_SECONDS = Date.now() / 1e3,
-  getRegionalDateTime = RegionalDateTime.getRegionalDateTime,
-  getFormattedDateTime = RegionalDateTime.getFormattedDateTime;
-function getTimeUnits(e = 0) {
-  let t = e;
-  const n = Math.trunc(t / ONE_DAY);
-  t -= n * ONE_DAY;
-  const r = Math.trunc(t / ONE_HOUR);
-  t -= r * ONE_HOUR;
-  const a = Math.trunc(t / 60);
-  return ((t -= 60 * a), { days: n, hours: r, minutes: a, seconds: t });
-}
-var getRoundedTimeUnitDescription = (e, t = !0) =>
-    e.days > 7 && t
-      ? format(R.strings.common.duration.days(), { days: e.days })
-      : e.days >= 1
-        ? 0 === e.hours
-          ? format(R.strings.common.duration.days(), { days: e.days })
-          : `${format(R.strings.common.duration.days(), { days: e.days })} ${format(R.strings.common.duration.hours(), { hours: e.hours })}`
-        : e.hours >= 1
-          ? 0 === e.minutes
-            ? format(R.strings.common.duration.hours(), { hours: e.hours })
-            : `${format(R.strings.common.duration.hours(), { hours: e.hours })} ${format(R.strings.common.duration.minutes(), { minutes: e.minutes })}`
-          : format(R.strings.common.duration.minutes(), { minutes: e.minutes || 1 }),
   defaultOnFinish = () => {},
   useCountdown$1 = (e = 0, t, n = 0, r = defaultOnFinish) => {
     const [a, o] = (0, import_react.useState)(e);
@@ -33048,99 +33142,6 @@ var getRoundedTimeUnitDescription = (e, t = !0) =>
       })
     );
   },
-  DateTime = ({
-    datetime: e,
-    format: t = DateTimeFormatsEnum.ShortDate,
-    isConvertedToLocal: n = !0,
-  }) =>
-    Object.values(DateTimeFormatsEnum).includes(t)
-      ? getRegionalDateTime(e, t, n)
-      : getFormattedDateTime(e, t, n),
-  DateTime_default = (0, import_react.memo)(DateTime),
-  blackReal = "Formattextwithcolortags_blackReal_55a1402e",
-  whiteReal = "Formattextwithcolortags_whiteReal_3cbb298b",
-  white = "Formattextwithcolortags_white_e509d98",
-  whiteOrange = "Formattextwithcolortags_whiteOrange_7338e183",
-  whiteSpanish = "Formattextwithcolortags_whiteSpanish_e4b7820a",
-  par = "Formattextwithcolortags_par_485c5228",
-  parSecondary = "Formattextwithcolortags_parSecondary_19563067",
-  parTertiary = "Formattextwithcolortags_parTertiary_f9aabcb9",
-  red = "Formattextwithcolortags_red_9f8bd43",
-  redDark = "Formattextwithcolortags_redDark_5f4161da",
-  yellow = "Formattextwithcolortags_yellow_cfb15b8d",
-  orange = "Formattextwithcolortags_orange_11869493",
-  cream = "Formattextwithcolortags_cream_12fdbea3",
-  brown = "Formattextwithcolortags_brown_e49e35ef",
-  greenBright = "Formattextwithcolortags_greenBright_93ef1ba5",
-  green = "Formattextwithcolortags_green_55b7d967",
-  greenDark = "Formattextwithcolortags_greenDark_2b347344",
-  blueBooster = "Formattextwithcolortags_blueBooster_837aca9f",
-  blueTeamkiller = "Formattextwithcolortags_blueTeamkiller_94b7ca24",
-  cred = "Formattextwithcolortags_cred_b30a4efa",
-  gold = "Formattextwithcolortags_gold_616e4d7",
-  bond = "Formattextwithcolortags_bond_b29091",
-  prom = "Formattextwithcolortags_prom_85aada4f",
-  parNoWidth = "Formattextwithcolortags_parNoWidth_bb0f73ce",
-  FormatTextWithColorTags_module_default = {
-    blackReal: blackReal,
-    whiteReal: whiteReal,
-    white: white,
-    whiteOrange: whiteOrange,
-    whiteSpanish: whiteSpanish,
-    par: par,
-    parSecondary: parSecondary,
-    parTertiary: parTertiary,
-    red: red,
-    redDark: redDark,
-    yellow: yellow,
-    orange: orange,
-    cream: cream,
-    brown: brown,
-    greenBright: greenBright,
-    green: green,
-    greenDark: greenDark,
-    blueBooster: blueBooster,
-    blueTeamkiller: blueTeamkiller,
-    cred: cred,
-    gold: gold,
-    bond: bond,
-    prom: prom,
-    parNoWidth: parNoWidth,
-  },
-  TAGGED_PHRASE_REGEXP =
-    /(?:%\(|{)\w*(?:_[Oo]pen|Start)(?:\)s|})?(.*?)(?:%\(|{)\w*(?:_[Cc]lose|End)(?:\)s|})?/g,
-  COLOR_REGEXP = /(?<=(?:%\(|{))(.*?)(?=(?:_[Oo]pen|Start))/,
-  WORDS_REGEXP = /(?<=(?:_[Oo]pen|Start)(?:\)s?|}))(.*?)(?=(?:%\(|{))/,
-  FormatTextWithColorTagsComponent = ({ text: e, binding: t, classMix: n }) => {
-    const r = (0, import_react.useCallback)((e) => ({ color: `#${e}` }), []),
-      a = (0, import_react.useMemo)(() => t || {}, [t]);
-    let o = TAGGED_PHRASE_REGEXP.exec(e),
-      i = e,
-      s = 0;
-    for (; o;) {
-      const n = o[0],
-        u = COLOR_REGEXP.exec(n),
-        l = WORDS_REGEXP.exec(n),
-        c = o[1];
-      if (u && l) {
-        const e = u[0],
-          o = e + s++ + e;
-        ((i = i.replace(n, `%(${o})`)),
-          (a[o] = FormatTextWithColorTags_module_default[e]
-            ? (0, import_jsx_runtime.jsx)("span", {
-                className: FormatTextWithColorTags_module_default[e],
-                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
-              })
-            : (0, import_jsx_runtime.jsx)("span", {
-                style: r(e),
-                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
-              })));
-      }
-      o = TAGGED_PHRASE_REGEXP.exec(e);
-    }
-    return (0, import_jsx_runtime.jsx)(FormatText$1, { text: i, classMix: n, binding: a });
-  },
-  FormatTextWithColorTags = (0, import_react.memo)(FormatTextWithColorTagsComponent),
   base = "Tooltip_6d997cee",
   decorator = "Tooltip_decorator_b3486d4e",
   tooltip_module_default = { base: base, decorator: decorator },
@@ -33157,17 +33158,18 @@ var getRoundedTimeUnitDescription = (e, t = !0) =>
       useRefResizeObserver(r, (e) => {
         const t = e.target;
         if (!(t instanceof HTMLElement)) return;
-        const n = t.scrollWidth,
-          r = t.scrollHeight;
-        (resize$1(n, r),
-          (document.body.style.width = `${n}px`),
-          (document.body.style.height = `${r}px`));
-        const a = window.getComputedStyle(t);
+        const n = t.getBoundingClientRect(),
+          r = Math.ceil(pxToRem$1(Math.max(t.scrollWidth, n.width))),
+          a = Math.ceil(pxToRem$1(Math.max(t.scrollHeight, n.height)));
+        (resize$1(r, a, "rem"),
+          (document.body.style.width = `${r}rem`),
+          (document.body.style.height = `${a}rem`));
+        const o = window.getComputedStyle(t);
         setSidePaddingsRem$1({
-          top: parseInt(a.getPropertyValue("padding-top"), 10),
-          left: parseInt(a.getPropertyValue("padding-left"), 10),
-          right: parseInt(a.getPropertyValue("padding-right"), 10),
-          bottom: parseInt(a.getPropertyValue("padding-bottom"), 10),
+          top: parseInt(o.getPropertyValue("padding-top"), 10),
+          left: parseInt(o.getPropertyValue("padding-left"), 10),
+          right: parseInt(o.getPropertyValue("padding-right"), 10),
+          bottom: parseInt(o.getPropertyValue("padding-bottom"), 10),
         });
       }),
       (0, import_jsx_runtime.jsx)(Base, {
@@ -33293,7 +33295,7 @@ export {
   useMount as _n,
   forEach as _r,
   Alignment$1 as _t,
-  getInitialApi as a,
+  CountdownIcon as a,
   useSkipFrame as an,
   isObservableArray$1 as ar,
   Base$4 as at,
@@ -33301,7 +33303,7 @@ export {
   useEvent as bn,
   mapFilter as br,
   formatString as bt,
-  CountdownStyle as c,
+  Rewards as c,
   useSpring as cn,
   keys$1 as cr,
   useHorizontalDrag as ct,
@@ -33325,7 +33327,7 @@ export {
   useHandleKeydown as hn,
   transaction$1 as hr,
   Tabs as ht,
-  OptimizedProgressBar as i,
+  Countdown_default as i,
   useTimeout as in,
   isComputingDerivation$1 as ir,
   BackportContextMenu as it,
@@ -33337,7 +33339,7 @@ export {
   runInAction as kn,
   constFalse as kr,
   getRewardImage$1 as kt,
-  Alignment as l,
+  FormatTextWithColorTags as l,
   useSpringValue as ln,
   makeObservable$1 as lr,
   dragDirections as lt,
@@ -33345,12 +33347,12 @@ export {
   useKeydownListener as mn,
   runInAction$1 as mr,
   useHorizontalScroll as mt,
-  FormatTextWithColorTags as n,
+  OptimizedProgressBar as n,
   resources as ni,
   useTooltip as nn,
   isComputed$1 as nr,
   Size as nt,
-  Countdown_default as o,
+  CountdownStyle as o,
   animated as on,
   isObservableMap$1 as or,
   DefaultScroll as ot,
@@ -33362,11 +33364,11 @@ export {
   $mobx$1 as qn,
   clsx as qr,
   useSpecialContextMenu as qt,
-  DateTime_default as r,
+  getInitialApi as r,
   usePreloadImagesState as rn,
   isComputedProp$1 as rr,
   TextOverflow as rt,
-  CountdownIcon as s,
+  Alignment as s,
   config as sn,
   isObservableObject$1 as sr,
   Base$5 as st,
@@ -33375,7 +33377,7 @@ export {
   useSpecialTooltip as tn,
   isAction$1 as tr,
   AnimationType as tt,
-  Rewards as u,
+  DateTime_default as u,
   useSprings as un,
   observable$1 as ur,
   useScrollByDragElements as ut,

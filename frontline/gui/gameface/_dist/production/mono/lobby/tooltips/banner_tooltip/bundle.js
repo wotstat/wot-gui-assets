@@ -1,23 +1,23 @@
 import { r as e } from "../../chunks/rolldown-runtime.js";
 import {
-  Cn as a,
-  H as s,
-  Ia as t,
-  Qa as o,
-  W as n,
-  Ya as r,
-  fo as i,
-  ho as l,
-  o as c,
-  or as d,
+  $a as a,
+  B as s,
+  H as t,
+  Ia as o,
+  Ya as n,
+  Zn as r,
+  go as i,
+  o as l,
+  or as c,
+  po as d,
   ur as p,
   xi as m,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
-import { i as _, s as f } from "../../chunks/vendor.js";
+import { o as _, s as f } from "../../chunks/vendor.js";
 import { a as h, i as x, n as u, r as T, t as b } from "../../chunks/event_banner_state.js";
 import { t as j } from "../../chunks/divider.js";
-var v = e(i(), 1),
+var v = e(d(), 1),
   g = e(_(), 1),
   [D, N] = p()(
     ({ observableModel: e }) => ({
@@ -33,7 +33,7 @@ var v = e(i(), 1),
         "vehiclesLevel",
       ]),
     }),
-    t,
+    o,
   ),
   w = "DateInfo_timerWrapper_8a5d0eea",
   I = "DateInfo_text_200a86de",
@@ -44,23 +44,23 @@ var v = e(i(), 1),
   k = "DateInfo_cooldownIconWrapper_dc30f0ca",
   W = "DateInfo_cooldownIcon_98fd90f",
   S = m(),
-  C = "dateRange",
-  E = "cooldown",
+  E = "dateRange",
+  C = "cooldown",
   H = "accent",
-  M = (e, s, t, o) => {
-    const i = r;
+  M = (e, a, s, o) => {
+    const l = n;
     return {
-      [E]: (0, S.jsx)(a, {
+      [C]: (0, S.jsx)(r, {
         className: (0, g.default)(L, I),
         path: "fl_tooltips.bannerTooltip.curfewTime",
-        params: { timer: (0, S.jsx)(n, { size: "x24x24", type: "cooldown", start: o }) },
+        params: { timer: (0, S.jsx)(t, { size: "x24x24", type: "cooldown", start: o }) },
       }),
-      [H]: (0, S.jsx)(n, { size: "x24x24", type: "accent", start: o }),
-      [C]: (0, S.jsxs)("div", {
+      [H]: (0, S.jsx)(t, { size: "x24x24", type: "accent", start: o }),
+      [E]: (0, S.jsxs)("div", {
         className: y,
         children: [
-          (0, S.jsx)(a, { className: P, path: "fl_tooltips.bannerTooltip.dateRangeLabel" }),
-          (0, S.jsx)(a, {
+          (0, S.jsx)(r, { className: P, path: "fl_tooltips.bannerTooltip.dateRangeLabel" }),
+          (0, S.jsx)(r, {
             className: B,
             path: "fl_tooltips.bannerTooltip.dateRange",
             params: {
@@ -68,8 +68,8 @@ var v = e(i(), 1),
                 className: k,
                 children: (0, S.jsx)("div", { className: W }),
               }),
-              startDate: i(s, l.DayMonthFull),
-              endDate: i(t, l.DayMonthFull),
+              startDate: l(a, i.DayMonthFull),
+              endDate: l(s, i.DayMonthFull),
             },
           }),
         ],
@@ -77,18 +77,18 @@ var v = e(i(), 1),
     }[e];
   },
   A = f(function ({ type: e }) {
-    const { model: a } = N(),
-      s = a.eventStartDate.get(),
-      t = a.eventEndDate.get(),
-      [n, r] = (0, v.useState)(t - Math.floor(new Date().getTime() / o));
+    const { model: s } = N(),
+      t = s.eventStartDate.get(),
+      o = s.eventEndDate.get(),
+      [n, r] = (0, v.useState)(o - Math.floor(new Date().getTime() / a));
     return (
       (0, v.useEffect)(() => {
         const e = window.setTimeout(() => {
-          r(t - Math.floor(new Date().getTime() / o));
-        }, o);
+          r(o - Math.floor(new Date().getTime() / a));
+        }, a);
         return () => window.clearTimeout(e);
-      }, [t]),
-      (0, S.jsx)("div", { className: w, children: M(e, s, t, n) })
+      }, [o]),
+      (0, S.jsx)("div", { className: w, children: M(e, t, o, n) })
     );
   }),
   F = {
@@ -100,8 +100,8 @@ var v = e(i(), 1),
       specificDescriptionKey: "fl_tooltips.bannerTooltip.descriptionActive",
     },
     [x]: { isDisabled: !1, dateInfoType: H },
-    [b]: { isDisabled: !0, dateInfoType: C },
-    [T]: { isDisabled: !0, dateInfoType: E },
+    [b]: { isDisabled: !0, dateInfoType: E },
+    [T]: { isDisabled: !0, dateInfoType: C },
     [u]: {
       isDisabled: !0,
       shouldHideCallToAction: !0,
@@ -116,39 +116,39 @@ function K({ children: e, isDisabled: a = !1 }) {
   return (0, S.jsx)("div", { className: z, style: { backgroundImage: `url(${s})` }, children: e });
 }
 var V = "ProgressPoints_a5cbe757",
-  Q = "ProgressPoints_progressionValuesWrapper_e7ef156c",
+  $ = "ProgressPoints_progressionValuesWrapper_e7ef156c",
   Y = "ProgressPoints_currentProgress_25705c74",
-  $ = "ProgressPoints_progressIcon_9b37bf52",
+  Z = "ProgressPoints_progressIcon_9b37bf52",
   q = "ProgressPoints_description_281855c9",
   G = f(function () {
     const { model: e } = N(),
-      t = e.maxPoints.get(),
-      o = e.curPoints.get();
-    return 0 === t && 0 === o
+      a = e.maxPoints.get(),
+      t = e.curPoints.get();
+    return 0 === a && 0 === t
       ? null
       : (0, S.jsxs)("div", {
           className: V,
           children: [
             (0, S.jsxs)("div", {
-              className: Q,
+              className: $,
               children: [
-                (0, S.jsx)(a, {
+                (0, S.jsx)(r, {
                   className: q,
                   path: "fl_tooltips.bannerTooltip.progress",
-                  params: { value: (0, S.jsx)("div", { className: Y, children: o }), maxValue: t },
+                  params: { value: (0, S.jsx)("div", { className: Y, children: t }), maxValue: a },
                 }),
-                (0, S.jsx)("div", { className: $ }),
+                (0, S.jsx)("div", { className: Z }),
               ],
             }),
-            (0, S.jsx)(s, { size: "small", value: o, maxValue: t }),
+            (0, S.jsx)(s, { size: "small", value: t, maxValue: a }),
           ],
         });
   }),
   J = "BannerTooltip_67cf8ae2",
   O = "BannerTooltip_contentWrapper_69bfdee9",
-  U = "BannerTooltip_title_eb5c95ad",
-  X = "BannerTooltip_maxTier_baec7baf",
-  Z = "BannerTooltip_rewardText_9b198a9a",
+  Q = "BannerTooltip_title_eb5c95ad",
+  U = "BannerTooltip_maxTier_baec7baf",
+  X = "BannerTooltip_rewardText_9b198a9a",
   ee = "BannerTooltip_warningText_3870055d",
   ae = "BannerTooltip_descriptionText_714dbfec",
   se = "BannerTooltip_performanceIcon_4b05a3c8",
@@ -160,36 +160,36 @@ var V = "ProgressPoints_a5cbe757",
   le = "BannerTooltip_callToAction_e0a487d4",
   ce = f(function () {
     const { model: e } = N(),
-      { state: s, rewardsCount: t, maxLevel: o, curLevel: n, vehiclesLevel: r } = e,
+      { state: a, rewardsCount: s, maxLevel: t, curLevel: o, vehiclesLevel: n } = e,
       {
         isDisabled: i,
-        shouldShowPoints: l,
+        shouldShowPoints: c,
         shouldHideCallToAction: d,
         shouldShowTierData: p,
         specificDescriptionKey: m,
         dateInfoType: _,
-      } = F[s.get()],
-      f = s.get() !== u,
+      } = F[a.get()],
+      f = a.get() !== u,
       h = m || "fl_tooltips.bannerTooltip.description";
-    return (0, S.jsx)(c, {
+    return (0, S.jsx)(l, {
       children: (0, S.jsxs)("div", {
         className: J,
         children: [
           (0, S.jsx)(K, {
             isDisabled: i,
-            children: (0, S.jsx)(a, {
+            children: (0, S.jsx)(r, {
               path: "fl_tooltips.bannerTooltip." + (p ? "headerWithTier" : "header"),
-              params: { curLevel: n.get(), maxLevel: o.get(), maxTierClass: X },
-              className: U,
+              params: { curLevel: o.get(), maxLevel: t.get(), maxTierClass: U },
+              className: Q,
             }),
           }),
           (0, S.jsxs)("div", {
             className: O,
             children: [
-              l && (0, S.jsx)(G, {}),
-              (0, S.jsx)(a, { path: h, params: { vehicleTier: r.get() }, className: ae }),
+              c && (0, S.jsx)(G, {}),
+              (0, S.jsx)(r, { path: h, params: { vehicleTier: n.get() }, className: ae }),
               !d &&
-                (0, S.jsx)(a, {
+                (0, S.jsx)(r, {
                   className: le,
                   path: "fl_tooltips.bannerTooltip.mode",
                   split: !0,
@@ -208,13 +208,13 @@ var V = "ProgressPoints_a5cbe757",
                       className: oe,
                       children: [
                         (0, S.jsx)("div", { className: se }),
-                        (0, S.jsx)(a, {
+                        (0, S.jsx)(r, {
                           path: "fl_tooltips.bannerTooltip.performanceRisk.title",
                           className: ee,
                         }),
                       ],
                     }),
-                    (0, S.jsx)(a, {
+                    (0, S.jsx)(r, {
                       path: "fl_tooltips.bannerTooltip.performanceRisk.text",
                       className: ae,
                     }),
@@ -222,7 +222,7 @@ var V = "ProgressPoints_a5cbe757",
                 }),
             ],
           }),
-          Boolean(t.get()) &&
+          Boolean(s.get()) &&
             (0, S.jsxs)(S.Fragment, {
               children: [
                 (0, S.jsx)(j, {}),
@@ -230,11 +230,11 @@ var V = "ProgressPoints_a5cbe757",
                   className: re,
                   children: [
                     (0, S.jsx)("div", { className: ne }),
-                    (0, S.jsx)(a, {
+                    (0, S.jsx)(r, {
                       path: "fl_tooltips.bannerTooltip.rewardInfo",
-                      params: { value: t.get() },
+                      params: { value: s.get() },
                       split: !0,
-                      className: Z,
+                      className: X,
                     }),
                   ],
                 }),
@@ -246,4 +246,4 @@ var V = "ProgressPoints_a5cbe757",
       }),
     });
   });
-d((0, S.jsx)(D, { children: (0, S.jsx)(ce, {}) }));
+c((0, S.jsx)(D, { children: (0, S.jsx)(ce, {}) }));

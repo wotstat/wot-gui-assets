@@ -7,7 +7,7 @@ import {
   Pi as i,
   Pr as n,
   Ur as t,
-  Ya as l,
+  Xa as l,
   Zn as _,
   _i as o,
   _r as c,
@@ -91,7 +91,7 @@ var P = e(l(), 1),
   ),
   F = [v.Gold, v.Credits],
   D = [1, 2, 3, 7, 14, 30, 90, 180, 360],
-  Y = (e, a, s) => {
+  X = (e, a, s) => {
     const { name: d, icon: r, value: i } = a;
     if ("" !== e && d === v.Vehicles) {
       const a = $(e)?.rewards?.$dyn(`vehicle_${r.toLowerCase()}_${s}`);
@@ -109,7 +109,7 @@ var P = e(l(), 1),
       _ = l ? m.PremiumUniversal : i;
     return {
       name: l ? m.PremiumUniversal : i || e.item,
-      image: Y(d, e, a),
+      image: X(d, e, a),
       value: !r && F.includes(i) ? void 0 : n,
       special: e.overlayType,
       valueType: p(_),
@@ -129,7 +129,7 @@ var P = e(l(), 1),
       t = n >= w.Medium ? h.Big : h.Small;
     return (0, U.jsx)(a, { ...Z(i, t), size: t, className: s });
   }),
-  X = "AdditionalRewards_8af994f7",
+  Y = "AdditionalRewards_8af994f7",
   ee = "AdditionalRewards_title_dd32b80a",
   ae = "AdditionalRewards_rewardsList_532db93b",
   se = "AdditionalRewards_reward_79ca4edb",
@@ -151,7 +151,7 @@ var P = e(l(), 1),
         [t, a.mainRewards, r],
       ),
       (0, U.jsxs)("div", {
-        className: (0, k.default)(X, e),
+        className: (0, k.default)(Y, e),
         style: { "--baseDelay": `${K(a.mainRewards.get().length)}ms` },
         children: [
           (0, U.jsx)("div", { className: ee, children: de.additionalRewards.title() }),

@@ -12275,6 +12275,9 @@ function format$1(e, t) {
 function capitalize(e) {
   return e ? toUpperCase(e.charAt(0)) + e.slice(1) : "";
 }
+function snakeToCamelCase(e) {
+  return e.replace(/_([a-z])/g, (e, t) => t.toUpperCase());
+}
 function getRegionalDateTime$1(e, t, n = !0) {
   return window.regionalDateTime.getRegionalDateTime(e, t, n);
 }
@@ -26432,79 +26435,1646 @@ async function runView(
       ),
     r && (initExternalPaddings$1(t), enableFullScreenModeSupported$1()));
 }
-var RouterContext = (0, import_react.createContext)(void 0);
-function useRouter() {
-  const e = (0, import_react.useContext)(RouterContext);
-  if (!e) throw new Error("useRouter must be used within a RouterProvider");
-  return e;
+function ColorsProvider(e) {
+  return (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: e.children });
 }
-function removeLastSlash(e) {
-  return e.endsWith("/") ? e.slice(0, -1) : e;
+function UIProvider(e) {
+  return (0, import_jsx_runtime.jsx)(ColorsProvider, {
+    children: (0, import_jsx_runtime.jsx)(SoundsProvider, {
+      overrides: e.soundsOverrides,
+      severity: e.soundSeverity,
+      silent: e.soundsOff,
+      children: e.children,
+    }),
+  });
 }
-function safeJsonParse(e) {
-  try {
-    return JSON.parse(e);
-  } catch (t) {
-    return {};
-  }
-}
-function ModelRouterProvider({
-  children: e,
-  prefix: t = "",
-  context: n,
-  getRoot: r,
-  initializer: a,
-  rootId: o,
-}) {
-  const i = (0, import_react.useRef)([]),
-    s = (0, import_react.useRef)(null),
-    l = (0, import_react.useMemo)(
-      () => create({ context: n, getRoot: r, initializer: a, rootId: o }),
-      [n, r, a, o],
-    ),
-    u = (0, import_react.useSyncExternalStore)(
-      (0, import_react.useCallback)(
-        (e) => {
-          const t = l.subscribe(e);
-          return () => l.unsubscribe(t);
-        },
-        [l],
-      ),
-      (0, import_react.useCallback)(() => {
-        const e = l.readByPath(),
-          n = { location: removeLastSlash(t + e.route), params: e.params };
-        return s.current && comparer$1.shallow(s.current, n) ? s.current : ((s.current = n), n);
-      }, [l, t]),
+var require_classnames = __commonJSMin((e, t) => {
+    !(function () {
+      var e = {}.hasOwnProperty;
+      function n() {
+        for (var e = "", t = 0; t < arguments.length; t++) {
+          var n = arguments[t];
+          n && (e = a(e, r(n)));
+        }
+        return e;
+      }
+      function r(t) {
+        if ("string" == typeof t || "number" == typeof t) return t;
+        if ("object" != typeof t) return "";
+        if (Array.isArray(t)) return n.apply(null, t);
+        if (
+          t.toString !== Object.prototype.toString &&
+          !t.toString.toString().includes("[native code]")
+        )
+          return t.toString();
+        var r = "";
+        for (var o in t) e.call(t, o) && t[o] && (r = a(r, o));
+        return r;
+      }
+      function a(e, t) {
+        return t ? (e ? e + " " + t : e + t) : e;
+      }
+      void 0 !== t && t.exports
+        ? ((n.default = n), (t.exports = n))
+        : "function" == typeof define && "object" == typeof define.amd && define.amd
+          ? define("classnames", [], function () {
+              return n;
+            })
+          : (window.classNames = n);
+    })();
+  }),
+  import_classnames = __toESM(require_classnames()),
+  base$80 = "Scenewrapper_3300715",
+  base__down$1 = "Scenewrapper_base__down_c00dec83",
+  base__moveSpaceDisabled$1 = "Scenewrapper_base__moveSpaceDisabled_99b7a953",
+  fadeIn$93 = "Scenewrapper_fadeIn_ed4302fd",
+  fadeInThreeQuarters$93 = "Scenewrapper_fadeInThreeQuarters_ed4302fd",
+  fadeInHalf$93 = "Scenewrapper_fadeInHalf_ed4302fd",
+  fadeOut$93 = "Scenewrapper_fadeOut_ed4302fd",
+  fadeInWithScale$93 = "Scenewrapper_fadeInWithScale_ed4302fd",
+  slideUp$93 = "Scenewrapper_slideUp_ed4302fd",
+  scale$93 = "Scenewrapper_scale_ed4302fd",
+  raysAppearance$93 = "Scenewrapper_raysAppearance_ed4302fd",
+  rotate$93 = "Scenewrapper_rotate_ed4302fd",
+  glowAppearance$93 = "Scenewrapper_glowAppearance_ed4302fd",
+  highlightAppearance$93 = "Scenewrapper_highlightAppearance_ed4302fd",
+  blink$93 = "Scenewrapper_blink_ed4302fd",
+  slideUpIn$93 = "Scenewrapper_slideUpIn_ed4302fd",
+  SceneWrapper_module_default = {
+    base: base$80,
+    base__down: base__down$1,
+    base__moveSpaceDisabled: base__moveSpaceDisabled$1,
+    fadeIn: fadeIn$93,
+    fadeInThreeQuarters: fadeInThreeQuarters$93,
+    fadeInHalf: fadeInHalf$93,
+    fadeOut: fadeOut$93,
+    fadeInWithScale: fadeInWithScale$93,
+    slideUp: slideUp$93,
+    scale: scale$93,
+    raysAppearance: raysAppearance$93,
+    rotate: rotate$93,
+    "reverse-rotate": "Scenewrapper_reverse-rotate_ed4302fd",
+    glowAppearance: glowAppearance$93,
+    highlightAppearance: highlightAppearance$93,
+    blink: blink$93,
+    slideUpIn: slideUpIn$93,
+  },
+  LEFT_MOUSE_BUTTON = 0,
+  DZ = 600,
+  SceneWrapper$1 = ({
+    children: e,
+    moveSpace: t,
+    onMouseOver3dScene: n,
+    onDragStateChange: r,
+    isMoveSpaceEnabled: a = !0,
+  }) => {
+    const [o, i] = (0, import_react.useState)(!1),
+      [s, l] = (0, import_react.useState)({ x: 0, y: 0 }),
+      u = (0, import_react.createRef)(),
+      c = (0, import_react.useCallback)(() => {
+        (i(!1), r?.(!1));
+      }, [r]);
+    (0, import_react.useEffect)(
+      () => (window.addEventListener("mouseup", c), () => window.removeEventListener("mouseup", c)),
+      [c],
     );
-  (0, import_react.useEffect)(() => l.dispose, [l]);
-  const c = (0, import_react.useMemo)(() => {
-    const e = [...i.current, u];
-    return ((i.current = e), { ...u, history: e, paramsStruct: safeJsonParse(u.params) });
-  }, [u]);
-  ({}).PUBLIC_ROUTER_DEBUG && console.log("🗺️ Route updated:", c);
-  const d = (0, import_react.useMemo)(() => {
-      const e = l.createCallback(
-          (e, t) => (
-            {}.PUBLIC_ROUTER_DEBUG && console.log("➡️ Going to", e, t),
-            { route: e, ...(Boolean(t) && { params: JSON.stringify(t) }) }
-          ),
-          "navigateTo",
-        ),
-        t = l.createCallbackNoArgs("navigateBack");
-      return {
-        push: e,
-        replace: e,
-        goBack: {}.PUBLIC_ROUTER_DEBUG
-          ? () => {
-              (console.log("🗺️ Route back"), t());
-            }
-          : t,
-      };
-    }, [l]),
-    p = (0, import_react.useMemo)(() => ({ ...c, ...d }), [d, c]);
-  return (0, import_jsx_runtime.jsx)(RouterContext.Provider, { value: p, children: e });
+    const d = (0, import_react.useCallback)(
+        (e) => {
+          if (!u.current) return;
+          const { width: t, height: n } = u.current.getBoundingClientRect();
+          return !(0 === e.clientX || 0 === e.clientY || e.clientX >= t - 1 || e.clientY >= n - 1);
+        },
+        [u],
+      ),
+      p = (0, import_react.useCallback)(
+        (e) => {
+          (e.preventDefault(),
+            e.button === LEFT_MOUSE_BUTTON &&
+              d(e) &&
+              a &&
+              (i(!0), r?.(!0), l({ x: e.clientX, y: e.clientY })));
+        },
+        [d, a, r],
+      ),
+      f = (0, import_react.useCallback)(
+        (e) => {
+          if ((e.preventDefault(), o)) {
+            if (!d(e)) return;
+            const n = e.clientX !== s.x ? e.clientX - s.x : 0,
+              r = e.clientY !== s.y ? e.clientY - s.y : 0;
+            (l({ x: e.clientX, y: e.clientY }), t({ dx: n, dy: r, dz: 0 }));
+          }
+        },
+        [d, o, s.x, s.y, t],
+      ),
+      _ = (0, import_react.useCallback)(
+        (e) => {
+          (e.preventDefault(), a && d(e) && t({ dx: 0, dy: 0, dz: e.deltaY < 0 ? -600 : DZ }));
+        },
+        [d, a, t],
+      ),
+      m = (0, import_react.useCallback)(() => {
+        (i(!1), r?.(!1));
+      }, [r]),
+      h = (0, import_react.useCallback)(() => {
+        n({ isOver3dScene: !0 });
+      }, [n]),
+      g = (0, import_react.useCallback)(() => {
+        n({ isOver3dScene: !1 });
+      }, [n]);
+    return (0, import_jsx_runtime.jsx)("div", {
+      ref: u,
+      className: (0, import_classnames.default)(
+        SceneWrapper_module_default.base,
+        o && SceneWrapper_module_default.base__down,
+        !a && SceneWrapper_module_default.base__moveSpaceDisabled,
+      ),
+      onMouseDown: p,
+      onMouseMove: f,
+      onMouseUp: m,
+      onWheel: _,
+      onMouseOver: h,
+      onMouseOut: g,
+      children: e,
+    });
+  },
+  base$79 = "Spinner_9ec19f90",
+  caption$1 = "Spinner_caption_a44b585",
+  gear = "Spinner_gear_13ca7433",
+  spin = "Spinner_spin_88c33ad6",
+  logo = "Spinner_logo_22e624b",
+  fadeIn$92 = "Spinner_fadeIn_88c33ad6",
+  fadeInThreeQuarters$92 = "Spinner_fadeInThreeQuarters_88c33ad6",
+  fadeInHalf$92 = "Spinner_fadeInHalf_88c33ad6",
+  fadeOut$92 = "Spinner_fadeOut_88c33ad6",
+  fadeInWithScale$92 = "Spinner_fadeInWithScale_88c33ad6",
+  slideUp$92 = "Spinner_slideUp_88c33ad6",
+  scale$92 = "Spinner_scale_88c33ad6",
+  raysAppearance$92 = "Spinner_raysAppearance_88c33ad6",
+  rotate$92 = "Spinner_rotate_88c33ad6",
+  glowAppearance$92 = "Spinner_glowAppearance_88c33ad6",
+  highlightAppearance$92 = "Spinner_highlightAppearance_88c33ad6",
+  blink$92 = "Spinner_blink_88c33ad6",
+  slideUpIn$92 = "Spinner_slideUpIn_88c33ad6",
+  Spinner_module_default = {
+    base: base$79,
+    caption: caption$1,
+    gear: gear,
+    spin: spin,
+    logo: logo,
+    fadeIn: fadeIn$92,
+    fadeInThreeQuarters: fadeInThreeQuarters$92,
+    fadeInHalf: fadeInHalf$92,
+    fadeOut: fadeOut$92,
+    fadeInWithScale: fadeInWithScale$92,
+    slideUp: slideUp$92,
+    scale: scale$92,
+    raysAppearance: raysAppearance$92,
+    rotate: rotate$92,
+    "reverse-rotate": "Spinner_reverse-rotate_88c33ad6",
+    glowAppearance: glowAppearance$92,
+    highlightAppearance: highlightAppearance$92,
+    blink: blink$92,
+    slideUpIn: slideUpIn$92,
+  },
+  Spinner = ({ message: e, className: t, classNames: n }) =>
+    (0, import_jsx_runtime.jsxs)("div", {
+      className: (0, import_classnames.default)(Spinner_module_default.base, t),
+      children: [
+        e &&
+          (0, import_jsx_runtime.jsx)("div", {
+            className: (0, import_classnames.default)(Spinner_module_default.caption, n?.caption),
+            children: e,
+          }),
+        (0, import_jsx_runtime.jsx)("div", {
+          className: (0, import_classnames.default)(Spinner_module_default.gear, n?.gear),
+        }),
+        (0, import_jsx_runtime.jsx)("div", {
+          className: (0, import_classnames.default)(Spinner_module_default.logo, n?.logo),
+        }),
+      ],
+    }),
+  RewardType$1 = (function (e) {
+    return (
+      (e.Items = "items"),
+      (e.Equipment = "equipment"),
+      (e.Xp = "xp"),
+      (e.XpFactor = "xpFactor"),
+      (e.Blueprints = "blueprints"),
+      (e.BlueprintsAny = "blueprintsAny"),
+      (e.Goodies = "goodies"),
+      (e.Berths = "berths"),
+      (e.Slots = "slots"),
+      (e.Tokens = "tokens"),
+      (e.CrewSkins = "crewSkins"),
+      (e.CrewBooks = "crewBooks"),
+      (e.Customizations = "customizations"),
+      (e.CreditsFactor = "creditsFactor"),
+      (e.Tankman = "tankman"),
+      (e.Tankwoman = "tankwoman"),
+      (e.TankmenXp = "tankmenXP"),
+      (e.TankmenXpFactor = "tankmenXPFactor"),
+      (e.FreeXpFactor = "freeXPFactor"),
+      (e.BattleToken = "battleToken"),
+      (e.PremiumUniversal = "premium_universal"),
+      (e.Gold = "gold"),
+      (e.Credits = "credits"),
+      (e.Crystal = "crystal"),
+      (e.FreeXp = "freeXP"),
+      (e.Premium = "premium"),
+      (e.PremiumPlus = "premium_plus"),
+      (e.BattlePassPoints = "battlePassPoints"),
+      (e.BattlePassSelectToken = "battlePassSelectToken"),
+      (e.BattlePassTicket = "lootBox_commonTicket"),
+      (e.BattlePassTaler = "bptaler"),
+      (e.StyleProgressToken = "styleProgressToken"),
+      (e.TmanToken = "tmanToken"),
+      (e.NaturalCover = "naturalCover"),
+      (e.BpCoin = "bpcoin"),
+      (e.BattlaPassFinalAchievement = "dossier_achievement"),
+      (e.BattleBadge = "dossier_badge"),
+      (e.BonusX5 = "battle_bonus_x5"),
+      (e.CrewBonusX3 = "crew_bonus_x3"),
+      (e.Vehicles = "vehicles"),
+      (e.EpicSelectToken = "epicSelectToken"),
+      (e.Comp7TokenWeeklyReward = "comp7TokenWeeklyReward"),
+      (e.DeluxeGift = "deluxe_gift"),
+      (e.BattleBoosterGift = "battleBooster_gift"),
+      (e.ModernizedDevicesT1Gift = "modernized_devices_t1_gift"),
+      (e.ModernizedDevicesT2Gift = "modernized_devices_t2_gift"),
+      (e.ModernizedDevicesT3Gift = "modernized_devices_t3_gift"),
+      (e.OptionalDevice = "optionalDevice"),
+      (e.EquipCoin = "equipCoin"),
+      (e.LootBox = "lootBox"),
+      (e.BrCoin = "brcoin"),
+      (e.Attachment = "attachment"),
+      (e.Pet = "pet"),
+      e
+    );
+  })({}),
+  ImageSize$1 = (function (e) {
+    return (
+      (e.Big = "big"),
+      (e.Small = "small"),
+      (e.Mini = "mini"),
+      (e.S600x450 = "s600x450"),
+      (e.S400x300 = "s400x300"),
+      (e.S296x222 = "s296x222"),
+      (e.S232x174 = "s232x174"),
+      (e.S180x135 = "s180x135"),
+      (e.S128x100 = "s128x100"),
+      (e.S80x80 = "s80x80"),
+      (e.S64x64 = "s64x64"),
+      (e.S48x48 = "s48x48"),
+      e
+    );
+  })({}),
+  ValueTypes$1 = (function (e) {
+    return (
+      (e.MULTI = "multi"),
+      (e.CURRENCY = "currency"),
+      (e.PREMIUM_PLUS = "premium_plus"),
+      (e.NUMBER = "number"),
+      (e.STRING = "string"),
+      e
+    );
+  })({}),
+  Specials$1 = (function (e) {
+    return (
+      (e.ATTACHMENT_RARE = "rare"),
+      (e.ATTACHMENT_EPIC = "epic"),
+      (e.ATTACHMENT_LEGENDARY = "legendary"),
+      (e.BATTLE_BOOSTER = "battleBooster"),
+      (e.BATTLE_BOOSTER_REPLACE = "battleBoosterReplace"),
+      (e.BUILT_IN_EQUIPMENT = "builtInEquipment"),
+      (e.EQUIPMENT_PLUS = "equipmentPlus"),
+      (e.EQUIPMENT_TROPHY_BASIC = "equipmentTrophyBasic"),
+      (e.EQUIPMENT_TROPHY_UPGRADED = "equipmentTrophyUpgraded"),
+      (e.EQUIPMENT_MODERNIZED_UPGRADED_1 = "equipmentModernized_1"),
+      (e.EQUIPMENT_MODERNIZED_UPGRADED_2 = "equipmentModernized_2"),
+      (e.EQUIPMENT_MODERNIZED_UPGRADED_3 = "equipmentModernized_3"),
+      (e.PROGRESSION_STYLE_UPGRADED_1 = "progressionStyleUpgraded_1"),
+      (e.PROGRESSION_STYLE_UPGRADED_2 = "progressionStyleUpgraded_2"),
+      (e.PROGRESSION_STYLE_UPGRADED_3 = "progressionStyleUpgraded_3"),
+      (e.PROGRESSION_STYLE_UPGRADED_4 = "progressionStyleUpgraded_4"),
+      (e.PROGRESSION_STYLE_UPGRADED_5 = "progressionStyleUpgraded_5"),
+      (e.PROGRESSION_STYLE_UPGRADED_6 = "progressionStyleUpgraded_6"),
+      e
+    );
+  })({}),
+  HighlightClasses$1 = (function (e) {
+    return ((e.BATTLE_BOOSTER = "battleBooster"), e);
+  })({}),
+  OverlayClasses$1 = (function (e) {
+    return (
+      (e.ATTACHMENT_RARE = "rare"),
+      (e.ATTACHMENT_EPIC = "epic"),
+      (e.ATTACHMENT_LEGENDARY = "legendary"),
+      (e.BATTLE_BOOSTER = "battleBooster"),
+      (e.BATTLE_BOOSTER_REPLACE = "battleBoosterReplace"),
+      (e.BUILT_IN_EQUIPMENT = "builtInEquipment"),
+      (e.EQUIPMENT_PLUS = "equipmentPlus"),
+      (e.EQUIPMENT_TROPHY_BASIC = "equipmentTrophyBasic"),
+      (e.EQUIPMENT_TROPHY_UPGRADED = "equipmentTrophyUpgraded"),
+      (e.EQUIPMENT_MODERNIZED_UPGRADED_1 = "equipmentModernized_1"),
+      (e.EQUIPMENT_MODERNIZED_UPGRADED_2 = "equipmentModernized_2"),
+      (e.EQUIPMENT_MODERNIZED_UPGRADED_3 = "equipmentModernized_3"),
+      (e.PROGRESSION_STYLE_UPGRADED_1 = "progressionStyleUpgraded_1"),
+      (e.PROGRESSION_STYLE_UPGRADED_2 = "progressionStyleUpgraded_2"),
+      (e.PROGRESSION_STYLE_UPGRADED_3 = "progressionStyleUpgraded_3"),
+      (e.PROGRESSION_STYLE_UPGRADED_4 = "progressionStyleUpgraded_4"),
+      (e.PROGRESSION_STYLE_UPGRADED_5 = "progressionStyleUpgraded_5"),
+      (e.PROGRESSION_STYLE_UPGRADED_6 = "progressionStyleUpgraded_6"),
+      e
+    );
+  })({}),
+  NORMALIZE_OVERLAYS_LIST = ["attachment"],
+  ClickOutsideManager$1 = class e {
+    entries = [];
+    _listenMouse = !1;
+    static __instance;
+    static get instance() {
+      return (e.__instance || (e.__instance = new e()), e.__instance);
+    }
+    register(e, t) {
+      (this.addMouseListener(), this.entries.push({ container: e, callback: t }));
+    }
+    unregister(e, t) {
+      const n = e,
+        r = t;
+      ((this.entries = this.entries.filter(({ container: e, callback: t }) => e !== n || t !== r)),
+        this.removeMouseListener());
+    }
+    addMouseListener() {
+      this._listenMouse ||
+        (document.addEventListener("mousedown", this.onMouseDown), (this._listenMouse = !0));
+    }
+    removeMouseListener() {
+      this._listenMouse &&
+        0 === this.entries.length &&
+        (document.removeEventListener("mousedown", this.onMouseDown), (this._listenMouse = !1));
+    }
+    onMouseDown = (e) => {
+      this.entries.forEach(({ container: t, callback: n }) => {
+        let r = e.target;
+        do {
+          if (r === t) return;
+          r = r.parentNode;
+        } while (r);
+        n();
+      });
+    };
+  };
+function makeEngineEvent(e) {
+  return (t) => (
+    engine.on(e, t),
+    () => {
+      engine.off(e, t);
+    }
+  );
 }
-var DEFAULT_NAME_KEYFRAME$1 = "Point",
+function setTrackMouseOutside(e) {
+  viewEnv.setTrackMouseOnStage(e);
+}
+var events_exports = __exportAll({
+    mouse: () => mouse,
+    off: () => off,
+    on: () => on$1,
+    onMinimize: () => onMinimize,
+    onResize: () => onResize,
+    onScaleUpdated: () => onScaleUpdated,
+  }),
+  onResize = makeEngineEvent("clientResized"),
+  onScaleUpdated = makeEngineEvent("self.onScaleUpdated"),
+  onMinimize = makeEngineEvent("clientMinimized"),
+  on$1 = (e, t) => engine.on(e, t),
+  off = (e, t) => engine.off(e, t),
+  internalMouse = {
+    down: makeEngineEvent("mousedown"),
+    up: makeEngineEvent("mouseup"),
+    move: makeEngineEvent("mousemove"),
+  };
+function initMouseEvents() {
+  const e = { listeners: 0, enabled: !0, initialized: !1 };
+  function t() {
+    e.enabled && setTrackMouseOutside(!1);
+  }
+  function n() {
+    e.enabled && setTrackMouseOutside(!0);
+  }
+  function r() {
+    e.enabled
+      ? e.listeners < 1
+        ? ((e.initialized = !1),
+          document.body.removeEventListener("mouseenter", t),
+          document.body.removeEventListener("mouseleave", n))
+        : e.initialized ||
+          ((e.initialized = !0),
+          document.body.addEventListener("mouseenter", t),
+          document.body.addEventListener("mouseleave", n))
+      : setTrackMouseOutside(!1);
+  }
+  return {
+    ...["down", "up", "move"].reduce(
+      (t, n) => (
+        (t[n] = (function (t) {
+          return (n) => {
+            e.listeners += 1;
+            let a = !0;
+            const o = `mouse${t}`,
+              i = internalMouse[t]((e) => n([e, "outside"]));
+            function s(e) {
+              n([e, "inside"]);
+            }
+            return (
+              window.addEventListener(o, s),
+              r(),
+              () => {
+                a && (i(), window.removeEventListener(o, s), (e.listeners -= 1), r(), (a = !1));
+              }
+            );
+          };
+        })(n)),
+        t
+      ),
+      {},
+    ),
+    disable() {
+      ((e.enabled = !1), r());
+    },
+    enable() {
+      ((e.enabled = !0), r());
+    },
+    enableOutside() {
+      e.enabled && setTrackMouseOutside(!0);
+    },
+    disableOutside() {
+      e.enabled && setTrackMouseOutside(!1);
+    },
+  };
+}
+var mouse = initMouseEvents();
+function playSound$1(e) {
+  engine.call("PlaySound", e).catch((t) => {
+    console.error(`playSound('${e}'): `, t);
+  });
+}
+function setRTPC(e, t) {
+  engine.call("SetRTPCGlobal", e, t).catch((n) => {
+    console.error(`setRTPC('${e}', '${t}'): `, n);
+  });
+}
+var client_exports = __exportAll({
+  events: () => events_exports,
+  getMouseGlobalPosition: () => getMouseGlobalPosition,
+  getSize: () => getSize$1,
+  graphicsQuality: () => graphicsQuality,
+  playSound: () => playSound$1,
+  setRTPC: () => setRTPC,
+});
+function getSize$1(e = "px") {
+  return "rem" === e ? viewEnv.getClientSizeRem() : viewEnv.getClientSizePx();
+}
+function getMouseGlobalPosition(e = "px") {
+  return "rem" === e ? viewEnv.getMouseGlobalPositionRem() : viewEnv.getMouseGlobalPositionPx();
+}
+var graphicsQuality = {
+    isLow: () => 1 === viewEnv.getGraphicsQuality(),
+    isHigh: () => 0 === viewEnv.getGraphicsQuality(),
+    get: () => viewEnv.getGraphicsQuality(),
+  },
+  intl$3 = {
+    toUpperCase: (e) => window.systemLocale.toUpperCase(e),
+    toLowerCase: (e) => window.systemLocale.toLowerCase(e),
+  },
+  sounds = { highlight: "highlight", click: "play", yes1: "yes1" },
+  plays = Object.keys(sounds).reduce((e, t) => ((e[t] = () => playSound$1(sounds[t])), e), {}),
+  play = { ...plays, sound: playSound$1 },
+  sound_default = { play: play, setRTPC: setRTPC },
+  ROMAN = ["I", "IV", "V", "IX", "X", "XL", "L", "XC", "C", "CD", "D", "CM", "M"],
+  ARABIC = [1, 4, 5, 9, 10, 40, 50, 90, 100, 400, 500, 900, 1e3];
+function arabic2roman$1(e) {
+  let t = "";
+  for (let n = ARABIC.length - 1; n >= 0; n--)
+    for (; e >= ARABIC[n];) ((t += ROMAN[n]), (e -= ARABIC[n]));
+  return t;
+}
+var ROMAN_FORBIDDEN_LANGUAGE_CODES = ["ko", "no"],
+  IS_ROMAN_FORBIDDEN = ROMAN_FORBIDDEN_LANGUAGE_CODES.includes(R.strings.settings.LANGUAGE_CODE()),
+  children_exports = __exportAll({ getBgUrl: () => getBgUrl, getTextureUrl: () => getTextureUrl });
+function getTextureUrl(e, t, n = 1) {
+  return viewEnv.getChildTexturePath(e, t.width, t.height, n);
+}
+function getBgUrl(e, t, n) {
+  return `url(${getTextureUrl(e, t, n)})`;
+}
+var displayStatus = { showing: 0, shown: 1, hiding: 2, hidden: 3 },
+  events = {
+    onTextureFrozen: makeEngineEvent("self.onTextureFrozen"),
+    onTextureReady: makeEngineEvent("self.onTextureReady"),
+    onDomBuilt: makeEngineEvent("self.onDomBuilt"),
+    onLoaded: makeEngineEvent("self.onLoaded"),
+    onDisplayChanged: makeEngineEvent("self.onShowingStatusChanged"),
+    onFocusUpdated: makeEngineEvent("self.onFocusChanged"),
+    children: {
+      onAdded: makeEngineEvent("children.onAdded"),
+      onLoaded: makeEngineEvent("children.onLoaded"),
+      onRemoved: makeEngineEvent("children.onRemoved"),
+      onAttached: makeEngineEvent("children.onAttached"),
+      onTextureReady: makeEngineEvent("children.onTextureReady"),
+      onRequestPosition: makeEngineEvent("children.requestPosition"),
+    },
+  },
+  viewEventTypes = { closePopover: 2, move: 16, close: 32, minimize: 64 },
+  createViewEventArguments$1 = (e) =>
+    Object.entries(e).map(([e, t]) => {
+      const n = "GFValueProxy";
+      switch (typeof t) {
+        case "number":
+          return { __Type: n, name: e, number: t };
+        case "boolean":
+          return { __Type: n, name: e, bool: t };
+        default:
+          return { __Type: n, name: e, string: t.toString() };
+      }
+    }),
+  sendViewEvent = (e, t) => {
+    const n = "GFViewEventProxy";
+    if (void 0 !== t) {
+      const { args: r, ...a } = t;
+      return void 0 !== r
+        ? viewEnv.handleViewEvent({
+            __Type: n,
+            type: e,
+            ...a,
+            arguments: createViewEventArguments$1(r),
+          })
+        : viewEnv.handleViewEvent({ __Type: n, type: e, ...a });
+    }
+    return viewEnv.handleViewEvent({ __Type: n, type: e });
+  },
+  sendEvent$1 = {
+    close(e) {
+      sendViewEvent("popover" === e ? viewEventTypes.closePopover : viewEventTypes.close);
+    },
+    minimize() {
+      sendViewEvent(viewEventTypes.minimize);
+    },
+    move(e) {
+      sendViewEvent(viewEventTypes.move, { isMouseEvent: !0, on: e });
+    },
+  },
+  view_exports = __exportAll({
+    addModelObserver: () => addModelObserver,
+    addPreloadTexture: () => addPreloadTexture,
+    arabic2roman: () => arabic2roman,
+    children: () => children_exports,
+    displayStatus: () => displayStatus,
+    displayStatusIs: () => displayStatusIs,
+    enableFullScreenModeSupported: () => enableFullScreenModeSupported,
+    events: () => events,
+    extraSize: () => extraSize,
+    forceTriggerMouseMove: () => forceTriggerMouseMove,
+    freezeTextureBeforeResize: () => freezeTextureBeforeResize,
+    getBrowserTexturePath: () => getBrowserTexturePath,
+    getDisplayStatus: () => getDisplayStatus,
+    getExternalPaddingsRem: () => getExternalPaddingsRem,
+    getFontNames: () => getFontNames,
+    getScale: () => getScale,
+    getSize: () => getSize,
+    getViewGlobalPosition: () => getViewGlobalPosition,
+    initExternalPaddings: () => initExternalPaddings,
+    isEventHandled: () => isEventHandled,
+    isFocused: () => isFocused,
+    pxToRem: () => pxToRem,
+    remToPx: () => remToPx,
+    resize: () => resize,
+    sendEvent: () => sendEvent$1,
+    setAnimateWindow: () => setAnimateWindow,
+    setEventHandled: () => setEventHandled,
+    setInputPaddingsRem: () => setInputPaddingsRem,
+    setSidePaddingsRem: () => setSidePaddingsRem,
+    whenTutorialReady: () => whenTutorialReady,
+  }),
+  ALL_SIDES = 15;
+function addPreloadTexture(e) {
+  viewEnv.addPreloadTexture(e);
+}
+function setInputPaddingsRem(e) {
+  viewEnv.setHitAreaPaddingsRem(e, e, e, e, ALL_SIDES);
+}
+function getBrowserTexturePath(e, t, n, r = 1) {
+  return viewEnv.getWebBrowserTexturePath(e, t, n, r);
+}
+function addModelObserver(e, t, n) {
+  return viewEnv.addDataChangedCallback(e, t, n);
+}
+function setSidePaddingsRem(e) {
+  viewEnv.setHitAreaPaddingsRem(e.top, e.right, e.bottom, e.left, ALL_SIDES);
+}
+function getSize(e = "px") {
+  return "rem" === e ? viewEnv.getViewSizeRem() : viewEnv.getViewSizePx();
+}
+function resize(e, t, n = "px") {
+  return "rem" === n ? viewEnv.resizeViewRem(e, t) : viewEnv.resizeViewPx(e, t);
+}
+function getViewGlobalPosition(e = "rem") {
+  const t = viewEnv.getViewGlobalPositionRem();
+  return "rem" === e ? t : { x: remToPx(t.x), y: remToPx(t.y) };
+}
+function freezeTextureBeforeResize() {
+  viewEnv.freezeTextureBeforeResize();
+}
+function getScale() {
+  return viewEnv.getScale();
+}
+function pxToRem(e) {
+  return viewEnv.pxToRem(e);
+}
+function remToPx(e) {
+  return viewEnv.remToPx(e);
+}
+function setAnimateWindow(e, t) {
+  viewEnv.setAnimateWindow(e, t);
+}
+function isFocused() {
+  return viewEnv.isFocused();
+}
+function setEventHandled() {
+  return viewEnv.setEventHandled();
+}
+function isEventHandled() {
+  return viewEnv.isEventHandled();
+}
+function forceTriggerMouseMove() {
+  viewEnv.forceTriggerMouseMove();
+}
+function getDisplayStatus() {
+  return viewEnv.getShowingStatus();
+}
+var getFontNames = (() => {
+    let e = [];
+    return () => (0 === e.length && (e = Object.keys(viewEnv.getFontsConfig())), e);
+  })(),
+  arabic2roman = arabic2roman$1;
+function getExternalPaddingsRem() {
+  return viewEnv.getExternalPaddingsRem();
+}
+var displayStatusIs = Object.keys(displayStatus).reduce(
+    (e, t) => ((e[t] = () => viewEnv.getShowingStatus() === displayStatus[t]), e),
+    {},
+  ),
+  extraSize = {
+    set: (e, t) => {
+      viewEnv.setExtraSizeRem(e, t);
+    },
+    get: (e, t) => {
+      viewEnv.getExtraSizeRem(e, t);
+    },
+  },
+  whenTutorialReady = Promise.all([
+    new Promise((e) => {
+      window.isDomBuilt ? e() : events.onDomBuilt(e);
+    }),
+    engine.whenReady,
+  ]);
+function enableFullScreenModeSupported() {
+  viewEnv.setFullscreenModeSupported(!0);
+}
+function initExternalPaddings(e) {
+  function t() {
+    const { top: t, right: n, bottom: r, left: a } = viewEnv.getExternalPaddingsRem();
+    (e.style.setProperty("--external-padding-top", `${t}rem`),
+      e.style.setProperty("--external-padding-right", `${n}rem`),
+      e.style.setProperty("--external-padding-bottom", `${r}rem`),
+      e.style.setProperty("--external-padding-left", `${a}rem`));
+  }
+  (t(), engine.on("self.onPaddingsUpdated", () => t()));
+}
+var env = { view: view_exports, client: client_exports, sound: sound_default, intl: intl$3 },
+  DataTracker = class e {
+    _callbacks;
+    _updateHandler;
+    _views;
+    static __instance;
+    constructor() {
+      ((this._callbacks = {}), (this._views = {}), (this._updateHandler = void 0));
+    }
+    static get instance() {
+      return (window.__dataTracker || (window.__dataTracker = new e()), window.__dataTracker);
+    }
+    clear() {
+      (void 0 !== this._updateHandler &&
+        (this._updateHandler.clear(), (this._updateHandler = void 0)),
+        (this._callbacks = {}));
+    }
+    clearViewCallbacks = (e) => {
+      this._views[e] &&
+        (this._views[e].forEach((e) => {
+          delete this._callbacks[e];
+        }),
+        delete this._views[e]);
+    };
+    addCallback(e, t, n = 0, r = !0) {
+      void 0 === this._updateHandler &&
+        (this._updateHandler = engine.on("viewEnv.onDataChanged", this._emmitDataChanged, this));
+      const a = env.view.addModelObserver(e, n, r);
+      return (
+        a > 0
+          ? ((this._callbacks[a] = t),
+            n > 0 && (this._views[n] ? this._views[n].push(a) : (this._views[n] = [a])))
+          : console.error("Can't add callback for model:", e),
+        a
+      );
+    }
+    removeCallback(e, t = 0) {
+      let n = !1;
+      return (
+        void 0 !== e &&
+          void 0 !== this._callbacks[e] &&
+          ((n = viewEnv.removeDataChangedCallback(e, t)), delete this._callbacks[e]),
+        n || console.error("Can't remove callback by id:", e),
+        n
+      );
+    }
+    _emmitDataChanged(e, t, n) {
+      n.forEach((n) => {
+        const r = this._callbacks[n];
+        void 0 !== r && r(e, t);
+      });
+    }
+  };
+function dumpViewModel(e) {
+  const t = {};
+  if ("object" != typeof e) return e;
+  for (const n in e)
+    if (Object.prototype.hasOwnProperty.call(e, n)) {
+      const r = Object.prototype.toString.call(e[n]);
+      if (r.startsWith("[object CoherentArrayProxy]")) {
+        const r = e[n];
+        t[n] = [];
+        for (let e = 0; e < r.length; e++) t[n].push({ value: dumpViewModel(r[e].value) });
+      } else
+        r.startsWith("[object class BW::WULF::ViewModel")
+          ? (t[n] = dumpViewModel(e[n]))
+          : (t[n] = e[n]);
+    }
+  return t;
+}
+var SystemLocale = {
+    getNumberFormat: (e, t) => systemLocale.getNumberFormat(e, t),
+    getRealFormat: (e, t, n = 2) => systemLocale.getRealFormat(e, t, n),
+    getTimeFormat: (e, t) => systemLocale.getTimeFormat(e, t),
+    getDateFormat: (e, t) => systemLocale.getDateFormat(e, t),
+    toUpperCase: (e) => systemLocale.toUpperCase(e),
+    toLowerCase: (e) => systemLocale.toUpperCase(e),
+  },
+  UserLocale = {
+    getNumberFormat: (e) => userLocale.getNumberFormat(e),
+    getTimeFormat: (e, t, n) => userLocale.getTimeFormat(e, t, void 0 === n || n),
+    getTimeString: (e, t, n) => userLocale.getTimeString(e, t, void 0 === n || n),
+  },
+  RegionalDateTime = {
+    getRegionalDateTime: (e, t, n = !0) => regionalDateTime.getRegionalDateTime(e, t, n),
+    getFormattedDateTime: (e, t, n = !0) => regionalDateTime.getFormattedDateTime(e, t, n),
+  },
+  ViewEventType = (function (e) {
+    return (
+      (e[(e.UNDEFINED = 0)] = "UNDEFINED"),
+      (e[(e.TOOLTIP = 1)] = "TOOLTIP"),
+      (e[(e.POP_OVER = 2)] = "POP_OVER"),
+      (e[(e.CONTEXT_MENU = 4)] = "CONTEXT_MENU"),
+      (e[(e.DROP_DOWN = 8)] = "DROP_DOWN"),
+      (e[(e.MOVE = 16)] = "MOVE"),
+      (e[(e.CLOSE = 32)] = "CLOSE"),
+      (e[(e.MINIMIZE = 64)] = "MINIMIZE"),
+      e
+    );
+  })({}),
+  NumberFormatType = Object.freeze({ INTEGRAL: 0, GOLD: 1 }),
+  RealFormatType = Object.freeze({ FRACTIONAL: 0, WO_ZERO_DIGITS: 1 }),
+  TimeFormatType = Object.freeze({ SHORT_FORMAT: 0, LONG_FORMAT: 1 }),
+  DateFormatType = Object.freeze({ SHORT_FORMAT: 0, LONG_FORMAT: 1, YEAR_MONTH: 2 }),
+  KEY_CODES = (function (e) {
+    return (
+      (e[(e.NONE = -1)] = "NONE"),
+      (e[(e.ALT = 165)] = "ALT"),
+      (e[(e.ENTER = 13)] = "ENTER"),
+      (e[(e.ESCAPE = 27)] = "ESCAPE"),
+      (e[(e.SPACE = 32)] = "SPACE"),
+      (e[(e.END = 35)] = "END"),
+      (e[(e.HOME = 36)] = "HOME"),
+      (e[(e.ARROW_LEFT = 37)] = "ARROW_LEFT"),
+      (e[(e.ARROW_UP = 38)] = "ARROW_UP"),
+      (e[(e.ARROW_RIGHT = 39)] = "ARROW_RIGHT"),
+      (e[(e.ARROW_DOWN = 40)] = "ARROW_DOWN"),
+      (e[(e.NUM_PLUS = 107)] = "NUM_PLUS"),
+      (e[(e.NUM_MINUS = 109)] = "NUM_MINUS"),
+      (e[(e.PLUS = 187)] = "PLUS"),
+      (e[(e.MINUS = 189)] = "MINUS"),
+      (e[(e.PAGE_UP = 33)] = "PAGE_UP"),
+      (e[(e.PAGE_DOWN = 34)] = "PAGE_DOWN"),
+      (e[(e.BACKSPACE = 8)] = "BACKSPACE"),
+      (e[(e.DELETE = 46)] = "DELETE"),
+      (e[(e.TAB = 9)] = "TAB"),
+      (e[(e.KEY_N = 78)] = "KEY_N"),
+      (e[(e.KEY_1 = 49)] = "KEY_1"),
+      (e[(e.KEY_2 = 50)] = "KEY_2"),
+      (e[(e.KEY_3 = 51)] = "KEY_3"),
+      (e[(e.KEY_4 = 52)] = "KEY_4"),
+      (e[(e.KEY_5 = 53)] = "KEY_5"),
+      (e[(e.KEY_6 = 54)] = "KEY_6"),
+      (e[(e.KEY_7 = 55)] = "KEY_7"),
+      (e[(e.KEY_8 = 56)] = "KEY_8"),
+      (e[(e.KEY_9 = 57)] = "KEY_9"),
+      e
+    );
+  })({}),
+  makeGlobalBoundingBox = (e) => ({
+    __Type: "GFBoundingBox",
+    x: e.x,
+    y: e.y,
+    width: e.width,
+    height: e.height,
+  }),
+  onBindingsReady = async () =>
+    !(!engine._BindingsReady || !engine._ContentLoaded) ||
+    new Promise((e) => {
+      engine.on("Ready", e);
+    }),
+  onLayoutReady = () =>
+    new Promise((e) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          e();
+        });
+      });
+    }),
+  createViewEventArguments = (e) =>
+    Object.entries(e).map(([e, t]) => {
+      const n = { __Type: "GFValueProxy", name: e };
+      switch (typeof t) {
+        case "number":
+          n.number = t;
+          break;
+        case "boolean":
+          n.bool = t;
+          break;
+        default:
+          n.string = t.toString();
+      }
+      return n;
+    }),
+  handleViewEvent$1 = (e, t) => {
+    const n = "GFViewEventProxy";
+    if (void 0 !== t) {
+      const { args: r, ...a } = t;
+      void 0 !== r
+        ? viewEnv.handleViewEvent({
+            __Type: n,
+            type: e,
+            ...a,
+            arguments: createViewEventArguments(r),
+          })
+        : viewEnv.handleViewEvent({ __Type: n, type: e, ...a });
+    } else viewEnv.handleViewEvent({ __Type: n, type: e });
+  },
+  sendMoveEvent = (e) => handleViewEvent$1(ViewEventType.MOVE, { isMouseEvent: !0, on: e }),
+  sendCloseEvent = () => handleViewEvent$1(ViewEventType.CLOSE),
+  sendClosePopOverEvent = () => handleViewEvent$1(ViewEventType.POP_OVER, { on: !1 }),
+  sendShowContextMenuEvent = (e, t, n = 0) => {
+    handleViewEvent$1(ViewEventType.CONTEXT_MENU, {
+      isMouseEvent: !0,
+      contentID: e,
+      on: !0,
+      decoratorID: n,
+      args: t,
+    });
+  },
+  sendShowPopOverEvent = (e, t, n, r, a = R.invalid("resId"), o) => {
+    const i = env.view.getViewGlobalPosition(),
+      { x: s, y: l, width: u, height: c } = n.getBoundingClientRect(),
+      d = {
+        x: env.view.pxToRem(s) + i.x,
+        y: env.view.pxToRem(l) + i.y,
+        width: env.view.pxToRem(u),
+        height: env.view.pxToRem(c),
+      };
+    handleViewEvent$1(ViewEventType.POP_OVER, {
+      isMouseEvent: !0,
+      contentID: e,
+      decoratorID: r || R.invalid("resId"),
+      targetID: a,
+      direction: t,
+      bbox: makeGlobalBoundingBox(d),
+      on: !0,
+      args: o,
+    });
+  },
+  isTooltipShown = () => viewEnv.isWindowShownByViewEvent(ViewEventType.TOOLTIP),
+  isContextMenuShown = () => viewEnv.isWindowShownByViewEvent(ViewEventType.CONTEXT_MENU),
+  isPopOverShown = () => viewEnv.isWindowShownByViewEvent(ViewEventType.POP_OVER),
+  callOnEsc = (e, t) => {
+    e.keyCode === KEY_CODES.ESCAPE && t();
+  },
+  closeOnEsc = (e) => {
+    callOnEsc(e, sendCloseEvent);
+  },
+  addEscapeListener = (e) => {
+    const t = (t) => callOnEsc(t, e);
+    return (window.addEventListener("keydown", t), () => window.removeEventListener("keydown", t));
+  },
+  ViewModel$1 = class {
+    dataTracker;
+    modelPath;
+    callbacks;
+    data;
+    constructor(e, t = []) {
+      ((this.dataTracker = new DataTracker()),
+        (this.modelPath = e),
+        (this.callbacks = new Set()),
+        onBindingsReady().then(() => {
+          (this._addCallback(e),
+            t.forEach((t) => {
+              this._addCallback(e + "." + t);
+            }),
+            this._notifyObservers());
+        }));
+    }
+    subscribe(e) {
+      (this.callbacks.add(e), null !== this.data && void 0 !== this.data && e(this.data));
+    }
+    unsubscribe(e) {
+      this.callbacks.delete(e);
+    }
+    destroy() {
+      (this.dataTracker.clear(), this.callbacks.clear());
+    }
+    _addCallback(e) {
+      this.dataTracker.addCallback(e, this._notifyObservers);
+    }
+    _notifyObservers = () => {
+      ((this.data = eval(this.modelPath)),
+        this.callbacks.forEach((e) => {
+          e(this.data);
+        }));
+    };
+  },
+  ClickOutsideManager = ClickOutsideManager$1.instance,
+  ViewEnvHelper = {
+    DataTracker: DataTracker,
+    ViewModel: ViewModel$1,
+    ViewEventType: ViewEventType,
+    NumberFormatType: NumberFormatType,
+    RealFormatType: RealFormatType,
+    TimeFormatType: TimeFormatType,
+    DateFormatType: DateFormatType,
+    makeGlobalBoundingBox: makeGlobalBoundingBox,
+    sendMoveEvent: sendMoveEvent,
+    sendCloseEvent: sendCloseEvent,
+    sendClosePopOverEvent: sendClosePopOverEvent,
+    sendShowContextMenuEvent: sendShowContextMenuEvent,
+    sendShowPopOverEvent: sendShowPopOverEvent,
+    addEscapeListener: addEscapeListener,
+    closeOnEsc: closeOnEsc,
+    handleViewEvent: handleViewEvent$1,
+    onBindingsReady: onBindingsReady,
+    onLayoutReady: onLayoutReady,
+    isTooltipShown: isTooltipShown,
+    isContextMenuShown: isContextMenuShown,
+    isPopOverShown: isPopOverShown,
+    dumpViewModel: dumpViewModel,
+    ClickOutsideManager: ClickOutsideManager,
+    SystemLocale: SystemLocale,
+    UserLocale: UserLocale,
+  };
+function getNumberFormatType(e) {
+  return "gold" === e ? NumberFormatType.GOLD : NumberFormatType.INTEGRAL;
+}
+window.ViewEnvHelper = ViewEnvHelper;
+var FormatNumber = ({ value: e, format: t = "integral" }) => {
+    const n = getNumberFormatType(t),
+      r = SystemLocale.getNumberFormat(e, n);
+    return void 0 !== e && void 0 !== r ? r : null;
+  },
+  multiValueTypes$1 = [
+    RewardType$1.Items,
+    RewardType$1.Equipment,
+    RewardType$1.Xp,
+    RewardType$1.XpFactor,
+    RewardType$1.Blueprints,
+    RewardType$1.BlueprintsAny,
+    RewardType$1.Goodies,
+    RewardType$1.Berths,
+    RewardType$1.Slots,
+    RewardType$1.Tokens,
+    RewardType$1.CrewSkins,
+    RewardType$1.CrewBooks,
+    RewardType$1.Customizations,
+    RewardType$1.CreditsFactor,
+    RewardType$1.TankmenXp,
+    RewardType$1.TankmenXpFactor,
+    RewardType$1.FreeXpFactor,
+    RewardType$1.BattleToken,
+    RewardType$1.LootBox,
+    RewardType$1.PremiumUniversal,
+    RewardType$1.NaturalCover,
+    RewardType$1.BpCoin,
+    RewardType$1.BattlePassSelectToken,
+    RewardType$1.BattlaPassFinalAchievement,
+    RewardType$1.BattleBadge,
+    RewardType$1.BattlePassTicket,
+    RewardType$1.BonusX5,
+    RewardType$1.CrewBonusX3,
+    RewardType$1.EpicSelectToken,
+    RewardType$1.Comp7TokenWeeklyReward,
+    RewardType$1.DeluxeGift,
+    RewardType$1.ModernizedDevicesT1Gift,
+    RewardType$1.ModernizedDevicesT2Gift,
+    RewardType$1.ModernizedDevicesT3Gift,
+    RewardType$1.BattleBoosterGift,
+    RewardType$1.OptionalDevice,
+    RewardType$1.Attachment,
+    RewardType$1.TmanToken,
+  ],
+  currencyValueTypes$1 = [
+    RewardType$1.Gold,
+    RewardType$1.Credits,
+    RewardType$1.Crystal,
+    RewardType$1.FreeXp,
+  ],
+  numberValueTypes$1 = [RewardType$1.BattlePassPoints, RewardType$1.EquipCoin],
+  premiumValueTypes$1 = [RewardType$1.PremiumPlus, RewardType$1.Premium],
+  getSizeFolder$1 = (e) => {
+    switch (e) {
+      case ImageSize$1.S600x450:
+        return "c_600x450";
+      case ImageSize$1.S400x300:
+        return "c_400x300";
+      case ImageSize$1.S296x222:
+        return "c_296x222";
+      case ImageSize$1.S232x174:
+        return "c_232x174";
+      case ImageSize$1.Big:
+        return "c_80x80";
+      case ImageSize$1.Small:
+        return "c_48x48";
+      default:
+        return e;
+    }
+  },
+  getRewardValueType$1 = (e) =>
+    multiValueTypes$1.includes(e)
+      ? ValueTypes$1.MULTI
+      : currencyValueTypes$1.includes(e)
+        ? ValueTypes$1.CURRENCY
+        : numberValueTypes$1.includes(e)
+          ? ValueTypes$1.NUMBER
+          : premiumValueTypes$1.includes(e)
+            ? ValueTypes$1.PREMIUM_PLUS
+            : ValueTypes$1.STRING,
+  DOG_TAG_FOLDER_NAMES$1 = ["engravings", "backgrounds"],
+  DOG_TAG_DEFAULT_ICON_NAME$1 = ["engraving", "background"],
+  getDogTypeImage$1 = (e, t, n) => {
+    const r = DOG_TAG_FOLDER_NAMES$1[e];
+    if (r) {
+      const a = R.images.gui.maps.icons.dogtags.$dyn(t).$dyn(r),
+        o = a.$dyn(n);
+      return o ? `${o}` : `${a.$dyn(DOG_TAG_DEFAULT_ICON_NAME$1[e])}`;
+    }
+    return (
+      console.error(
+        "Unreachable branch: add dogTagType and icon folder for corresponding icon matching",
+      ),
+      ""
+    );
+  },
+  getRewardImage$1 = (e, t = ImageSize$1.Small) => {
+    const { name: n, type: r, value: a, icon: o, item: i, dogTagType: s } = e,
+      l = getSizeFolder$1(t);
+    switch (n) {
+      case "basic":
+      case "plus":
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.${r}_${a}`;
+      case "premium":
+      case "premium_plus":
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.${n}_${a}`;
+      case "items":
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.${i}`;
+      case "blueprints":
+      case "blueprintsAny":
+      case "finalBlueprints":
+        return `R.images.gui.maps.icons.blueprints.fragment.${t}.${o}`;
+      case "tokens":
+      case "lootBox":
+      case "battleToken":
+        return "big" === t
+          ? e.iconBig.replace("..", "img://gui")
+          : e.iconSmall.replace("..", "img://gui");
+      case "customizations":
+      case "styleProgress":
+      case "crewSkins":
+      case "goodies":
+      case "groups":
+      case "tmanToken":
+      case "battlePassSelectToken":
+      case "pet":
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.${o}`;
+      case "crewBooks":
+        return `R.images.gui.maps.icons.crewBooks.books.${t}.${o}`;
+      case "dogTagComponents":
+        return getDogTypeImage$1(s, t, o);
+      case "dossier_badge":
+        return `R.images.gui.maps.icons.quests.bonuses.badges.${l}.${o}`;
+      case "dossier_achievement":
+        return `R.images.gui.maps.icons.achievement.${l}.${o}`;
+      case "xp":
+      case "xpFactor":
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.exp`;
+      case "creditsFactor":
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.credits`;
+      case "tankmenXPFactor":
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.tankmenXP`;
+      case "dailyXPFactor":
+      case "freeXPFactor":
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.freeXP`;
+      case "premiumTank":
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.vehicles`;
+      case "styleProgressToken":
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.style_3d`;
+      case "collectionItem":
+        return `R.images.gui.maps.icons.collectionItems.${l}.${o}`;
+      case "attachment":
+        return `R.images.gui.maps.vehicles.attachments.${t}.${o}`;
+      case "statTracker":
+        return `R.images.gui.maps.vehicles.statTrackers.${t}.${o}`;
+      default:
+        return `R.images.gui.maps.icons.quests.bonuses.${t}.${n}`;
+    }
+  },
+  getRewardTooltipConfig = (e, t, n) => {
+    const r = t && { contentId: t };
+    return {
+      args: e,
+      isEnabled: Boolean((e && e.tooltipId) || t),
+      ignoreMouseClick: !0,
+      ignoreShowDelay: !t,
+      ...r,
+      ...n,
+    };
+  },
+  SIZES_WITH_BOTTOM_HIGHLIGHT$1 = [ImageSize$1.Small, ImageSize$1.Big],
+  getBottomHighlight$1 = (e, t) => {
+    if (void 0 === t || !SIZES_WITH_BOTTOM_HIGHLIGHT$1.includes(e)) return null;
+    switch (t) {
+      case Specials$1.BATTLE_BOOSTER:
+      case Specials$1.BATTLE_BOOSTER_REPLACE:
+        return HighlightClasses$1.BATTLE_BOOSTER;
+    }
+  },
+  getOverlay$1 = (e) => {
+    if (void 0 === e) return null;
+    switch (e) {
+      case Specials$1.BATTLE_BOOSTER:
+        return OverlayClasses$1.BATTLE_BOOSTER;
+      case Specials$1.BATTLE_BOOSTER_REPLACE:
+        return OverlayClasses$1.BATTLE_BOOSTER_REPLACE;
+      case Specials$1.BUILT_IN_EQUIPMENT:
+        return OverlayClasses$1.BUILT_IN_EQUIPMENT;
+      case Specials$1.EQUIPMENT_PLUS:
+        return OverlayClasses$1.EQUIPMENT_PLUS;
+      case Specials$1.EQUIPMENT_TROPHY_BASIC:
+        return OverlayClasses$1.EQUIPMENT_TROPHY_BASIC;
+      case Specials$1.EQUIPMENT_TROPHY_UPGRADED:
+        return OverlayClasses$1.EQUIPMENT_TROPHY_UPGRADED;
+      case Specials$1.EQUIPMENT_MODERNIZED_UPGRADED_1:
+        return OverlayClasses$1.EQUIPMENT_MODERNIZED_UPGRADED_1;
+      case Specials$1.EQUIPMENT_MODERNIZED_UPGRADED_2:
+        return OverlayClasses$1.EQUIPMENT_MODERNIZED_UPGRADED_2;
+      case Specials$1.EQUIPMENT_MODERNIZED_UPGRADED_3:
+        return OverlayClasses$1.EQUIPMENT_MODERNIZED_UPGRADED_3;
+      case Specials$1.PROGRESSION_STYLE_UPGRADED_1:
+        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_1;
+      case Specials$1.PROGRESSION_STYLE_UPGRADED_2:
+        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_2;
+      case Specials$1.PROGRESSION_STYLE_UPGRADED_3:
+        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_3;
+      case Specials$1.PROGRESSION_STYLE_UPGRADED_4:
+        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_4;
+      case Specials$1.PROGRESSION_STYLE_UPGRADED_5:
+        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_5;
+      case Specials$1.PROGRESSION_STYLE_UPGRADED_6:
+        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_6;
+      case Specials$1.ATTACHMENT_RARE:
+        return OverlayClasses$1.ATTACHMENT_RARE;
+      case Specials$1.ATTACHMENT_EPIC:
+        return OverlayClasses$1.ATTACHMENT_EPIC;
+      case Specials$1.ATTACHMENT_LEGENDARY:
+        return OverlayClasses$1.ATTACHMENT_LEGENDARY;
+    }
+  },
+  getFormattedValue$1 = (e, t) => {
+    if (void 0 === e) return null;
+    switch (t) {
+      case ValueTypes$1.MULTI: {
+        const t = Number(e);
+        return isFinite(t) && t > 1 ? `x${Math.floor(t)}` : null;
+      }
+      case ValueTypes$1.CURRENCY:
+      case ValueTypes$1.NUMBER:
+        return (0, import_jsx_runtime.jsx)(FormatNumber, { format: "integral", value: Number(e) });
+      case ValueTypes$1.PREMIUM_PLUS: {
+        const t = Number(e);
+        return isNaN(t) ? e : null;
+      }
+      default:
+        return e;
+    }
+  },
+  getFromCallStack = (e = 1) => {
+    const t = new Error().stack;
+    let n,
+      r = R.invalid("resId"),
+      a = "";
+    return (
+      t &&
+        ((a = t.match(/(coui:\/\/[^\s]+\.js)/)?.[0] || ""),
+        (n = t.split("\n")[e].split(".js")[0].split("/").pop() || ""),
+        window.__feature &&
+          window.__feature !== n &&
+          window.subViews[n] &&
+          (r = window.subViews[n].id)),
+      { callerUrl: a, caller: n, stack: t, resId: r }
+    );
+  },
+  SHOW_DELAY_MIN = 100,
+  SHOW_DELAY_DEFAULT = 400;
+function getViewEventArguments(e) {
+  return Object.entries(e || {}).map(([e, t]) => {
+    const n = { __Type: "GFValueProxy", name: e };
+    switch (typeof t) {
+      case "number":
+        n.number = t;
+        break;
+      case "boolean":
+        n.bool = t;
+        break;
+      case "undefined":
+        break;
+      default:
+        n.string = t.toString();
+    }
+    return n;
+  });
+}
+var handleViewEvent = (e, t, n = {}, r = 0) => {
+    viewEnv.handleViewEvent({
+      __Type: "GFViewEventProxy",
+      type: ViewEventType.TOOLTIP,
+      contentID: e,
+      decoratorID: t,
+      targetID: r,
+      ...n,
+    });
+  },
+  Tooltip$2 = ({
+    children: e,
+    contentId: t,
+    args: n,
+    onMouseEnter: r,
+    onMouseLeave: a,
+    onMouseDown: o,
+    onClick: i,
+    ignoreShowDelay: s = !1,
+    ignoreMouseClick: l = !1,
+    decoratorId: u = 0,
+    isEnabled: c = !0,
+    targetId: d = 0,
+    onShow: p,
+    onHide: f,
+    ..._
+  }) => {
+    const m = (0, import_react.useRef)({
+        timeoutId: 0,
+        isVisible: !1,
+        prevTarget: null,
+        hideTimerId: null,
+      }),
+      h = (0, import_react.useMemo)(() => d || getFromCallStack().resId, [d]),
+      g = (0, import_react.useCallback)(() => {
+        (m.current.isVisible && m.current.timeoutId) ||
+          (handleViewEvent(
+            t,
+            u,
+            { isMouseEvent: !0, on: !0, arguments: getViewEventArguments(n) },
+            h,
+          ),
+          p && p(),
+          (m.current.isVisible = !0));
+      }, [t, u, n, h, p]),
+      b = (0, import_react.useCallback)(() => {
+        if (m.current.isVisible || m.current.timeoutId) {
+          const e = m.current.timeoutId;
+          (e > 0 && (clearTimeout(e), (m.current.timeoutId = 0)),
+            handleViewEvent(t, u, { on: !1 }, h),
+            m.current.isVisible && f && f(),
+            (m.current.isVisible = !1));
+        }
+      }, [t, u, h, f]),
+      v = (0, import_react.useCallback)((e) => {
+        m.current.isVisible &&
+          ((m.current.prevTarget = document.elementFromPoint(e.clientX, e.clientY)),
+          (m.current.hideTimerId = window.setTimeout(() => {
+            const t = document.elementFromPoint(e.clientX, e.clientY);
+            t && !t.isSameNode(m.current.prevTarget) && b();
+          }, 200)));
+      }, []);
+    ((0, import_react.useEffect)(() => {
+      const e = m.current.hideTimerId;
+      return (
+        document.addEventListener("wheel", v, { capture: !0 }),
+        () => {
+          (document.removeEventListener("wheel", v, { capture: !0 }), e && window.clearTimeout(e));
+        }
+      );
+    }, []),
+      (0, import_react.useEffect)(() => {
+        !1 === c && b();
+      }, [c, b]),
+      (0, import_react.useEffect)(
+        () => (
+          window.addEventListener("mouseleave", b),
+          () => {
+            (window.removeEventListener("mouseleave", b), b());
+          }
+        ),
+        [b],
+      ));
+    return c
+      ? (0, import_react.cloneElement)(e, {
+          onMouseEnter:
+            (($ = e.props.onMouseEnter),
+            (e) => {
+              (e.clientX === window.innerWidth && e.clientY === window.innerHeight) ||
+                (clearTimeout(m.current.timeoutId),
+                (m.current.timeoutId = window.setTimeout(
+                  g,
+                  s ? SHOW_DELAY_MIN : SHOW_DELAY_DEFAULT,
+                )),
+                r && r(e),
+                $ && $(e));
+            }),
+          onMouseLeave: ((e) => (t) => {
+            (b(), a?.(t), e?.(t));
+          })(e.props.onMouseLeave),
+          onClick: ((e) => (t) => {
+            (!1 === l && b(), i?.(t), e?.(t));
+          })(e.props.onClick),
+          onMouseDown: ((e) => (t) => {
+            (!1 === l && b(), o?.(t), e?.(t));
+          })(e.props.onMouseDown),
+          ..._,
+        })
+      : e;
+    var $;
+  },
+  BackportTooltip$1 = ({ children: e, ...t }) =>
+    (0, import_jsx_runtime.jsx)(Tooltip$2, {
+      contentId:
+        R.views.common.tooltip_window.backport_tooltip_content.BackportTooltipContent("resId"),
+      ignoreShowDelay: !0,
+      ...t,
+      children: e,
+    }),
+  UB_SIMPLE_TOOLTIPS = R.views.common.tooltip_window.simple_tooltip_content,
+  getTooltipContentId = (e) =>
+    e
+      ? UB_SIMPLE_TOOLTIPS.SimpleTooltipHtmlContent("resId")
+      : UB_SIMPLE_TOOLTIPS.SimpleTooltipContent("resId"),
+  SimpleTooltip$1 = ({ children: e, body: t, header: n, note: r, alert: a, args: o, ...i }) => {
+    const s = (0, import_react.useMemo)(() => {
+      const e = { ...o, body: t, header: n, note: r, alert: a };
+      for (const t in e) void 0 === e[t] && delete e[t];
+      return e;
+    }, [a, t, n, r, o]);
+    return (0, import_jsx_runtime.jsx)(Tooltip$2, {
+      contentId: getTooltipContentId(o?.hasHtmlContent),
+      decoratorId: R.views.common.tooltip_window.tooltip_window.TooltipWindow("resId"),
+      args: s,
+      ...i,
+      children: e,
+    });
+  },
+  DynamicTooltipWrapper = ({ children: e, tooltipArgs: t, className: n }) => {
+    if (!t) return e;
+    const r = (0, import_jsx_runtime.jsx)("div", { className: n, children: e });
+    if (t.header || t.body)
+      return (0, import_jsx_runtime.jsx)(SimpleTooltip$1, { ...t, children: r });
+    const { contentId: a } = t;
+    return a
+      ? (0, import_jsx_runtime.jsx)(Tooltip$2, { ...t, contentId: a, children: r })
+      : (0, import_jsx_runtime.jsx)(BackportTooltip$1, { ...t, children: r });
+  },
+  base$78 = "Reward_c5dc614c",
+  base__s48x48$1 = "Reward_base__s48x48_ab59d545",
+  base__small$14 = "Reward_base__small_69779e9c",
+  base__s80x80$1 = "Reward_base__s80x80_ab59d545",
+  base__big$2 = "Reward_base__big_4733a488",
+  base__s128x100$1 = "Reward_base__s128x100_fb15aafa",
+  base__s180x135$1 = "Reward_base__s180x135_16cc707b",
+  base__s232x174$1 = "Reward_base__s232x174_e32aac73",
+  base__s296x222$1 = "Reward_base__s296x222_c9fbf416",
+  base__s400x300$1 = "Reward_base__s400x300_76ba5081",
+  base__s600x450$1 = "Reward_base__s600x450_aba4634a",
+  tooltipWrapper$1 = "Reward_tooltipWrapper_5c2caa5a",
+  icon$13 = "Reward_icon_ae345d69",
+  overlay$6 = "Reward_overlay_ff0a7872",
+  base__normalize = "Reward_base__normalize_ab59d545",
+  highlight$2 = "Reward_highlight_ac5e429a",
+  image$1 = "Reward_image_d9c7ed84",
+  info$1 = "Reward_info_29e76ef9",
+  info__multi$1 = "Reward_info__multi_14b911c",
+  info__credits$1 = "Reward_info__credits_a7e7bbe",
+  info__gold$1 = "Reward_info__gold_c2d9d72c",
+  info__bptaler = "Reward_info__bptaler_ab59d545",
+  info__crystal$1 = "Reward_info__crystal_ec55d024",
+  info__premiumTank$1 = "Reward_info__premiumTank_67c21f6d",
+  title$3 = "Reward_title_50579ad9",
+  timer$1 = "Reward_timer_98cb5bca",
+  fadeIn$91 = "Reward_fadeIn_ab59d545",
+  fadeInThreeQuarters$91 = "Reward_fadeInThreeQuarters_ab59d545",
+  fadeInHalf$91 = "Reward_fadeInHalf_ab59d545",
+  fadeOut$91 = "Reward_fadeOut_ab59d545",
+  fadeInWithScale$91 = "Reward_fadeInWithScale_ab59d545",
+  slideUp$91 = "Reward_slideUp_ab59d545",
+  scale$91 = "Reward_scale_ab59d545",
+  raysAppearance$91 = "Reward_raysAppearance_ab59d545",
+  rotate$91 = "Reward_rotate_ab59d545",
+  glowAppearance$91 = "Reward_glowAppearance_ab59d545",
+  highlightAppearance$91 = "Reward_highlightAppearance_ab59d545",
+  blink$91 = "Reward_blink_ab59d545",
+  slideUpIn$91 = "Reward_slideUpIn_ab59d545",
+  Reward_module_default = {
+    base: base$78,
+    base__s48x48: base__s48x48$1,
+    base__small: base__small$14,
+    base__s80x80: base__s80x80$1,
+    base__big: base__big$2,
+    base__s128x100: base__s128x100$1,
+    base__s180x135: base__s180x135$1,
+    base__s232x174: base__s232x174$1,
+    base__s296x222: base__s296x222$1,
+    base__s400x300: base__s400x300$1,
+    base__s600x450: base__s600x450$1,
+    tooltipWrapper: tooltipWrapper$1,
+    icon: icon$13,
+    overlay: overlay$6,
+    base__normalize: base__normalize,
+    highlight: highlight$2,
+    image: image$1,
+    info: info$1,
+    info__multi: info__multi$1,
+    info__credits: info__credits$1,
+    info__gold: info__gold$1,
+    info__bptaler: info__bptaler,
+    info__crystal: info__crystal$1,
+    info__premiumTank: info__premiumTank$1,
+    title: title$3,
+    timer: timer$1,
+    fadeIn: fadeIn$91,
+    fadeInThreeQuarters: fadeInThreeQuarters$91,
+    fadeInHalf: fadeInHalf$91,
+    fadeOut: fadeOut$91,
+    fadeInWithScale: fadeInWithScale$91,
+    slideUp: slideUp$91,
+    scale: scale$91,
+    raysAppearance: raysAppearance$91,
+    rotate: rotate$91,
+    "reverse-rotate": "Reward_reverse-rotate_ab59d545",
+    glowAppearance: glowAppearance$91,
+    highlightAppearance: highlightAppearance$91,
+    blink: blink$91,
+    slideUpIn: slideUpIn$91,
+  },
+  Reward$1 = ({
+    name: e,
+    image: t,
+    isPeriodic: n = !1,
+    size: r = ImageSize$1.Big,
+    special: a,
+    value: o,
+    valueType: i,
+    title: s,
+    style: l,
+    className: u,
+    classNames: c,
+    tooltipArgs: d,
+    periodicIconTooltipArgs: p,
+  }) => {
+    const f = getBottomHighlight$1(r, a),
+      _ = getOverlay$1(a),
+      m = getFormattedValue$1(o, i);
+    return (0, import_jsx_runtime.jsxs)("div", {
+      className: (0, import_classnames.default)(
+        Reward_module_default.base,
+        Reward_module_default[`base__${r}`],
+        NORMALIZE_OVERLAYS_LIST.includes(e) && Reward_module_default.base__normalize,
+        u,
+      ),
+      style: l,
+      children: [
+        (0, import_jsx_runtime.jsx)(DynamicTooltipWrapper, {
+          tooltipArgs: d,
+          className: Reward_module_default.tooltipWrapper,
+          children: (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, {
+            children: [
+              (0, import_jsx_runtime.jsxs)("div", {
+                className: (0, import_classnames.default)(Reward_module_default.image, c?.image),
+                children: [
+                  f &&
+                    (0, import_jsx_runtime.jsx)("div", {
+                      className: (0, import_classnames.default)(
+                        Reward_module_default.highlight,
+                        c?.highlight,
+                      ),
+                      style: {
+                        backgroundImage: `url(R.images.gui.maps.icons.quests.bonuses.${r}.${f}_highlight)`,
+                      },
+                    }),
+                  t &&
+                    (0, import_jsx_runtime.jsx)("div", {
+                      className: (0, import_classnames.default)(
+                        Reward_module_default.icon,
+                        c?.rewardIcon,
+                      ),
+                      style: { backgroundImage: `url(${t})` },
+                    }),
+                  _ &&
+                    (0, import_jsx_runtime.jsx)("div", {
+                      className: (0, import_classnames.default)(
+                        Reward_module_default.overlay,
+                        c?.overlay,
+                      ),
+                      style: {
+                        backgroundImage: `url(R.images.gui.maps.icons.quests.bonuses.${r}.${_}_overlay)`,
+                      },
+                    }),
+                ],
+              }),
+              m &&
+                (0, import_jsx_runtime.jsx)("div", {
+                  className: (0, import_classnames.default)(
+                    Reward_module_default.info,
+                    Reward_module_default[`info__${e}`],
+                    i === ValueTypes$1.MULTI && Reward_module_default.info__multi,
+                    c?.info,
+                  ),
+                  children: m,
+                }),
+              s &&
+                (0, import_jsx_runtime.jsx)("div", {
+                  className: (0, import_classnames.default)(Reward_module_default.title, c?.title),
+                  children: s,
+                }),
+            ],
+          }),
+        }),
+        n &&
+          (0, import_jsx_runtime.jsx)(DynamicTooltipWrapper, {
+            tooltipArgs: p,
+            children: (0, import_jsx_runtime.jsx)("div", {
+              className: (0, import_classnames.default)(
+                Reward_module_default.timer,
+                c?.periodicIcon,
+              ),
+            }),
+          }),
+      ],
+    });
+  },
+  clamp$1 = (e, t, n) => (n < e ? e : n > t ? t : n),
+  createLayoutReadyInEffect = (e) => {
+    let t,
+      n = null;
+    return (
+      (n = requestAnimationFrame(() => {
+        n = requestAnimationFrame(() => {
+          ((n = null), (t = e()));
+        });
+      })),
+      () => {
+        ("function" == typeof t && t(), null !== n && cancelAnimationFrame(n));
+      }
+    );
+  };
+function noop$1() {}
+var useMount = (e) => {
+    (0, import_react.useEffect)(e, []);
+  },
+  useUnmount = (e) => {
+    (0, import_react.useEffect)(() => e, []);
+  },
+  DEFAULT_NAME_KEYFRAME$1 = "Point",
   THRESHOLD$1 = 0.02;
 function createLoop$1(e) {
   let t = 0;
@@ -26534,26 +28104,26 @@ var VideoForwarded$1 = (0, import_react.forwardRef)(function (
     const c = u,
       d = (0, import_react.useRef)(null);
     return (
-      useMount$1(() => {
+      useMount(() => {
         let e = !1;
-        return events$2.onDisplayChanged((t, n) => {
+        return env.view.events.onDisplayChanged((t, n) => {
           const r = d.current;
           r &&
-            (n === displayStatus$1.hidden
+            (n === env.view.displayStatus.hidden
               ? ((e = r.paused), r.pause())
-              : e || n !== displayStatus$1.shown || r.play());
+              : e || n !== env.view.displayStatus.shown || r.play());
         });
       }),
-      useMount$1(() => {
+      useMount(() => {
         let e = !1;
-        return onMinimize$1((t) => {
+        return env.client.events.onMinimize((t) => {
           const n = d.current;
           n && (t ? ((e = n.paused), n.pause()) : e || n.play());
         });
       }),
       (0, import_react.useEffect)(
         () =>
-          createLayoutReadyInEffect$1(() => {
+          createLayoutReadyInEffect(() => {
             const e = d.current;
             if (!c || !e || !o) return void (e?.cohFastSeek && (e.cohFastSeek = !1));
             const t = e.cohGetKeyframeTimestamps ? e.cohGetKeyframeTimestamps() : [];
@@ -26568,7 +28138,7 @@ var VideoForwarded$1 = (0, import_react.forwardRef)(function (
       ),
       (0, import_react.useEffect)(() => {
         if (c && d.current) {
-          const e = { changeTimeHandlers: [], changeKeyframeHandlers: [], changeTimeLoop: noop$5 },
+          const e = { changeTimeHandlers: [], changeKeyframeHandlers: [], changeTimeLoop: noop$1 },
             t = () => {
               let t = 0;
               const [n, r] = createLoop$1(() => {
@@ -26625,7 +28195,7 @@ var VideoForwarded$1 = (0, import_react.forwardRef)(function (
             a = () => d.current?.currentTime,
             s = () => d.current?.duration,
             l = (e) => {
-              d.current && (d.current.currentTime = clamp$3(0, d.current.duration, e));
+              d.current && (d.current.currentTime = clamp$1(0, d.current.duration, e));
             },
             u = () => d.current?.play(),
             p = () => d.current?.pause(),
@@ -26678,7 +28248,7 @@ var VideoForwarded$1 = (0, import_react.forwardRef)(function (
       (0, import_react.useEffect)(() => {
         d.current && n && d.current.play();
       }, [n, a]),
-      useUnmount$1(() => {
+      useUnmount(() => {
         d.current?.pause();
       }),
       (0, import_jsx_runtime.jsx)("video", {
@@ -26693,12 +28263,14 @@ var VideoForwarded$1 = (0, import_react.forwardRef)(function (
     );
   }),
   Video$1 = (0, import_react.memo)(VideoForwarded$1),
+  themes$1 = { primary: "primary", secondary: "secondary", custom: "custom" },
+  sizes$19 = { extraSmall: "extraSmall", small: "small", medium: "medium", large: "large" },
   falsyToString = (e) => ("boolean" == typeof e ? `${e}` : 0 === e ? "0" : e),
-  cx$22 = clsx,
+  cx$19 = clsx,
   cva = (e, t) => (n) => {
     var r;
     if (null == (null == t ? void 0 : t.variants))
-      return cx$22(e, null == n ? void 0 : n.class, null == n ? void 0 : n.className);
+      return cx$19(e, null == n ? void 0 : n.class, null == n ? void 0 : n.className);
     const { variants: a, defaultVariants: o } = t,
       i = Object.keys(a).map((e) => {
         const t = null == n ? void 0 : n[e],
@@ -26713,7 +28285,7 @@ var VideoForwarded$1 = (0, import_react.forwardRef)(function (
           let [n, r] = t;
           return (void 0 === r || (e[n] = r), e);
         }, {});
-    return cx$22(
+    return cx$19(
       e,
       i,
       null == t || null === (r = t.compoundVariants) || void 0 === r
@@ -26730,11 +28302,7 @@ var VideoForwarded$1 = (0, import_react.forwardRef)(function (
       null == n ? void 0 : n.class,
       null == n ? void 0 : n.className,
     );
-  },
-  store$4,
-  store$3,
-  store$2,
-  store$1;
+  };
 function defineStyledComponent(e, t, n) {
   const r = "object" == typeof t && "cva" in t ? t.cva?.variants : n?.variants,
     a = r ? Object.keys(r) : [];
@@ -26768,508 +28336,36 @@ function cleanProps(e, t) {
   for (const r of e) delete n[r];
   return n;
 }
-function getGlobalConfig(e) {
-  return {
-    lang: e?.lang ?? store$4?.lang,
-    message: e?.message,
-    abortEarly: e?.abortEarly ?? store$4?.abortEarly,
-    abortPipeEarly: e?.abortPipeEarly ?? store$4?.abortPipeEarly,
-  };
-}
-function getGlobalMessage(e) {
-  return store$3?.get(e);
-}
-function getSchemaMessage(e) {
-  return store$2?.get(e);
-}
-function getSpecificMessage(e, t) {
-  return store$1?.get(e)?.get(t);
-}
-function _stringify(e) {
-  const t = typeof e;
-  return "string" === t
-    ? `"${e}"`
-    : "number" === t || "bigint" === t || "boolean" === t
-      ? `${e}`
-      : "object" === t || "function" === t
-        ? ((e && Object.getPrototypeOf(e)?.constructor?.name) ?? "null")
-        : t;
-}
-function _addIssue(e, t, n, r, a) {
-  const o = a && "input" in a ? a.input : n.value,
-    i = a?.expected ?? e.expects ?? null,
-    s = a?.received ?? _stringify(o),
-    l = {
-      kind: e.kind,
-      type: e.type,
-      input: o,
-      expected: i,
-      received: s,
-      message: `Invalid ${t}: ${i ? `Expected ${i} but r` : "R"}eceived ${s}`,
-      requirement: e.requirement,
-      path: a?.path,
-      issues: a?.issues,
-      lang: r.lang,
-      abortEarly: r.abortEarly,
-      abortPipeEarly: r.abortPipeEarly,
-    },
-    u = "schema" === e.kind,
-    c =
-      a?.message ??
-      e.message ??
-      getSpecificMessage(e.reference, l.lang) ??
-      (u ? getSchemaMessage(l.lang) : null) ??
-      r.message ??
-      getGlobalMessage(l.lang);
-  (void 0 !== c && (l.message = "function" == typeof c ? c(l) : c),
-    u && (n.typed = !1),
-    n.issues ? n.issues.push(l) : (n.issues = [l]));
-}
-function _getStandardProps(e) {
-  return {
-    version: 1,
-    vendor: "valibot",
-    validate: (t) => e["~run"]({ value: t }, getGlobalConfig()),
-  };
-}
-function _joinExpects(e, t) {
-  const n = [...new Set(e)];
-  return n.length > 1 ? `(${n.join(` ${t} `)})` : (n[0] ?? "never");
-}
-var ValiError = class extends Error {
-  constructor(e) {
-    (super(e[0].message), (this.name = "ValiError"), (this.issues = e));
-  }
-};
-function integer(e) {
-  return {
-    kind: "validation",
-    type: "integer",
-    reference: integer,
-    async: !1,
-    expects: null,
-    requirement: Number.isInteger,
-    message: e,
-    "~run"(e, t) {
-      return (e.typed && !this.requirement(e.value) && _addIssue(this, "integer", e, t), e);
-    },
-  };
-}
-function minLength(e, t) {
-  return {
-    kind: "validation",
-    type: "min_length",
-    reference: minLength,
-    async: !1,
-    expects: `>=${e}`,
-    requirement: e,
-    message: t,
-    "~run"(e, t) {
-      return (
-        e.typed &&
-          e.value.length < this.requirement &&
-          _addIssue(this, "length", e, t, { received: `${e.value.length}` }),
-        e
-      );
-    },
-  };
-}
-function minValue(e, t) {
-  return {
-    kind: "validation",
-    type: "min_value",
-    reference: minValue,
-    async: !1,
-    expects: `>=${e instanceof Date ? e.toJSON() : _stringify(e)}`,
-    requirement: e,
-    message: t,
-    "~run"(e, t) {
-      return (
-        !e.typed ||
-          e.value >= this.requirement ||
-          _addIssue(this, "value", e, t, {
-            received: e.value instanceof Date ? e.value.toJSON() : _stringify(e.value),
-          }),
-        e
-      );
-    },
-  };
-}
-function transform(e) {
-  return {
-    kind: "transformation",
-    type: "transform",
-    reference: transform,
-    async: !1,
-    operation: e,
-    "~run"(e) {
-      return ((e.value = this.operation(e.value)), e);
-    },
-  };
-}
-function getFallback(e, t, n) {
-  return "function" == typeof e.fallback ? e.fallback(t, n) : e.fallback;
-}
-function getDefault(e, t, n) {
-  return "function" == typeof e.default ? e.default(t, n) : e.default;
-}
-function is$1(e, t) {
-  return !e["~run"]({ value: t }, { abortEarly: !0 }).issues;
-}
-function array(e, t) {
-  return {
-    kind: "schema",
-    type: "array",
-    reference: array,
-    expects: "Array",
-    async: !1,
-    item: e,
-    message: t,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      const n = e.value;
-      if (Array.isArray(n)) {
-        ((e.typed = !0), (e.value = []));
-        for (let r = 0; r < n.length; r++) {
-          const a = n[r],
-            o = this.item["~run"]({ value: a }, t);
-          if (o.issues) {
-            const i = { type: "array", origin: "value", input: n, key: r, value: a };
-            for (const t of o.issues)
-              (t.path ? t.path.unshift(i) : (t.path = [i]), e.issues?.push(t));
-            if ((e.issues || (e.issues = o.issues), t.abortEarly)) {
-              e.typed = !1;
-              break;
-            }
-          }
-          (o.typed || (e.typed = !1), e.value.push(o.value));
-        }
-      } else _addIssue(this, "type", e, t);
-      return e;
-    },
-  };
-}
-function boolean(e) {
-  return {
-    kind: "schema",
-    type: "boolean",
-    reference: boolean,
-    expects: "boolean",
-    async: !1,
-    message: e,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      return ("boolean" == typeof e.value ? (e.typed = !0) : _addIssue(this, "type", e, t), e);
-    },
-  };
-}
-function custom(e, t) {
-  return {
-    kind: "schema",
-    type: "custom",
-    reference: custom,
-    expects: "unknown",
-    async: !1,
-    check: e,
-    message: t,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      return (this.check(e.value) ? (e.typed = !0) : _addIssue(this, "type", e, t), e);
-    },
-  };
-}
-function enum_(e, t) {
-  const n = [];
-  for (const r in e)
-    ("" + +r === r && "string" == typeof e[r] && Object.is(e[e[r]], +r)) || n.push(e[r]);
-  return {
-    kind: "schema",
-    type: "enum",
-    reference: enum_,
-    expects: _joinExpects(n.map(_stringify), "|"),
-    async: !1,
-    enum: e,
-    options: n,
-    message: t,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      return (this.options.includes(e.value) ? (e.typed = !0) : _addIssue(this, "type", e, t), e);
-    },
-  };
-}
-function lazy$1(e) {
-  return {
-    kind: "schema",
-    type: "lazy",
-    reference: lazy$1,
-    expects: "unknown",
-    async: !1,
-    getter: e,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      return this.getter(e.value)["~run"](e, t);
-    },
-  };
-}
-function literal(e, t) {
-  return {
-    kind: "schema",
-    type: "literal",
-    reference: literal,
-    expects: _stringify(e),
-    async: !1,
-    literal: e,
-    message: t,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      return (e.value === this.literal ? (e.typed = !0) : _addIssue(this, "type", e, t), e);
-    },
-  };
-}
-function number(e) {
-  return {
-    kind: "schema",
-    type: "number",
-    reference: number,
-    expects: "number",
-    async: !1,
-    message: e,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      return (
-        "number" != typeof e.value || isNaN(e.value)
-          ? _addIssue(this, "type", e, t)
-          : (e.typed = !0),
-        e
-      );
-    },
-  };
-}
-function object(e, t) {
-  return {
-    kind: "schema",
-    type: "object",
-    reference: object,
-    expects: "Object",
-    async: !1,
-    entries: e,
-    message: t,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      const n = e.value;
-      if (n && "object" == typeof n) {
-        ((e.typed = !0), (e.value = {}));
-        for (const r in this.entries) {
-          const a = this.entries[r];
-          if (
-            r in n ||
-            (("exact_optional" === a.type || "optional" === a.type || "nullish" === a.type) &&
-              void 0 !== a.default)
-          ) {
-            const o = r in n ? n[r] : getDefault(a),
-              i = a["~run"]({ value: o }, t);
-            if (i.issues) {
-              const a = { type: "object", origin: "value", input: n, key: r, value: o };
-              for (const t of i.issues)
-                (t.path ? t.path.unshift(a) : (t.path = [a]), e.issues?.push(t));
-              if ((e.issues || (e.issues = i.issues), t.abortEarly)) {
-                e.typed = !1;
-                break;
-              }
-            }
-            (i.typed || (e.typed = !1), (e.value[r] = i.value));
-          } else if (void 0 !== a.fallback) e.value[r] = getFallback(a);
-          else if (
-            "exact_optional" !== a.type &&
-            "optional" !== a.type &&
-            "nullish" !== a.type &&
-            (_addIssue(this, "key", e, t, {
-              input: void 0,
-              expected: `"${r}"`,
-              path: [{ type: "object", origin: "key", input: n, key: r, value: n[r] }],
-            }),
-            t.abortEarly)
-          )
-            break;
-        }
-      } else _addIssue(this, "type", e, t);
-      return e;
-    },
-  };
-}
-function optional(e, t) {
-  return {
-    kind: "schema",
-    type: "optional",
-    reference: optional,
-    expects: `(${e.expects} | undefined)`,
-    async: !1,
-    wrapped: e,
-    default: t,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      return void 0 === e.value &&
-        (void 0 !== this.default && (e.value = getDefault(this, e, t)), void 0 === e.value)
-        ? ((e.typed = !0), e)
-        : this.wrapped["~run"](e, t);
-    },
-  };
-}
-function string(e) {
-  return {
-    kind: "schema",
-    type: "string",
-    reference: string,
-    expects: "string",
-    async: !1,
-    message: e,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      return ("string" == typeof e.value ? (e.typed = !0) : _addIssue(this, "type", e, t), e);
-    },
-  };
-}
-function _subIssues(e) {
-  let t;
-  if (e) for (const n of e) t ? t.push(...n.issues) : (t = n.issues);
-  return t;
-}
-function union(e, t) {
-  return {
-    kind: "schema",
-    type: "union",
-    reference: union,
-    expects: _joinExpects(
-      e.map((e) => e.expects),
-      "|",
-    ),
-    async: !1,
-    options: e,
-    message: t,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(e, t) {
-      let n, r, a;
-      for (const o of this.options) {
-        const i = o["~run"]({ value: e.value }, t);
-        if (i.typed) {
-          if (!i.issues) {
-            n = i;
-            break;
-          }
-          r ? r.push(i) : (r = [i]);
-        } else a ? a.push(i) : (a = [i]);
-      }
-      if (n) return n;
-      if (r) {
-        if (1 === r.length) return r[0];
-        (_addIssue(this, "type", e, t, { issues: _subIssues(r) }), (e.typed = !0));
-      } else {
-        if (1 === a?.length) return a[0];
-        _addIssue(this, "type", e, t, { issues: _subIssues(a) });
-      }
-      return e;
-    },
-  };
-}
-function parse$2(e, t, n) {
-  const r = e["~run"]({ value: t }, getGlobalConfig(n));
-  if (r.issues) throw new ValiError(r.issues);
-  return r.value;
-}
-function pipe(...e) {
-  return {
-    ...e[0],
-    pipe: e,
-    get "~standard"() {
-      return _getStandardProps(this);
-    },
-    "~run"(t, n) {
-      for (const r of e)
-        if ("metadata" !== r.kind) {
-          if (t.issues && ("schema" === r.kind || "transformation" === r.kind)) {
-            t.typed = !1;
-            break;
-          }
-          (t.issues && (n.abortEarly || n.abortPipeEarly)) || (t = r["~run"](t, n));
-        }
-      return t;
-    },
-  };
-}
-function safeParse(e, t, n) {
-  const r = e["~run"]({ value: t }, getGlobalConfig(n));
-  return { typed: r.typed, success: !r.issues, output: r.value, issues: r.issues };
-}
-function createParser(e) {
-  return (t) => parse$2(e, JSON.parse(t));
-}
-function ColorsProvider(e) {
-  return (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: e.children });
-}
-function UIProvider(e) {
-  return (0, import_jsx_runtime.jsx)(ColorsProvider, {
-    children: (0, import_jsx_runtime.jsx)(SoundsProvider, {
-      overrides: e.soundsOverrides,
-      severity: e.soundSeverity,
-      silent: e.soundsOff,
-      children: e.children,
-    }),
-  });
-}
-var themes$1 = { primary: "primary", secondary: "secondary", custom: "custom" },
-  sizes$19 = { extraSmall: "extraSmall", small: "small", medium: "medium", large: "large" },
-  base$80 = "HeadlessButton_df8536fc",
-  fadeIn$93 = "HeadlessButton_fadeIn_6a626904",
-  fadeInThreeQuarters$93 = "HeadlessButton_fadeInThreeQuarters_6a626904",
-  fadeInHalf$93 = "HeadlessButton_fadeInHalf_6a626904",
-  fadeOut$93 = "HeadlessButton_fadeOut_6a626904",
-  fadeInWithScale$93 = "HeadlessButton_fadeInWithScale_6a626904",
-  slideUp$93 = "HeadlessButton_slideUp_6a626904",
-  scale$93 = "HeadlessButton_scale_6a626904",
-  raysAppearance$93 = "HeadlessButton_raysAppearance_6a626904",
-  rotate$93 = "HeadlessButton_rotate_6a626904",
-  glowAppearance$93 = "HeadlessButton_glowAppearance_6a626904",
-  highlightAppearance$93 = "HeadlessButton_highlightAppearance_6a626904",
-  blink$93 = "HeadlessButton_blink_6a626904",
-  slideUpIn$93 = "HeadlessButton_slideUpIn_6a626904",
+var base$77 = "HeadlessButton_df8536fc",
+  fadeIn$90 = "HeadlessButton_fadeIn_6a626904",
+  fadeInThreeQuarters$90 = "HeadlessButton_fadeInThreeQuarters_6a626904",
+  fadeInHalf$90 = "HeadlessButton_fadeInHalf_6a626904",
+  fadeOut$90 = "HeadlessButton_fadeOut_6a626904",
+  fadeInWithScale$90 = "HeadlessButton_fadeInWithScale_6a626904",
+  slideUp$90 = "HeadlessButton_slideUp_6a626904",
+  scale$90 = "HeadlessButton_scale_6a626904",
+  raysAppearance$90 = "HeadlessButton_raysAppearance_6a626904",
+  rotate$90 = "HeadlessButton_rotate_6a626904",
+  glowAppearance$90 = "HeadlessButton_glowAppearance_6a626904",
+  highlightAppearance$90 = "HeadlessButton_highlightAppearance_6a626904",
+  blink$90 = "HeadlessButton_blink_6a626904",
+  slideUpIn$90 = "HeadlessButton_slideUpIn_6a626904",
   headless_button_module_default = {
-    base: base$80,
-    fadeIn: fadeIn$93,
-    fadeInThreeQuarters: fadeInThreeQuarters$93,
-    fadeInHalf: fadeInHalf$93,
-    fadeOut: fadeOut$93,
-    fadeInWithScale: fadeInWithScale$93,
-    slideUp: slideUp$93,
-    scale: scale$93,
-    raysAppearance: raysAppearance$93,
-    rotate: rotate$93,
+    base: base$77,
+    fadeIn: fadeIn$90,
+    fadeInThreeQuarters: fadeInThreeQuarters$90,
+    fadeInHalf: fadeInHalf$90,
+    fadeOut: fadeOut$90,
+    fadeInWithScale: fadeInWithScale$90,
+    slideUp: slideUp$90,
+    scale: scale$90,
+    raysAppearance: raysAppearance$90,
+    rotate: rotate$90,
     "reverse-rotate": "HeadlessButton_reverse-rotate_6a626904",
-    glowAppearance: glowAppearance$93,
-    highlightAppearance: highlightAppearance$93,
-    blink: blink$93,
-    slideUpIn: slideUpIn$93,
+    glowAppearance: glowAppearance$90,
+    highlightAppearance: highlightAppearance$90,
+    blink: blink$90,
+    slideUpIn: slideUpIn$90,
   },
   HeadlessButtonBase = defineStyledComponent("Button", {
     element: "button",
@@ -27303,31 +28399,31 @@ var themes$1 = { primary: "primary", secondary: "secondary", custom: "custom" },
   background$11 = "Button_background_98ebcfb8",
   border$10 = "Button_border_7e6390d7",
   overlay$5 = "Button_overlay_174632c8",
-  base$79 = "Button_70871946",
+  base$76 = "Button_70871946",
   base__enabled$1 = "Button_base__enabled_96634d40",
-  base__disabled$9 = "Button_base__disabled_b713e04a",
+  base__disabled$10 = "Button_base__disabled_b713e04a",
   content$13 = "Button_content_298de63f",
   content__fontAligned$1 = "Button_content__fontAligned_66115778",
-  fadeIn$92 = "Button_fadeIn_6bcdc8c",
-  fadeInThreeQuarters$92 = "Button_fadeInThreeQuarters_6bcdc8c",
-  fadeInHalf$92 = "Button_fadeInHalf_6bcdc8c",
-  fadeOut$92 = "Button_fadeOut_6bcdc8c",
-  fadeInWithScale$92 = "Button_fadeInWithScale_6bcdc8c",
-  slideUp$92 = "Button_slideUp_6bcdc8c",
-  scale$92 = "Button_scale_6bcdc8c",
-  raysAppearance$92 = "Button_raysAppearance_6bcdc8c",
-  rotate$92 = "Button_rotate_6bcdc8c",
-  glowAppearance$92 = "Button_glowAppearance_6bcdc8c",
-  highlightAppearance$92 = "Button_highlightAppearance_6bcdc8c",
-  blink$92 = "Button_blink_6bcdc8c",
-  slideUpIn$92 = "Button_slideUpIn_6bcdc8c",
+  fadeIn$89 = "Button_fadeIn_6bcdc8c",
+  fadeInThreeQuarters$89 = "Button_fadeInThreeQuarters_6bcdc8c",
+  fadeInHalf$89 = "Button_fadeInHalf_6bcdc8c",
+  fadeOut$89 = "Button_fadeOut_6bcdc8c",
+  fadeInWithScale$89 = "Button_fadeInWithScale_6bcdc8c",
+  slideUp$89 = "Button_slideUp_6bcdc8c",
+  scale$89 = "Button_scale_6bcdc8c",
+  raysAppearance$89 = "Button_raysAppearance_6bcdc8c",
+  rotate$89 = "Button_rotate_6bcdc8c",
+  glowAppearance$89 = "Button_glowAppearance_6bcdc8c",
+  highlightAppearance$89 = "Button_highlightAppearance_6bcdc8c",
+  blink$89 = "Button_blink_6bcdc8c",
+  slideUpIn$89 = "Button_slideUpIn_6bcdc8c",
   button_module_default = {
     background: background$11,
     border: border$10,
     overlay: overlay$5,
-    base: base$79,
+    base: base$76,
     base__enabled: base__enabled$1,
-    base__disabled: base__disabled$9,
+    base__disabled: base__disabled$10,
     "base__size-extraSmall": "Button_base__size-extraSmall_d0cdb5ed",
     "base__size-small": "Button_base__size-small_fc7095a4",
     "base__size-medium": "Button_base__size-medium_814d61f0",
@@ -27336,20 +28432,20 @@ var themes$1 = { primary: "primary", secondary: "secondary", custom: "custom" },
     "base__theme-secondary": "Button_base__theme-secondary_3fa4afc",
     content: content$13,
     content__fontAligned: content__fontAligned$1,
-    fadeIn: fadeIn$92,
-    fadeInThreeQuarters: fadeInThreeQuarters$92,
-    fadeInHalf: fadeInHalf$92,
-    fadeOut: fadeOut$92,
-    fadeInWithScale: fadeInWithScale$92,
-    slideUp: slideUp$92,
-    scale: scale$92,
-    raysAppearance: raysAppearance$92,
-    rotate: rotate$92,
+    fadeIn: fadeIn$89,
+    fadeInThreeQuarters: fadeInThreeQuarters$89,
+    fadeInHalf: fadeInHalf$89,
+    fadeOut: fadeOut$89,
+    fadeInWithScale: fadeInWithScale$89,
+    slideUp: slideUp$89,
+    scale: scale$89,
+    raysAppearance: raysAppearance$89,
+    rotate: rotate$89,
     "reverse-rotate": "Button_reverse-rotate_6bcdc8c",
-    glowAppearance: glowAppearance$92,
-    highlightAppearance: highlightAppearance$92,
-    blink: blink$92,
-    slideUpIn: slideUpIn$92,
+    glowAppearance: glowAppearance$89,
+    highlightAppearance: highlightAppearance$89,
+    blink: blink$89,
+    slideUpIn: slideUpIn$89,
   },
   Button$1 = (0, import_react.forwardRef)(function (
     {
@@ -28329,772 +29425,36 @@ var convertNbsp = (e) => e.replace(/&nbsp;/g, " "),
   },
   formatString = (e, t, n) =>
     e.split(/%\((.*?)\)(?:[sd])?/g).map((e) => (n && e in n ? n[e] : splitWords(e, t))),
-  ClickOutsideManager$1 = class e {
-    entries = [];
-    _listenMouse = !1;
-    static __instance;
-    static get instance() {
-      return (e.__instance || (e.__instance = new e()), e.__instance);
-    }
-    register(e, t) {
-      (this.addMouseListener(), this.entries.push({ container: e, callback: t }));
-    }
-    unregister(e, t) {
-      const n = e,
-        r = t;
-      ((this.entries = this.entries.filter(({ container: e, callback: t }) => e !== n || t !== r)),
-        this.removeMouseListener());
-    }
-    addMouseListener() {
-      this._listenMouse ||
-        (document.addEventListener("mousedown", this.onMouseDown), (this._listenMouse = !0));
-    }
-    removeMouseListener() {
-      this._listenMouse &&
-        0 === this.entries.length &&
-        (document.removeEventListener("mousedown", this.onMouseDown), (this._listenMouse = !1));
-    }
-    onMouseDown = (e) => {
-      this.entries.forEach(({ container: t, callback: n }) => {
-        let r = e.target;
-        do {
-          if (r === t) return;
-          r = r.parentNode;
-        } while (r);
-        n();
-      });
-    };
-  };
-function makeEngineEvent(e) {
-  return (t) => (
-    engine.on(e, t),
-    () => {
-      engine.off(e, t);
-    }
-  );
-}
-function setTrackMouseOutside(e) {
-  viewEnv.setTrackMouseOnStage(e);
-}
-var events_exports = __exportAll({
-    mouse: () => mouse,
-    off: () => off,
-    on: () => on$1,
-    onMinimize: () => onMinimize,
-    onResize: () => onResize,
-    onScaleUpdated: () => onScaleUpdated,
-  }),
-  onResize = makeEngineEvent("clientResized"),
-  onScaleUpdated = makeEngineEvent("self.onScaleUpdated"),
-  onMinimize = makeEngineEvent("clientMinimized"),
-  on$1 = (e, t) => engine.on(e, t),
-  off = (e, t) => engine.off(e, t),
-  internalMouse = {
-    down: makeEngineEvent("mousedown"),
-    up: makeEngineEvent("mouseup"),
-    move: makeEngineEvent("mousemove"),
-  };
-function initMouseEvents() {
-  const e = { listeners: 0, enabled: !0, initialized: !1 };
-  function t() {
-    e.enabled && setTrackMouseOutside(!1);
-  }
-  function n() {
-    e.enabled && setTrackMouseOutside(!0);
-  }
-  function r() {
-    e.enabled
-      ? e.listeners < 1
-        ? ((e.initialized = !1),
-          document.body.removeEventListener("mouseenter", t),
-          document.body.removeEventListener("mouseleave", n))
-        : e.initialized ||
-          ((e.initialized = !0),
-          document.body.addEventListener("mouseenter", t),
-          document.body.addEventListener("mouseleave", n))
-      : setTrackMouseOutside(!1);
-  }
-  return {
-    ...["down", "up", "move"].reduce(
-      (t, n) => (
-        (t[n] = (function (t) {
-          return (n) => {
-            e.listeners += 1;
-            let a = !0;
-            const o = `mouse${t}`,
-              i = internalMouse[t]((e) => n([e, "outside"]));
-            function s(e) {
-              n([e, "inside"]);
-            }
-            return (
-              window.addEventListener(o, s),
-              r(),
-              () => {
-                a && (i(), window.removeEventListener(o, s), (e.listeners -= 1), r(), (a = !1));
-              }
-            );
-          };
-        })(n)),
-        t
-      ),
-      {},
-    ),
-    disable() {
-      ((e.enabled = !1), r());
-    },
-    enable() {
-      ((e.enabled = !0), r());
-    },
-    enableOutside() {
-      e.enabled && setTrackMouseOutside(!0);
-    },
-    disableOutside() {
-      e.enabled && setTrackMouseOutside(!1);
-    },
-  };
-}
-var mouse = initMouseEvents();
-function playSound$1(e) {
-  engine.call("PlaySound", e).catch((t) => {
-    console.error(`playSound('${e}'): `, t);
-  });
-}
-function setRTPC(e, t) {
-  engine.call("SetRTPCGlobal", e, t).catch((n) => {
-    console.error(`setRTPC('${e}', '${t}'): `, n);
-  });
-}
-var client_exports = __exportAll({
-  events: () => events_exports,
-  getMouseGlobalPosition: () => getMouseGlobalPosition,
-  getSize: () => getSize$1,
-  graphicsQuality: () => graphicsQuality,
-  playSound: () => playSound$1,
-  setRTPC: () => setRTPC,
-});
-function getSize$1(e = "px") {
-  return "rem" === e ? viewEnv.getClientSizeRem() : viewEnv.getClientSizePx();
-}
-function getMouseGlobalPosition(e = "px") {
-  return "rem" === e ? viewEnv.getMouseGlobalPositionRem() : viewEnv.getMouseGlobalPositionPx();
-}
-var graphicsQuality = {
-    isLow: () => 1 === viewEnv.getGraphicsQuality(),
-    isHigh: () => 0 === viewEnv.getGraphicsQuality(),
-    get: () => viewEnv.getGraphicsQuality(),
-  },
-  intl$3 = {
-    toUpperCase: (e) => window.systemLocale.toUpperCase(e),
-    toLowerCase: (e) => window.systemLocale.toLowerCase(e),
-  },
-  sounds = { highlight: "highlight", click: "play", yes1: "yes1" },
-  plays = Object.keys(sounds).reduce((e, t) => ((e[t] = () => playSound$1(sounds[t])), e), {}),
-  play = { ...plays, sound: playSound$1 },
-  sound_default = { play: play, setRTPC: setRTPC },
-  ROMAN = ["I", "IV", "V", "IX", "X", "XL", "L", "XC", "C", "CD", "D", "CM", "M"],
-  ARABIC = [1, 4, 5, 9, 10, 40, 50, 90, 100, 400, 500, 900, 1e3];
-function arabic2roman$1(e) {
-  let t = "";
-  for (let n = ARABIC.length - 1; n >= 0; n--)
-    for (; e >= ARABIC[n];) ((t += ROMAN[n]), (e -= ARABIC[n]));
-  return t;
-}
-var ROMAN_FORBIDDEN_LANGUAGE_CODES = ["ko", "no"],
-  IS_ROMAN_FORBIDDEN = ROMAN_FORBIDDEN_LANGUAGE_CODES.includes(R.strings.settings.LANGUAGE_CODE()),
-  children_exports = __exportAll({ getBgUrl: () => getBgUrl, getTextureUrl: () => getTextureUrl });
-function getTextureUrl(e, t, n = 1) {
-  return viewEnv.getChildTexturePath(e, t.width, t.height, n);
-}
-function getBgUrl(e, t, n) {
-  return `url(${getTextureUrl(e, t, n)})`;
-}
-var displayStatus = { showing: 0, shown: 1, hiding: 2, hidden: 3 },
-  events = {
-    onTextureFrozen: makeEngineEvent("self.onTextureFrozen"),
-    onTextureReady: makeEngineEvent("self.onTextureReady"),
-    onDomBuilt: makeEngineEvent("self.onDomBuilt"),
-    onLoaded: makeEngineEvent("self.onLoaded"),
-    onDisplayChanged: makeEngineEvent("self.onShowingStatusChanged"),
-    onFocusUpdated: makeEngineEvent("self.onFocusChanged"),
-    children: {
-      onAdded: makeEngineEvent("children.onAdded"),
-      onLoaded: makeEngineEvent("children.onLoaded"),
-      onRemoved: makeEngineEvent("children.onRemoved"),
-      onAttached: makeEngineEvent("children.onAttached"),
-      onTextureReady: makeEngineEvent("children.onTextureReady"),
-      onRequestPosition: makeEngineEvent("children.requestPosition"),
-    },
-  },
-  viewEventTypes = { closePopover: 2, move: 16, close: 32, minimize: 64 },
-  createViewEventArguments$1 = (e) =>
-    Object.entries(e).map(([e, t]) => {
-      const n = "GFValueProxy";
-      switch (typeof t) {
-        case "number":
-          return { __Type: n, name: e, number: t };
-        case "boolean":
-          return { __Type: n, name: e, bool: t };
-        default:
-          return { __Type: n, name: e, string: t.toString() };
-      }
-    }),
-  sendViewEvent = (e, t) => {
-    const n = "GFViewEventProxy";
-    if (void 0 !== t) {
-      const { args: r, ...a } = t;
-      return void 0 !== r
-        ? viewEnv.handleViewEvent({
-            __Type: n,
-            type: e,
-            ...a,
-            arguments: createViewEventArguments$1(r),
-          })
-        : viewEnv.handleViewEvent({ __Type: n, type: e, ...a });
-    }
-    return viewEnv.handleViewEvent({ __Type: n, type: e });
-  },
-  sendEvent$1 = {
-    close(e) {
-      sendViewEvent("popover" === e ? viewEventTypes.closePopover : viewEventTypes.close);
-    },
-    minimize() {
-      sendViewEvent(viewEventTypes.minimize);
-    },
-    move(e) {
-      sendViewEvent(viewEventTypes.move, { isMouseEvent: !0, on: e });
-    },
-  },
-  view_exports = __exportAll({
-    addModelObserver: () => addModelObserver,
-    addPreloadTexture: () => addPreloadTexture,
-    arabic2roman: () => arabic2roman,
-    children: () => children_exports,
-    displayStatus: () => displayStatus,
-    displayStatusIs: () => displayStatusIs,
-    enableFullScreenModeSupported: () => enableFullScreenModeSupported,
-    events: () => events,
-    extraSize: () => extraSize,
-    forceTriggerMouseMove: () => forceTriggerMouseMove,
-    freezeTextureBeforeResize: () => freezeTextureBeforeResize,
-    getBrowserTexturePath: () => getBrowserTexturePath,
-    getDisplayStatus: () => getDisplayStatus,
-    getExternalPaddingsRem: () => getExternalPaddingsRem,
-    getFontNames: () => getFontNames,
-    getScale: () => getScale,
-    getSize: () => getSize,
-    getViewGlobalPosition: () => getViewGlobalPosition,
-    initExternalPaddings: () => initExternalPaddings,
-    isEventHandled: () => isEventHandled,
-    isFocused: () => isFocused,
-    pxToRem: () => pxToRem,
-    remToPx: () => remToPx,
-    resize: () => resize,
-    sendEvent: () => sendEvent$1,
-    setAnimateWindow: () => setAnimateWindow,
-    setEventHandled: () => setEventHandled,
-    setInputPaddingsRem: () => setInputPaddingsRem,
-    setSidePaddingsRem: () => setSidePaddingsRem,
-    whenTutorialReady: () => whenTutorialReady,
-  }),
-  ALL_SIDES = 15;
-function addPreloadTexture(e) {
-  viewEnv.addPreloadTexture(e);
-}
-function setInputPaddingsRem(e) {
-  viewEnv.setHitAreaPaddingsRem(e, e, e, e, ALL_SIDES);
-}
-function getBrowserTexturePath(e, t, n, r = 1) {
-  return viewEnv.getWebBrowserTexturePath(e, t, n, r);
-}
-function addModelObserver(e, t, n) {
-  return viewEnv.addDataChangedCallback(e, t, n);
-}
-function setSidePaddingsRem(e) {
-  viewEnv.setHitAreaPaddingsRem(e.top, e.right, e.bottom, e.left, ALL_SIDES);
-}
-function getSize(e = "px") {
-  return "rem" === e ? viewEnv.getViewSizeRem() : viewEnv.getViewSizePx();
-}
-function resize(e, t, n = "px") {
-  return "rem" === n ? viewEnv.resizeViewRem(e, t) : viewEnv.resizeViewPx(e, t);
-}
-function getViewGlobalPosition(e = "rem") {
-  const t = viewEnv.getViewGlobalPositionRem();
-  return "rem" === e ? t : { x: remToPx(t.x), y: remToPx(t.y) };
-}
-function freezeTextureBeforeResize() {
-  viewEnv.freezeTextureBeforeResize();
-}
-function getScale() {
-  return viewEnv.getScale();
-}
-function pxToRem(e) {
-  return viewEnv.pxToRem(e);
-}
-function remToPx(e) {
-  return viewEnv.remToPx(e);
-}
-function setAnimateWindow(e, t) {
-  viewEnv.setAnimateWindow(e, t);
-}
-function isFocused() {
-  return viewEnv.isFocused();
-}
-function setEventHandled() {
-  return viewEnv.setEventHandled();
-}
-function isEventHandled() {
-  return viewEnv.isEventHandled();
-}
-function forceTriggerMouseMove() {
-  viewEnv.forceTriggerMouseMove();
-}
-function getDisplayStatus() {
-  return viewEnv.getShowingStatus();
-}
-var getFontNames = (() => {
-    let e = [];
-    return () => (0 === e.length && (e = Object.keys(viewEnv.getFontsConfig())), e);
-  })(),
-  arabic2roman = arabic2roman$1;
-function getExternalPaddingsRem() {
-  return viewEnv.getExternalPaddingsRem();
-}
-var displayStatusIs = Object.keys(displayStatus).reduce(
-    (e, t) => ((e[t] = () => viewEnv.getShowingStatus() === displayStatus[t]), e),
-    {},
-  ),
-  extraSize = {
-    set: (e, t) => {
-      viewEnv.setExtraSizeRem(e, t);
-    },
-    get: (e, t) => {
-      viewEnv.getExtraSizeRem(e, t);
-    },
-  },
-  whenTutorialReady = Promise.all([
-    new Promise((e) => {
-      window.isDomBuilt ? e() : events.onDomBuilt(e);
-    }),
-    engine.whenReady,
-  ]);
-function enableFullScreenModeSupported() {
-  viewEnv.setFullscreenModeSupported(!0);
-}
-function initExternalPaddings(e) {
-  function t() {
-    const { top: t, right: n, bottom: r, left: a } = viewEnv.getExternalPaddingsRem();
-    (e.style.setProperty("--external-padding-top", `${t}rem`),
-      e.style.setProperty("--external-padding-right", `${n}rem`),
-      e.style.setProperty("--external-padding-bottom", `${r}rem`),
-      e.style.setProperty("--external-padding-left", `${a}rem`));
-  }
-  (t(), engine.on("self.onPaddingsUpdated", () => t()));
-}
-var env = { view: view_exports, client: client_exports, sound: sound_default, intl: intl$3 },
-  DataTracker = class e {
-    _callbacks;
-    _updateHandler;
-    _views;
-    static __instance;
-    constructor() {
-      ((this._callbacks = {}), (this._views = {}), (this._updateHandler = void 0));
-    }
-    static get instance() {
-      return (window.__dataTracker || (window.__dataTracker = new e()), window.__dataTracker);
-    }
-    clear() {
-      (void 0 !== this._updateHandler &&
-        (this._updateHandler.clear(), (this._updateHandler = void 0)),
-        (this._callbacks = {}));
-    }
-    clearViewCallbacks = (e) => {
-      this._views[e] &&
-        (this._views[e].forEach((e) => {
-          delete this._callbacks[e];
-        }),
-        delete this._views[e]);
-    };
-    addCallback(e, t, n = 0, r = !0) {
-      void 0 === this._updateHandler &&
-        (this._updateHandler = engine.on("viewEnv.onDataChanged", this._emmitDataChanged, this));
-      const a = env.view.addModelObserver(e, n, r);
-      return (
-        a > 0
-          ? ((this._callbacks[a] = t),
-            n > 0 && (this._views[n] ? this._views[n].push(a) : (this._views[n] = [a])))
-          : console.error("Can't add callback for model:", e),
-        a
-      );
-    }
-    removeCallback(e, t = 0) {
-      let n = !1;
-      return (
-        void 0 !== e &&
-          void 0 !== this._callbacks[e] &&
-          ((n = viewEnv.removeDataChangedCallback(e, t)), delete this._callbacks[e]),
-        n || console.error("Can't remove callback by id:", e),
-        n
-      );
-    }
-    _emmitDataChanged(e, t, n) {
-      n.forEach((n) => {
-        const r = this._callbacks[n];
-        void 0 !== r && r(e, t);
-      });
-    }
-  };
-function dumpViewModel(e) {
-  const t = {};
-  if ("object" != typeof e) return e;
-  for (const n in e)
-    if (Object.prototype.hasOwnProperty.call(e, n)) {
-      const r = Object.prototype.toString.call(e[n]);
-      if (r.startsWith("[object CoherentArrayProxy]")) {
-        const r = e[n];
-        t[n] = [];
-        for (let e = 0; e < r.length; e++) t[n].push({ value: dumpViewModel(r[e].value) });
-      } else
-        r.startsWith("[object class BW::WULF::ViewModel")
-          ? (t[n] = dumpViewModel(e[n]))
-          : (t[n] = e[n]);
-    }
-  return t;
-}
-var SystemLocale = {
-    getNumberFormat: (e, t) => systemLocale.getNumberFormat(e, t),
-    getRealFormat: (e, t, n = 2) => systemLocale.getRealFormat(e, t, n),
-    getTimeFormat: (e, t) => systemLocale.getTimeFormat(e, t),
-    getDateFormat: (e, t) => systemLocale.getDateFormat(e, t),
-    toUpperCase: (e) => systemLocale.toUpperCase(e),
-    toLowerCase: (e) => systemLocale.toUpperCase(e),
-  },
-  UserLocale = {
-    getNumberFormat: (e) => userLocale.getNumberFormat(e),
-    getTimeFormat: (e, t, n) => userLocale.getTimeFormat(e, t, void 0 === n || n),
-    getTimeString: (e, t, n) => userLocale.getTimeString(e, t, void 0 === n || n),
-  },
-  RegionalDateTime = {
-    getRegionalDateTime: (e, t, n = !0) => regionalDateTime.getRegionalDateTime(e, t, n),
-    getFormattedDateTime: (e, t, n = !0) => regionalDateTime.getFormattedDateTime(e, t, n),
-  },
-  ViewEventType = (function (e) {
-    return (
-      (e[(e.UNDEFINED = 0)] = "UNDEFINED"),
-      (e[(e.TOOLTIP = 1)] = "TOOLTIP"),
-      (e[(e.POP_OVER = 2)] = "POP_OVER"),
-      (e[(e.CONTEXT_MENU = 4)] = "CONTEXT_MENU"),
-      (e[(e.DROP_DOWN = 8)] = "DROP_DOWN"),
-      (e[(e.MOVE = 16)] = "MOVE"),
-      (e[(e.CLOSE = 32)] = "CLOSE"),
-      (e[(e.MINIMIZE = 64)] = "MINIMIZE"),
-      e
-    );
-  })({}),
-  NumberFormatType = Object.freeze({ INTEGRAL: 0, GOLD: 1 }),
-  RealFormatType = Object.freeze({ FRACTIONAL: 0, WO_ZERO_DIGITS: 1 }),
-  TimeFormatType = Object.freeze({ SHORT_FORMAT: 0, LONG_FORMAT: 1 }),
-  DateFormatType = Object.freeze({ SHORT_FORMAT: 0, LONG_FORMAT: 1, YEAR_MONTH: 2 }),
-  KEY_CODES = (function (e) {
-    return (
-      (e[(e.NONE = -1)] = "NONE"),
-      (e[(e.ALT = 165)] = "ALT"),
-      (e[(e.ENTER = 13)] = "ENTER"),
-      (e[(e.ESCAPE = 27)] = "ESCAPE"),
-      (e[(e.SPACE = 32)] = "SPACE"),
-      (e[(e.END = 35)] = "END"),
-      (e[(e.HOME = 36)] = "HOME"),
-      (e[(e.ARROW_LEFT = 37)] = "ARROW_LEFT"),
-      (e[(e.ARROW_UP = 38)] = "ARROW_UP"),
-      (e[(e.ARROW_RIGHT = 39)] = "ARROW_RIGHT"),
-      (e[(e.ARROW_DOWN = 40)] = "ARROW_DOWN"),
-      (e[(e.NUM_PLUS = 107)] = "NUM_PLUS"),
-      (e[(e.NUM_MINUS = 109)] = "NUM_MINUS"),
-      (e[(e.PLUS = 187)] = "PLUS"),
-      (e[(e.MINUS = 189)] = "MINUS"),
-      (e[(e.PAGE_UP = 33)] = "PAGE_UP"),
-      (e[(e.PAGE_DOWN = 34)] = "PAGE_DOWN"),
-      (e[(e.BACKSPACE = 8)] = "BACKSPACE"),
-      (e[(e.DELETE = 46)] = "DELETE"),
-      (e[(e.TAB = 9)] = "TAB"),
-      (e[(e.KEY_N = 78)] = "KEY_N"),
-      (e[(e.KEY_1 = 49)] = "KEY_1"),
-      (e[(e.KEY_2 = 50)] = "KEY_2"),
-      (e[(e.KEY_3 = 51)] = "KEY_3"),
-      (e[(e.KEY_4 = 52)] = "KEY_4"),
-      (e[(e.KEY_5 = 53)] = "KEY_5"),
-      (e[(e.KEY_6 = 54)] = "KEY_6"),
-      (e[(e.KEY_7 = 55)] = "KEY_7"),
-      (e[(e.KEY_8 = 56)] = "KEY_8"),
-      (e[(e.KEY_9 = 57)] = "KEY_9"),
-      e
-    );
-  })({}),
-  makeGlobalBoundingBox = (e) => ({
-    __Type: "GFBoundingBox",
-    x: e.x,
-    y: e.y,
-    width: e.width,
-    height: e.height,
-  }),
-  onBindingsReady = async () =>
-    !(!engine._BindingsReady || !engine._ContentLoaded) ||
-    new Promise((e) => {
-      engine.on("Ready", e);
-    }),
-  onLayoutReady = () =>
-    new Promise((e) => {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          e();
-        });
-      });
-    }),
-  createViewEventArguments = (e) =>
-    Object.entries(e).map(([e, t]) => {
-      const n = { __Type: "GFValueProxy", name: e };
-      switch (typeof t) {
-        case "number":
-          n.number = t;
-          break;
-        case "boolean":
-          n.bool = t;
-          break;
-        default:
-          n.string = t.toString();
-      }
-      return n;
-    }),
-  handleViewEvent$1 = (e, t) => {
-    const n = "GFViewEventProxy";
-    if (void 0 !== t) {
-      const { args: r, ...a } = t;
-      void 0 !== r
-        ? viewEnv.handleViewEvent({
-            __Type: n,
-            type: e,
-            ...a,
-            arguments: createViewEventArguments(r),
-          })
-        : viewEnv.handleViewEvent({ __Type: n, type: e, ...a });
-    } else viewEnv.handleViewEvent({ __Type: n, type: e });
-  },
-  sendMoveEvent = (e) => handleViewEvent$1(ViewEventType.MOVE, { isMouseEvent: !0, on: e }),
-  sendCloseEvent = () => handleViewEvent$1(ViewEventType.CLOSE),
-  sendClosePopOverEvent = () => handleViewEvent$1(ViewEventType.POP_OVER, { on: !1 }),
-  sendShowContextMenuEvent = (e, t, n = 0) => {
-    handleViewEvent$1(ViewEventType.CONTEXT_MENU, {
-      isMouseEvent: !0,
-      contentID: e,
-      on: !0,
-      decoratorID: n,
-      args: t,
-    });
-  },
-  sendShowPopOverEvent = (e, t, n, r, a = R.invalid("resId"), o) => {
-    const i = env.view.getViewGlobalPosition(),
-      { x: s, y: l, width: u, height: c } = n.getBoundingClientRect(),
-      d = {
-        x: env.view.pxToRem(s) + i.x,
-        y: env.view.pxToRem(l) + i.y,
-        width: env.view.pxToRem(u),
-        height: env.view.pxToRem(c),
-      };
-    handleViewEvent$1(ViewEventType.POP_OVER, {
-      isMouseEvent: !0,
-      contentID: e,
-      decoratorID: r || R.invalid("resId"),
-      targetID: a,
-      direction: t,
-      bbox: makeGlobalBoundingBox(d),
-      on: !0,
-      args: o,
-    });
-  },
-  isTooltipShown = () => viewEnv.isWindowShownByViewEvent(ViewEventType.TOOLTIP),
-  isContextMenuShown = () => viewEnv.isWindowShownByViewEvent(ViewEventType.CONTEXT_MENU),
-  isPopOverShown = () => viewEnv.isWindowShownByViewEvent(ViewEventType.POP_OVER),
-  callOnEsc = (e, t) => {
-    e.keyCode === KEY_CODES.ESCAPE && t();
-  },
-  closeOnEsc = (e) => {
-    callOnEsc(e, sendCloseEvent);
-  },
-  addEscapeListener = (e) => {
-    const t = (t) => callOnEsc(t, e);
-    return (window.addEventListener("keydown", t), () => window.removeEventListener("keydown", t));
-  },
-  ViewModel$1 = class {
-    dataTracker;
-    modelPath;
-    callbacks;
-    data;
-    constructor(e, t = []) {
-      ((this.dataTracker = new DataTracker()),
-        (this.modelPath = e),
-        (this.callbacks = new Set()),
-        onBindingsReady().then(() => {
-          (this._addCallback(e),
-            t.forEach((t) => {
-              this._addCallback(e + "." + t);
-            }),
-            this._notifyObservers());
-        }));
-    }
-    subscribe(e) {
-      (this.callbacks.add(e), null !== this.data && void 0 !== this.data && e(this.data));
-    }
-    unsubscribe(e) {
-      this.callbacks.delete(e);
-    }
-    destroy() {
-      (this.dataTracker.clear(), this.callbacks.clear());
-    }
-    _addCallback(e) {
-      this.dataTracker.addCallback(e, this._notifyObservers);
-    }
-    _notifyObservers = () => {
-      ((this.data = eval(this.modelPath)),
-        this.callbacks.forEach((e) => {
-          e(this.data);
-        }));
-    };
-  },
-  ClickOutsideManager = ClickOutsideManager$1.instance,
-  ViewEnvHelper = {
-    DataTracker: DataTracker,
-    ViewModel: ViewModel$1,
-    ViewEventType: ViewEventType,
-    NumberFormatType: NumberFormatType,
-    RealFormatType: RealFormatType,
-    TimeFormatType: TimeFormatType,
-    DateFormatType: DateFormatType,
-    makeGlobalBoundingBox: makeGlobalBoundingBox,
-    sendMoveEvent: sendMoveEvent,
-    sendCloseEvent: sendCloseEvent,
-    sendClosePopOverEvent: sendClosePopOverEvent,
-    sendShowContextMenuEvent: sendShowContextMenuEvent,
-    sendShowPopOverEvent: sendShowPopOverEvent,
-    addEscapeListener: addEscapeListener,
-    closeOnEsc: closeOnEsc,
-    handleViewEvent: handleViewEvent$1,
-    onBindingsReady: onBindingsReady,
-    onLayoutReady: onLayoutReady,
-    isTooltipShown: isTooltipShown,
-    isContextMenuShown: isContextMenuShown,
-    isPopOverShown: isPopOverShown,
-    dumpViewModel: dumpViewModel,
-    ClickOutsideManager: ClickOutsideManager,
-    SystemLocale: SystemLocale,
-    UserLocale: UserLocale,
-  };
-window.ViewEnvHelper = ViewEnvHelper;
-var DAYS_IN_WEEK = 7,
-  HOURS_IN_DAY = 24,
-  MS_IN_SECOND = 1e3,
-  ONE_MINUTE = 60,
-  ONE_HOUR = 3600,
-  ONE_DAY = 24 * ONE_HOUR,
-  ONE_WEEK = 7 * ONE_DAY,
-  NOW_IN_SECONDS = Date.now() / 1e3,
-  getRegionalDateTime = RegionalDateTime.getRegionalDateTime,
-  getFormattedDateTime = RegionalDateTime.getFormattedDateTime;
-function getTimeUnits(e = 0) {
-  let t = e;
-  const n = Math.trunc(t / ONE_DAY);
-  t -= n * ONE_DAY;
-  const r = Math.trunc(t / ONE_HOUR);
-  t -= r * ONE_HOUR;
-  const a = Math.trunc(t / 60);
-  return ((t -= 60 * a), { days: n, hours: r, minutes: a, seconds: t });
-}
-var getRoundedTimeUnitDescription = (e, t = !0) =>
-    e.days > 7 && t
-      ? format(R.strings.common.duration.days(), { days: e.days })
-      : e.days >= 1
-        ? 0 === e.hours
-          ? format(R.strings.common.duration.days(), { days: e.days })
-          : `${format(R.strings.common.duration.days(), { days: e.days })} ${format(R.strings.common.duration.hours(), { hours: e.hours })}`
-        : e.hours >= 1
-          ? 0 === e.minutes
-            ? format(R.strings.common.duration.hours(), { hours: e.hours })
-            : `${format(R.strings.common.duration.hours(), { hours: e.hours })} ${format(R.strings.common.duration.minutes(), { minutes: e.minutes })}`
-          : format(R.strings.common.duration.minutes(), { minutes: e.minutes || 1 }),
-  DateTime = ({
-    datetime: e,
-    format: t = DateTimeFormatsEnum.ShortDate,
-    isConvertedToLocal: n = !0,
-  }) =>
-    Object.values(DateTimeFormatsEnum).includes(t)
-      ? getRegionalDateTime(e, t, n)
-      : getFormattedDateTime(e, t, n),
-  DateTime_default = (0, import_react.memo)(DateTime),
-  require_classnames = __commonJSMin((e, t) => {
-    !(function () {
-      var e = {}.hasOwnProperty;
-      function n() {
-        for (var e = "", t = 0; t < arguments.length; t++) {
-          var n = arguments[t];
-          n && (e = a(e, r(n)));
-        }
-        return e;
-      }
-      function r(t) {
-        if ("string" == typeof t || "number" == typeof t) return t;
-        if ("object" != typeof t) return "";
-        if (Array.isArray(t)) return n.apply(null, t);
-        if (
-          t.toString !== Object.prototype.toString &&
-          !t.toString.toString().includes("[native code]")
-        )
-          return t.toString();
-        var r = "";
-        for (var o in t) e.call(t, o) && t[o] && (r = a(r, o));
-        return r;
-      }
-      function a(e, t) {
-        return t ? (e ? e + " " + t : e + t) : e;
-      }
-      void 0 !== t && t.exports
-        ? ((n.default = n), (t.exports = n))
-        : "function" == typeof define && "object" == typeof define.amd && define.amd
-          ? define("classnames", [], function () {
-              return n;
-            })
-          : (window.classNames = n);
-    })();
-  }),
-  import_classnames = __toESM(require_classnames()),
-  base$78 = "Formattext_bb80854d",
-  fadeIn$91 = "Formattext_fadeIn_5d59be47",
-  fadeInThreeQuarters$91 = "Formattext_fadeInThreeQuarters_5d59be47",
-  fadeInHalf$91 = "Formattext_fadeInHalf_5d59be47",
-  fadeOut$91 = "Formattext_fadeOut_5d59be47",
-  fadeInWithScale$91 = "Formattext_fadeInWithScale_5d59be47",
-  slideUp$91 = "Formattext_slideUp_5d59be47",
-  scale$91 = "Formattext_scale_5d59be47",
-  raysAppearance$91 = "Formattext_raysAppearance_5d59be47",
-  rotate$91 = "Formattext_rotate_5d59be47",
-  glowAppearance$91 = "Formattext_glowAppearance_5d59be47",
-  highlightAppearance$91 = "Formattext_highlightAppearance_5d59be47",
-  blink$91 = "Formattext_blink_5d59be47",
-  slideUpIn$91 = "Formattext_slideUpIn_5d59be47",
+  base$75 = "Formattext_bb80854d",
+  fadeIn$88 = "Formattext_fadeIn_5d59be47",
+  fadeInThreeQuarters$88 = "Formattext_fadeInThreeQuarters_5d59be47",
+  fadeInHalf$88 = "Formattext_fadeInHalf_5d59be47",
+  fadeOut$88 = "Formattext_fadeOut_5d59be47",
+  fadeInWithScale$88 = "Formattext_fadeInWithScale_5d59be47",
+  slideUp$88 = "Formattext_slideUp_5d59be47",
+  scale$88 = "Formattext_scale_5d59be47",
+  raysAppearance$88 = "Formattext_raysAppearance_5d59be47",
+  rotate$88 = "Formattext_rotate_5d59be47",
+  glowAppearance$88 = "Formattext_glowAppearance_5d59be47",
+  highlightAppearance$88 = "Formattext_highlightAppearance_5d59be47",
+  blink$88 = "Formattext_blink_5d59be47",
+  slideUpIn$88 = "Formattext_slideUpIn_5d59be47",
   FormatText_module_default = {
-    base: base$78,
-    fadeIn: fadeIn$91,
-    fadeInThreeQuarters: fadeInThreeQuarters$91,
-    fadeInHalf: fadeInHalf$91,
-    fadeOut: fadeOut$91,
-    fadeInWithScale: fadeInWithScale$91,
-    slideUp: slideUp$91,
-    scale: scale$91,
-    raysAppearance: raysAppearance$91,
-    rotate: rotate$91,
+    base: base$75,
+    fadeIn: fadeIn$88,
+    fadeInThreeQuarters: fadeInThreeQuarters$88,
+    fadeInHalf: fadeInHalf$88,
+    fadeOut: fadeOut$88,
+    fadeInWithScale: fadeInWithScale$88,
+    slideUp: slideUp$88,
+    scale: scale$88,
+    raysAppearance: raysAppearance$88,
+    rotate: rotate$88,
     "reverse-rotate": "Formattext_reverse-rotate_5d59be47",
-    glowAppearance: glowAppearance$91,
-    highlightAppearance: highlightAppearance$91,
-    blink: blink$91,
-    slideUpIn: slideUpIn$91,
+    glowAppearance: glowAppearance$88,
+    highlightAppearance: highlightAppearance$88,
+    blink: blink$88,
+    slideUpIn: slideUpIn$88,
   },
   FormatText$1 = ({
     binding: e,
@@ -29125,559 +29485,429 @@ var getRoundedTimeUnitDescription = (e, t = !0) =>
               ),
             ),
         }),
-  getFromCallStack = (e = 1) => {
-    const t = new Error().stack;
-    let n,
-      r = R.invalid("resId"),
-      a = "";
-    return (
-      t &&
-        ((a = t.match(/(coui:\/\/[^\s]+\.js)/)?.[0] || ""),
-        (n = t.split("\n")[e].split(".js")[0].split("/").pop() || ""),
-        window.__feature &&
-          window.__feature !== n &&
-          window.subViews[n] &&
-          (r = window.subViews[n].id)),
-      { callerUrl: a, caller: n, stack: t, resId: r }
-    );
-  },
-  SHOW_DELAY_MIN = 100,
-  SHOW_DELAY_DEFAULT = 400;
-function getViewEventArguments(e) {
-  return Object.entries(e || {}).map(([e, t]) => {
-    const n = { __Type: "GFValueProxy", name: e };
-    switch (typeof t) {
-      case "number":
-        n.number = t;
-        break;
-      case "boolean":
-        n.bool = t;
-        break;
-      case "undefined":
-        break;
-      default:
-        n.string = t.toString();
+  undef = () => {};
+function withResolvePath(e) {
+  const t = e;
+  return (0, import_react.forwardRef)(function (e, n) {
+    const r = useAdaptive(e, e.adaptive),
+      { path: a, ...o } = r,
+      i = r.images ?? resources.resolve("images"),
+      s = { ...o, ref: n };
+    {
+      const e = a ? i.readOr(a, undef, "warn") : void 0;
+      return e
+        ? (0, import_jsx_runtime.jsx)(t, { ...s, src: e })
+        : (0, import_jsx_runtime.jsx)(t, { ...s, unknown: !0 });
     }
-    return n;
   });
 }
-var handleViewEvent = (e, t, n = {}, r = 0) => {
-    viewEnv.handleViewEvent({
-      __Type: "GFViewEventProxy",
-      type: ViewEventType.TOOLTIP,
-      contentID: e,
-      decoratorID: t,
-      targetID: r,
-      ...n,
+var defaultUnknownStyle = {
+    background:
+      "linear-gradient(45deg, #ccc 25%, transparent 25%),\nlinear-gradient(-45deg, #ccc 25%, transparent 25%),\nlinear-gradient(45deg, transparent 75%, #ccc 75%),\nlinear-gradient(-45deg, transparent 75%, #ccc 75%)",
+    backgroundSize: "20rem 20rem",
+    backgroundPosition: "0 0, 0 10rem, 10rem -10rem, -10rem 0rem",
+    backgroundColor: "#000",
+  },
+  ResourceImage = (0, import_react.forwardRef)(function (e, t) {
+    if (!e.src) {
+      const {
+        repeat: n,
+        fit: r,
+        position: a,
+        width: o,
+        src: i,
+        height: s,
+        unselectable: l,
+        unknownStyle: u = defaultUnknownStyle,
+        ...c
+      } = e;
+      return (0, import_jsx_runtime.jsx)("div", {
+        ...c,
+        ref: t,
+        style: { width: e.width, height: e.height, ...u, ...e.style },
+      });
+    }
+    const {
+      repeat: n,
+      fit: r,
+      position: a,
+      width: o,
+      height: i,
+      unknownStyle: s,
+      unselectable: l,
+      ...u
+    } = e;
+    return (0, import_jsx_runtime.jsx)("div", {
+      ...u,
+      ref: t,
+      style: {
+        backgroundImage: `url(${e.src})`,
+        backgroundRepeat: n ?? "no-repeat",
+        backgroundSize: r ?? "contain",
+        backgroundPosition: a ?? "center center",
+        width: "number" == typeof o ? `${o}rem` : o,
+        height: "number" == typeof i ? `${i}rem` : i,
+        ...u.style,
+      },
     });
-  },
-  Tooltip$2 = ({
-    children: e,
-    contentId: t,
-    args: n,
-    onMouseEnter: r,
-    onMouseLeave: a,
-    onMouseDown: o,
-    onClick: i,
-    ignoreShowDelay: s = !1,
-    ignoreMouseClick: l = !1,
-    decoratorId: u = 0,
-    isEnabled: c = !0,
-    targetId: d = 0,
-    onShow: p,
-    onHide: f,
-    ..._
-  }) => {
-    const m = (0, import_react.useRef)({
-        timeoutId: 0,
-        isVisible: !1,
-        prevTarget: null,
-        hideTimerId: null,
-      }),
-      h = (0, import_react.useMemo)(() => d || getFromCallStack().resId, [d]),
-      g = (0, import_react.useCallback)(() => {
-        (m.current.isVisible && m.current.timeoutId) ||
-          (handleViewEvent(
-            t,
-            u,
-            { isMouseEvent: !0, on: !0, arguments: getViewEventArguments(n) },
-            h,
-          ),
-          p && p(),
-          (m.current.isVisible = !0));
-      }, [t, u, n, h, p]),
-      b = (0, import_react.useCallback)(() => {
-        if (m.current.isVisible || m.current.timeoutId) {
-          const e = m.current.timeoutId;
-          (e > 0 && (clearTimeout(e), (m.current.timeoutId = 0)),
-            handleViewEvent(t, u, { on: !1 }, h),
-            m.current.isVisible && f && f(),
-            (m.current.isVisible = !1));
-        }
-      }, [t, u, h, f]),
-      v = (0, import_react.useCallback)((e) => {
-        m.current.isVisible &&
-          ((m.current.prevTarget = document.elementFromPoint(e.clientX, e.clientY)),
-          (m.current.hideTimerId = window.setTimeout(() => {
-            const t = document.elementFromPoint(e.clientX, e.clientY);
-            t && !t.isSameNode(m.current.prevTarget) && b();
-          }, 200)));
-      }, []);
-    ((0, import_react.useEffect)(() => {
-      const e = m.current.hideTimerId;
-      return (
-        document.addEventListener("wheel", v, { capture: !0 }),
-        () => {
-          (document.removeEventListener("wheel", v, { capture: !0 }), e && window.clearTimeout(e));
-        }
-      );
-    }, []),
-      (0, import_react.useEffect)(() => {
-        !1 === c && b();
-      }, [c, b]),
-      (0, import_react.useEffect)(
-        () => (
-          window.addEventListener("mouseleave", b),
-          () => {
-            (window.removeEventListener("mouseleave", b), b());
-          }
-        ),
-        [b],
-      ));
-    return c
-      ? (0, import_react.cloneElement)(e, {
-          onMouseEnter:
-            (($ = e.props.onMouseEnter),
-            (e) => {
-              (e.clientX === window.innerWidth && e.clientY === window.innerHeight) ||
-                (clearTimeout(m.current.timeoutId),
-                (m.current.timeoutId = window.setTimeout(
-                  g,
-                  s ? SHOW_DELAY_MIN : SHOW_DELAY_DEFAULT,
-                )),
-                r && r(e),
-                $ && $(e));
-            }),
-          onMouseLeave: ((e) => (t) => {
-            (b(), a?.(t), e?.(t));
-          })(e.props.onMouseLeave),
-          onClick: ((e) => (t) => {
-            (!1 === l && b(), i?.(t), e?.(t));
-          })(e.props.onClick),
-          onMouseDown: ((e) => (t) => {
-            (!1 === l && b(), o?.(t), e?.(t));
-          })(e.props.onMouseDown),
-          ..._,
-        })
-      : e;
-    var $;
-  },
-  BackportTooltip$1 = ({ children: e, ...t }) =>
-    (0, import_jsx_runtime.jsx)(Tooltip$2, {
-      contentId:
-        R.views.common.tooltip_window.backport_tooltip_content.BackportTooltipContent("resId"),
-      ignoreShowDelay: !0,
-      ...t,
-      children: e,
-    }),
-  blackReal = "Formattextwithcolortags_blackReal_55a1402e",
-  whiteReal = "Formattextwithcolortags_whiteReal_3cbb298b",
-  white = "Formattextwithcolortags_white_e509d98",
-  whiteOrange = "Formattextwithcolortags_whiteOrange_7338e183",
-  whiteSpanish = "Formattextwithcolortags_whiteSpanish_e4b7820a",
-  par = "Formattextwithcolortags_par_485c5228",
-  parSecondary = "Formattextwithcolortags_parSecondary_19563067",
-  parTertiary = "Formattextwithcolortags_parTertiary_f9aabcb9",
-  red = "Formattextwithcolortags_red_9f8bd43",
-  redDark = "Formattextwithcolortags_redDark_5f4161da",
-  yellow = "Formattextwithcolortags_yellow_cfb15b8d",
-  orange = "Formattextwithcolortags_orange_11869493",
-  cream = "Formattextwithcolortags_cream_12fdbea3",
-  brown = "Formattextwithcolortags_brown_e49e35ef",
-  greenBright = "Formattextwithcolortags_greenBright_93ef1ba5",
-  green = "Formattextwithcolortags_green_55b7d967",
-  greenDark = "Formattextwithcolortags_greenDark_2b347344",
-  blueBooster = "Formattextwithcolortags_blueBooster_837aca9f",
-  blueTeamkiller = "Formattextwithcolortags_blueTeamkiller_94b7ca24",
-  cred = "Formattextwithcolortags_cred_b30a4efa",
-  gold = "Formattextwithcolortags_gold_616e4d7",
-  bond = "Formattextwithcolortags_bond_b29091",
-  prom = "Formattextwithcolortags_prom_85aada4f",
-  parNoWidth = "Formattextwithcolortags_parNoWidth_bb0f73ce",
-  fadeIn$90 = "Formattextwithcolortags_fadeIn_7219dca0",
-  fadeInThreeQuarters$90 = "Formattextwithcolortags_fadeInThreeQuarters_7219dca0",
-  fadeInHalf$90 = "Formattextwithcolortags_fadeInHalf_7219dca0",
-  fadeOut$90 = "Formattextwithcolortags_fadeOut_7219dca0",
-  fadeInWithScale$90 = "Formattextwithcolortags_fadeInWithScale_7219dca0",
-  slideUp$90 = "Formattextwithcolortags_slideUp_7219dca0",
-  scale$90 = "Formattextwithcolortags_scale_7219dca0",
-  raysAppearance$90 = "Formattextwithcolortags_raysAppearance_7219dca0",
-  rotate$90 = "Formattextwithcolortags_rotate_7219dca0",
-  glowAppearance$90 = "Formattextwithcolortags_glowAppearance_7219dca0",
-  highlightAppearance$90 = "Formattextwithcolortags_highlightAppearance_7219dca0",
-  blink$90 = "Formattextwithcolortags_blink_7219dca0",
-  slideUpIn$90 = "Formattextwithcolortags_slideUpIn_7219dca0",
-  FormatTextWithColorTags_module_default = {
-    blackReal: blackReal,
-    whiteReal: whiteReal,
-    white: white,
-    whiteOrange: whiteOrange,
-    whiteSpanish: whiteSpanish,
-    par: par,
-    parSecondary: parSecondary,
-    parTertiary: parTertiary,
-    red: red,
-    redDark: redDark,
-    yellow: yellow,
-    orange: orange,
-    cream: cream,
-    brown: brown,
-    greenBright: greenBright,
-    green: green,
-    greenDark: greenDark,
-    blueBooster: blueBooster,
-    blueTeamkiller: blueTeamkiller,
-    cred: cred,
-    gold: gold,
-    bond: bond,
-    prom: prom,
-    parNoWidth: parNoWidth,
-    fadeIn: fadeIn$90,
-    fadeInThreeQuarters: fadeInThreeQuarters$90,
-    fadeInHalf: fadeInHalf$90,
-    fadeOut: fadeOut$90,
-    fadeInWithScale: fadeInWithScale$90,
-    slideUp: slideUp$90,
-    scale: scale$90,
-    raysAppearance: raysAppearance$90,
-    rotate: rotate$90,
-    "reverse-rotate": "Formattextwithcolortags_reverse-rotate_7219dca0",
-    glowAppearance: glowAppearance$90,
-    highlightAppearance: highlightAppearance$90,
-    blink: blink$90,
-    slideUpIn: slideUpIn$90,
-  },
-  TAGGED_PHRASE_REGEXP =
-    /(?:%\(|{)\w*(?:_[Oo]pen|Start)(?:\)s|})?(.*?)(?:%\(|{)\w*(?:_[Cc]lose|End)(?:\)s|})?/g,
-  COLOR_REGEXP = /(?<=(?:%\(|{))(.*?)(?=(?:_[Oo]pen|Start))/,
-  WORDS_REGEXP = /(?<=(?:_[Oo]pen|Start)(?:\)s?|}))(.*?)(?=(?:%\(|{))/,
-  FormatTextWithColorTagsComponent = ({ text: e, binding: t, classMix: n }) => {
-    const r = (0, import_react.useCallback)((e) => ({ color: `#${e}` }), []),
-      a = (0, import_react.useMemo)(() => t || {}, [t]);
-    let o = TAGGED_PHRASE_REGEXP.exec(e),
-      i = e,
-      s = 0;
-    for (; o;) {
-      const n = o[0],
-        l = COLOR_REGEXP.exec(n),
-        u = WORDS_REGEXP.exec(n),
-        c = o[1];
-      if (l && u) {
-        const e = l[0],
-          o = e + s++ + e;
-        ((i = i.replace(n, `%(${o})`)),
-          (a[o] = FormatTextWithColorTags_module_default[e]
-            ? (0, import_jsx_runtime.jsx)("span", {
-                className: FormatTextWithColorTags_module_default[e],
-                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
-              })
-            : (0, import_jsx_runtime.jsx)("span", {
-                style: r(e),
-                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
-              })));
+  }),
+  Image$1 = withResolvePath(
+    (0, import_react.forwardRef)(function (e, t) {
+      if (e.unknown) {
+        const {
+          repeat: n,
+          fit: r,
+          position: a,
+          width: o,
+          src: i,
+          height: s,
+          unselectable: l,
+          unknown: u,
+          unknownStyle: c = defaultUnknownStyle,
+          ...d
+        } = e;
+        return (0, import_jsx_runtime.jsx)("div", {
+          ...d,
+          ref: t,
+          style: { width: e.width, height: e.height, ...c, ...e.style },
+        });
       }
-      o = TAGGED_PHRASE_REGEXP.exec(e);
-    }
-    return (0, import_jsx_runtime.jsx)(FormatText$1, { text: i, classMix: n, binding: a });
+      const {
+        repeat: n,
+        fit: r,
+        position: a,
+        width: o,
+        height: i,
+        unknownStyle: s,
+        unknown: l,
+        unselectable: u,
+        ...c
+      } = e;
+      return (0, import_jsx_runtime.jsx)("div", {
+        ...c,
+        ref: t,
+        style: {
+          backgroundImage: `url(${e.src})`,
+          backgroundRepeat: n ?? "no-repeat",
+          backgroundSize: r ?? "contain",
+          backgroundPosition: a ?? "center center",
+          width: "number" == typeof o ? `${o}rem` : o,
+          height: "number" == typeof i ? `${i}rem` : i,
+          ...c.style,
+        },
+      });
+    }),
+  ),
+  Img = withResolvePath(
+    (0, import_react.forwardRef)(function (e, t) {
+      const {
+        width: n,
+        height: r,
+        src: a,
+        unselectable: o,
+        unknown: i,
+        unknownStyle: s = defaultUnknownStyle,
+        ...l
+      } = e;
+      return e.unknown
+        ? (0, import_jsx_runtime.jsx)("div", {
+            ...l,
+            style: { width: e.width, height: e.height, ...s },
+          })
+        : (0, import_jsx_runtime.jsx)("img", { ...l, ref: t, src: a, width: n, height: r });
+    }),
+  ),
+  types$5 = {
+    tankXP: "tankXP",
+    freeXP: "freeXP",
+    credits: "credits",
+    gold: "gold",
+    crystal: "crystal",
+    equipCoin: "equipCoin",
+    stpCoin: "stpcoin",
+    brCoin: "brcoin",
+    eliteXp: "eliteXp",
+    depot: "depot",
+    vehicle: "vehicle",
+    crew: "crew",
+    custom: "custom",
+    xp: "xp",
+    brProgressionToken: "brProgressionToken",
+    battlePassPoints: "battlePassPoints",
   },
-  FormatTextWithColorTags = (0, import_react.memo)(FormatTextWithColorTagsComponent),
-  defaultOnFinish = () => {},
-  useCountdown$1 = (e = 0, t, n = 0, r = defaultOnFinish) => {
-    const [a, o] = (0, import_react.useState)(e);
-    return (
-      (0, import_react.useEffect)(() => {
-        if (e > 0) {
-          o(e);
-          const a = Date.now(),
-            i = setInterval(
-              () => {
-                const t = e - Math.floor((Date.now() - a) / MS_IN_SECOND);
-                null !== n && t <= n ? (o(n), r && r(), clearInterval(i)) : o(t);
-              },
-              (t || (e > 120 ? 60 : 1)) * MS_IN_SECOND,
-            );
-          return () => {
-            clearInterval(i);
-          };
-        }
-      }, [e, t, n, r]),
-      a
-    );
+  currencyTypes = Object.values(types$5),
+  discountTypes = { currency: "currency", experience: "experience", custom: "custom" },
+  sizes$18 = {
+    extraSmall: "extraSmall",
+    small: "small",
+    medium: "medium",
+    large: "large",
+    extraLarge: "extraLarge",
+    xxl: "xxl",
   },
-  createTimeoutInEffect = (e, t) => {
-    let n;
-    const r = setTimeout(() => {
-      n = e();
-    }, t);
-    return () => {
-      ("function" == typeof n && n(), clearTimeout(r));
-    };
+  imageSizes$2 = {
+    [sizes$18.extraSmall]: 16,
+    [sizes$18.small]: 24,
+    [sizes$18.medium]: 32,
+    [sizes$18.large]: 48,
+    [sizes$18.extraLarge]: 80,
+    [sizes$18.xxl]: 96,
   },
-  tracker$1 = DataTracker.instance,
-  tracker = DataTracker.instance,
-  useCountdown = useCountdown$1,
-  useScaleState = () => {
-    const [e, t] = (0, import_react.useState)(env.view.getScale());
-    return (
-      (0, import_react.useEffect)(() => {
-        const e = () => {
-          t(env.view.getScale());
-        };
-        return (
-          window.addEventListener("resize", e),
-          () => {
-            window.removeEventListener("resize", e);
-          }
-        );
-      }, []),
-      e
-    );
+  upscaledImageSizes = {
+    [sizes$18.extraSmall]: 32,
+    [sizes$18.small]: 48,
+    [sizes$18.medium]: 32,
+    [sizes$18.large]: 96,
+    [sizes$18.extraLarge]: 80,
+    [sizes$18.xxl]: 96,
   },
-  CountdownIcon = (function (e) {
-    return (
-      (e.Timer = "timer"),
-      (e.Countdown = "countdown"),
-      (e.Cooldown = "cooldown"),
-      (e.None = "none"),
-      e
-    );
-  })({}),
-  CountdownStyle = (function (e) {
-    return (
-      (e.Description = "description"),
-      (e.Short = "short"),
-      (e.Long = "long"),
-      (e.Extended = "extended"),
-      e
-    );
-  })({}),
-  base$77 = "Countdown_99fa8328",
-  icon$13 = "Countdown_icon_b50ebafb",
-  description = "Countdown_description_91ad95d2",
-  fadeIn$89 = "Countdown_fadeIn_52ed3dde",
-  fadeInThreeQuarters$89 = "Countdown_fadeInThreeQuarters_52ed3dde",
-  fadeInHalf$89 = "Countdown_fadeInHalf_52ed3dde",
-  fadeOut$89 = "Countdown_fadeOut_52ed3dde",
-  fadeInWithScale$89 = "Countdown_fadeInWithScale_52ed3dde",
-  slideUp$89 = "Countdown_slideUp_52ed3dde",
-  scale$89 = "Countdown_scale_52ed3dde",
-  raysAppearance$89 = "Countdown_raysAppearance_52ed3dde",
-  rotate$89 = "Countdown_rotate_52ed3dde",
-  glowAppearance$89 = "Countdown_glowAppearance_52ed3dde",
-  highlightAppearance$89 = "Countdown_highlightAppearance_52ed3dde",
-  blink$89 = "Countdown_blink_52ed3dde",
-  slideUpIn$89 = "Countdown_slideUpIn_52ed3dde",
-  Countdown_module_default = {
-    base: base$77,
-    icon: icon$13,
-    description: description,
-    fadeIn: fadeIn$89,
-    fadeInThreeQuarters: fadeInThreeQuarters$89,
-    fadeInHalf: fadeInHalf$89,
-    fadeOut: fadeOut$89,
-    fadeInWithScale: fadeInWithScale$89,
-    slideUp: slideUp$89,
-    scale: scale$89,
-    raysAppearance: raysAppearance$89,
-    rotate: rotate$89,
-    "reverse-rotate": "Countdown_reverse-rotate_52ed3dde",
-    glowAppearance: glowAppearance$89,
-    highlightAppearance: highlightAppearance$89,
-    blink: blink$89,
-    slideUpIn: slideUpIn$89,
+  discountSizesConfig = {
+    [sizes$18.extraSmall]: { width: "60rem", height: "36rem" },
+    [sizes$18.small]: { width: "80rem", height: "48rem" },
+    [sizes$18.medium]: { width: "80rem", height: "48rem" },
+    [sizes$18.large]: { width: "106rem", height: "64rem" },
+    [sizes$18.extraLarge]: { width: "140rem", height: "84rem" },
+    [sizes$18.xxl]: { width: "140rem", height: "84rem" },
   },
-  formatUnit = (e) => e.toString().padStart(2, "0"),
-  formatTimeUnits = (e, t) => {
-    switch (t) {
-      case CountdownStyle.Description:
-        return getRoundedTimeUnitDescription(e);
-      case CountdownStyle.Short:
-        return `${formatUnit(e.minutes)}:${formatUnit(e.seconds)}`;
-      case CountdownStyle.Long:
-        return `${formatUnit(e.hours)}:${formatUnit(e.minutes)}:${formatUnit(e.seconds)}`;
-      case CountdownStyle.Extended:
-        return `${format(R.strings.common.duration.days(), { days: e.days })} | ${formatUnit(e.hours)}:${formatUnit(e.minutes)}:${formatUnit(e.seconds)}`;
-    }
+  base$74 = "Currency_72d4be39",
+  base__reverse = "Currency_base__reverse_f12e61b0",
+  base__notEnough = "Currency_base__notEnough_9a7842f",
+  base__credits = "Currency_base__credits_7b9ae721",
+  base__gold$1 = "Currency_base__gold_d6e3cbc",
+  base__freeXP = "Currency_base__freeXP_d29d5a57",
+  base__crystal = "Currency_base__crystal_f830cb47",
+  base__tankXP = "Currency_base__tankXP_1707c68b",
+  fadeIn$87 = "Currency_fadeIn_271064ec",
+  fadeInThreeQuarters$87 = "Currency_fadeInThreeQuarters_271064ec",
+  fadeInHalf$87 = "Currency_fadeInHalf_271064ec",
+  fadeOut$87 = "Currency_fadeOut_271064ec",
+  fadeInWithScale$87 = "Currency_fadeInWithScale_271064ec",
+  slideUp$87 = "Currency_slideUp_271064ec",
+  scale$87 = "Currency_scale_271064ec",
+  raysAppearance$87 = "Currency_raysAppearance_271064ec",
+  rotate$87 = "Currency_rotate_271064ec",
+  glowAppearance$87 = "Currency_glowAppearance_271064ec",
+  highlightAppearance$87 = "Currency_highlightAppearance_271064ec",
+  blink$87 = "Currency_blink_271064ec",
+  slideUpIn$87 = "Currency_slideUpIn_271064ec",
+  currency_module_default = {
+    base: base$74,
+    base__reverse: base__reverse,
+    base__notEnough: base__notEnough,
+    base__credits: base__credits,
+    base__gold: base__gold$1,
+    base__freeXP: base__freeXP,
+    base__crystal: base__crystal,
+    base__tankXP: base__tankXP,
+    fadeIn: fadeIn$87,
+    fadeInThreeQuarters: fadeInThreeQuarters$87,
+    fadeInHalf: fadeInHalf$87,
+    fadeOut: fadeOut$87,
+    fadeInWithScale: fadeInWithScale$87,
+    slideUp: slideUp$87,
+    scale: scale$87,
+    raysAppearance: raysAppearance$87,
+    rotate: rotate$87,
+    "reverse-rotate": "Currency_reverse-rotate_271064ec",
+    glowAppearance: glowAppearance$87,
+    highlightAppearance: highlightAppearance$87,
+    blink: blink$87,
+    slideUpIn: slideUpIn$87,
   },
-  IMAGES = R.images.gui.maps.icons.components.countdown,
-  getIcon = (e, t) => {
-    const n = 2 === t ? IMAGES.big : IMAGES;
-    switch (e) {
-      case CountdownIcon.Timer:
-        return n.clock();
-      case CountdownIcon.Countdown:
-        return n.hourglass();
-      case CountdownIcon.Cooldown:
-        return n.lock();
-    }
-  },
-  Countdown = ({
-    duration: e,
-    icon: t = CountdownIcon.Timer,
-    style: n = CountdownStyle.Description,
-    onTimeReached: r,
-    refreshRate: a,
-    className: o = "",
-    classNames: i = {},
-  }) => {
-    const s = useCountdown(e, a ?? (n !== CountdownStyle.Description ? 1 : void 0)),
-      l = useScaleState();
-    r && r[s] && r[s]();
-    const u = formatTimeUnits(getTimeUnits(s), n);
-    return (0, import_jsx_runtime.jsxs)("div", {
-      className: (0, import_classnames.default)(Countdown_module_default.base, o),
-      children: [
-        t !== CountdownIcon.None &&
-          (0, import_jsx_runtime.jsx)("div", {
-            className: (0, import_classnames.default)(Countdown_module_default.icon, i.icon),
-            style: { backgroundImage: `url('${getIcon(t, l)}')` },
-          }),
+  intl$2 = resources.resolve("intl"),
+  Base$32 = defineStyledComponent("Currency", currency_module_default.base, {
+    variants: { reverse: { true: currency_module_default.base__reverse } },
+  });
+function formatCurrencyValue(e, t) {
+  const n = t === types$5.gold ? "gold" : "integral";
+  return Array.isArray(e)
+    ? e.map((e) => ("number" == typeof e ? intl$2.formatNumber(n, e) : e))
+    : "number" == typeof e
+      ? intl$2.formatNumber(n, e)
+      : e;
+}
+function Currency({
+  children: e,
+  type: t,
+  className: n,
+  classNames: r,
+  imagePath: a,
+  size: o = sizes$18.small,
+  enough: i = !0,
+  ...s
+}) {
+  const l = imageSizes$2[o],
+    u = `${t}_${l}x${l}`,
+    c = upscaledImageSizes[o],
+    d = `${t}_${c}x${c}`,
+    p = a || currencyTypes.includes(t),
+    f = useUpscale(`library.currency.${u}`, `library.currency.${d}`);
+  return (0, import_jsx_runtime.jsxs)(Base$32, {
+    ...s,
+    className: clsx(
+      r?.base,
+      i ? currency_module_default[`base__${t}`] : currency_module_default.base__notEnough,
+      n,
+    ),
+    children: [
+      p &&
+        (0, import_jsx_runtime.jsx)(Image$1, {
+          width: l,
+          height: l,
+          path: a ?? f,
+          className: r?.icon,
+        }),
+      formatCurrencyValue(e, t),
+    ],
+  });
+}
+((Currency.sizes = sizes$18), (Currency.types = types$5));
+var base$73 = "WithDiscount_b8b3aa7f",
+  discount = "WithDiscount_discount_f7ce1b97",
+  icon$12 = "WithDiscount_icon_a6c57ca8",
+  icon__extraSmall = "WithDiscount_icon__extraSmall_97673105",
+  icon__small$2 = "WithDiscount_icon__small_60ee455a",
+  icon__medium$1 = "WithDiscount_icon__medium_2877fd99",
+  icon__large = "WithDiscount_icon__large_6c06eeb7",
+  icon__extraLarge = "WithDiscount_icon__extraLarge_9d22aa45",
+  icon__xxl = "WithDiscount_icon__xxl_4080bb18",
+  fadeIn$86 = "WithDiscount_fadeIn_60ee455a",
+  fadeInThreeQuarters$86 = "WithDiscount_fadeInThreeQuarters_60ee455a",
+  fadeInHalf$86 = "WithDiscount_fadeInHalf_60ee455a",
+  fadeOut$86 = "WithDiscount_fadeOut_60ee455a",
+  fadeInWithScale$86 = "WithDiscount_fadeInWithScale_60ee455a",
+  slideUp$86 = "WithDiscount_slideUp_60ee455a",
+  scale$86 = "WithDiscount_scale_60ee455a",
+  raysAppearance$86 = "WithDiscount_raysAppearance_60ee455a",
+  rotate$86 = "WithDiscount_rotate_60ee455a",
+  glowAppearance$86 = "WithDiscount_glowAppearance_60ee455a",
+  highlightAppearance$86 = "WithDiscount_highlightAppearance_60ee455a",
+  blink$86 = "WithDiscount_blink_60ee455a",
+  slideUpIn$86 = "WithDiscount_slideUpIn_60ee455a",
+  with_discount_module_default = {
+    base: base$73,
+    discount: discount,
+    icon: icon$12,
+    icon__extraSmall: icon__extraSmall,
+    icon__small: icon__small$2,
+    icon__medium: icon__medium$1,
+    icon__large: icon__large,
+    icon__extraLarge: icon__extraLarge,
+    icon__xxl: icon__xxl,
+    fadeIn: fadeIn$86,
+    fadeInThreeQuarters: fadeInThreeQuarters$86,
+    fadeInHalf: fadeInHalf$86,
+    fadeOut: fadeOut$86,
+    fadeInWithScale: fadeInWithScale$86,
+    slideUp: slideUp$86,
+    scale: scale$86,
+    raysAppearance: raysAppearance$86,
+    rotate: rotate$86,
+    "reverse-rotate": "WithDiscount_reverse-rotate_60ee455a",
+    glowAppearance: glowAppearance$86,
+    highlightAppearance: highlightAppearance$86,
+    blink: blink$86,
+    slideUpIn: slideUpIn$86,
+  };
+function WithDiscount({
+  children: e,
+  imagePath: t,
+  size: n = sizes$18.small,
+  customImageSize: r,
+  type: a,
+  enabled: o = !1,
+  className: i,
+  classNames: s,
+}) {
+  const l = r ?? discountSizesConfig[n];
+  return (0, import_jsx_runtime.jsxs)("div", {
+    className: clsx(with_discount_module_default.base, s?.base, i),
+    children: [
+      e,
+      o &&
         (0, import_jsx_runtime.jsx)("div", {
-          className: (0, import_classnames.default)(Countdown_module_default.description, i.text),
-          children: u,
+          className: clsx(
+            with_discount_module_default.discount,
+            s?.discount,
+            a === discountTypes.experience && with_discount_module_default.discount__experience,
+          ),
+          children: (0, import_jsx_runtime.jsx)(Image$1, {
+            width: l.width,
+            height: l.height,
+            path:
+              t ?? `library.currency.discount_${a}_${n === sizes$18.xxl ? sizes$18.extraLarge : n}`,
+            className: clsx(
+              with_discount_module_default.icon,
+              s?.icon,
+              with_discount_module_default[`icon__${n}`],
+            ),
+          }),
+        }),
+    ],
+  });
+}
+var textOverlay = "GradientText_textOverlay_2d67fbb8",
+  base$72 = "GradientText_5009d812",
+  fadeIn$85 = "GradientText_fadeIn_f58bf640",
+  fadeInThreeQuarters$85 = "GradientText_fadeInThreeQuarters_f58bf640",
+  fadeInHalf$85 = "GradientText_fadeInHalf_f58bf640",
+  fadeOut$85 = "GradientText_fadeOut_f58bf640",
+  fadeInWithScale$85 = "GradientText_fadeInWithScale_f58bf640",
+  slideUp$85 = "GradientText_slideUp_f58bf640",
+  scale$85 = "GradientText_scale_f58bf640",
+  raysAppearance$85 = "GradientText_raysAppearance_f58bf640",
+  rotate$85 = "GradientText_rotate_f58bf640",
+  glowAppearance$85 = "GradientText_glowAppearance_f58bf640",
+  highlightAppearance$85 = "GradientText_highlightAppearance_f58bf640",
+  blink$85 = "GradientText_blink_f58bf640",
+  slideUpIn$85 = "GradientText_slideUpIn_f58bf640",
+  gradient_text_module_default = {
+    textOverlay: textOverlay,
+    base: base$72,
+    fadeIn: fadeIn$85,
+    fadeInThreeQuarters: fadeInThreeQuarters$85,
+    fadeInHalf: fadeInHalf$85,
+    fadeOut: fadeOut$85,
+    fadeInWithScale: fadeInWithScale$85,
+    slideUp: slideUp$85,
+    scale: scale$85,
+    raysAppearance: raysAppearance$85,
+    rotate: rotate$85,
+    "reverse-rotate": "GradientText_reverse-rotate_f58bf640",
+    glowAppearance: glowAppearance$85,
+    highlightAppearance: highlightAppearance$85,
+    blink: blink$85,
+    slideUpIn: slideUpIn$85,
+  },
+  GradientText = (0, import_react.forwardRef)(function ({ classNames: e, children: t }, n) {
+    return (0, import_jsx_runtime.jsxs)("div", {
+      ref: n,
+      className: clsx(gradient_text_module_default.base, e?.base),
+      children: [
+        (0, import_jsx_runtime.jsx)("div", { className: e?.text, children: t }),
+        (0, import_jsx_runtime.jsx)("div", {
+          className: clsx(gradient_text_module_default.textOverlay, e?.textOverlay),
+          children: t,
         }),
       ],
     });
-  },
-  Countdown_default = (0, import_react.memo)(Countdown),
-  UNKNOWN_NATION = "none",
-  list = [
-    "ussr",
-    "germany",
-    "usa",
-    "china",
-    "france",
-    "uk",
-    "japan",
-    "czech",
-    "sweden",
-    "poland",
-    "italy",
-  ],
-  nationById = (e) => list[e] ?? "none",
-  LIGHT_TANK = "lightTank",
-  MEDIUM_TANK = "mediumTank",
-  HEAVY_TANK = "heavyTank",
-  AT_SPG = "AT-SPG",
-  types$5 = {
-    lightTank: LIGHT_TANK,
-    mediumTank: MEDIUM_TANK,
-    heavyTank: HEAVY_TANK,
-    SPG: "SPG",
-    "AT-SPG": AT_SPG,
-  },
-  MIN_TIER = 1,
-  MAX_TIER = 11,
-  typeValues = Object.values(types$5),
-  normilizeVehicleType = (e) => e.replace("-", "_"),
-  isTypeValidValue = (e) => typeValues.includes(e),
-  isTierValid = (e) => e >= 1 && e <= 11;
-function getVehicleImageKey(e) {
-  const t = e.indexOf(":");
-  return normalizeResource(t < 0 ? e.toLowerCase() : e.substring(t + 1).toLowerCase());
+  }),
+  sizes$17 = { small: "small", medium: "medium" },
+  types$4 = { bubble: "bubble", discount: "discount", custom: "custom" },
+  imageSizes$1 = { [sizes$17.small]: 48, [sizes$17.medium]: 60 };
+function getImagePath(e, t, n) {
+  return e === types$4.bubble || e === types$4.discount ? `library.notification.${e}_${t}x${t}` : n;
 }
-function fromModel$1(e) {
-  const t = e.tier;
-  assert$1(isTierValid(t), `Such tier ${t} is not supported`);
-  const n = e.type;
-  return (
-    assert$1(isTypeValidValue(n), `Such vehicle type ${n} is not supported`),
-    {
-      tier: t,
-      type: n,
-      normilizedType: normalizeResource(e.type),
-      name: e.name,
-      techName: e.techName,
-      premium: e.isPremium,
-      vehicleCD: e.vehicleCD,
-      nation: e.nation,
-    }
-  );
+function Icon$1({ className: e, size: t = sizes$17.small, type: n, imagePath: r }) {
+  const a = imageSizes$1[t];
+  return (0, import_jsx_runtime.jsx)(Image$1, {
+    width: a,
+    height: a,
+    path: getImagePath(n, a, r),
+    className: e,
+  });
 }
-function isRentVehicle(e) {
-  return e.rent.isRented;
-}
-var RUDY_PL = 51345,
-  RUDY_USSR = 59393,
-  RUDIES = [RUDY_USSR, RUDY_PL],
-  sameTanksRemap = { [RUDY_PL]: RUDIES, [RUDY_USSR]: RUDIES },
-  WITHOUT_ROLE = "without_role",
-  roles$1 = {
-    assault: "assault",
-    sniper: "sniper",
-    support: "support",
-    universal: "universal",
-    break: "break",
-    scout: "scout",
-    spg: "spg",
-  },
-  mapRoleByKey = [
-    WITHOUT_ROLE,
-    roles$1.spg,
-    roles$1.assault,
-    roles$1.break,
-    roles$1.universal,
-    roles$1.support,
-    roles$1.assault,
-    roles$1.support,
-    roles$1.universal,
-    roles$1.sniper,
-    roles$1.assault,
-    roles$1.universal,
-    roles$1.sniper,
-    roles$1.support,
-    roles$1.universal,
-    WITHOUT_ROLE,
-    roles$1.scout,
-    roles$1.support,
-  ],
-  getRoleByKey = (e) => mapRoleByKey[e] ?? "without_role",
-  atSpgRoles = [roles$1.assault, roles$1.universal, roles$1.sniper, roles$1.support],
-  heavyTankRoles = [roles$1.assault, roles$1.break, roles$1.universal, roles$1.support],
-  mediumTankRoles = [roles$1.assault, roles$1.support, roles$1.universal, roles$1.sniper],
-  lightTankRoles = [roles$1.universal, roles$1.scout, roles$1.support],
-  vehicleState = {
-    DAMAGED: "damaged",
-    EXPLODED: "exploded",
-    DESTROYED: "destroyed",
-    UNDAMAGED: "undamaged",
-    BATTLE: "battle",
-    IN_PREBATTLE: "inPrebattle",
-    LOCKED: "locked",
-    CREW_NOT_FULL: "crewNotFull",
-    AMMO_NOT_FULL: "ammoNotFull",
-    AMMO_NOT_FULL_EVENTS: "ammoNotFullEvents",
-    SERVER_RESTRICTION: "serverRestriction",
-    RENTAL_IS_OVER: "rentalIsOver",
-    IGR_RENTAL_IS_OVER: "igrRentalIsOver",
-    IN_PREMIUM_IGR_ONLY: "inPremiumIgrOnly",
-    GROUP_IS_NOT_READY: "group_is_not_ready",
-    NOT_PRESENT: "notpresent",
-    UNAVAILABLE: "unavailable",
-    UNSUITABLE_TO_QUEUE: "unsuitableToQueue",
-    UNSUITABLE_TO_UNIT: "unsuitableToUnit",
-    WILL_BE_UNLOCKED_IN_BATTLE: "willBeUnlockedInBattle",
-    DEAL_IS_OVER: "dealIsOver",
-    ROTATION_GROUP_UNLOCKED: "rotationGroupUnlocked",
-    ROTATION_GROUP_LOCKED: "rotationGroupLocked",
-    RENTABLE: "rentable",
-    RENTABLE_AGAIN: "rentableAgain",
-    DISABLED: "disabled",
-    SUBSCRIPTION_SUSPENDED: "subscription_suspended",
-    WOT_PLUS_EXCLUSIVE_VEHICLE_DISABLED: "wot_plus_exclusive_vehicle_disabled",
-  },
-  stateValues = Object.values(vehicleState),
-  NodeTypes = { Text: 1, Tag: 2, Var: 3 };
+var NodeTypes = { Text: 1, Tag: 2, Var: 3 };
 function parseArguments(e) {
   const t = [];
   let n = "",
@@ -29700,7 +29930,7 @@ function parseArguments(e) {
   }
   return (n && t.push(n), t);
 }
-function parse$1(e, t) {
+function parse$2(e, t) {
   const n = [],
     r = [];
   let a = "",
@@ -29743,41 +29973,41 @@ function parse$1(e, t) {
 }
 var COLORS =
     "blackReal, whiteReal, white, whiteOrange, whiteSpanish, par, parSecondary, parTertiary, infoRed, red, redDark, yellow, orange, cream, brown, greenBright, green, greenDark, blueBooster, blueTeamkiller, cred, gold, bond, prom",
-  base$76 = "FormatText_db904f12",
+  base$71 = "FormatText_db904f12",
   base__fullSize = "FormatText_base__fullSize_a514958e",
   nowrap = "FormatText_nowrap_ff69eca3",
-  fadeIn$88 = "FormatText_fadeIn_d6a0698c",
-  fadeInThreeQuarters$88 = "FormatText_fadeInThreeQuarters_d6a0698c",
-  fadeInHalf$88 = "FormatText_fadeInHalf_d6a0698c",
-  fadeOut$88 = "FormatText_fadeOut_d6a0698c",
-  fadeInWithScale$88 = "FormatText_fadeInWithScale_d6a0698c",
-  slideUp$88 = "FormatText_slideUp_d6a0698c",
-  scale$88 = "FormatText_scale_d6a0698c",
-  raysAppearance$88 = "FormatText_raysAppearance_d6a0698c",
-  rotate$88 = "FormatText_rotate_d6a0698c",
-  glowAppearance$88 = "FormatText_glowAppearance_d6a0698c",
-  highlightAppearance$88 = "FormatText_highlightAppearance_d6a0698c",
-  blink$88 = "FormatText_blink_d6a0698c",
-  slideUpIn$88 = "FormatText_slideUpIn_d6a0698c",
+  fadeIn$84 = "FormatText_fadeIn_d6a0698c",
+  fadeInThreeQuarters$84 = "FormatText_fadeInThreeQuarters_d6a0698c",
+  fadeInHalf$84 = "FormatText_fadeInHalf_d6a0698c",
+  fadeOut$84 = "FormatText_fadeOut_d6a0698c",
+  fadeInWithScale$84 = "FormatText_fadeInWithScale_d6a0698c",
+  slideUp$84 = "FormatText_slideUp_d6a0698c",
+  scale$84 = "FormatText_scale_d6a0698c",
+  raysAppearance$84 = "FormatText_raysAppearance_d6a0698c",
+  rotate$84 = "FormatText_rotate_d6a0698c",
+  glowAppearance$84 = "FormatText_glowAppearance_d6a0698c",
+  highlightAppearance$84 = "FormatText_highlightAppearance_d6a0698c",
+  blink$84 = "FormatText_blink_d6a0698c",
+  slideUpIn$84 = "FormatText_slideUpIn_d6a0698c",
   format_text_module_default = {
     COLORS: COLORS,
-    base: base$76,
+    base: base$71,
     base__fullSize: base__fullSize,
     nowrap: nowrap,
-    fadeIn: fadeIn$88,
-    fadeInThreeQuarters: fadeInThreeQuarters$88,
-    fadeInHalf: fadeInHalf$88,
-    fadeOut: fadeOut$88,
-    fadeInWithScale: fadeInWithScale$88,
-    slideUp: slideUp$88,
-    scale: scale$88,
-    raysAppearance: raysAppearance$88,
-    rotate: rotate$88,
+    fadeIn: fadeIn$84,
+    fadeInThreeQuarters: fadeInThreeQuarters$84,
+    fadeInHalf: fadeInHalf$84,
+    fadeOut: fadeOut$84,
+    fadeInWithScale: fadeInWithScale$84,
+    slideUp: slideUp$84,
+    scale: scale$84,
+    raysAppearance: raysAppearance$84,
+    rotate: rotate$84,
     "reverse-rotate": "FormatText_reverse-rotate_d6a0698c",
-    glowAppearance: glowAppearance$88,
-    highlightAppearance: highlightAppearance$88,
-    blink: blink$88,
-    slideUpIn: slideUpIn$88,
+    glowAppearance: glowAppearance$84,
+    highlightAppearance: highlightAppearance$84,
+    blink: blink$84,
+    slideUpIn: slideUpIn$84,
   },
   legacyColors = new Set(format_text_module_default.COLORS?.split(", ") ?? []),
   keyId = 0;
@@ -29988,7 +30218,7 @@ var defaultBrackets = { start: "{{", end: "}}" },
         () => (e.formatters ? { ...defaultFormatters, ...e.formatters } : defaultFormatters),
         [e.formatters],
       ),
-      p = (0, import_react.useMemo)(() => parse$1(l ? `{{@ split}}${c}{{/}}` : c, t), [t, c, l]),
+      p = (0, import_react.useMemo)(() => parse$2(l ? `{{@ split}}${c}{{/}}` : c, t), [t, c, l]),
       f = (0, import_react.useMemo)(() => render$1(p, d, e.params), [p, d, e.params]),
       _ = clsx(
         format_text_module_default.base,
@@ -30022,9 +30252,1138 @@ function FormatPluralString({ path: e, count: t, ...n }) {
     ...n,
   });
 }
-var formatters = Object.fromEntries(Object.entries(defaultFormatters).map(([e]) => [e, (e) => e]));
+var base$70 = "Value_880359b5",
+  base__small$13 = "Value_base__small_533886b2",
+  base__text = "Value_base__text_3c091067",
+  base__medium$9 = "Value_base__medium_c1f8595d",
+  value$1 = "Value_29975a5b",
+  value__small = "Value_value__small_f3df7ae5",
+  value__medium = "Value_value__medium_62a482c",
+  fadeIn$83 = "Value_fadeIn_75b9f355",
+  fadeInThreeQuarters$83 = "Value_fadeInThreeQuarters_75b9f355",
+  fadeInHalf$83 = "Value_fadeInHalf_75b9f355",
+  fadeOut$83 = "Value_fadeOut_75b9f355",
+  fadeInWithScale$83 = "Value_fadeInWithScale_75b9f355",
+  slideUp$83 = "Value_slideUp_75b9f355",
+  scale$83 = "Value_scale_75b9f355",
+  raysAppearance$83 = "Value_raysAppearance_75b9f355",
+  rotate$83 = "Value_rotate_75b9f355",
+  glowAppearance$83 = "Value_glowAppearance_75b9f355",
+  highlightAppearance$83 = "Value_highlightAppearance_75b9f355",
+  blink$83 = "Value_blink_75b9f355",
+  slideUpIn$83 = "Value_slideUpIn_75b9f355",
+  value_module_default = {
+    base: base$70,
+    base__small: base__small$13,
+    base__text: base__text,
+    base__medium: base__medium$9,
+    value: value$1,
+    value__small: value__small,
+    value__medium: value__medium,
+    fadeIn: fadeIn$83,
+    fadeInThreeQuarters: fadeInThreeQuarters$83,
+    fadeInHalf: fadeInHalf$83,
+    fadeOut: fadeOut$83,
+    fadeInWithScale: fadeInWithScale$83,
+    slideUp: slideUp$83,
+    scale: scale$83,
+    raysAppearance: raysAppearance$83,
+    rotate: rotate$83,
+    "reverse-rotate": "Value_reverse-rotate_75b9f355",
+    glowAppearance: glowAppearance$83,
+    highlightAppearance: highlightAppearance$83,
+    blink: blink$83,
+    slideUpIn: slideUpIn$83,
+  },
+  intl$1 = resources.resolve("intl"),
+  DEFAULT_MAX_VALUE = 99;
+function formatNumber(e, t) {
+  return e > t
+    ? (0, import_jsx_runtime.jsx)(FormatString, { path: "common.valuePlus", params: { value: t } })
+    : intl$1.formatNumber("integral", e);
+}
+function getValue(e, t) {
+  return "number" == typeof e ? formatNumber(e, t) : e;
+}
+function Value({
+  classNames: e,
+  size: t = sizes$17.small,
+  value: n,
+  maxValue: r = DEFAULT_MAX_VALUE,
+}) {
+  return (0, import_jsx_runtime.jsx)("div", {
+    className: clsx(
+      value_module_default.base,
+      value_module_default[`base__${t}`],
+      "string" == typeof n && value_module_default.base__text,
+      e?.valueContainer,
+    ),
+    children: (0, import_jsx_runtime.jsx)("div", {
+      className: clsx(value_module_default.value, value_module_default[`value__${t}`], e?.value),
+      children: getValue(n, r),
+    }),
+  });
+}
+var base$69 = "Bubble_df22310d",
+  base__hidden$1 = "Bubble_base__hidden_1700314d",
+  fadeIn$82 = "Bubble_fadeIn_fdf0621f",
+  fadeInThreeQuarters$82 = "Bubble_fadeInThreeQuarters_fdf0621f",
+  fadeInHalf$82 = "Bubble_fadeInHalf_fdf0621f",
+  fadeOut$82 = "Bubble_fadeOut_fdf0621f",
+  fadeInWithScale$82 = "Bubble_fadeInWithScale_fdf0621f",
+  slideUp$82 = "Bubble_slideUp_fdf0621f",
+  scale$82 = "Bubble_scale_fdf0621f",
+  raysAppearance$82 = "Bubble_raysAppearance_fdf0621f",
+  rotate$82 = "Bubble_rotate_fdf0621f",
+  glowAppearance$82 = "Bubble_glowAppearance_fdf0621f",
+  highlightAppearance$82 = "Bubble_highlightAppearance_fdf0621f",
+  blink$82 = "Bubble_blink_fdf0621f",
+  slideUpIn$82 = "Bubble_slideUpIn_fdf0621f",
+  bubble_module_default = {
+    base: base$69,
+    base__hidden: base__hidden$1,
+    fadeIn: fadeIn$82,
+    fadeInThreeQuarters: fadeInThreeQuarters$82,
+    fadeInHalf: fadeInHalf$82,
+    fadeOut: fadeOut$82,
+    fadeInWithScale: fadeInWithScale$82,
+    slideUp: slideUp$82,
+    scale: scale$82,
+    raysAppearance: raysAppearance$82,
+    rotate: rotate$82,
+    "reverse-rotate": "Bubble_reverse-rotate_fdf0621f",
+    glowAppearance: glowAppearance$82,
+    highlightAppearance: highlightAppearance$82,
+    blink: blink$82,
+    slideUpIn: slideUpIn$82,
+  },
+  Bubble = {
+    Root: defineStyledComponent("Bubble", bubble_module_default.base, {
+      variants: { hidden: { true: bubble_module_default.base__hidden } },
+    }),
+    Value: Value,
+    Icon: Icon$1,
+  },
+  base$68 = "VehicleRole_e70537d3",
+  icon__x16x16$1 = "VehicleRole_icon__x16x16_f444f190",
+  icon__x24x24$1 = "VehicleRole_icon__x24x24_cc02d077",
+  icon__x32x32$1 = "VehicleRole_icon__x32x32_2180a099",
+  icon__x48x48$1 = "VehicleRole_icon__x48x48_2a01e86c",
+  fadeIn$81 = "VehicleRole_fadeIn_741b56a9",
+  fadeInThreeQuarters$81 = "VehicleRole_fadeInThreeQuarters_741b56a9",
+  fadeInHalf$81 = "VehicleRole_fadeInHalf_741b56a9",
+  fadeOut$81 = "VehicleRole_fadeOut_741b56a9",
+  fadeInWithScale$81 = "VehicleRole_fadeInWithScale_741b56a9",
+  slideUp$81 = "VehicleRole_slideUp_741b56a9",
+  scale$81 = "VehicleRole_scale_741b56a9",
+  raysAppearance$81 = "VehicleRole_raysAppearance_741b56a9",
+  rotate$81 = "VehicleRole_rotate_741b56a9",
+  glowAppearance$81 = "VehicleRole_glowAppearance_741b56a9",
+  highlightAppearance$81 = "VehicleRole_highlightAppearance_741b56a9",
+  blink$81 = "VehicleRole_blink_741b56a9",
+  slideUpIn$81 = "VehicleRole_slideUpIn_741b56a9",
+  vehicle_role_module_default = {
+    base: base$68,
+    icon__x16x16: icon__x16x16$1,
+    icon__x24x24: icon__x24x24$1,
+    icon__x32x32: icon__x32x32$1,
+    icon__x48x48: icon__x48x48$1,
+    fadeIn: fadeIn$81,
+    fadeInThreeQuarters: fadeInThreeQuarters$81,
+    fadeInHalf: fadeInHalf$81,
+    fadeOut: fadeOut$81,
+    fadeInWithScale: fadeInWithScale$81,
+    slideUp: slideUp$81,
+    scale: scale$81,
+    raysAppearance: raysAppearance$81,
+    rotate: rotate$81,
+    "reverse-rotate": "VehicleRole_reverse-rotate_741b56a9",
+    glowAppearance: glowAppearance$81,
+    highlightAppearance: highlightAppearance$81,
+    blink: blink$81,
+    slideUpIn: slideUpIn$81,
+  },
+  sizes$16 = { x16x16: "x16x16", x24x24: "x24x24", x32x32: "x32x32", x48x48: "x48x48" },
+  images$2 = resources.resolve("images"),
+  VehicleRole = (0, import_react.forwardRef)(function (
+    { roleKey: e, size: t = sizes$16.x24x24, classNames: n, ...r },
+    a,
+  ) {
+    const o = useUpscale(t, sizes$16.x32x32);
+    return (0, import_jsx_runtime.jsx)("div", {
+      ...r,
+      ref: a,
+      className: clsx(vehicle_role_module_default.base, n?.base),
+      children: (0, import_jsx_runtime.jsx)("img", {
+        className: clsx(vehicle_role_module_default[`icon__${t}`], n?.icon),
+        src: images$2.readOrEmpty(`vehicleRoles.${o}.${e}`),
+      }),
+    });
+  });
+VehicleRole.sizes = sizes$16;
+var blackReal = "Formattextwithcolortags_blackReal_55a1402e",
+  whiteReal = "Formattextwithcolortags_whiteReal_3cbb298b",
+  white = "Formattextwithcolortags_white_e509d98",
+  whiteOrange = "Formattextwithcolortags_whiteOrange_7338e183",
+  whiteSpanish = "Formattextwithcolortags_whiteSpanish_e4b7820a",
+  par = "Formattextwithcolortags_par_485c5228",
+  parSecondary = "Formattextwithcolortags_parSecondary_19563067",
+  parTertiary = "Formattextwithcolortags_parTertiary_f9aabcb9",
+  red = "Formattextwithcolortags_red_9f8bd43",
+  redDark = "Formattextwithcolortags_redDark_5f4161da",
+  yellow = "Formattextwithcolortags_yellow_cfb15b8d",
+  orange = "Formattextwithcolortags_orange_11869493",
+  cream = "Formattextwithcolortags_cream_12fdbea3",
+  brown = "Formattextwithcolortags_brown_e49e35ef",
+  greenBright = "Formattextwithcolortags_greenBright_93ef1ba5",
+  green = "Formattextwithcolortags_green_55b7d967",
+  greenDark = "Formattextwithcolortags_greenDark_2b347344",
+  blueBooster = "Formattextwithcolortags_blueBooster_837aca9f",
+  blueTeamkiller = "Formattextwithcolortags_blueTeamkiller_94b7ca24",
+  cred = "Formattextwithcolortags_cred_b30a4efa",
+  gold = "Formattextwithcolortags_gold_616e4d7",
+  bond = "Formattextwithcolortags_bond_b29091",
+  prom = "Formattextwithcolortags_prom_85aada4f",
+  parNoWidth = "Formattextwithcolortags_parNoWidth_bb0f73ce",
+  fadeIn$80 = "Formattextwithcolortags_fadeIn_7219dca0",
+  fadeInThreeQuarters$80 = "Formattextwithcolortags_fadeInThreeQuarters_7219dca0",
+  fadeInHalf$80 = "Formattextwithcolortags_fadeInHalf_7219dca0",
+  fadeOut$80 = "Formattextwithcolortags_fadeOut_7219dca0",
+  fadeInWithScale$80 = "Formattextwithcolortags_fadeInWithScale_7219dca0",
+  slideUp$80 = "Formattextwithcolortags_slideUp_7219dca0",
+  scale$80 = "Formattextwithcolortags_scale_7219dca0",
+  raysAppearance$80 = "Formattextwithcolortags_raysAppearance_7219dca0",
+  rotate$80 = "Formattextwithcolortags_rotate_7219dca0",
+  glowAppearance$80 = "Formattextwithcolortags_glowAppearance_7219dca0",
+  highlightAppearance$80 = "Formattextwithcolortags_highlightAppearance_7219dca0",
+  blink$80 = "Formattextwithcolortags_blink_7219dca0",
+  slideUpIn$80 = "Formattextwithcolortags_slideUpIn_7219dca0",
+  FormatTextWithColorTags_module_default = {
+    blackReal: blackReal,
+    whiteReal: whiteReal,
+    white: white,
+    whiteOrange: whiteOrange,
+    whiteSpanish: whiteSpanish,
+    par: par,
+    parSecondary: parSecondary,
+    parTertiary: parTertiary,
+    red: red,
+    redDark: redDark,
+    yellow: yellow,
+    orange: orange,
+    cream: cream,
+    brown: brown,
+    greenBright: greenBright,
+    green: green,
+    greenDark: greenDark,
+    blueBooster: blueBooster,
+    blueTeamkiller: blueTeamkiller,
+    cred: cred,
+    gold: gold,
+    bond: bond,
+    prom: prom,
+    parNoWidth: parNoWidth,
+    fadeIn: fadeIn$80,
+    fadeInThreeQuarters: fadeInThreeQuarters$80,
+    fadeInHalf: fadeInHalf$80,
+    fadeOut: fadeOut$80,
+    fadeInWithScale: fadeInWithScale$80,
+    slideUp: slideUp$80,
+    scale: scale$80,
+    raysAppearance: raysAppearance$80,
+    rotate: rotate$80,
+    "reverse-rotate": "Formattextwithcolortags_reverse-rotate_7219dca0",
+    glowAppearance: glowAppearance$80,
+    highlightAppearance: highlightAppearance$80,
+    blink: blink$80,
+    slideUpIn: slideUpIn$80,
+  },
+  TAGGED_PHRASE_REGEXP =
+    /(?:%\(|{)\w*(?:_[Oo]pen|Start)(?:\)s|})?(.*?)(?:%\(|{)\w*(?:_[Cc]lose|End)(?:\)s|})?/g,
+  COLOR_REGEXP = /(?<=(?:%\(|{))(.*?)(?=(?:_[Oo]pen|Start))/,
+  WORDS_REGEXP = /(?<=(?:_[Oo]pen|Start)(?:\)s?|}))(.*?)(?=(?:%\(|{))/,
+  FormatTextWithColorTagsComponent = ({ text: e, binding: t, classMix: n }) => {
+    const r = (0, import_react.useCallback)((e) => ({ color: `#${e}` }), []),
+      a = (0, import_react.useMemo)(() => t || {}, [t]);
+    let o = TAGGED_PHRASE_REGEXP.exec(e),
+      i = e,
+      s = 0;
+    for (; o;) {
+      const n = o[0],
+        l = COLOR_REGEXP.exec(n),
+        u = WORDS_REGEXP.exec(n),
+        c = o[1];
+      if (l && u) {
+        const e = l[0],
+          o = e + s++ + e;
+        ((i = i.replace(n, `%(${o})`)),
+          (a[o] = FormatTextWithColorTags_module_default[e]
+            ? (0, import_jsx_runtime.jsx)("span", {
+                className: FormatTextWithColorTags_module_default[e],
+                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
+              })
+            : (0, import_jsx_runtime.jsx)("span", {
+                style: r(e),
+                children: (0, import_jsx_runtime.jsx)(FormatText$1, { text: c, binding: t }),
+              })));
+      }
+      o = TAGGED_PHRASE_REGEXP.exec(e);
+    }
+    return (0, import_jsx_runtime.jsx)(FormatText$1, { text: i, classMix: n, binding: a });
+  },
+  FormatTextWithColorTags = (0, import_react.memo)(FormatTextWithColorTagsComponent),
+  RouterContext = (0, import_react.createContext)(void 0);
+function useRouter() {
+  const e = (0, import_react.useContext)(RouterContext);
+  if (!e) throw new Error("useRouter must be used within a RouterProvider");
+  return e;
+}
+function removeLastSlash(e) {
+  return e.endsWith("/") ? e.slice(0, -1) : e;
+}
+function safeJsonParse(e) {
+  try {
+    return JSON.parse(e);
+  } catch (t) {
+    return {};
+  }
+}
+function ModelRouterProvider({
+  children: e,
+  prefix: t = "",
+  context: n,
+  getRoot: r,
+  initializer: a,
+  rootId: o,
+}) {
+  const i = (0, import_react.useRef)([]),
+    s = (0, import_react.useRef)(null),
+    l = (0, import_react.useMemo)(
+      () => create({ context: n, getRoot: r, initializer: a, rootId: o }),
+      [n, r, a, o],
+    ),
+    u = (0, import_react.useSyncExternalStore)(
+      (0, import_react.useCallback)(
+        (e) => {
+          const t = l.subscribe(e);
+          return () => l.unsubscribe(t);
+        },
+        [l],
+      ),
+      (0, import_react.useCallback)(() => {
+        const e = l.readByPath(),
+          n = { location: removeLastSlash(t + e.route), params: e.params };
+        return s.current && comparer$1.shallow(s.current, n) ? s.current : ((s.current = n), n);
+      }, [l, t]),
+    );
+  (0, import_react.useEffect)(() => l.dispose, [l]);
+  const c = (0, import_react.useMemo)(() => {
+    const e = [...i.current, u];
+    return ((i.current = e), { ...u, history: e, paramsStruct: safeJsonParse(u.params) });
+  }, [u]);
+  ({}).PUBLIC_ROUTER_DEBUG && console.log("🗺️ Route updated:", c);
+  const d = (0, import_react.useMemo)(() => {
+      const e = l.createCallback(
+          (e, t) => (
+            {}.PUBLIC_ROUTER_DEBUG && console.log("➡️ Going to", e, t),
+            { route: e, ...(Boolean(t) && { params: JSON.stringify(t) }) }
+          ),
+          "navigateTo",
+        ),
+        t = l.createCallbackNoArgs("navigateBack");
+      return {
+        push: e,
+        replace: e,
+        goBack: {}.PUBLIC_ROUTER_DEBUG
+          ? () => {
+              (console.log("🗺️ Route back"), t());
+            }
+          : t,
+      };
+    }, [l]),
+    p = (0, import_react.useMemo)(() => ({ ...c, ...d }), [d, c]);
+  return (0, import_jsx_runtime.jsx)(RouterContext.Provider, { value: p, children: e });
+}
+var DEFAULT_NAME_KEYFRAME = "Point",
+  THRESHOLD = 0.02;
+function createLoop(e) {
+  let t = 0;
+  return [
+    function n() {
+      (e(), (t = requestAnimationFrame(n)));
+    },
+    function () {
+      cancelAnimationFrame(t);
+    },
+  ];
+}
+var VideoForwarded = (0, import_react.forwardRef)(function (
+    {
+      src: e,
+      className: t,
+      autoplay: n = !1,
+      style: r,
+      loop: a = !1,
+      isPrebufferKeyframes: o,
+      keyframesNameConfig: i,
+      onClick: s,
+      ...l
+    },
+    u,
+  ) {
+    const c = u,
+      d = (0, import_react.useRef)(null);
+    return (
+      useMount$1(() => {
+        let e = !1;
+        return events$2.onDisplayChanged((t, n) => {
+          const r = d.current;
+          r &&
+            (n === displayStatus$1.hidden
+              ? ((e = r.paused), r.pause())
+              : e || n !== displayStatus$1.shown || r.play());
+        });
+      }),
+      useMount$1(() => {
+        let e = !1;
+        return onMinimize$1((t) => {
+          const n = d.current;
+          n && (t ? ((e = n.paused), n.pause()) : e || n.play());
+        });
+      }),
+      (0, import_react.useEffect)(
+        () =>
+          createLayoutReadyInEffect$1(() => {
+            const e = d.current;
+            if (!c || !e || !o) return void (e?.cohFastSeek && (e.cohFastSeek = !1));
+            const t = e.cohGetKeyframeTimestamps ? e.cohGetKeyframeTimestamps() : [];
+            t.length > 0
+              ? ((e.cohFastSeek = !0),
+                t.map((t) => {
+                  e?.cohPrebufferKeyframe && e.cohPrebufferKeyframe(t);
+                }))
+              : console.warn("Can't prebuffered keyframes, keyframes was not found");
+          }),
+        [o, c],
+      ),
+      (0, import_react.useEffect)(() => {
+        if (c && d.current) {
+          const e = { changeTimeHandlers: [], changeKeyframeHandlers: [], changeTimeLoop: noop$5 },
+            t = () => {
+              let t = 0;
+              const [n, r] = createLoop(() => {
+                if (d.current) {
+                  const { currentTime: n, duration: r } = d.current;
+                  if (
+                    (t !== n &&
+                      (e.changeTimeHandlers.forEach((e) => e({ currentTime: n, duration: r })),
+                      (t = n)),
+                    d.current.paused || !c || !o)
+                  )
+                    return;
+                  const a = d.current.cohGetKeyframeTimestamps
+                    ? d.current.cohGetKeyframeTimestamps()
+                    : [];
+                  a.forEach((t, r) => {
+                    void 0 !== a[r] &&
+                      n > a[r] - THRESHOLD &&
+                      n < a[r] &&
+                      e.changeKeyframeHandlers.forEach((e) => {
+                        const n = Object.keys(i ?? {})[r];
+                        return e({ time: t, name: `${i ? n : `${DEFAULT_NAME_KEYFRAME}_${r}`}` });
+                      });
+                  });
+                }
+              });
+              return (n(), r);
+            };
+          e.changeTimeLoop = t();
+          const n = (t) => (
+              e.changeTimeHandlers.push(t),
+              () => {
+                const { changeTimeHandlers: n } = e,
+                  r = n.indexOf(t);
+                r < 0
+                  ? console.warn(
+                      "Can't unsubscribe changeTimeHandler, this reference was not found",
+                    )
+                  : n.splice(r, 1);
+              }
+            ),
+            r = (t) => (
+              e.changeKeyframeHandlers.push(t),
+              () => {
+                const { changeKeyframeHandlers: n } = e,
+                  r = n.indexOf(t);
+                r < 0
+                  ? console.warn(
+                      "Can't unsubscribe changeKeyframeHandlers, this reference was not found",
+                    )
+                  : n.splice(r, 1);
+              }
+            ),
+            a = () => d.current?.currentTime,
+            s = () => d.current?.duration,
+            l = (e) => {
+              d.current && (d.current.currentTime = clamp$3(0, d.current.duration, e));
+            },
+            u = () => d.current?.play(),
+            p = () => d.current?.pause(),
+            f = () => {
+              (p(), l(0));
+            },
+            _ = () =>
+              d.current?.cohGetKeyframeTimestamps ? d.current.cohGetKeyframeTimestamps() : [],
+            m = (e) => {
+              (l(e), u());
+            },
+            h = (e) => {
+              (l(e), p());
+            },
+            g = () => {
+              ((e.changeTimeHandlers = []), (e.changeKeyframeHandlers = []), e.changeTimeLoop?.());
+            },
+            b = (e, t) => (
+              d.current?.addEventListener(e, t),
+              () => d.current?.removeEventListener(e, t)
+            ),
+            v = (e, t) => (
+              d.current?.removeEventListener(e, t),
+              () => d.current?.removeEventListener(e, t)
+            );
+          return (
+            (c.current = {
+              on: b,
+              off: v,
+              play: u,
+              pause: p,
+              stop: f,
+              cleanup: g,
+              getCurrentTime: a,
+              getDuration: s,
+              getCachedKeyframes: _,
+              goToAndPlay: m,
+              goToAndStop: h,
+              setCurrentTime: l,
+              domRef: d.current,
+              onChangeTime: n,
+              onKeyframes: r,
+            }),
+            () => {
+              (g(), (c.current = null));
+            }
+          );
+        }
+      }, [i, c, o]),
+      (0, import_react.useEffect)(() => {
+        d.current && n && d.current.play();
+      }, [n, a]),
+      useUnmount$1(() => {
+        d.current?.pause();
+      }),
+      (0, import_jsx_runtime.jsx)("video", {
+        src: e,
+        className: t,
+        style: r,
+        loop: a,
+        ref: d,
+        onClick: s,
+        ...l,
+      })
+    );
+  }),
+  Video = (0, import_react.memo)(VideoForwarded),
+  store$4,
+  store$3,
+  store$2,
+  store$1;
+function getGlobalConfig(e) {
+  return {
+    lang: e?.lang ?? store$4?.lang,
+    message: e?.message,
+    abortEarly: e?.abortEarly ?? store$4?.abortEarly,
+    abortPipeEarly: e?.abortPipeEarly ?? store$4?.abortPipeEarly,
+  };
+}
+function getGlobalMessage(e) {
+  return store$3?.get(e);
+}
+function getSchemaMessage(e) {
+  return store$2?.get(e);
+}
+function getSpecificMessage(e, t) {
+  return store$1?.get(e)?.get(t);
+}
+function _stringify(e) {
+  const t = typeof e;
+  return "string" === t
+    ? `"${e}"`
+    : "number" === t || "bigint" === t || "boolean" === t
+      ? `${e}`
+      : "object" === t || "function" === t
+        ? ((e && Object.getPrototypeOf(e)?.constructor?.name) ?? "null")
+        : t;
+}
+function _addIssue(e, t, n, r, a) {
+  const o = a && "input" in a ? a.input : n.value,
+    i = a?.expected ?? e.expects ?? null,
+    s = a?.received ?? _stringify(o),
+    l = {
+      kind: e.kind,
+      type: e.type,
+      input: o,
+      expected: i,
+      received: s,
+      message: `Invalid ${t}: ${i ? `Expected ${i} but r` : "R"}eceived ${s}`,
+      requirement: e.requirement,
+      path: a?.path,
+      issues: a?.issues,
+      lang: r.lang,
+      abortEarly: r.abortEarly,
+      abortPipeEarly: r.abortPipeEarly,
+    },
+    u = "schema" === e.kind,
+    c =
+      a?.message ??
+      e.message ??
+      getSpecificMessage(e.reference, l.lang) ??
+      (u ? getSchemaMessage(l.lang) : null) ??
+      r.message ??
+      getGlobalMessage(l.lang);
+  (void 0 !== c && (l.message = "function" == typeof c ? c(l) : c),
+    u && (n.typed = !1),
+    n.issues ? n.issues.push(l) : (n.issues = [l]));
+}
+function _getStandardProps(e) {
+  return {
+    version: 1,
+    vendor: "valibot",
+    validate: (t) => e["~run"]({ value: t }, getGlobalConfig()),
+  };
+}
+function _joinExpects(e, t) {
+  const n = [...new Set(e)];
+  return n.length > 1 ? `(${n.join(` ${t} `)})` : (n[0] ?? "never");
+}
+var ValiError = class extends Error {
+  constructor(e) {
+    (super(e[0].message), (this.name = "ValiError"), (this.issues = e));
+  }
+};
+function integer(e) {
+  return {
+    kind: "validation",
+    type: "integer",
+    reference: integer,
+    async: !1,
+    expects: null,
+    requirement: Number.isInteger,
+    message: e,
+    "~run"(e, t) {
+      return (e.typed && !this.requirement(e.value) && _addIssue(this, "integer", e, t), e);
+    },
+  };
+}
+function minLength(e, t) {
+  return {
+    kind: "validation",
+    type: "min_length",
+    reference: minLength,
+    async: !1,
+    expects: `>=${e}`,
+    requirement: e,
+    message: t,
+    "~run"(e, t) {
+      return (
+        e.typed &&
+          e.value.length < this.requirement &&
+          _addIssue(this, "length", e, t, { received: `${e.value.length}` }),
+        e
+      );
+    },
+  };
+}
+function minValue(e, t) {
+  return {
+    kind: "validation",
+    type: "min_value",
+    reference: minValue,
+    async: !1,
+    expects: `>=${e instanceof Date ? e.toJSON() : _stringify(e)}`,
+    requirement: e,
+    message: t,
+    "~run"(e, t) {
+      return (
+        !e.typed ||
+          e.value >= this.requirement ||
+          _addIssue(this, "value", e, t, {
+            received: e.value instanceof Date ? e.value.toJSON() : _stringify(e.value),
+          }),
+        e
+      );
+    },
+  };
+}
+function transform(e) {
+  return {
+    kind: "transformation",
+    type: "transform",
+    reference: transform,
+    async: !1,
+    operation: e,
+    "~run"(e) {
+      return ((e.value = this.operation(e.value)), e);
+    },
+  };
+}
+function getFallback(e, t, n) {
+  return "function" == typeof e.fallback ? e.fallback(t, n) : e.fallback;
+}
+function getDefault(e, t, n) {
+  return "function" == typeof e.default ? e.default(t, n) : e.default;
+}
+function is$1(e, t) {
+  return !e["~run"]({ value: t }, { abortEarly: !0 }).issues;
+}
+function array(e, t) {
+  return {
+    kind: "schema",
+    type: "array",
+    reference: array,
+    expects: "Array",
+    async: !1,
+    item: e,
+    message: t,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      const n = e.value;
+      if (Array.isArray(n)) {
+        ((e.typed = !0), (e.value = []));
+        for (let r = 0; r < n.length; r++) {
+          const a = n[r],
+            o = this.item["~run"]({ value: a }, t);
+          if (o.issues) {
+            const i = { type: "array", origin: "value", input: n, key: r, value: a };
+            for (const t of o.issues)
+              (t.path ? t.path.unshift(i) : (t.path = [i]), e.issues?.push(t));
+            if ((e.issues || (e.issues = o.issues), t.abortEarly)) {
+              e.typed = !1;
+              break;
+            }
+          }
+          (o.typed || (e.typed = !1), e.value.push(o.value));
+        }
+      } else _addIssue(this, "type", e, t);
+      return e;
+    },
+  };
+}
+function boolean(e) {
+  return {
+    kind: "schema",
+    type: "boolean",
+    reference: boolean,
+    expects: "boolean",
+    async: !1,
+    message: e,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      return ("boolean" == typeof e.value ? (e.typed = !0) : _addIssue(this, "type", e, t), e);
+    },
+  };
+}
+function custom(e, t) {
+  return {
+    kind: "schema",
+    type: "custom",
+    reference: custom,
+    expects: "unknown",
+    async: !1,
+    check: e,
+    message: t,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      return (this.check(e.value) ? (e.typed = !0) : _addIssue(this, "type", e, t), e);
+    },
+  };
+}
+function enum_(e, t) {
+  const n = [];
+  for (const r in e)
+    ("" + +r === r && "string" == typeof e[r] && Object.is(e[e[r]], +r)) || n.push(e[r]);
+  return {
+    kind: "schema",
+    type: "enum",
+    reference: enum_,
+    expects: _joinExpects(n.map(_stringify), "|"),
+    async: !1,
+    enum: e,
+    options: n,
+    message: t,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      return (this.options.includes(e.value) ? (e.typed = !0) : _addIssue(this, "type", e, t), e);
+    },
+  };
+}
+function lazy$1(e) {
+  return {
+    kind: "schema",
+    type: "lazy",
+    reference: lazy$1,
+    expects: "unknown",
+    async: !1,
+    getter: e,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      return this.getter(e.value)["~run"](e, t);
+    },
+  };
+}
+function literal(e, t) {
+  return {
+    kind: "schema",
+    type: "literal",
+    reference: literal,
+    expects: _stringify(e),
+    async: !1,
+    literal: e,
+    message: t,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      return (e.value === this.literal ? (e.typed = !0) : _addIssue(this, "type", e, t), e);
+    },
+  };
+}
+function number(e) {
+  return {
+    kind: "schema",
+    type: "number",
+    reference: number,
+    expects: "number",
+    async: !1,
+    message: e,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      return (
+        "number" != typeof e.value || isNaN(e.value)
+          ? _addIssue(this, "type", e, t)
+          : (e.typed = !0),
+        e
+      );
+    },
+  };
+}
+function object(e, t) {
+  return {
+    kind: "schema",
+    type: "object",
+    reference: object,
+    expects: "Object",
+    async: !1,
+    entries: e,
+    message: t,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      const n = e.value;
+      if (n && "object" == typeof n) {
+        ((e.typed = !0), (e.value = {}));
+        for (const r in this.entries) {
+          const a = this.entries[r];
+          if (
+            r in n ||
+            (("exact_optional" === a.type || "optional" === a.type || "nullish" === a.type) &&
+              void 0 !== a.default)
+          ) {
+            const o = r in n ? n[r] : getDefault(a),
+              i = a["~run"]({ value: o }, t);
+            if (i.issues) {
+              const a = { type: "object", origin: "value", input: n, key: r, value: o };
+              for (const t of i.issues)
+                (t.path ? t.path.unshift(a) : (t.path = [a]), e.issues?.push(t));
+              if ((e.issues || (e.issues = i.issues), t.abortEarly)) {
+                e.typed = !1;
+                break;
+              }
+            }
+            (i.typed || (e.typed = !1), (e.value[r] = i.value));
+          } else if (void 0 !== a.fallback) e.value[r] = getFallback(a);
+          else if (
+            "exact_optional" !== a.type &&
+            "optional" !== a.type &&
+            "nullish" !== a.type &&
+            (_addIssue(this, "key", e, t, {
+              input: void 0,
+              expected: `"${r}"`,
+              path: [{ type: "object", origin: "key", input: n, key: r, value: n[r] }],
+            }),
+            t.abortEarly)
+          )
+            break;
+        }
+      } else _addIssue(this, "type", e, t);
+      return e;
+    },
+  };
+}
+function optional(e, t) {
+  return {
+    kind: "schema",
+    type: "optional",
+    reference: optional,
+    expects: `(${e.expects} | undefined)`,
+    async: !1,
+    wrapped: e,
+    default: t,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      return void 0 === e.value &&
+        (void 0 !== this.default && (e.value = getDefault(this, e, t)), void 0 === e.value)
+        ? ((e.typed = !0), e)
+        : this.wrapped["~run"](e, t);
+    },
+  };
+}
+function string(e) {
+  return {
+    kind: "schema",
+    type: "string",
+    reference: string,
+    expects: "string",
+    async: !1,
+    message: e,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      return ("string" == typeof e.value ? (e.typed = !0) : _addIssue(this, "type", e, t), e);
+    },
+  };
+}
+function _subIssues(e) {
+  let t;
+  if (e) for (const n of e) t ? t.push(...n.issues) : (t = n.issues);
+  return t;
+}
+function union(e, t) {
+  return {
+    kind: "schema",
+    type: "union",
+    reference: union,
+    expects: _joinExpects(
+      e.map((e) => e.expects),
+      "|",
+    ),
+    async: !1,
+    options: e,
+    message: t,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(e, t) {
+      let n, r, a;
+      for (const o of this.options) {
+        const i = o["~run"]({ value: e.value }, t);
+        if (i.typed) {
+          if (!i.issues) {
+            n = i;
+            break;
+          }
+          r ? r.push(i) : (r = [i]);
+        } else a ? a.push(i) : (a = [i]);
+      }
+      if (n) return n;
+      if (r) {
+        if (1 === r.length) return r[0];
+        (_addIssue(this, "type", e, t, { issues: _subIssues(r) }), (e.typed = !0));
+      } else {
+        if (1 === a?.length) return a[0];
+        _addIssue(this, "type", e, t, { issues: _subIssues(a) });
+      }
+      return e;
+    },
+  };
+}
+function parse$1(e, t, n) {
+  const r = e["~run"]({ value: t }, getGlobalConfig(n));
+  if (r.issues) throw new ValiError(r.issues);
+  return r.value;
+}
+function pipe(...e) {
+  return {
+    ...e[0],
+    pipe: e,
+    get "~standard"() {
+      return _getStandardProps(this);
+    },
+    "~run"(t, n) {
+      for (const r of e)
+        if ("metadata" !== r.kind) {
+          if (t.issues && ("schema" === r.kind || "transformation" === r.kind)) {
+            t.typed = !1;
+            break;
+          }
+          (t.issues && (n.abortEarly || n.abortPipeEarly)) || (t = r["~run"](t, n));
+        }
+      return t;
+    },
+  };
+}
+function safeParse(e, t, n) {
+  const r = e["~run"]({ value: t }, getGlobalConfig(n));
+  return { typed: r.typed, success: !r.issues, output: r.value, issues: r.issues };
+}
+function createParser(e) {
+  return (t) => parse$1(e, JSON.parse(t));
+}
+var UNKNOWN_NATION = "none",
+  list = [
+    "ussr",
+    "germany",
+    "usa",
+    "china",
+    "france",
+    "uk",
+    "japan",
+    "czech",
+    "sweden",
+    "poland",
+    "italy",
+  ],
+  nationById = (e) => list[e] ?? "none",
+  LIGHT_TANK = "lightTank",
+  MEDIUM_TANK = "mediumTank",
+  HEAVY_TANK = "heavyTank",
+  AT_SPG = "AT-SPG",
+  types$3 = {
+    lightTank: LIGHT_TANK,
+    mediumTank: MEDIUM_TANK,
+    heavyTank: HEAVY_TANK,
+    SPG: "SPG",
+    "AT-SPG": AT_SPG,
+  },
+  MIN_TIER = 1,
+  MAX_TIER = 11,
+  typeValues = Object.values(types$3),
+  normilizeVehicleType = (e) => e.replace("-", "_"),
+  isTypeValidValue = (e) => typeValues.includes(e),
+  isTierValid = (e) => e >= 1 && e <= 11;
+function getVehicleImageKey(e) {
+  const t = e.indexOf(":");
+  return normalizeResource(t < 0 ? e.toLowerCase() : e.substring(t + 1).toLowerCase());
+}
+function fromModel$1(e) {
+  const t = e.tier;
+  assert$1(isTierValid(t), `Such tier ${t} is not supported`);
+  const n = e.type;
+  return (
+    assert$1(isTypeValidValue(n), `Such vehicle type ${n} is not supported`),
+    {
+      tier: t,
+      type: n,
+      normilizedType: normalizeResource(e.type),
+      name: e.name,
+      techName: e.techName,
+      premium: e.isPremium,
+      vehicleCD: e.vehicleCD,
+      nation: e.nation,
+    }
+  );
+}
+function isRentVehicle(e) {
+  return e.rent.isRented;
+}
+var RUDY_PL = 51345,
+  RUDY_USSR = 59393,
+  RUDIES = [RUDY_USSR, RUDY_PL],
+  sameTanksRemap = { [RUDY_PL]: RUDIES, [RUDY_USSR]: RUDIES },
+  WITHOUT_ROLE = "without_role",
+  roles$1 = {
+    assault: "assault",
+    sniper: "sniper",
+    support: "support",
+    universal: "universal",
+    break: "break",
+    scout: "scout",
+    spg: "spg",
+  },
+  mapRoleByKey = [
+    WITHOUT_ROLE,
+    roles$1.spg,
+    roles$1.assault,
+    roles$1.break,
+    roles$1.universal,
+    roles$1.support,
+    roles$1.assault,
+    roles$1.support,
+    roles$1.universal,
+    roles$1.sniper,
+    roles$1.assault,
+    roles$1.universal,
+    roles$1.sniper,
+    roles$1.support,
+    roles$1.universal,
+    WITHOUT_ROLE,
+    roles$1.scout,
+    roles$1.support,
+  ],
+  getRoleByKey = (e) => mapRoleByKey[e] ?? "without_role",
+  atSpgRoles = [roles$1.assault, roles$1.universal, roles$1.sniper, roles$1.support],
+  heavyTankRoles = [roles$1.assault, roles$1.break, roles$1.universal, roles$1.support],
+  mediumTankRoles = [roles$1.assault, roles$1.support, roles$1.universal, roles$1.sniper],
+  lightTankRoles = [roles$1.universal, roles$1.scout, roles$1.support],
+  vehicleState = {
+    DAMAGED: "damaged",
+    EXPLODED: "exploded",
+    DESTROYED: "destroyed",
+    UNDAMAGED: "undamaged",
+    BATTLE: "battle",
+    IN_PREBATTLE: "inPrebattle",
+    LOCKED: "locked",
+    CREW_NOT_FULL: "crewNotFull",
+    AMMO_NOT_FULL: "ammoNotFull",
+    AMMO_NOT_FULL_EVENTS: "ammoNotFullEvents",
+    SERVER_RESTRICTION: "serverRestriction",
+    RENTAL_IS_OVER: "rentalIsOver",
+    IGR_RENTAL_IS_OVER: "igrRentalIsOver",
+    IN_PREMIUM_IGR_ONLY: "inPremiumIgrOnly",
+    GROUP_IS_NOT_READY: "group_is_not_ready",
+    NOT_PRESENT: "notpresent",
+    UNAVAILABLE: "unavailable",
+    UNSUITABLE_TO_QUEUE: "unsuitableToQueue",
+    UNSUITABLE_TO_UNIT: "unsuitableToUnit",
+    WILL_BE_UNLOCKED_IN_BATTLE: "willBeUnlockedInBattle",
+    DEAL_IS_OVER: "dealIsOver",
+    ROTATION_GROUP_UNLOCKED: "rotationGroupUnlocked",
+    ROTATION_GROUP_LOCKED: "rotationGroupLocked",
+    RENTABLE: "rentable",
+    RENTABLE_AGAIN: "rentableAgain",
+    DISABLED: "disabled",
+    SUBSCRIPTION_SUSPENDED: "subscription_suspended",
+    WOT_PLUS_EXCLUSIVE_VEHICLE_DISABLED: "wot_plus_exclusive_vehicle_disabled",
+  },
+  stateValues = Object.values(vehicleState),
+  formatters = Object.fromEntries(Object.entries(defaultFormatters).map(([e]) => [e, (e) => e]));
 function renderString(e, t = {}) {
-  const n = parse$1(e, defaultBrackets);
+  const n = parse$2(e, defaultBrackets);
   return String(render$1(n, formatters, t));
 }
 function renderResolvedString(e, t = {}) {
@@ -30371,139 +31730,7 @@ function useObserver(e, t) {
 function useStaticRendering(e) {
   enableStaticRendering(e);
 }
-var undef = () => {};
-function withResolvePath(e) {
-  const t = e;
-  return (0, import_react.forwardRef)(function (e, n) {
-    const r = useAdaptive(e, e.adaptive),
-      { path: a, ...o } = r,
-      i = r.images ?? resources.resolve("images"),
-      s = { ...o, ref: n };
-    {
-      const e = a ? i.readOr(a, undef, "warn") : void 0;
-      return e
-        ? (0, import_jsx_runtime.jsx)(t, { ...s, src: e })
-        : (0, import_jsx_runtime.jsx)(t, { ...s, unknown: !0 });
-    }
-  });
-}
-var defaultUnknownStyle = {
-    background:
-      "linear-gradient(45deg, #ccc 25%, transparent 25%),\nlinear-gradient(-45deg, #ccc 25%, transparent 25%),\nlinear-gradient(45deg, transparent 75%, #ccc 75%),\nlinear-gradient(-45deg, transparent 75%, #ccc 75%)",
-    backgroundSize: "20rem 20rem",
-    backgroundPosition: "0 0, 0 10rem, 10rem -10rem, -10rem 0rem",
-    backgroundColor: "#000",
-  },
-  ResourceImage = (0, import_react.forwardRef)(function (e, t) {
-    if (!e.src) {
-      const {
-        repeat: n,
-        fit: r,
-        position: a,
-        width: o,
-        src: i,
-        height: s,
-        unselectable: l,
-        unknownStyle: u = defaultUnknownStyle,
-        ...c
-      } = e;
-      return (0, import_jsx_runtime.jsx)("div", {
-        ...c,
-        ref: t,
-        style: { width: e.width, height: e.height, ...u, ...e.style },
-      });
-    }
-    const {
-      repeat: n,
-      fit: r,
-      position: a,
-      width: o,
-      height: i,
-      unknownStyle: s,
-      unselectable: l,
-      ...u
-    } = e;
-    return (0, import_jsx_runtime.jsx)("div", {
-      ...u,
-      ref: t,
-      style: {
-        backgroundImage: `url(${e.src})`,
-        backgroundRepeat: n ?? "no-repeat",
-        backgroundSize: r ?? "contain",
-        backgroundPosition: a ?? "center center",
-        width: "number" == typeof o ? `${o}rem` : o,
-        height: "number" == typeof i ? `${i}rem` : i,
-        ...u.style,
-      },
-    });
-  }),
-  Image$1 = withResolvePath(
-    (0, import_react.forwardRef)(function (e, t) {
-      if (e.unknown) {
-        const {
-          repeat: n,
-          fit: r,
-          position: a,
-          width: o,
-          src: i,
-          height: s,
-          unselectable: l,
-          unknown: u,
-          unknownStyle: c = defaultUnknownStyle,
-          ...d
-        } = e;
-        return (0, import_jsx_runtime.jsx)("div", {
-          ...d,
-          ref: t,
-          style: { width: e.width, height: e.height, ...c, ...e.style },
-        });
-      }
-      const {
-        repeat: n,
-        fit: r,
-        position: a,
-        width: o,
-        height: i,
-        unknownStyle: s,
-        unknown: l,
-        unselectable: u,
-        ...c
-      } = e;
-      return (0, import_jsx_runtime.jsx)("div", {
-        ...c,
-        ref: t,
-        style: {
-          backgroundImage: `url(${e.src})`,
-          backgroundRepeat: n ?? "no-repeat",
-          backgroundSize: r ?? "contain",
-          backgroundPosition: a ?? "center center",
-          width: "number" == typeof o ? `${o}rem` : o,
-          height: "number" == typeof i ? `${i}rem` : i,
-          ...c.style,
-        },
-      });
-    }),
-  ),
-  Img = withResolvePath(
-    (0, import_react.forwardRef)(function (e, t) {
-      const {
-        width: n,
-        height: r,
-        src: a,
-        unselectable: o,
-        unknown: i,
-        unknownStyle: s = defaultUnknownStyle,
-        ...l
-      } = e;
-      return e.unknown
-        ? (0, import_jsx_runtime.jsx)("div", {
-            ...l,
-            style: { width: e.width, height: e.height, ...s },
-          })
-        : (0, import_jsx_runtime.jsx)("img", { ...l, ref: t, src: a, width: n, height: r });
-    }),
-  ),
-  contextInstance$1 = (0, import_react.createContext)(null),
+var contextInstance$1 = (0, import_react.createContext)(null),
   positions$2 = { left: "left", right: "right", top: "top", bottom: "bottom" },
   positionList = Object.values(positions$2),
   verticalPositions = ["top", "bottom"],
@@ -30557,49 +31784,49 @@ function usePopoverInstance(e) {
   return (0, import_react.useMemo)(() => ({ ...r, ...t }), [r, t]);
 }
 var border$9 = "Popover_border_d0a76717",
-  title$3 = "Popover_title_e4a0437a",
+  title$2 = "Popover_title_e4a0437a",
   subtitle = "Popover_subtitle_1c7535c8",
   header$2 = "Popover_header_de23fc15",
   body$1 = "Popover_body_22163d58",
   divider = "Popover_divider_46fe6f15",
   decoration$1 = "Popover_decoration_134219d5",
   close = "Popover_close_ad4a9c7b",
-  fadeIn$87 = "Popover_fadeIn_b6b2f5f6",
-  fadeInThreeQuarters$87 = "Popover_fadeInThreeQuarters_b6b2f5f6",
-  fadeInHalf$87 = "Popover_fadeInHalf_b6b2f5f6",
-  fadeOut$87 = "Popover_fadeOut_b6b2f5f6",
-  fadeInWithScale$87 = "Popover_fadeInWithScale_b6b2f5f6",
-  slideUp$87 = "Popover_slideUp_b6b2f5f6",
-  scale$87 = "Popover_scale_b6b2f5f6",
-  raysAppearance$87 = "Popover_raysAppearance_b6b2f5f6",
-  rotate$87 = "Popover_rotate_b6b2f5f6",
-  glowAppearance$87 = "Popover_glowAppearance_b6b2f5f6",
-  highlightAppearance$87 = "Popover_highlightAppearance_b6b2f5f6",
-  blink$87 = "Popover_blink_b6b2f5f6",
-  slideUpIn$87 = "Popover_slideUpIn_b6b2f5f6",
+  fadeIn$79 = "Popover_fadeIn_b6b2f5f6",
+  fadeInThreeQuarters$79 = "Popover_fadeInThreeQuarters_b6b2f5f6",
+  fadeInHalf$79 = "Popover_fadeInHalf_b6b2f5f6",
+  fadeOut$79 = "Popover_fadeOut_b6b2f5f6",
+  fadeInWithScale$79 = "Popover_fadeInWithScale_b6b2f5f6",
+  slideUp$79 = "Popover_slideUp_b6b2f5f6",
+  scale$79 = "Popover_scale_b6b2f5f6",
+  raysAppearance$79 = "Popover_raysAppearance_b6b2f5f6",
+  rotate$79 = "Popover_rotate_b6b2f5f6",
+  glowAppearance$79 = "Popover_glowAppearance_b6b2f5f6",
+  highlightAppearance$79 = "Popover_highlightAppearance_b6b2f5f6",
+  blink$79 = "Popover_blink_b6b2f5f6",
+  slideUpIn$79 = "Popover_slideUpIn_b6b2f5f6",
   popover_module_default = {
     border: border$9,
-    title: title$3,
+    title: title$2,
     subtitle: subtitle,
     header: header$2,
     body: body$1,
     divider: divider,
     decoration: decoration$1,
     close: close,
-    fadeIn: fadeIn$87,
-    fadeInThreeQuarters: fadeInThreeQuarters$87,
-    fadeInHalf: fadeInHalf$87,
-    fadeOut: fadeOut$87,
-    fadeInWithScale: fadeInWithScale$87,
-    slideUp: slideUp$87,
-    scale: scale$87,
-    raysAppearance: raysAppearance$87,
-    rotate: rotate$87,
+    fadeIn: fadeIn$79,
+    fadeInThreeQuarters: fadeInThreeQuarters$79,
+    fadeInHalf: fadeInHalf$79,
+    fadeOut: fadeOut$79,
+    fadeInWithScale: fadeInWithScale$79,
+    slideUp: slideUp$79,
+    scale: scale$79,
+    raysAppearance: raysAppearance$79,
+    rotate: rotate$79,
     "reverse-rotate": "Popover_reverse-rotate_b6b2f5f6",
-    glowAppearance: glowAppearance$87,
-    highlightAppearance: highlightAppearance$87,
-    blink: blink$87,
-    slideUpIn: slideUpIn$87,
+    glowAppearance: glowAppearance$79,
+    highlightAppearance: highlightAppearance$79,
+    blink: blink$79,
+    slideUpIn: slideUpIn$79,
   },
   Close = (0, import_react.forwardRef)(({ className: e, children: t, ...n }, r) => {
     const a = usePopoverOptional(),
@@ -30806,24 +32033,24 @@ function updatePosition(e, t, n, r, a, o, i, s) {
     applyTransform(n, a.top - l, r, s, i);
   }
 }
-var base$75 = "PopoverTip_163a336f",
+var base$67 = "PopoverTip_163a336f",
   arrow$2 = "PopoverTip_arrow_44c7d6a5",
   glow$3 = "PopoverTip_glow_da3f9be9",
-  fadeIn$86 = "PopoverTip_fadeIn_a48d88bb",
-  fadeInThreeQuarters$86 = "PopoverTip_fadeInThreeQuarters_a48d88bb",
-  fadeInHalf$86 = "PopoverTip_fadeInHalf_a48d88bb",
-  fadeOut$86 = "PopoverTip_fadeOut_a48d88bb",
-  fadeInWithScale$86 = "PopoverTip_fadeInWithScale_a48d88bb",
-  slideUp$86 = "PopoverTip_slideUp_a48d88bb",
-  scale$86 = "PopoverTip_scale_a48d88bb",
-  raysAppearance$86 = "PopoverTip_raysAppearance_a48d88bb",
-  rotate$86 = "PopoverTip_rotate_a48d88bb",
-  glowAppearance$86 = "PopoverTip_glowAppearance_a48d88bb",
-  highlightAppearance$86 = "PopoverTip_highlightAppearance_a48d88bb",
-  blink$86 = "PopoverTip_blink_a48d88bb",
-  slideUpIn$86 = "PopoverTip_slideUpIn_a48d88bb",
+  fadeIn$78 = "PopoverTip_fadeIn_a48d88bb",
+  fadeInThreeQuarters$78 = "PopoverTip_fadeInThreeQuarters_a48d88bb",
+  fadeInHalf$78 = "PopoverTip_fadeInHalf_a48d88bb",
+  fadeOut$78 = "PopoverTip_fadeOut_a48d88bb",
+  fadeInWithScale$78 = "PopoverTip_fadeInWithScale_a48d88bb",
+  slideUp$78 = "PopoverTip_slideUp_a48d88bb",
+  scale$78 = "PopoverTip_scale_a48d88bb",
+  raysAppearance$78 = "PopoverTip_raysAppearance_a48d88bb",
+  rotate$78 = "PopoverTip_rotate_a48d88bb",
+  glowAppearance$78 = "PopoverTip_glowAppearance_a48d88bb",
+  highlightAppearance$78 = "PopoverTip_highlightAppearance_a48d88bb",
+  blink$78 = "PopoverTip_blink_a48d88bb",
+  slideUpIn$78 = "PopoverTip_slideUpIn_a48d88bb",
   popover_tip_module_default = {
-    base: base$75,
+    base: base$67,
     "base__flip-left": "PopoverTip_base__flip-left_3cc0dadc",
     "base__flip-right": "PopoverTip_base__flip-right_6a5605b6",
     "base__flip-top": "PopoverTip_base__flip-top_6bcc69e1",
@@ -30834,20 +32061,20 @@ var base$75 = "PopoverTip_163a336f",
     "arrow__position-left": "PopoverTip_arrow__position-left_ca4ced33",
     "arrow__position-right": "PopoverTip_arrow__position-right_9dc94f7a",
     glow: glow$3,
-    fadeIn: fadeIn$86,
-    fadeInThreeQuarters: fadeInThreeQuarters$86,
-    fadeInHalf: fadeInHalf$86,
-    fadeOut: fadeOut$86,
-    fadeInWithScale: fadeInWithScale$86,
-    slideUp: slideUp$86,
-    scale: scale$86,
-    raysAppearance: raysAppearance$86,
-    rotate: rotate$86,
+    fadeIn: fadeIn$78,
+    fadeInThreeQuarters: fadeInThreeQuarters$78,
+    fadeInHalf: fadeInHalf$78,
+    fadeOut: fadeOut$78,
+    fadeInWithScale: fadeInWithScale$78,
+    slideUp: slideUp$78,
+    scale: scale$78,
+    raysAppearance: raysAppearance$78,
+    rotate: rotate$78,
     "reverse-rotate": "PopoverTip_reverse-rotate_a48d88bb",
-    glowAppearance: glowAppearance$86,
-    highlightAppearance: highlightAppearance$86,
-    blink: blink$86,
-    slideUpIn: slideUpIn$86,
+    glowAppearance: glowAppearance$78,
+    highlightAppearance: highlightAppearance$78,
+    blink: blink$78,
+    slideUpIn: slideUpIn$78,
   },
   verticals = [positions$2.top, positions$2.bottom],
   horizontals = [positions$2.left, positions$2.right],
@@ -31024,36 +32251,36 @@ function mergeProps$1(e, t) {
 function getElementRef(e) {
   return e.props.ref || e.ref;
 }
-var base$74 = "TruncateText_dcb41d92",
-  fadeIn$85 = "TruncateText_fadeIn_54cac51a",
-  fadeInThreeQuarters$85 = "TruncateText_fadeInThreeQuarters_54cac51a",
-  fadeInHalf$85 = "TruncateText_fadeInHalf_54cac51a",
-  fadeOut$85 = "TruncateText_fadeOut_54cac51a",
-  fadeInWithScale$85 = "TruncateText_fadeInWithScale_54cac51a",
-  slideUp$85 = "TruncateText_slideUp_54cac51a",
-  scale$85 = "TruncateText_scale_54cac51a",
-  raysAppearance$85 = "TruncateText_raysAppearance_54cac51a",
-  rotate$85 = "TruncateText_rotate_54cac51a",
-  glowAppearance$85 = "TruncateText_glowAppearance_54cac51a",
-  highlightAppearance$85 = "TruncateText_highlightAppearance_54cac51a",
-  blink$85 = "TruncateText_blink_54cac51a",
-  slideUpIn$85 = "TruncateText_slideUpIn_54cac51a",
+var base$66 = "TruncateText_dcb41d92",
+  fadeIn$77 = "TruncateText_fadeIn_54cac51a",
+  fadeInThreeQuarters$77 = "TruncateText_fadeInThreeQuarters_54cac51a",
+  fadeInHalf$77 = "TruncateText_fadeInHalf_54cac51a",
+  fadeOut$77 = "TruncateText_fadeOut_54cac51a",
+  fadeInWithScale$77 = "TruncateText_fadeInWithScale_54cac51a",
+  slideUp$77 = "TruncateText_slideUp_54cac51a",
+  scale$77 = "TruncateText_scale_54cac51a",
+  raysAppearance$77 = "TruncateText_raysAppearance_54cac51a",
+  rotate$77 = "TruncateText_rotate_54cac51a",
+  glowAppearance$77 = "TruncateText_glowAppearance_54cac51a",
+  highlightAppearance$77 = "TruncateText_highlightAppearance_54cac51a",
+  blink$77 = "TruncateText_blink_54cac51a",
+  slideUpIn$77 = "TruncateText_slideUpIn_54cac51a",
   truncate_text_module_default = {
-    base: base$74,
-    fadeIn: fadeIn$85,
-    fadeInThreeQuarters: fadeInThreeQuarters$85,
-    fadeInHalf: fadeInHalf$85,
-    fadeOut: fadeOut$85,
-    fadeInWithScale: fadeInWithScale$85,
-    slideUp: slideUp$85,
-    scale: scale$85,
-    raysAppearance: raysAppearance$85,
-    rotate: rotate$85,
+    base: base$66,
+    fadeIn: fadeIn$77,
+    fadeInThreeQuarters: fadeInThreeQuarters$77,
+    fadeInHalf: fadeInHalf$77,
+    fadeOut: fadeOut$77,
+    fadeInWithScale: fadeInWithScale$77,
+    slideUp: slideUp$77,
+    scale: scale$77,
+    raysAppearance: raysAppearance$77,
+    rotate: rotate$77,
     "reverse-rotate": "TruncateText_reverse-rotate_54cac51a",
-    glowAppearance: glowAppearance$85,
-    highlightAppearance: highlightAppearance$85,
-    blink: blink$85,
-    slideUpIn: slideUpIn$85,
+    glowAppearance: glowAppearance$77,
+    highlightAppearance: highlightAppearance$77,
+    blink: blink$77,
+    slideUpIn: slideUpIn$77,
   },
   TruncatedText = (0, import_react.forwardRef)(function (
     { text: e, tooltipParams: t, className: n, ...r },
@@ -31294,47 +32521,47 @@ var scrollOrientations = { horizontal: "horizontal", vertical: "vertical" },
   background$10 = "Thumb_background_7f3dd6ac",
   border$8 = "Thumb_border_5749138b",
   innerBorder = "Thumb_innerBorder_42bafd18",
-  icon$12 = "Thumb_icon_dca8bf26",
-  base$73 = "Thumb_6ff3e706",
+  icon$11 = "Thumb_icon_dca8bf26",
+  base$65 = "Thumb_6ff3e706",
   base__vertical$2 = "Thumb_base__vertical_55a67c91",
   base__horizontal = "Thumb_base__horizontal_27ca7ace",
   base__active$3 = "Thumb_base__active_830942bb",
-  fadeIn$84 = "Thumb_fadeIn_830942bb",
-  fadeInThreeQuarters$84 = "Thumb_fadeInThreeQuarters_830942bb",
-  fadeInHalf$84 = "Thumb_fadeInHalf_830942bb",
-  fadeOut$84 = "Thumb_fadeOut_830942bb",
-  fadeInWithScale$84 = "Thumb_fadeInWithScale_830942bb",
-  slideUp$84 = "Thumb_slideUp_830942bb",
-  scale$84 = "Thumb_scale_830942bb",
-  raysAppearance$84 = "Thumb_raysAppearance_830942bb",
-  rotate$84 = "Thumb_rotate_830942bb",
-  glowAppearance$84 = "Thumb_glowAppearance_830942bb",
-  highlightAppearance$84 = "Thumb_highlightAppearance_830942bb",
-  blink$84 = "Thumb_blink_830942bb",
-  slideUpIn$84 = "Thumb_slideUpIn_830942bb",
+  fadeIn$76 = "Thumb_fadeIn_830942bb",
+  fadeInThreeQuarters$76 = "Thumb_fadeInThreeQuarters_830942bb",
+  fadeInHalf$76 = "Thumb_fadeInHalf_830942bb",
+  fadeOut$76 = "Thumb_fadeOut_830942bb",
+  fadeInWithScale$76 = "Thumb_fadeInWithScale_830942bb",
+  slideUp$76 = "Thumb_slideUp_830942bb",
+  scale$76 = "Thumb_scale_830942bb",
+  raysAppearance$76 = "Thumb_raysAppearance_830942bb",
+  rotate$76 = "Thumb_rotate_830942bb",
+  glowAppearance$76 = "Thumb_glowAppearance_830942bb",
+  highlightAppearance$76 = "Thumb_highlightAppearance_830942bb",
+  blink$76 = "Thumb_blink_830942bb",
+  slideUpIn$76 = "Thumb_slideUpIn_830942bb",
   thumb_module_default$1 = {
     background: background$10,
     border: border$8,
     innerBorder: innerBorder,
-    icon: icon$12,
-    base: base$73,
+    icon: icon$11,
+    base: base$65,
     base__vertical: base__vertical$2,
     base__horizontal: base__horizontal,
     base__active: base__active$3,
-    fadeIn: fadeIn$84,
-    fadeInThreeQuarters: fadeInThreeQuarters$84,
-    fadeInHalf: fadeInHalf$84,
-    fadeOut: fadeOut$84,
-    fadeInWithScale: fadeInWithScale$84,
-    slideUp: slideUp$84,
-    scale: scale$84,
-    raysAppearance: raysAppearance$84,
-    rotate: rotate$84,
+    fadeIn: fadeIn$76,
+    fadeInThreeQuarters: fadeInThreeQuarters$76,
+    fadeInHalf: fadeInHalf$76,
+    fadeOut: fadeOut$76,
+    fadeInWithScale: fadeInWithScale$76,
+    slideUp: slideUp$76,
+    scale: scale$76,
+    raysAppearance: raysAppearance$76,
+    rotate: rotate$76,
     "reverse-rotate": "Thumb_reverse-rotate_830942bb",
-    glowAppearance: glowAppearance$84,
-    highlightAppearance: highlightAppearance$84,
-    blink: blink$84,
-    slideUpIn: slideUpIn$84,
+    glowAppearance: glowAppearance$76,
+    highlightAppearance: highlightAppearance$76,
+    blink: blink$76,
+    slideUpIn: slideUpIn$76,
   },
   BOUNCING_OFFSET = 2,
   FORWARD_DISABLED = "forwardDisabled",
@@ -31611,49 +32838,49 @@ function useBarHandlers(e, t, n, r, a, o, i) {
   );
 }
 var rail$1 = "HorizontalBar_rail_37858d8f",
-  base$72 = "HorizontalBar_4df27ac3",
+  base$64 = "HorizontalBar_4df27ac3",
   track$1 = "HorizontalBar_track_649dc296",
   rail__left = "HorizontalBar_rail__left_1a906b4e",
   rail__right = "HorizontalBar_rail__right_cd24364e",
   button__right = "HorizontalBar_button__right_e8f0aa2d",
   button__left = "HorizontalBar_button__left_da330e13",
   button$3 = "HorizontalBar_button_cbabd91",
-  fadeIn$83 = "HorizontalBar_fadeIn_e8f0aa2d",
-  fadeInThreeQuarters$83 = "HorizontalBar_fadeInThreeQuarters_e8f0aa2d",
-  fadeInHalf$83 = "HorizontalBar_fadeInHalf_e8f0aa2d",
-  fadeOut$83 = "HorizontalBar_fadeOut_e8f0aa2d",
-  fadeInWithScale$83 = "HorizontalBar_fadeInWithScale_e8f0aa2d",
-  slideUp$83 = "HorizontalBar_slideUp_e8f0aa2d",
-  scale$83 = "HorizontalBar_scale_e8f0aa2d",
-  raysAppearance$83 = "HorizontalBar_raysAppearance_e8f0aa2d",
-  rotate$83 = "HorizontalBar_rotate_e8f0aa2d",
-  glowAppearance$83 = "HorizontalBar_glowAppearance_e8f0aa2d",
-  highlightAppearance$83 = "HorizontalBar_highlightAppearance_e8f0aa2d",
-  blink$83 = "HorizontalBar_blink_e8f0aa2d",
-  slideUpIn$83 = "HorizontalBar_slideUpIn_e8f0aa2d",
+  fadeIn$75 = "HorizontalBar_fadeIn_e8f0aa2d",
+  fadeInThreeQuarters$75 = "HorizontalBar_fadeInThreeQuarters_e8f0aa2d",
+  fadeInHalf$75 = "HorizontalBar_fadeInHalf_e8f0aa2d",
+  fadeOut$75 = "HorizontalBar_fadeOut_e8f0aa2d",
+  fadeInWithScale$75 = "HorizontalBar_fadeInWithScale_e8f0aa2d",
+  slideUp$75 = "HorizontalBar_slideUp_e8f0aa2d",
+  scale$75 = "HorizontalBar_scale_e8f0aa2d",
+  raysAppearance$75 = "HorizontalBar_raysAppearance_e8f0aa2d",
+  rotate$75 = "HorizontalBar_rotate_e8f0aa2d",
+  glowAppearance$75 = "HorizontalBar_glowAppearance_e8f0aa2d",
+  highlightAppearance$75 = "HorizontalBar_highlightAppearance_e8f0aa2d",
+  blink$75 = "HorizontalBar_blink_e8f0aa2d",
+  slideUpIn$75 = "HorizontalBar_slideUpIn_e8f0aa2d",
   horizontal_bar_module_default = {
     rail: rail$1,
-    base: base$72,
+    base: base$64,
     track: track$1,
     rail__left: rail__left,
     rail__right: rail__right,
     button__right: button__right,
     button__left: button__left,
     button: button$3,
-    fadeIn: fadeIn$83,
-    fadeInThreeQuarters: fadeInThreeQuarters$83,
-    fadeInHalf: fadeInHalf$83,
-    fadeOut: fadeOut$83,
-    fadeInWithScale: fadeInWithScale$83,
-    slideUp: slideUp$83,
-    scale: scale$83,
-    raysAppearance: raysAppearance$83,
-    rotate: rotate$83,
+    fadeIn: fadeIn$75,
+    fadeInThreeQuarters: fadeInThreeQuarters$75,
+    fadeInHalf: fadeInHalf$75,
+    fadeOut: fadeOut$75,
+    fadeInWithScale: fadeInWithScale$75,
+    slideUp: slideUp$75,
+    scale: scale$75,
+    raysAppearance: raysAppearance$75,
+    rotate: rotate$75,
     "reverse-rotate": "HorizontalBar_reverse-rotate_e8f0aa2d",
-    glowAppearance: glowAppearance$83,
-    highlightAppearance: highlightAppearance$83,
-    blink: blink$83,
-    slideUpIn: slideUpIn$83,
+    glowAppearance: glowAppearance$75,
+    highlightAppearance: highlightAppearance$75,
+    blink: blink$75,
+    slideUpIn: slideUpIn$75,
   },
   THUMB_TO_RAIL_OFFSET$1 = 5,
   THUMB_STYLES$1 = {
@@ -31767,46 +32994,46 @@ var rail$1 = "HorizontalBar_rail_37858d8f",
       ],
     });
   }),
-  base$71 = "HorizontalScroll_5b201d2b",
+  base$63 = "HorizontalScroll_5b201d2b",
   wrapper$2 = "HorizontalScroll_wrapper_2fb60496",
   wrapper__left = "HorizontalScroll_wrapper__left_adacfff",
   wrapper__right = "HorizontalScroll_wrapper__right_a6825027",
   wrapper__both = "HorizontalScroll_wrapper__both_7917ea88",
   defaultScrollArea = "HorizontalScroll_defaultScrollArea_a5c0f45",
-  fadeIn$82 = "HorizontalScroll_fadeIn_176a4720",
-  fadeInThreeQuarters$82 = "HorizontalScroll_fadeInThreeQuarters_176a4720",
-  fadeInHalf$82 = "HorizontalScroll_fadeInHalf_176a4720",
-  fadeOut$82 = "HorizontalScroll_fadeOut_176a4720",
-  fadeInWithScale$82 = "HorizontalScroll_fadeInWithScale_176a4720",
-  slideUp$82 = "HorizontalScroll_slideUp_176a4720",
-  scale$82 = "HorizontalScroll_scale_176a4720",
-  raysAppearance$82 = "HorizontalScroll_raysAppearance_176a4720",
-  rotate$82 = "HorizontalScroll_rotate_176a4720",
-  glowAppearance$82 = "HorizontalScroll_glowAppearance_176a4720",
-  highlightAppearance$82 = "HorizontalScroll_highlightAppearance_176a4720",
-  blink$82 = "HorizontalScroll_blink_176a4720",
-  slideUpIn$82 = "HorizontalScroll_slideUpIn_176a4720",
+  fadeIn$74 = "HorizontalScroll_fadeIn_176a4720",
+  fadeInThreeQuarters$74 = "HorizontalScroll_fadeInThreeQuarters_176a4720",
+  fadeInHalf$74 = "HorizontalScroll_fadeInHalf_176a4720",
+  fadeOut$74 = "HorizontalScroll_fadeOut_176a4720",
+  fadeInWithScale$74 = "HorizontalScroll_fadeInWithScale_176a4720",
+  slideUp$74 = "HorizontalScroll_slideUp_176a4720",
+  scale$74 = "HorizontalScroll_scale_176a4720",
+  raysAppearance$74 = "HorizontalScroll_raysAppearance_176a4720",
+  rotate$74 = "HorizontalScroll_rotate_176a4720",
+  glowAppearance$74 = "HorizontalScroll_glowAppearance_176a4720",
+  highlightAppearance$74 = "HorizontalScroll_highlightAppearance_176a4720",
+  blink$74 = "HorizontalScroll_blink_176a4720",
+  slideUpIn$74 = "HorizontalScroll_slideUpIn_176a4720",
   horizontal_scroll_module_default = {
-    base: base$71,
+    base: base$63,
     wrapper: wrapper$2,
     wrapper__left: wrapper__left,
     wrapper__right: wrapper__right,
     wrapper__both: wrapper__both,
     defaultScrollArea: defaultScrollArea,
-    fadeIn: fadeIn$82,
-    fadeInThreeQuarters: fadeInThreeQuarters$82,
-    fadeInHalf: fadeInHalf$82,
-    fadeOut: fadeOut$82,
-    fadeInWithScale: fadeInWithScale$82,
-    slideUp: slideUp$82,
-    scale: scale$82,
-    raysAppearance: raysAppearance$82,
-    rotate: rotate$82,
+    fadeIn: fadeIn$74,
+    fadeInThreeQuarters: fadeInThreeQuarters$74,
+    fadeInHalf: fadeInHalf$74,
+    fadeOut: fadeOut$74,
+    fadeInWithScale: fadeInWithScale$74,
+    slideUp: slideUp$74,
+    scale: scale$74,
+    raysAppearance: raysAppearance$74,
+    rotate: rotate$74,
     "reverse-rotate": "HorizontalScroll_reverse-rotate_176a4720",
-    glowAppearance: glowAppearance$82,
-    highlightAppearance: highlightAppearance$82,
-    blink: blink$82,
-    slideUpIn: slideUpIn$82,
+    glowAppearance: glowAppearance$74,
+    highlightAppearance: highlightAppearance$74,
+    blink: blink$74,
+    slideUpIn: slideUpIn$74,
   },
   DefaultScroll$1 = ({
     children: e,
@@ -31987,7 +33214,7 @@ function useScrollByDragElements(e, t, n, r) {
 function useHorizontalDrag(e, t) {
   return useScrollByDragElements(e, scrollOrientations.horizontal, t);
 }
-function Base$32({ settings: e, children: t }) {
+function Base$31({ settings: e, children: t }) {
   const n = useApi$1({ settings: e }),
     r = (0, import_react.useMemo)(() => ({ api: n }), [n]);
   return (0, import_jsx_runtime.jsx)(Context$5.Provider, { value: r, children: t });
@@ -32013,49 +33240,49 @@ var DEFAULT_VERTICAL_API_CONFIG = {
   },
   useApi = createApiHook(DEFAULT_VERTICAL_API_CONFIG),
   rail = "VerticalBar_rail_3d663c9",
-  base$70 = "VerticalBar_7187fa00",
+  base$62 = "VerticalBar_7187fa00",
   track = "VerticalBar_track_ff482708",
   rail__top = "VerticalBar_rail__top_ee531f43",
   rail__bottom = "VerticalBar_rail__bottom_3eaa33b1",
   button__bottom = "VerticalBar_button__bottom_6880f123",
   button__top = "VerticalBar_button__top_b8383775",
   button$2 = "VerticalBar_button_7b0e4aca",
-  fadeIn$81 = "VerticalBar_fadeIn_84418917",
-  fadeInThreeQuarters$81 = "VerticalBar_fadeInThreeQuarters_84418917",
-  fadeInHalf$81 = "VerticalBar_fadeInHalf_84418917",
-  fadeOut$81 = "VerticalBar_fadeOut_84418917",
-  fadeInWithScale$81 = "VerticalBar_fadeInWithScale_84418917",
-  slideUp$81 = "VerticalBar_slideUp_84418917",
-  scale$81 = "VerticalBar_scale_84418917",
-  raysAppearance$81 = "VerticalBar_raysAppearance_84418917",
-  rotate$81 = "VerticalBar_rotate_84418917",
-  glowAppearance$81 = "VerticalBar_glowAppearance_84418917",
-  highlightAppearance$81 = "VerticalBar_highlightAppearance_84418917",
-  blink$81 = "VerticalBar_blink_84418917",
-  slideUpIn$81 = "VerticalBar_slideUpIn_84418917",
+  fadeIn$73 = "VerticalBar_fadeIn_84418917",
+  fadeInThreeQuarters$73 = "VerticalBar_fadeInThreeQuarters_84418917",
+  fadeInHalf$73 = "VerticalBar_fadeInHalf_84418917",
+  fadeOut$73 = "VerticalBar_fadeOut_84418917",
+  fadeInWithScale$73 = "VerticalBar_fadeInWithScale_84418917",
+  slideUp$73 = "VerticalBar_slideUp_84418917",
+  scale$73 = "VerticalBar_scale_84418917",
+  raysAppearance$73 = "VerticalBar_raysAppearance_84418917",
+  rotate$73 = "VerticalBar_rotate_84418917",
+  glowAppearance$73 = "VerticalBar_glowAppearance_84418917",
+  highlightAppearance$73 = "VerticalBar_highlightAppearance_84418917",
+  blink$73 = "VerticalBar_blink_84418917",
+  slideUpIn$73 = "VerticalBar_slideUpIn_84418917",
   vertical_bar_module_default = {
     rail: rail,
-    base: base$70,
+    base: base$62,
     track: track,
     rail__top: rail__top,
     rail__bottom: rail__bottom,
     button__bottom: button__bottom,
     button__top: button__top,
     button: button$2,
-    fadeIn: fadeIn$81,
-    fadeInThreeQuarters: fadeInThreeQuarters$81,
-    fadeInHalf: fadeInHalf$81,
-    fadeOut: fadeOut$81,
-    fadeInWithScale: fadeInWithScale$81,
-    slideUp: slideUp$81,
-    scale: scale$81,
-    raysAppearance: raysAppearance$81,
-    rotate: rotate$81,
+    fadeIn: fadeIn$73,
+    fadeInThreeQuarters: fadeInThreeQuarters$73,
+    fadeInHalf: fadeInHalf$73,
+    fadeOut: fadeOut$73,
+    fadeInWithScale: fadeInWithScale$73,
+    slideUp: slideUp$73,
+    scale: scale$73,
+    raysAppearance: raysAppearance$73,
+    rotate: rotate$73,
     "reverse-rotate": "VerticalBar_reverse-rotate_84418917",
-    glowAppearance: glowAppearance$81,
-    highlightAppearance: highlightAppearance$81,
-    blink: blink$81,
-    slideUpIn: slideUpIn$81,
+    glowAppearance: glowAppearance$73,
+    highlightAppearance: highlightAppearance$73,
+    blink: blink$73,
+    slideUpIn: slideUpIn$73,
   },
   THUMB_TO_RAIL_OFFSET = 5,
   THUMB_STYLES = {
@@ -32185,19 +33412,19 @@ var DEFAULT_VERTICAL_API_CONFIG = {
   defaultScroll = "VerticalScroll_defaultScroll_c69fa70e",
   bar = "VerticalScroll_bar_c5afe570",
   area = "VerticalScroll_area_a3c0086a",
-  fadeIn$80 = "VerticalScroll_fadeIn_29606297",
-  fadeInThreeQuarters$80 = "VerticalScroll_fadeInThreeQuarters_29606297",
-  fadeInHalf$80 = "VerticalScroll_fadeInHalf_29606297",
-  fadeOut$80 = "VerticalScroll_fadeOut_29606297",
-  fadeInWithScale$80 = "VerticalScroll_fadeInWithScale_29606297",
-  slideUp$80 = "VerticalScroll_slideUp_29606297",
-  scale$80 = "VerticalScroll_scale_29606297",
-  raysAppearance$80 = "VerticalScroll_raysAppearance_29606297",
-  rotate$80 = "VerticalScroll_rotate_29606297",
-  glowAppearance$80 = "VerticalScroll_glowAppearance_29606297",
-  highlightAppearance$80 = "VerticalScroll_highlightAppearance_29606297",
-  blink$80 = "VerticalScroll_blink_29606297",
-  slideUpIn$80 = "VerticalScroll_slideUpIn_29606297",
+  fadeIn$72 = "VerticalScroll_fadeIn_29606297",
+  fadeInThreeQuarters$72 = "VerticalScroll_fadeInThreeQuarters_29606297",
+  fadeInHalf$72 = "VerticalScroll_fadeInHalf_29606297",
+  fadeOut$72 = "VerticalScroll_fadeOut_29606297",
+  fadeInWithScale$72 = "VerticalScroll_fadeInWithScale_29606297",
+  slideUp$72 = "VerticalScroll_slideUp_29606297",
+  scale$72 = "VerticalScroll_scale_29606297",
+  raysAppearance$72 = "VerticalScroll_raysAppearance_29606297",
+  rotate$72 = "VerticalScroll_rotate_29606297",
+  glowAppearance$72 = "VerticalScroll_glowAppearance_29606297",
+  highlightAppearance$72 = "VerticalScroll_highlightAppearance_29606297",
+  blink$72 = "VerticalScroll_blink_29606297",
+  slideUpIn$72 = "VerticalScroll_slideUpIn_29606297",
   vertical_scroll_module_default = {
     content: content$12,
     content__top: content__top,
@@ -32206,20 +33433,20 @@ var DEFAULT_VERTICAL_API_CONFIG = {
     defaultScroll: defaultScroll,
     bar: bar,
     area: area,
-    fadeIn: fadeIn$80,
-    fadeInThreeQuarters: fadeInThreeQuarters$80,
-    fadeInHalf: fadeInHalf$80,
-    fadeOut: fadeOut$80,
-    fadeInWithScale: fadeInWithScale$80,
-    slideUp: slideUp$80,
-    scale: scale$80,
-    raysAppearance: raysAppearance$80,
-    rotate: rotate$80,
+    fadeIn: fadeIn$72,
+    fadeInThreeQuarters: fadeInThreeQuarters$72,
+    fadeInHalf: fadeInHalf$72,
+    fadeOut: fadeOut$72,
+    fadeInWithScale: fadeInWithScale$72,
+    slideUp: slideUp$72,
+    scale: scale$72,
+    raysAppearance: raysAppearance$72,
+    rotate: rotate$72,
     "reverse-rotate": "VerticalScroll_reverse-rotate_29606297",
-    glowAppearance: glowAppearance$80,
-    highlightAppearance: highlightAppearance$80,
-    blink: blink$80,
-    slideUpIn: slideUpIn$80,
+    glowAppearance: glowAppearance$72,
+    highlightAppearance: highlightAppearance$72,
+    blink: blink$72,
+    slideUpIn: slideUpIn$72,
   },
   DefaultScroll = ({
     children: e,
@@ -32280,7 +33507,7 @@ function MaskArea({ classNames: e, ...t }) {
     },
   });
 }
-function Base$31({ settings: e, children: t }) {
+function Base$30({ settings: e, children: t }) {
   const n = useApi({ settings: e }),
     r = (0, import_react.useMemo)(() => ({ api: n }), [n]);
   return (0, import_jsx_runtime.jsx)(Context$4.Provider, { value: r, children: t });
@@ -32396,7 +33623,7 @@ function Route({ component: e, exact: t }) {
 }
 var states = { default: "default", alert: "alert", error: "error", done: "done" },
   messageTypes = { alert: "alert", error: "error" },
-  types$4 = {
+  types$2 = {
     text: "text",
     password: "password",
     number: "number",
@@ -32404,11 +33631,11 @@ var states = { default: "default", alert: "alert", error: "error", done: "done" 
     email: "email",
     integer: "integer",
   },
-  sizes$18 = { medium: "medium", large: "large" },
+  sizes$15 = { medium: "medium", large: "large" },
   icons = { search: "search" },
   defaultConfig = {
-    type: types$4.text,
-    size: sizes$18.medium,
+    type: types$2.text,
+    size: sizes$15.medium,
     state: states.default,
     disabled: !1,
   },
@@ -32459,7 +33686,7 @@ function useInputInstance({ value: e, size: t, type: n, state: r, disabled: a })
   );
 }
 var disabledOverlay$2 = "Input_disabledOverlay_3e980046",
-  icon$11 = "Input_icon_ed3c6a4a",
+  icon$10 = "Input_icon_ed3c6a4a",
   clearButton = "Input_clearButton_d26b0bd5",
   decoration = "Input_decoration_b561de7a",
   decoration__focused = "Input_decoration__focused_494bd5d6",
@@ -32492,22 +33719,22 @@ var disabledOverlay$2 = "Input_disabledOverlay_3e980046",
   clearButton__largeSize = "Input_clearButton__largeSize_240e111e",
   clearButton__visible = "Input_clearButton__visible_8d3756eb",
   clearButton__upscale = "Input_clearButton__upscale_494bd5d6",
-  fadeIn$79 = "Input_fadeIn_494bd5d6",
-  fadeInThreeQuarters$79 = "Input_fadeInThreeQuarters_494bd5d6",
-  fadeInHalf$79 = "Input_fadeInHalf_494bd5d6",
-  fadeOut$79 = "Input_fadeOut_494bd5d6",
-  fadeInWithScale$79 = "Input_fadeInWithScale_494bd5d6",
-  slideUp$79 = "Input_slideUp_494bd5d6",
-  scale$79 = "Input_scale_494bd5d6",
-  raysAppearance$79 = "Input_raysAppearance_494bd5d6",
-  rotate$79 = "Input_rotate_494bd5d6",
-  glowAppearance$79 = "Input_glowAppearance_494bd5d6",
-  highlightAppearance$79 = "Input_highlightAppearance_494bd5d6",
-  blink$79 = "Input_blink_494bd5d6",
-  slideUpIn$79 = "Input_slideUpIn_494bd5d6",
+  fadeIn$71 = "Input_fadeIn_494bd5d6",
+  fadeInThreeQuarters$71 = "Input_fadeInThreeQuarters_494bd5d6",
+  fadeInHalf$71 = "Input_fadeInHalf_494bd5d6",
+  fadeOut$71 = "Input_fadeOut_494bd5d6",
+  fadeInWithScale$71 = "Input_fadeInWithScale_494bd5d6",
+  slideUp$71 = "Input_slideUp_494bd5d6",
+  scale$71 = "Input_scale_494bd5d6",
+  raysAppearance$71 = "Input_raysAppearance_494bd5d6",
+  rotate$71 = "Input_rotate_494bd5d6",
+  glowAppearance$71 = "Input_glowAppearance_494bd5d6",
+  highlightAppearance$71 = "Input_highlightAppearance_494bd5d6",
+  blink$71 = "Input_blink_494bd5d6",
+  slideUpIn$71 = "Input_slideUpIn_494bd5d6",
   input_module_default = {
     disabledOverlay: disabledOverlay$2,
-    icon: icon$11,
+    icon: icon$10,
     clearButton: clearButton,
     decoration: decoration,
     decoration__focused: decoration__focused,
@@ -32540,20 +33767,20 @@ var disabledOverlay$2 = "Input_disabledOverlay_3e980046",
     clearButton__largeSize: clearButton__largeSize,
     clearButton__visible: clearButton__visible,
     clearButton__upscale: clearButton__upscale,
-    fadeIn: fadeIn$79,
-    fadeInThreeQuarters: fadeInThreeQuarters$79,
-    fadeInHalf: fadeInHalf$79,
-    fadeOut: fadeOut$79,
-    fadeInWithScale: fadeInWithScale$79,
-    slideUp: slideUp$79,
-    scale: scale$79,
-    raysAppearance: raysAppearance$79,
-    rotate: rotate$79,
+    fadeIn: fadeIn$71,
+    fadeInThreeQuarters: fadeInThreeQuarters$71,
+    fadeInHalf: fadeInHalf$71,
+    fadeOut: fadeOut$71,
+    fadeInWithScale: fadeInWithScale$71,
+    slideUp: slideUp$71,
+    scale: scale$71,
+    raysAppearance: raysAppearance$71,
+    rotate: rotate$71,
     "reverse-rotate": "Input_reverse-rotate_494bd5d6",
-    glowAppearance: glowAppearance$79,
-    highlightAppearance: highlightAppearance$79,
-    blink: blink$79,
-    slideUpIn: slideUpIn$79,
+    glowAppearance: glowAppearance$71,
+    highlightAppearance: highlightAppearance$71,
+    blink: blink$71,
+    slideUpIn: slideUpIn$71,
   },
   soundPlayEventTarget$1 = "Input:ClearButton",
   ClearButton = (0, import_react.forwardRef)(function ({ className: e, children: t, ...n }, r) {
@@ -32703,9 +33930,9 @@ var Placeholder = (0, import_react.forwardRef)(function (
           onChange: function (e) {
             if (c) return (e.preventDefault(), void p.current?.blur());
             const { value: t } = e.target;
-            (l === types$4.number
+            (l === types$2.number
               ? (e.target.value = cleanInputNumber(t))
-              : l === types$4.integer && (e.target.value = cleanInputInteger(t)),
+              : l === types$2.integer && (e.target.value = cleanInputInteger(t)),
               i.onChange?.(e));
           },
           onFocus: function (e) {
@@ -32730,7 +33957,7 @@ var Placeholder = (0, import_react.forwardRef)(function (
     });
   }),
   iconsSet = new Set(Object.values(icons)),
-  Icon$1 = (0, import_react.forwardRef)(function ({ className: e, icon: t, children: n, ...r }, a) {
+  Icon = (0, import_react.forwardRef)(function ({ className: e, icon: t, children: n, ...r }, a) {
     const { size: o, focused: i } = useInput(),
       s = useUpscale(void 0, input_module_default.icon__upscale);
     return (0, import_jsx_runtime.jsx)("div", {
@@ -32787,9 +34014,9 @@ var Input = (0, import_react.forwardRef)(function (
     }),
   });
 });
-((Input.types = types$4),
+((Input.types = types$2),
   (Input.messageTypes = messageTypes),
-  (Input.sizes = sizes$18),
+  (Input.sizes = sizes$15),
   (Input.states = states),
   (Input.icons = icons),
   (Input.Provider = Provider),
@@ -32797,61 +34024,61 @@ var Input = (0, import_react.forwardRef)(function (
   (Input.Field = Field),
   (Input.Placeholder = Placeholder),
   (Input.Message = Message),
-  (Input.Icon = Icon$1),
+  (Input.Icon = Icon),
   (Input.ClearButton = ClearButton));
 var toggleThemes = { primary: "primary", custom: "custom" },
   toggleSizes = { extraSmall: "extraSmall", small: "small", medium: "medium" },
-  base$69 = "Toggle_cdf77db0",
+  base$61 = "Toggle_cdf77db0",
   base__fullSizeContent = "Toggle_base__fullSizeContent_1b52d9ec",
   base__activated = "Toggle_base__activated_d584e080",
-  base__disabled$8 = "Toggle_base__disabled_b564a69b",
+  base__disabled$9 = "Toggle_base__disabled_b564a69b",
   background$9 = "Toggle_background_78cd67c0",
   border$7 = "Toggle_border_3d0d0d39",
   bulb = "Toggle_bulb_fe6d0fba",
   overlay$4 = "Toggle_overlay_e2999686",
   content$11 = "Toggle_content_17eff4d2",
-  fadeIn$78 = "Toggle_fadeIn_d584e080",
-  fadeInThreeQuarters$78 = "Toggle_fadeInThreeQuarters_d584e080",
-  fadeInHalf$78 = "Toggle_fadeInHalf_d584e080",
-  fadeOut$78 = "Toggle_fadeOut_d584e080",
-  fadeInWithScale$78 = "Toggle_fadeInWithScale_d584e080",
-  slideUp$78 = "Toggle_slideUp_d584e080",
-  scale$78 = "Toggle_scale_d584e080",
-  raysAppearance$78 = "Toggle_raysAppearance_d584e080",
-  rotate$78 = "Toggle_rotate_d584e080",
-  glowAppearance$78 = "Toggle_glowAppearance_d584e080",
-  highlightAppearance$78 = "Toggle_highlightAppearance_d584e080",
-  blink$78 = "Toggle_blink_d584e080",
-  slideUpIn$78 = "Toggle_slideUpIn_d584e080",
+  fadeIn$70 = "Toggle_fadeIn_d584e080",
+  fadeInThreeQuarters$70 = "Toggle_fadeInThreeQuarters_d584e080",
+  fadeInHalf$70 = "Toggle_fadeInHalf_d584e080",
+  fadeOut$70 = "Toggle_fadeOut_d584e080",
+  fadeInWithScale$70 = "Toggle_fadeInWithScale_d584e080",
+  slideUp$70 = "Toggle_slideUp_d584e080",
+  scale$70 = "Toggle_scale_d584e080",
+  raysAppearance$70 = "Toggle_raysAppearance_d584e080",
+  rotate$70 = "Toggle_rotate_d584e080",
+  glowAppearance$70 = "Toggle_glowAppearance_d584e080",
+  highlightAppearance$70 = "Toggle_highlightAppearance_d584e080",
+  blink$70 = "Toggle_blink_d584e080",
+  slideUpIn$70 = "Toggle_slideUpIn_d584e080",
   toggle_module_default = {
-    base: base$69,
+    base: base$61,
     "base__size-small": "Toggle_base__size-small_b76142a1",
     "base__size-medium": "Toggle_base__size-medium_a0d408f5",
     base__fullSizeContent: base__fullSizeContent,
     "base__theme-primary": "Toggle_base__theme-primary_3e3de333",
     base__activated: base__activated,
-    base__disabled: base__disabled$8,
+    base__disabled: base__disabled$9,
     background: background$9,
     border: border$7,
     bulb: bulb,
     overlay: overlay$4,
     content: content$11,
-    fadeIn: fadeIn$78,
-    fadeInThreeQuarters: fadeInThreeQuarters$78,
-    fadeInHalf: fadeInHalf$78,
-    fadeOut: fadeOut$78,
-    fadeInWithScale: fadeInWithScale$78,
-    slideUp: slideUp$78,
-    scale: scale$78,
-    raysAppearance: raysAppearance$78,
-    rotate: rotate$78,
+    fadeIn: fadeIn$70,
+    fadeInThreeQuarters: fadeInThreeQuarters$70,
+    fadeInHalf: fadeInHalf$70,
+    fadeOut: fadeOut$70,
+    fadeInWithScale: fadeInWithScale$70,
+    slideUp: slideUp$70,
+    scale: scale$70,
+    raysAppearance: raysAppearance$70,
+    rotate: rotate$70,
     "reverse-rotate": "Toggle_reverse-rotate_d584e080",
-    glowAppearance: glowAppearance$78,
-    highlightAppearance: highlightAppearance$78,
-    blink: blink$78,
-    slideUpIn: slideUpIn$78,
+    glowAppearance: glowAppearance$70,
+    highlightAppearance: highlightAppearance$70,
+    blink: blink$70,
+    slideUpIn: slideUpIn$70,
   },
-  Base$30 = defineStyledComponent("Toggle", toggle_module_default.base, {
+  Base$29 = defineStyledComponent("Toggle", toggle_module_default.base, {
     variants: {
       theme: {
         [toggleThemes.primary]: toggle_module_default["base__theme-primary"],
@@ -32869,14 +34096,14 @@ var toggleThemes = { primary: "primary", custom: "custom" },
   }),
   ToggleBase = (0, import_react.forwardRef)(function (e, t) {
     const n = useSounds();
-    return (0, import_jsx_runtime.jsx)(Base$30, {
+    return (0, import_jsx_runtime.jsx)(Base$29, {
       ...e,
       ref: t,
       onMouseEnter: function (t) {
-        (n.play("mouse-enter", { target: Base$30.displayName, original: t }), e.onMouseEnter?.(t));
+        (n.play("mouse-enter", { target: Base$29.displayName, original: t }), e.onMouseEnter?.(t));
       },
       onClick: function (t) {
-        (n.play("click", { target: Base$30.displayName, original: t }), e.onClick?.(t));
+        (n.play("click", { target: Base$29.displayName, original: t }), e.onClick?.(t));
       },
       children: e.children,
     });
@@ -32920,36 +34147,36 @@ var toggleThemes = { primary: "primary", custom: "custom" },
     });
   });
 ((Toggle.themes = toggleThemes), (Toggle.sizes = toggleSizes));
-var base$68 = "VehicleLevel_3c938122",
-  fadeIn$77 = "VehicleLevel_fadeIn_b3bd7071",
-  fadeInThreeQuarters$77 = "VehicleLevel_fadeInThreeQuarters_b3bd7071",
-  fadeInHalf$77 = "VehicleLevel_fadeInHalf_b3bd7071",
-  fadeOut$77 = "VehicleLevel_fadeOut_b3bd7071",
-  fadeInWithScale$77 = "VehicleLevel_fadeInWithScale_b3bd7071",
-  slideUp$77 = "VehicleLevel_slideUp_b3bd7071",
-  scale$77 = "VehicleLevel_scale_b3bd7071",
-  raysAppearance$77 = "VehicleLevel_raysAppearance_b3bd7071",
-  rotate$77 = "VehicleLevel_rotate_b3bd7071",
-  glowAppearance$77 = "VehicleLevel_glowAppearance_b3bd7071",
-  highlightAppearance$77 = "VehicleLevel_highlightAppearance_b3bd7071",
-  blink$77 = "VehicleLevel_blink_b3bd7071",
-  slideUpIn$77 = "VehicleLevel_slideUpIn_b3bd7071",
+var base$60 = "VehicleLevel_3c938122",
+  fadeIn$69 = "VehicleLevel_fadeIn_b3bd7071",
+  fadeInThreeQuarters$69 = "VehicleLevel_fadeInThreeQuarters_b3bd7071",
+  fadeInHalf$69 = "VehicleLevel_fadeInHalf_b3bd7071",
+  fadeOut$69 = "VehicleLevel_fadeOut_b3bd7071",
+  fadeInWithScale$69 = "VehicleLevel_fadeInWithScale_b3bd7071",
+  slideUp$69 = "VehicleLevel_slideUp_b3bd7071",
+  scale$69 = "VehicleLevel_scale_b3bd7071",
+  raysAppearance$69 = "VehicleLevel_raysAppearance_b3bd7071",
+  rotate$69 = "VehicleLevel_rotate_b3bd7071",
+  glowAppearance$69 = "VehicleLevel_glowAppearance_b3bd7071",
+  highlightAppearance$69 = "VehicleLevel_highlightAppearance_b3bd7071",
+  blink$69 = "VehicleLevel_blink_b3bd7071",
+  slideUpIn$69 = "VehicleLevel_slideUpIn_b3bd7071",
   vehicle_level_module_default = {
-    base: base$68,
-    fadeIn: fadeIn$77,
-    fadeInThreeQuarters: fadeInThreeQuarters$77,
-    fadeInHalf: fadeInHalf$77,
-    fadeOut: fadeOut$77,
-    fadeInWithScale: fadeInWithScale$77,
-    slideUp: slideUp$77,
-    scale: scale$77,
-    raysAppearance: raysAppearance$77,
-    rotate: rotate$77,
+    base: base$60,
+    fadeIn: fadeIn$69,
+    fadeInThreeQuarters: fadeInThreeQuarters$69,
+    fadeInHalf: fadeInHalf$69,
+    fadeOut: fadeOut$69,
+    fadeInWithScale: fadeInWithScale$69,
+    slideUp: slideUp$69,
+    scale: scale$69,
+    raysAppearance: raysAppearance$69,
+    rotate: rotate$69,
     "reverse-rotate": "VehicleLevel_reverse-rotate_b3bd7071",
-    glowAppearance: glowAppearance$77,
-    highlightAppearance: highlightAppearance$77,
-    blink: blink$77,
-    slideUpIn: slideUpIn$77,
+    glowAppearance: glowAppearance$69,
+    highlightAppearance: highlightAppearance$69,
+    blink: blink$69,
+    slideUpIn: slideUpIn$69,
   },
   numberTypes = { arabic: "arabic", roman: "roman" };
 function getLevelType(e, t) {
@@ -32966,73 +34193,16 @@ var VehicleLevel = (0, import_react.forwardRef)(function ({ value: e, numberType
   });
 });
 VehicleLevel.numberTypes = numberTypes;
-var base$67 = "VehicleRole_e70537d3",
-  icon__x16x16$1 = "VehicleRole_icon__x16x16_f444f190",
-  icon__x24x24$1 = "VehicleRole_icon__x24x24_cc02d077",
-  icon__x32x32$1 = "VehicleRole_icon__x32x32_2180a099",
-  icon__x48x48$1 = "VehicleRole_icon__x48x48_2a01e86c",
-  fadeIn$76 = "VehicleRole_fadeIn_741b56a9",
-  fadeInThreeQuarters$76 = "VehicleRole_fadeInThreeQuarters_741b56a9",
-  fadeInHalf$76 = "VehicleRole_fadeInHalf_741b56a9",
-  fadeOut$76 = "VehicleRole_fadeOut_741b56a9",
-  fadeInWithScale$76 = "VehicleRole_fadeInWithScale_741b56a9",
-  slideUp$76 = "VehicleRole_slideUp_741b56a9",
-  scale$76 = "VehicleRole_scale_741b56a9",
-  raysAppearance$76 = "VehicleRole_raysAppearance_741b56a9",
-  rotate$76 = "VehicleRole_rotate_741b56a9",
-  glowAppearance$76 = "VehicleRole_glowAppearance_741b56a9",
-  highlightAppearance$76 = "VehicleRole_highlightAppearance_741b56a9",
-  blink$76 = "VehicleRole_blink_741b56a9",
-  slideUpIn$76 = "VehicleRole_slideUpIn_741b56a9",
-  vehicle_role_module_default = {
-    base: base$67,
-    icon__x16x16: icon__x16x16$1,
-    icon__x24x24: icon__x24x24$1,
-    icon__x32x32: icon__x32x32$1,
-    icon__x48x48: icon__x48x48$1,
-    fadeIn: fadeIn$76,
-    fadeInThreeQuarters: fadeInThreeQuarters$76,
-    fadeInHalf: fadeInHalf$76,
-    fadeOut: fadeOut$76,
-    fadeInWithScale: fadeInWithScale$76,
-    slideUp: slideUp$76,
-    scale: scale$76,
-    raysAppearance: raysAppearance$76,
-    rotate: rotate$76,
-    "reverse-rotate": "VehicleRole_reverse-rotate_741b56a9",
-    glowAppearance: glowAppearance$76,
-    highlightAppearance: highlightAppearance$76,
-    blink: blink$76,
-    slideUpIn: slideUpIn$76,
-  },
-  sizes$17 = { x16x16: "x16x16", x24x24: "x24x24", x32x32: "x32x32", x48x48: "x48x48" },
-  images$2 = resources.resolve("images"),
-  VehicleRole = (0, import_react.forwardRef)(function (
-    { roleKey: e, size: t = sizes$17.x24x24, classNames: n, ...r },
-    a,
-  ) {
-    const o = useUpscale(t, sizes$17.x32x32);
-    return (0, import_jsx_runtime.jsx)("div", {
-      ...r,
-      ref: a,
-      className: clsx(vehicle_role_module_default.base, n?.base),
-      children: (0, import_jsx_runtime.jsx)("img", {
-        className: clsx(vehicle_role_module_default[`icon__${t}`], n?.icon),
-        src: images$2.readOrEmpty(`vehicleRoles.${o}.${e}`),
-      }),
-    });
-  });
-VehicleRole.sizes = sizes$17;
-var sizes$16 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "x96x96" },
+var sizes$14 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "x96x96" },
   upscaledSizes = { x24x24: "x64x64", x48x48: "x96x96", x64x64: "x96x96", x96x96: "x96x96" },
   mapTypes = {
-    [types$5.lightTank]: "light_tank",
-    [types$5.mediumTank]: "medium_tank",
-    [types$5.heavyTank]: "heavy_tank",
-    [types$5.SPG]: "spg",
-    [types$5["AT-SPG"]]: "tank_destroyer",
+    [types$3.lightTank]: "light_tank",
+    [types$3.mediumTank]: "medium_tank",
+    [types$3.heavyTank]: "heavy_tank",
+    [types$3.SPG]: "spg",
+    [types$3["AT-SPG"]]: "tank_destroyer",
   },
-  base$66 = "VehicleType_30b4aab0",
+  base$59 = "VehicleType_30b4aab0",
   base__x24x24 = "VehicleType_base__x24x24_a3dc7aa3",
   base__x48x48 = "VehicleType_base__x48x48_cb59f57a",
   base__x64x64 = "VehicleType_base__x64x64_bb9b890",
@@ -33041,22 +34211,22 @@ var sizes$16 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "
   base__premium__x48x48 = "VehicleType_base__premium__x48x48_e19c5d21",
   base__premium__x64x64 = "VehicleType_base__premium__x64x64_ba9a2a05",
   base__premium__x96x96 = "VehicleType_base__premium__x96x96_d837a523",
-  icon$10 = "VehicleType_icon_b15d2628",
-  fadeIn$75 = "VehicleType_fadeIn_4e0d61e4",
-  fadeInThreeQuarters$75 = "VehicleType_fadeInThreeQuarters_4e0d61e4",
-  fadeInHalf$75 = "VehicleType_fadeInHalf_4e0d61e4",
-  fadeOut$75 = "VehicleType_fadeOut_4e0d61e4",
-  fadeInWithScale$75 = "VehicleType_fadeInWithScale_4e0d61e4",
-  slideUp$75 = "VehicleType_slideUp_4e0d61e4",
-  scale$75 = "VehicleType_scale_4e0d61e4",
-  raysAppearance$75 = "VehicleType_raysAppearance_4e0d61e4",
-  rotate$75 = "VehicleType_rotate_4e0d61e4",
-  glowAppearance$75 = "VehicleType_glowAppearance_4e0d61e4",
-  highlightAppearance$75 = "VehicleType_highlightAppearance_4e0d61e4",
-  blink$75 = "VehicleType_blink_4e0d61e4",
-  slideUpIn$75 = "VehicleType_slideUpIn_4e0d61e4",
+  icon$9 = "VehicleType_icon_b15d2628",
+  fadeIn$68 = "VehicleType_fadeIn_4e0d61e4",
+  fadeInThreeQuarters$68 = "VehicleType_fadeInThreeQuarters_4e0d61e4",
+  fadeInHalf$68 = "VehicleType_fadeInHalf_4e0d61e4",
+  fadeOut$68 = "VehicleType_fadeOut_4e0d61e4",
+  fadeInWithScale$68 = "VehicleType_fadeInWithScale_4e0d61e4",
+  slideUp$68 = "VehicleType_slideUp_4e0d61e4",
+  scale$68 = "VehicleType_scale_4e0d61e4",
+  raysAppearance$68 = "VehicleType_raysAppearance_4e0d61e4",
+  rotate$68 = "VehicleType_rotate_4e0d61e4",
+  glowAppearance$68 = "VehicleType_glowAppearance_4e0d61e4",
+  highlightAppearance$68 = "VehicleType_highlightAppearance_4e0d61e4",
+  blink$68 = "VehicleType_blink_4e0d61e4",
+  slideUpIn$68 = "VehicleType_slideUpIn_4e0d61e4",
   vehicle_type_module_default = {
-    base: base$66,
+    base: base$59,
     base__x24x24: base__x24x24,
     base__x48x48: base__x48x48,
     base__x64x64: base__x64x64,
@@ -33065,27 +34235,27 @@ var sizes$16 = { x24x24: "x24x24", x48x48: "x48x48", x64x64: "x64x64", x96x96: "
     base__premium__x48x48: base__premium__x48x48,
     base__premium__x64x64: base__premium__x64x64,
     base__premium__x96x96: base__premium__x96x96,
-    icon: icon$10,
-    fadeIn: fadeIn$75,
-    fadeInThreeQuarters: fadeInThreeQuarters$75,
-    fadeInHalf: fadeInHalf$75,
-    fadeOut: fadeOut$75,
-    fadeInWithScale: fadeInWithScale$75,
-    slideUp: slideUp$75,
-    scale: scale$75,
-    raysAppearance: raysAppearance$75,
-    rotate: rotate$75,
+    icon: icon$9,
+    fadeIn: fadeIn$68,
+    fadeInThreeQuarters: fadeInThreeQuarters$68,
+    fadeInHalf: fadeInHalf$68,
+    fadeOut: fadeOut$68,
+    fadeInWithScale: fadeInWithScale$68,
+    slideUp: slideUp$68,
+    scale: scale$68,
+    raysAppearance: raysAppearance$68,
+    rotate: rotate$68,
     "reverse-rotate": "VehicleType_reverse-rotate_4e0d61e4",
-    glowAppearance: glowAppearance$75,
-    highlightAppearance: highlightAppearance$75,
-    blink: blink$75,
-    slideUpIn: slideUpIn$75,
+    glowAppearance: glowAppearance$68,
+    highlightAppearance: highlightAppearance$68,
+    blink: blink$68,
+    slideUpIn: slideUpIn$68,
   },
   VehicleType = (0, import_react.forwardRef)(function (
-    { type: e, size: t = sizes$16.x48x48, premium: n = !1, fit: r = "contain", ...a },
+    { type: e, size: t = sizes$14.x48x48, premium: n = !1, fit: r = "contain", ...a },
     o,
   ) {
-    const i = useUpscale(sizes$16[t], upscaledSizes[t]);
+    const i = useUpscale(sizes$14[t], upscaledSizes[t]);
     return (0, import_jsx_runtime.jsx)(Image$1, {
       ...a,
       ref: o,
@@ -33128,37 +34298,37 @@ function createOptionalDLProvider(e, t) {
       : n.children;
   };
 }
-((VehicleType.types = types$5), (VehicleType.sizes = sizes$16));
-var base$65 = "AnimatedDetails_c70d3863",
-  fadeIn$74 = "AnimatedDetails_fadeIn_6ce3d8ac",
-  fadeInThreeQuarters$74 = "AnimatedDetails_fadeInThreeQuarters_6ce3d8ac",
-  fadeInHalf$74 = "AnimatedDetails_fadeInHalf_6ce3d8ac",
-  fadeOut$74 = "AnimatedDetails_fadeOut_6ce3d8ac",
-  fadeInWithScale$74 = "AnimatedDetails_fadeInWithScale_6ce3d8ac",
-  slideUp$74 = "AnimatedDetails_slideUp_6ce3d8ac",
-  scale$74 = "AnimatedDetails_scale_6ce3d8ac",
-  raysAppearance$74 = "AnimatedDetails_raysAppearance_6ce3d8ac",
-  rotate$74 = "AnimatedDetails_rotate_6ce3d8ac",
-  glowAppearance$74 = "AnimatedDetails_glowAppearance_6ce3d8ac",
-  highlightAppearance$74 = "AnimatedDetails_highlightAppearance_6ce3d8ac",
-  blink$74 = "AnimatedDetails_blink_6ce3d8ac",
-  slideUpIn$74 = "AnimatedDetails_slideUpIn_6ce3d8ac",
+((VehicleType.types = types$3), (VehicleType.sizes = sizes$14));
+var base$58 = "AnimatedDetails_c70d3863",
+  fadeIn$67 = "AnimatedDetails_fadeIn_6ce3d8ac",
+  fadeInThreeQuarters$67 = "AnimatedDetails_fadeInThreeQuarters_6ce3d8ac",
+  fadeInHalf$67 = "AnimatedDetails_fadeInHalf_6ce3d8ac",
+  fadeOut$67 = "AnimatedDetails_fadeOut_6ce3d8ac",
+  fadeInWithScale$67 = "AnimatedDetails_fadeInWithScale_6ce3d8ac",
+  slideUp$67 = "AnimatedDetails_slideUp_6ce3d8ac",
+  scale$67 = "AnimatedDetails_scale_6ce3d8ac",
+  raysAppearance$67 = "AnimatedDetails_raysAppearance_6ce3d8ac",
+  rotate$67 = "AnimatedDetails_rotate_6ce3d8ac",
+  glowAppearance$67 = "AnimatedDetails_glowAppearance_6ce3d8ac",
+  highlightAppearance$67 = "AnimatedDetails_highlightAppearance_6ce3d8ac",
+  blink$67 = "AnimatedDetails_blink_6ce3d8ac",
+  slideUpIn$67 = "AnimatedDetails_slideUpIn_6ce3d8ac",
   animated_details_module_default = {
-    base: base$65,
-    fadeIn: fadeIn$74,
-    fadeInThreeQuarters: fadeInThreeQuarters$74,
-    fadeInHalf: fadeInHalf$74,
-    fadeOut: fadeOut$74,
-    fadeInWithScale: fadeInWithScale$74,
-    slideUp: slideUp$74,
-    scale: scale$74,
-    raysAppearance: raysAppearance$74,
-    rotate: rotate$74,
+    base: base$58,
+    fadeIn: fadeIn$67,
+    fadeInThreeQuarters: fadeInThreeQuarters$67,
+    fadeInHalf: fadeInHalf$67,
+    fadeOut: fadeOut$67,
+    fadeInWithScale: fadeInWithScale$67,
+    slideUp: slideUp$67,
+    scale: scale$67,
+    raysAppearance: raysAppearance$67,
+    rotate: rotate$67,
     "reverse-rotate": "AnimatedDetails_reverse-rotate_6ce3d8ac",
-    glowAppearance: glowAppearance$74,
-    highlightAppearance: highlightAppearance$74,
-    blink: blink$74,
-    slideUpIn: slideUpIn$74,
+    glowAppearance: glowAppearance$67,
+    highlightAppearance: highlightAppearance$67,
+    blink: blink$67,
+    slideUpIn: slideUpIn$67,
   },
   AnimatedDetails = (0, import_react.forwardRef)(function (
     { opened: e, children: t, className: n, animationSettings: r = {}, ...a },
@@ -33211,36 +34381,36 @@ function useAccordion() {
 }
 var arrow$1 = "Arrow_f1570a91",
   arrow__opened = "Arrow_arrow__opened_134476cd",
-  fadeIn$73 = "Arrow_fadeIn_4d7c987d",
-  fadeInThreeQuarters$73 = "Arrow_fadeInThreeQuarters_4d7c987d",
-  fadeInHalf$73 = "Arrow_fadeInHalf_4d7c987d",
-  fadeOut$73 = "Arrow_fadeOut_4d7c987d",
-  fadeInWithScale$73 = "Arrow_fadeInWithScale_4d7c987d",
-  slideUp$73 = "Arrow_slideUp_4d7c987d",
-  scale$73 = "Arrow_scale_4d7c987d",
-  raysAppearance$73 = "Arrow_raysAppearance_4d7c987d",
-  rotate$73 = "Arrow_rotate_4d7c987d",
-  glowAppearance$73 = "Arrow_glowAppearance_4d7c987d",
-  highlightAppearance$73 = "Arrow_highlightAppearance_4d7c987d",
-  blink$73 = "Arrow_blink_4d7c987d",
-  slideUpIn$73 = "Arrow_slideUpIn_4d7c987d",
+  fadeIn$66 = "Arrow_fadeIn_4d7c987d",
+  fadeInThreeQuarters$66 = "Arrow_fadeInThreeQuarters_4d7c987d",
+  fadeInHalf$66 = "Arrow_fadeInHalf_4d7c987d",
+  fadeOut$66 = "Arrow_fadeOut_4d7c987d",
+  fadeInWithScale$66 = "Arrow_fadeInWithScale_4d7c987d",
+  slideUp$66 = "Arrow_slideUp_4d7c987d",
+  scale$66 = "Arrow_scale_4d7c987d",
+  raysAppearance$66 = "Arrow_raysAppearance_4d7c987d",
+  rotate$66 = "Arrow_rotate_4d7c987d",
+  glowAppearance$66 = "Arrow_glowAppearance_4d7c987d",
+  highlightAppearance$66 = "Arrow_highlightAppearance_4d7c987d",
+  blink$66 = "Arrow_blink_4d7c987d",
+  slideUpIn$66 = "Arrow_slideUpIn_4d7c987d",
   arrow_module_default = {
     arrow: arrow$1,
     arrow__opened: arrow__opened,
-    fadeIn: fadeIn$73,
-    fadeInThreeQuarters: fadeInThreeQuarters$73,
-    fadeInHalf: fadeInHalf$73,
-    fadeOut: fadeOut$73,
-    fadeInWithScale: fadeInWithScale$73,
-    slideUp: slideUp$73,
-    scale: scale$73,
-    raysAppearance: raysAppearance$73,
-    rotate: rotate$73,
+    fadeIn: fadeIn$66,
+    fadeInThreeQuarters: fadeInThreeQuarters$66,
+    fadeInHalf: fadeInHalf$66,
+    fadeOut: fadeOut$66,
+    fadeInWithScale: fadeInWithScale$66,
+    slideUp: slideUp$66,
+    scale: scale$66,
+    raysAppearance: raysAppearance$66,
+    rotate: rotate$66,
     "reverse-rotate": "Arrow_reverse-rotate_4d7c987d",
-    glowAppearance: glowAppearance$73,
-    highlightAppearance: highlightAppearance$73,
-    blink: blink$73,
-    slideUpIn: slideUpIn$73,
+    glowAppearance: glowAppearance$66,
+    highlightAppearance: highlightAppearance$66,
+    blink: blink$66,
+    slideUpIn: slideUpIn$66,
   },
   images$1 = resources.resolve("images"),
   Arrow = (0, import_react.forwardRef)(function (e, t) {
@@ -33261,36 +34431,36 @@ var arrow$1 = "Arrow_f1570a91",
   }),
   content$10 = "Details_content_a5a56462",
   content__opened = "Details_content__opened_cc21f43f",
-  fadeIn$72 = "Details_fadeIn_43c92208",
-  fadeInThreeQuarters$72 = "Details_fadeInThreeQuarters_43c92208",
-  fadeInHalf$72 = "Details_fadeInHalf_43c92208",
-  fadeOut$72 = "Details_fadeOut_43c92208",
-  fadeInWithScale$72 = "Details_fadeInWithScale_43c92208",
-  slideUp$72 = "Details_slideUp_43c92208",
-  scale$72 = "Details_scale_43c92208",
-  raysAppearance$72 = "Details_raysAppearance_43c92208",
-  rotate$72 = "Details_rotate_43c92208",
-  glowAppearance$72 = "Details_glowAppearance_43c92208",
-  highlightAppearance$72 = "Details_highlightAppearance_43c92208",
-  blink$72 = "Details_blink_43c92208",
-  slideUpIn$72 = "Details_slideUpIn_43c92208",
+  fadeIn$65 = "Details_fadeIn_43c92208",
+  fadeInThreeQuarters$65 = "Details_fadeInThreeQuarters_43c92208",
+  fadeInHalf$65 = "Details_fadeInHalf_43c92208",
+  fadeOut$65 = "Details_fadeOut_43c92208",
+  fadeInWithScale$65 = "Details_fadeInWithScale_43c92208",
+  slideUp$65 = "Details_slideUp_43c92208",
+  scale$65 = "Details_scale_43c92208",
+  raysAppearance$65 = "Details_raysAppearance_43c92208",
+  rotate$65 = "Details_rotate_43c92208",
+  glowAppearance$65 = "Details_glowAppearance_43c92208",
+  highlightAppearance$65 = "Details_highlightAppearance_43c92208",
+  blink$65 = "Details_blink_43c92208",
+  slideUpIn$65 = "Details_slideUpIn_43c92208",
   details_module_default = {
     content: content$10,
     content__opened: content__opened,
-    fadeIn: fadeIn$72,
-    fadeInThreeQuarters: fadeInThreeQuarters$72,
-    fadeInHalf: fadeInHalf$72,
-    fadeOut: fadeOut$72,
-    fadeInWithScale: fadeInWithScale$72,
-    slideUp: slideUp$72,
-    scale: scale$72,
-    raysAppearance: raysAppearance$72,
-    rotate: rotate$72,
+    fadeIn: fadeIn$65,
+    fadeInThreeQuarters: fadeInThreeQuarters$65,
+    fadeInHalf: fadeInHalf$65,
+    fadeOut: fadeOut$65,
+    fadeInWithScale: fadeInWithScale$65,
+    slideUp: slideUp$65,
+    scale: scale$65,
+    raysAppearance: raysAppearance$65,
+    rotate: rotate$65,
     "reverse-rotate": "Details_reverse-rotate_43c92208",
-    glowAppearance: glowAppearance$72,
-    highlightAppearance: highlightAppearance$72,
-    blink: blink$72,
-    slideUpIn: slideUpIn$72,
+    glowAppearance: glowAppearance$65,
+    highlightAppearance: highlightAppearance$65,
+    blink: blink$65,
+    slideUpIn: slideUpIn$65,
   },
   Details = (0, import_react.forwardRef)(function (e, t) {
     const { opened: n } = useAccordion();
@@ -33308,38 +34478,38 @@ var arrow$1 = "Arrow_f1570a91",
   background$8 = "Summary_background_48ba2ab7",
   background__scrollable = "Summary_background__scrollable_a41402ee",
   header$1 = "Summary_header_789c868e",
-  fadeIn$71 = "Summary_fadeIn_e35a9ef7",
-  fadeInThreeQuarters$71 = "Summary_fadeInThreeQuarters_e35a9ef7",
-  fadeInHalf$71 = "Summary_fadeInHalf_e35a9ef7",
-  fadeOut$71 = "Summary_fadeOut_e35a9ef7",
-  fadeInWithScale$71 = "Summary_fadeInWithScale_e35a9ef7",
-  slideUp$71 = "Summary_slideUp_e35a9ef7",
-  scale$71 = "Summary_scale_e35a9ef7",
-  raysAppearance$71 = "Summary_raysAppearance_e35a9ef7",
-  rotate$71 = "Summary_rotate_e35a9ef7",
-  glowAppearance$71 = "Summary_glowAppearance_e35a9ef7",
-  highlightAppearance$71 = "Summary_highlightAppearance_e35a9ef7",
-  blink$71 = "Summary_blink_e35a9ef7",
-  slideUpIn$71 = "Summary_slideUpIn_e35a9ef7",
+  fadeIn$64 = "Summary_fadeIn_e35a9ef7",
+  fadeInThreeQuarters$64 = "Summary_fadeInThreeQuarters_e35a9ef7",
+  fadeInHalf$64 = "Summary_fadeInHalf_e35a9ef7",
+  fadeOut$64 = "Summary_fadeOut_e35a9ef7",
+  fadeInWithScale$64 = "Summary_fadeInWithScale_e35a9ef7",
+  slideUp$64 = "Summary_slideUp_e35a9ef7",
+  scale$64 = "Summary_scale_e35a9ef7",
+  raysAppearance$64 = "Summary_raysAppearance_e35a9ef7",
+  rotate$64 = "Summary_rotate_e35a9ef7",
+  glowAppearance$64 = "Summary_glowAppearance_e35a9ef7",
+  highlightAppearance$64 = "Summary_highlightAppearance_e35a9ef7",
+  blink$64 = "Summary_blink_e35a9ef7",
+  slideUpIn$64 = "Summary_slideUpIn_e35a9ef7",
   summary_module_default = {
     headerWrapper: headerWrapper,
     background: background$8,
     background__scrollable: background__scrollable,
     header: header$1,
-    fadeIn: fadeIn$71,
-    fadeInThreeQuarters: fadeInThreeQuarters$71,
-    fadeInHalf: fadeInHalf$71,
-    fadeOut: fadeOut$71,
-    fadeInWithScale: fadeInWithScale$71,
-    slideUp: slideUp$71,
-    scale: scale$71,
-    raysAppearance: raysAppearance$71,
-    rotate: rotate$71,
+    fadeIn: fadeIn$64,
+    fadeInThreeQuarters: fadeInThreeQuarters$64,
+    fadeInHalf: fadeInHalf$64,
+    fadeOut: fadeOut$64,
+    fadeInWithScale: fadeInWithScale$64,
+    slideUp: slideUp$64,
+    scale: scale$64,
+    raysAppearance: raysAppearance$64,
+    rotate: rotate$64,
     "reverse-rotate": "Summary_reverse-rotate_e35a9ef7",
-    glowAppearance: glowAppearance$71,
-    highlightAppearance: highlightAppearance$71,
-    blink: blink$71,
-    slideUpIn: slideUpIn$71,
+    glowAppearance: glowAppearance$64,
+    highlightAppearance: highlightAppearance$64,
+    blink: blink$64,
+    slideUpIn: slideUpIn$64,
   },
   Summary = (0, import_react.forwardRef)(function (
     { children: e, scrollable: t, background: n, ...r },
@@ -33364,36 +34534,36 @@ var arrow$1 = "Arrow_f1570a91",
       ],
     });
   }),
-  base$64 = "Accordion_2b56632",
-  fadeIn$70 = "Accordion_fadeIn_398361b3",
-  fadeInThreeQuarters$70 = "Accordion_fadeInThreeQuarters_398361b3",
-  fadeInHalf$70 = "Accordion_fadeInHalf_398361b3",
-  fadeOut$70 = "Accordion_fadeOut_398361b3",
-  fadeInWithScale$70 = "Accordion_fadeInWithScale_398361b3",
-  slideUp$70 = "Accordion_slideUp_398361b3",
-  scale$70 = "Accordion_scale_398361b3",
-  raysAppearance$70 = "Accordion_raysAppearance_398361b3",
-  rotate$70 = "Accordion_rotate_398361b3",
-  glowAppearance$70 = "Accordion_glowAppearance_398361b3",
-  highlightAppearance$70 = "Accordion_highlightAppearance_398361b3",
-  blink$70 = "Accordion_blink_398361b3",
-  slideUpIn$70 = "Accordion_slideUpIn_398361b3",
+  base$57 = "Accordion_2b56632",
+  fadeIn$63 = "Accordion_fadeIn_398361b3",
+  fadeInThreeQuarters$63 = "Accordion_fadeInThreeQuarters_398361b3",
+  fadeInHalf$63 = "Accordion_fadeInHalf_398361b3",
+  fadeOut$63 = "Accordion_fadeOut_398361b3",
+  fadeInWithScale$63 = "Accordion_fadeInWithScale_398361b3",
+  slideUp$63 = "Accordion_slideUp_398361b3",
+  scale$63 = "Accordion_scale_398361b3",
+  raysAppearance$63 = "Accordion_raysAppearance_398361b3",
+  rotate$63 = "Accordion_rotate_398361b3",
+  glowAppearance$63 = "Accordion_glowAppearance_398361b3",
+  highlightAppearance$63 = "Accordion_highlightAppearance_398361b3",
+  blink$63 = "Accordion_blink_398361b3",
+  slideUpIn$63 = "Accordion_slideUpIn_398361b3",
   accordion_module_default = {
-    base: base$64,
-    fadeIn: fadeIn$70,
-    fadeInThreeQuarters: fadeInThreeQuarters$70,
-    fadeInHalf: fadeInHalf$70,
-    fadeOut: fadeOut$70,
-    fadeInWithScale: fadeInWithScale$70,
-    slideUp: slideUp$70,
-    scale: scale$70,
-    raysAppearance: raysAppearance$70,
-    rotate: rotate$70,
+    base: base$57,
+    fadeIn: fadeIn$63,
+    fadeInThreeQuarters: fadeInThreeQuarters$63,
+    fadeInHalf: fadeInHalf$63,
+    fadeOut: fadeOut$63,
+    fadeInWithScale: fadeInWithScale$63,
+    slideUp: slideUp$63,
+    scale: scale$63,
+    raysAppearance: raysAppearance$63,
+    rotate: rotate$63,
     "reverse-rotate": "Accordion_reverse-rotate_398361b3",
-    glowAppearance: glowAppearance$70,
-    highlightAppearance: highlightAppearance$70,
-    blink: blink$70,
-    slideUpIn: slideUpIn$70,
+    glowAppearance: glowAppearance$63,
+    highlightAppearance: highlightAppearance$63,
+    blink: blink$63,
+    slideUpIn: slideUpIn$63,
   },
   Accordion = (0, import_react.forwardRef)(function ({ opened: e, ...t }, n) {
     return (0, import_jsx_runtime.jsx)(Context$3.Provider, {
@@ -33534,7 +34704,7 @@ var __defProp = Object.defineProperty,
     for (var n in t) __defProp(e, n, { get: t[n], enumerable: !0 });
   },
   globals_exports = {};
-function noop$1() {}
+function noop() {}
 __export(globals_exports, {
   assign: () => assign$1,
   colors: () => colors$1,
@@ -33582,7 +34752,7 @@ var flushCalls = (e, ...t) => flush(e, (e) => e(...t)),
   to,
   colors$1 = null,
   skipAnimation = !1,
-  willAdvance = noop$1,
+  willAdvance = noop,
   assign$1 = (e) => {
     (e.to && (to = e.to),
       e.now && (raf.now = e.now),
@@ -33644,7 +34814,7 @@ function findIndex(e, t) {
   const n = e.findIndex(t);
   return n < 0 ? e.length : n;
 }
-var clamp$1 = (e, t, n) => Math.min(Math.max(n, e), t),
+var clamp = (e, t, n) => Math.min(Math.max(n, e), t),
   colors2 = {
     transparent: 0,
     aliceblue: 4042850303,
@@ -33925,7 +35095,7 @@ var steps =
     (e, t = "end") =>
     (n) => {
       const r = (n = "end" === t ? Math.min(n, 0.999) : Math.max(n, 0.001)) * e;
-      return clamp$1(0, 1, ("end" === t ? Math.floor(r) : Math.ceil(r)) / e);
+      return clamp(0, 1, ("end" === t ? Math.floor(r) : Math.ceil(r)) / e);
     },
   c1 = 1.70158,
   c2 = 1.525 * c1,
@@ -35318,8 +36488,8 @@ async function flushUpdate(e, t, n) {
         props: t,
         state: d,
         actions: {
-          pause: noop$1,
-          resume: noop$1,
+          pause: noop,
+          resume: noop,
           start(t, n) {
             f
               ? (stopAsync(d, e._lastAsyncId), n(getCancelledResult(e)))
@@ -36089,9 +37259,9 @@ var animated = createHost(primitives, {
   directions$1 = { left: "left", right: "right" },
   lengths = { short: "short", medium: "medium", long: "long" },
   iconLength = (e) => (e < 10 ? lengths.short : e < 100 ? lengths.medium : lengths.long),
-  icon$9 = (e, t, n) => ("prestige" === t ? TYPE_PRESTIGE : `${t}.${iconLength(e)}.c_${n}`),
-  base$63 = "VehiclePrestigeLevel_a750cce",
-  icon$8 = "VehiclePrestigeLevel_icon_ef024cc3",
+  icon$8 = (e, t, n) => ("prestige" === t ? TYPE_PRESTIGE : `${t}.${iconLength(e)}.c_${n}`),
+  base$56 = "VehiclePrestigeLevel_a750cce",
+  icon$7 = "VehiclePrestigeLevel_icon_ef024cc3",
   base__left$1 = "VehiclePrestigeLevel_base__left_4426b46c",
   level = "VehiclePrestigeLevel_level_10f410ba",
   level__short = "VehiclePrestigeLevel_level__short_d1939fb1",
@@ -36101,24 +37271,24 @@ var animated = createHost(primitives, {
   base__iron = "VehiclePrestigeLevel_base__iron_4426b46c",
   base__bronze = "VehiclePrestigeLevel_base__bronze_4426b46c",
   base__silver = "VehiclePrestigeLevel_base__silver_4426b46c",
-  base__gold$1 = "VehiclePrestigeLevel_base__gold_4426b46c",
+  base__gold = "VehiclePrestigeLevel_base__gold_4426b46c",
   base__enamel = "VehiclePrestigeLevel_base__enamel_4426b46c",
-  fadeIn$69 = "VehiclePrestigeLevel_fadeIn_4426b46c",
-  fadeInThreeQuarters$69 = "VehiclePrestigeLevel_fadeInThreeQuarters_4426b46c",
-  fadeInHalf$69 = "VehiclePrestigeLevel_fadeInHalf_4426b46c",
-  fadeOut$69 = "VehiclePrestigeLevel_fadeOut_4426b46c",
-  fadeInWithScale$69 = "VehiclePrestigeLevel_fadeInWithScale_4426b46c",
-  slideUp$69 = "VehiclePrestigeLevel_slideUp_4426b46c",
-  scale$69 = "VehiclePrestigeLevel_scale_4426b46c",
-  raysAppearance$69 = "VehiclePrestigeLevel_raysAppearance_4426b46c",
-  rotate$69 = "VehiclePrestigeLevel_rotate_4426b46c",
-  glowAppearance$69 = "VehiclePrestigeLevel_glowAppearance_4426b46c",
-  highlightAppearance$69 = "VehiclePrestigeLevel_highlightAppearance_4426b46c",
-  blink$69 = "VehiclePrestigeLevel_blink_4426b46c",
-  slideUpIn$69 = "VehiclePrestigeLevel_slideUpIn_4426b46c",
+  fadeIn$62 = "VehiclePrestigeLevel_fadeIn_4426b46c",
+  fadeInThreeQuarters$62 = "VehiclePrestigeLevel_fadeInThreeQuarters_4426b46c",
+  fadeInHalf$62 = "VehiclePrestigeLevel_fadeInHalf_4426b46c",
+  fadeOut$62 = "VehiclePrestigeLevel_fadeOut_4426b46c",
+  fadeInWithScale$62 = "VehiclePrestigeLevel_fadeInWithScale_4426b46c",
+  slideUp$62 = "VehiclePrestigeLevel_slideUp_4426b46c",
+  scale$62 = "VehiclePrestigeLevel_scale_4426b46c",
+  raysAppearance$62 = "VehiclePrestigeLevel_raysAppearance_4426b46c",
+  rotate$62 = "VehiclePrestigeLevel_rotate_4426b46c",
+  glowAppearance$62 = "VehiclePrestigeLevel_glowAppearance_4426b46c",
+  highlightAppearance$62 = "VehiclePrestigeLevel_highlightAppearance_4426b46c",
+  blink$62 = "VehiclePrestigeLevel_blink_4426b46c",
+  slideUpIn$62 = "VehiclePrestigeLevel_slideUpIn_4426b46c",
   vehicle_prestige_level_module_default = {
-    base: base$63,
-    icon: icon$8,
+    base: base$56,
+    icon: icon$7,
     base__left: base__left$1,
     level: level,
     level__short: level__short,
@@ -36128,22 +37298,22 @@ var animated = createHost(primitives, {
     base__iron: base__iron,
     base__bronze: base__bronze,
     base__silver: base__silver,
-    base__gold: base__gold$1,
+    base__gold: base__gold,
     base__enamel: base__enamel,
-    fadeIn: fadeIn$69,
-    fadeInThreeQuarters: fadeInThreeQuarters$69,
-    fadeInHalf: fadeInHalf$69,
-    fadeOut: fadeOut$69,
-    fadeInWithScale: fadeInWithScale$69,
-    slideUp: slideUp$69,
-    scale: scale$69,
-    raysAppearance: raysAppearance$69,
-    rotate: rotate$69,
+    fadeIn: fadeIn$62,
+    fadeInThreeQuarters: fadeInThreeQuarters$62,
+    fadeInHalf: fadeInHalf$62,
+    fadeOut: fadeOut$62,
+    fadeInWithScale: fadeInWithScale$62,
+    slideUp: slideUp$62,
+    scale: scale$62,
+    raysAppearance: raysAppearance$62,
+    rotate: rotate$62,
     "reverse-rotate": "VehiclePrestigeLevel_reverse-rotate_4426b46c",
-    glowAppearance: glowAppearance$69,
-    highlightAppearance: highlightAppearance$69,
-    blink: blink$69,
-    slideUpIn: slideUpIn$69,
+    glowAppearance: glowAppearance$62,
+    highlightAppearance: highlightAppearance$62,
+    blink: blink$62,
+    slideUpIn: slideUpIn$62,
   };
 function PrestigeLevel({ level: e, grade: t, type: n, direction: r, classNames: a, ...o }) {
   return e < 1 || "undefined" === n
@@ -36159,7 +37329,7 @@ function PrestigeLevel({ level: e, grade: t, type: n, direction: r, classNames: 
         ),
         children: [
           (0, import_jsx_runtime.jsx)(Image$1, {
-            path: `prestige.tab.${icon$9(e, n, t)}`,
+            path: `prestige.tab.${icon$8(e, n, t)}`,
             className: clsx(vehicle_prestige_level_module_default.icon, a?.icon),
           }),
           "prestige" !== n &&
@@ -36175,40 +37345,40 @@ function PrestigeLevel({ level: e, grade: t, type: n, direction: r, classNames: 
       });
 }
 PrestigeLevel.direction = directions$1;
-var base$62 = "VehicleInfo_1732f1f0",
+var base$55 = "VehicleInfo_1732f1f0",
   name$1 = "VehicleInfo_name_3989ca04",
   name__premium = "VehicleInfo_name__premium_258b3b93",
-  fadeIn$68 = "VehicleInfo_fadeIn_9c9aeed",
-  fadeInThreeQuarters$68 = "VehicleInfo_fadeInThreeQuarters_9c9aeed",
-  fadeInHalf$68 = "VehicleInfo_fadeInHalf_9c9aeed",
-  fadeOut$68 = "VehicleInfo_fadeOut_9c9aeed",
-  fadeInWithScale$68 = "VehicleInfo_fadeInWithScale_9c9aeed",
-  slideUp$68 = "VehicleInfo_slideUp_9c9aeed",
-  scale$68 = "VehicleInfo_scale_9c9aeed",
-  raysAppearance$68 = "VehicleInfo_raysAppearance_9c9aeed",
-  rotate$68 = "VehicleInfo_rotate_9c9aeed",
-  glowAppearance$68 = "VehicleInfo_glowAppearance_9c9aeed",
-  highlightAppearance$68 = "VehicleInfo_highlightAppearance_9c9aeed",
-  blink$68 = "VehicleInfo_blink_9c9aeed",
-  slideUpIn$68 = "VehicleInfo_slideUpIn_9c9aeed",
+  fadeIn$61 = "VehicleInfo_fadeIn_9c9aeed",
+  fadeInThreeQuarters$61 = "VehicleInfo_fadeInThreeQuarters_9c9aeed",
+  fadeInHalf$61 = "VehicleInfo_fadeInHalf_9c9aeed",
+  fadeOut$61 = "VehicleInfo_fadeOut_9c9aeed",
+  fadeInWithScale$61 = "VehicleInfo_fadeInWithScale_9c9aeed",
+  slideUp$61 = "VehicleInfo_slideUp_9c9aeed",
+  scale$61 = "VehicleInfo_scale_9c9aeed",
+  raysAppearance$61 = "VehicleInfo_raysAppearance_9c9aeed",
+  rotate$61 = "VehicleInfo_rotate_9c9aeed",
+  glowAppearance$61 = "VehicleInfo_glowAppearance_9c9aeed",
+  highlightAppearance$61 = "VehicleInfo_highlightAppearance_9c9aeed",
+  blink$61 = "VehicleInfo_blink_9c9aeed",
+  slideUpIn$61 = "VehicleInfo_slideUpIn_9c9aeed",
   vehicle_info_module_default = {
-    base: base$62,
+    base: base$55,
     name: name$1,
     name__premium: name__premium,
-    fadeIn: fadeIn$68,
-    fadeInThreeQuarters: fadeInThreeQuarters$68,
-    fadeInHalf: fadeInHalf$68,
-    fadeOut: fadeOut$68,
-    fadeInWithScale: fadeInWithScale$68,
-    slideUp: slideUp$68,
-    scale: scale$68,
-    raysAppearance: raysAppearance$68,
-    rotate: rotate$68,
+    fadeIn: fadeIn$61,
+    fadeInThreeQuarters: fadeInThreeQuarters$61,
+    fadeInHalf: fadeInHalf$61,
+    fadeOut: fadeOut$61,
+    fadeInWithScale: fadeInWithScale$61,
+    slideUp: slideUp$61,
+    scale: scale$61,
+    raysAppearance: raysAppearance$61,
+    rotate: rotate$61,
     "reverse-rotate": "VehicleInfo_reverse-rotate_9c9aeed",
-    glowAppearance: glowAppearance$68,
-    highlightAppearance: highlightAppearance$68,
-    blink: blink$68,
-    slideUpIn: slideUpIn$68,
+    glowAppearance: glowAppearance$61,
+    highlightAppearance: highlightAppearance$61,
+    blink: blink$61,
+    slideUpIn: slideUpIn$61,
   },
   VehicleName = defineStyledComponent("VehicleName", vehicle_info_module_default.name, {
     variants: { premium: { true: vehicle_info_module_default.name__premium } },
@@ -36243,242 +37413,13 @@ function createTooltipComponent(e, t) {
   (VehicleInfo.Name = VehicleName),
   (VehicleInfo.Role = VehicleRole));
 var Tooltip$1 = createTooltipComponent(useTooltip, "Tooltip"),
-  SimpleTooltip$1 = createTooltipComponent(useSimpleTooltip, "SimpleTooltip"),
+  SimpleTooltip = createTooltipComponent(useSimpleTooltip, "SimpleTooltip"),
   ParamTooltip = createTooltipComponent(useParamTooltipApadter, "ParamsTooltip"),
   WulfTooltip = createTooltipComponent(useWulfTooltipAdapter, "WulfTooltip"),
   SpecialTooltip = createTooltipComponent(useSpecialTooltipAdapter, "SpecialTooltip"),
   BackportTooltip = createTooltipComponent(useBackdropTooltip, "BackportTooltip"),
   BackdropTooltip = BackportTooltip,
-  types$3 = {
-    tankXP: "tankXP",
-    freeXP: "freeXP",
-    credits: "credits",
-    gold: "gold",
-    crystal: "crystal",
-    equipCoin: "equipCoin",
-    stpCoin: "stpcoin",
-    brCoin: "brcoin",
-    eliteXp: "eliteXp",
-    depot: "depot",
-    vehicle: "vehicle",
-    crew: "crew",
-    custom: "custom",
-    xp: "xp",
-    brProgressionToken: "brProgressionToken",
-    battlePassPoints: "battlePassPoints",
-  },
-  currencyTypes = Object.values(types$3),
-  discountTypes = { currency: "currency", experience: "experience", custom: "custom" },
-  sizes$15 = {
-    extraSmall: "extraSmall",
-    small: "small",
-    medium: "medium",
-    large: "large",
-    extraLarge: "extraLarge",
-    xxl: "xxl",
-  },
-  imageSizes$2 = {
-    [sizes$15.extraSmall]: 16,
-    [sizes$15.small]: 24,
-    [sizes$15.medium]: 32,
-    [sizes$15.large]: 48,
-    [sizes$15.extraLarge]: 80,
-    [sizes$15.xxl]: 96,
-  },
-  upscaledImageSizes = {
-    [sizes$15.extraSmall]: 32,
-    [sizes$15.small]: 48,
-    [sizes$15.medium]: 32,
-    [sizes$15.large]: 96,
-    [sizes$15.extraLarge]: 80,
-    [sizes$15.xxl]: 96,
-  },
-  discountSizesConfig = {
-    [sizes$15.extraSmall]: { width: "60rem", height: "36rem" },
-    [sizes$15.small]: { width: "80rem", height: "48rem" },
-    [sizes$15.medium]: { width: "80rem", height: "48rem" },
-    [sizes$15.large]: { width: "106rem", height: "64rem" },
-    [sizes$15.extraLarge]: { width: "140rem", height: "84rem" },
-    [sizes$15.xxl]: { width: "140rem", height: "84rem" },
-  },
-  base$61 = "Currency_72d4be39",
-  base__reverse = "Currency_base__reverse_f12e61b0",
-  base__notEnough = "Currency_base__notEnough_9a7842f",
-  base__credits = "Currency_base__credits_7b9ae721",
-  base__gold = "Currency_base__gold_d6e3cbc",
-  base__freeXP = "Currency_base__freeXP_d29d5a57",
-  base__crystal = "Currency_base__crystal_f830cb47",
-  base__tankXP = "Currency_base__tankXP_1707c68b",
-  fadeIn$67 = "Currency_fadeIn_271064ec",
-  fadeInThreeQuarters$67 = "Currency_fadeInThreeQuarters_271064ec",
-  fadeInHalf$67 = "Currency_fadeInHalf_271064ec",
-  fadeOut$67 = "Currency_fadeOut_271064ec",
-  fadeInWithScale$67 = "Currency_fadeInWithScale_271064ec",
-  slideUp$67 = "Currency_slideUp_271064ec",
-  scale$67 = "Currency_scale_271064ec",
-  raysAppearance$67 = "Currency_raysAppearance_271064ec",
-  rotate$67 = "Currency_rotate_271064ec",
-  glowAppearance$67 = "Currency_glowAppearance_271064ec",
-  highlightAppearance$67 = "Currency_highlightAppearance_271064ec",
-  blink$67 = "Currency_blink_271064ec",
-  slideUpIn$67 = "Currency_slideUpIn_271064ec",
-  currency_module_default = {
-    base: base$61,
-    base__reverse: base__reverse,
-    base__notEnough: base__notEnough,
-    base__credits: base__credits,
-    base__gold: base__gold,
-    base__freeXP: base__freeXP,
-    base__crystal: base__crystal,
-    base__tankXP: base__tankXP,
-    fadeIn: fadeIn$67,
-    fadeInThreeQuarters: fadeInThreeQuarters$67,
-    fadeInHalf: fadeInHalf$67,
-    fadeOut: fadeOut$67,
-    fadeInWithScale: fadeInWithScale$67,
-    slideUp: slideUp$67,
-    scale: scale$67,
-    raysAppearance: raysAppearance$67,
-    rotate: rotate$67,
-    "reverse-rotate": "Currency_reverse-rotate_271064ec",
-    glowAppearance: glowAppearance$67,
-    highlightAppearance: highlightAppearance$67,
-    blink: blink$67,
-    slideUpIn: slideUpIn$67,
-  },
-  intl$2 = resources.resolve("intl"),
-  Base$29 = defineStyledComponent("Currency", currency_module_default.base, {
-    variants: { reverse: { true: currency_module_default.base__reverse } },
-  });
-function formatCurrencyValue(e, t) {
-  const n = t === types$3.gold ? "gold" : "integral";
-  return Array.isArray(e)
-    ? e.map((e) => ("number" == typeof e ? intl$2.formatNumber(n, e) : e))
-    : "number" == typeof e
-      ? intl$2.formatNumber(n, e)
-      : e;
-}
-function Currency({
-  children: e,
-  type: t,
-  className: n,
-  classNames: r,
-  imagePath: a,
-  size: o = sizes$15.small,
-  enough: i = !0,
-  ...s
-}) {
-  const l = imageSizes$2[o],
-    u = `${t}_${l}x${l}`,
-    c = upscaledImageSizes[o],
-    d = `${t}_${c}x${c}`,
-    p = a || currencyTypes.includes(t),
-    f = useUpscale(`library.currency.${u}`, `library.currency.${d}`);
-  return (0, import_jsx_runtime.jsxs)(Base$29, {
-    ...s,
-    className: clsx(
-      r?.base,
-      i ? currency_module_default[`base__${t}`] : currency_module_default.base__notEnough,
-      n,
-    ),
-    children: [
-      p &&
-        (0, import_jsx_runtime.jsx)(Image$1, {
-          width: l,
-          height: l,
-          path: a ?? f,
-          className: r?.icon,
-        }),
-      formatCurrencyValue(e, t),
-    ],
-  });
-}
-((Currency.sizes = sizes$15), (Currency.types = types$3));
-var base$60 = "WithDiscount_b8b3aa7f",
-  discount = "WithDiscount_discount_f7ce1b97",
-  icon$7 = "WithDiscount_icon_a6c57ca8",
-  icon__extraSmall = "WithDiscount_icon__extraSmall_97673105",
-  icon__small$2 = "WithDiscount_icon__small_60ee455a",
-  icon__medium$1 = "WithDiscount_icon__medium_2877fd99",
-  icon__large = "WithDiscount_icon__large_6c06eeb7",
-  icon__extraLarge = "WithDiscount_icon__extraLarge_9d22aa45",
-  icon__xxl = "WithDiscount_icon__xxl_4080bb18",
-  fadeIn$66 = "WithDiscount_fadeIn_60ee455a",
-  fadeInThreeQuarters$66 = "WithDiscount_fadeInThreeQuarters_60ee455a",
-  fadeInHalf$66 = "WithDiscount_fadeInHalf_60ee455a",
-  fadeOut$66 = "WithDiscount_fadeOut_60ee455a",
-  fadeInWithScale$66 = "WithDiscount_fadeInWithScale_60ee455a",
-  slideUp$66 = "WithDiscount_slideUp_60ee455a",
-  scale$66 = "WithDiscount_scale_60ee455a",
-  raysAppearance$66 = "WithDiscount_raysAppearance_60ee455a",
-  rotate$66 = "WithDiscount_rotate_60ee455a",
-  glowAppearance$66 = "WithDiscount_glowAppearance_60ee455a",
-  highlightAppearance$66 = "WithDiscount_highlightAppearance_60ee455a",
-  blink$66 = "WithDiscount_blink_60ee455a",
-  slideUpIn$66 = "WithDiscount_slideUpIn_60ee455a",
-  with_discount_module_default = {
-    base: base$60,
-    discount: discount,
-    icon: icon$7,
-    icon__extraSmall: icon__extraSmall,
-    icon__small: icon__small$2,
-    icon__medium: icon__medium$1,
-    icon__large: icon__large,
-    icon__extraLarge: icon__extraLarge,
-    icon__xxl: icon__xxl,
-    fadeIn: fadeIn$66,
-    fadeInThreeQuarters: fadeInThreeQuarters$66,
-    fadeInHalf: fadeInHalf$66,
-    fadeOut: fadeOut$66,
-    fadeInWithScale: fadeInWithScale$66,
-    slideUp: slideUp$66,
-    scale: scale$66,
-    raysAppearance: raysAppearance$66,
-    rotate: rotate$66,
-    "reverse-rotate": "WithDiscount_reverse-rotate_60ee455a",
-    glowAppearance: glowAppearance$66,
-    highlightAppearance: highlightAppearance$66,
-    blink: blink$66,
-    slideUpIn: slideUpIn$66,
-  };
-function WithDiscount({
-  children: e,
-  imagePath: t,
-  size: n = sizes$15.small,
-  customImageSize: r,
-  type: a,
-  enabled: o = !1,
-  className: i,
-  classNames: s,
-}) {
-  const l = r ?? discountSizesConfig[n];
-  return (0, import_jsx_runtime.jsxs)("div", {
-    className: clsx(with_discount_module_default.base, s?.base, i),
-    children: [
-      e,
-      o &&
-        (0, import_jsx_runtime.jsx)("div", {
-          className: clsx(
-            with_discount_module_default.discount,
-            s?.discount,
-            a === discountTypes.experience && with_discount_module_default.discount__experience,
-          ),
-          children: (0, import_jsx_runtime.jsx)(Image$1, {
-            width: l.width,
-            height: l.height,
-            path:
-              t ?? `library.currency.discount_${a}_${n === sizes$15.xxl ? sizes$15.extraLarge : n}`,
-            className: clsx(
-              with_discount_module_default.icon,
-              s?.icon,
-              with_discount_module_default[`icon__${n}`],
-            ),
-          }),
-        }),
-    ],
-  });
-}
-var CardContext = (0, import_react.createContext)(void 0);
+  CardContext = (0, import_react.createContext)(void 0);
 function useCardContext() {
   const e = (0, import_react.useContext)(CardContext);
   if (!e) throw new Error("Card context must be used only within its provider");
@@ -36508,52 +37449,52 @@ function useCardsWrapperContextOptional() {
   return (0, import_react.useContext)(CardsWrapperContext);
 }
 var CardsWrapperContextProvider = CardsWrapperContext.Provider,
-  base$59 = "Content_8eaaf71a",
+  base$54 = "Content_8eaaf71a",
   content$9 = "Content_ab8563af",
   disabledOverlay$1 = "Content_disabledOverlay_af87c441",
   base__multiple = "Content_base__multiple_da09528a",
-  base__disabled$7 = "Content_base__disabled_da09528a",
+  base__disabled$8 = "Content_base__disabled_da09528a",
   base__hover$1 = "Content_base__hover_da09528a",
   base__selectedHover$1 = "Content_base__selectedHover_da09528a",
   base__selected$1 = "Content_base__selected_da09528a",
   multipleCorner = "Content_multipleCorner_151c26ee",
-  fadeIn$65 = "Content_fadeIn_da09528a",
-  fadeInThreeQuarters$65 = "Content_fadeInThreeQuarters_da09528a",
-  fadeInHalf$65 = "Content_fadeInHalf_da09528a",
-  fadeOut$65 = "Content_fadeOut_da09528a",
-  fadeInWithScale$65 = "Content_fadeInWithScale_da09528a",
-  slideUp$65 = "Content_slideUp_da09528a",
-  scale$65 = "Content_scale_da09528a",
-  raysAppearance$65 = "Content_raysAppearance_da09528a",
-  rotate$65 = "Content_rotate_da09528a",
-  glowAppearance$65 = "Content_glowAppearance_da09528a",
-  highlightAppearance$65 = "Content_highlightAppearance_da09528a",
-  blink$65 = "Content_blink_da09528a",
-  slideUpIn$65 = "Content_slideUpIn_da09528a",
+  fadeIn$60 = "Content_fadeIn_da09528a",
+  fadeInThreeQuarters$60 = "Content_fadeInThreeQuarters_da09528a",
+  fadeInHalf$60 = "Content_fadeInHalf_da09528a",
+  fadeOut$60 = "Content_fadeOut_da09528a",
+  fadeInWithScale$60 = "Content_fadeInWithScale_da09528a",
+  slideUp$60 = "Content_slideUp_da09528a",
+  scale$60 = "Content_scale_da09528a",
+  raysAppearance$60 = "Content_raysAppearance_da09528a",
+  rotate$60 = "Content_rotate_da09528a",
+  glowAppearance$60 = "Content_glowAppearance_da09528a",
+  highlightAppearance$60 = "Content_highlightAppearance_da09528a",
+  blink$60 = "Content_blink_da09528a",
+  slideUpIn$60 = "Content_slideUpIn_da09528a",
   content_module_default = {
-    base: base$59,
+    base: base$54,
     content: content$9,
     disabledOverlay: disabledOverlay$1,
     base__multiple: base__multiple,
-    base__disabled: base__disabled$7,
+    base__disabled: base__disabled$8,
     base__hover: base__hover$1,
     base__selectedHover: base__selectedHover$1,
     base__selected: base__selected$1,
     multipleCorner: multipleCorner,
-    fadeIn: fadeIn$65,
-    fadeInThreeQuarters: fadeInThreeQuarters$65,
-    fadeInHalf: fadeInHalf$65,
-    fadeOut: fadeOut$65,
-    fadeInWithScale: fadeInWithScale$65,
-    slideUp: slideUp$65,
-    scale: scale$65,
-    raysAppearance: raysAppearance$65,
-    rotate: rotate$65,
+    fadeIn: fadeIn$60,
+    fadeInThreeQuarters: fadeInThreeQuarters$60,
+    fadeInHalf: fadeInHalf$60,
+    fadeOut: fadeOut$60,
+    fadeInWithScale: fadeInWithScale$60,
+    slideUp: slideUp$60,
+    scale: scale$60,
+    raysAppearance: raysAppearance$60,
+    rotate: rotate$60,
     "reverse-rotate": "Content_reverse-rotate_da09528a",
-    glowAppearance: glowAppearance$65,
-    highlightAppearance: highlightAppearance$65,
-    blink: blink$65,
-    slideUpIn: slideUpIn$65,
+    glowAppearance: glowAppearance$60,
+    highlightAppearance: highlightAppearance$60,
+    blink: blink$60,
+    slideUpIn: slideUpIn$60,
   },
   MULTIPLE_CORNER_SIZE = 20,
   Base$28 = defineStyledComponent("Content", content_module_default.base, {
@@ -36608,7 +37549,7 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
       })
     );
   },
-  base$58 = "Status_68bd9bc6",
+  base$53 = "Status_68bd9bc6",
   icon$6 = "Status_icon_cef4536",
   base__done$1 = "Status_base__done_35b9a31c",
   base__doneSmall = "Status_base__doneSmall_35b9a31c",
@@ -36620,21 +37561,21 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
   glowInner = "Status_glowInner_f8eb475a",
   blur = "Status_blur_5675b854",
   glowBig = "Status_glowBig_5954041c",
-  fadeIn$64 = "Status_fadeIn_35b9a31c",
-  fadeInThreeQuarters$64 = "Status_fadeInThreeQuarters_35b9a31c",
-  fadeInHalf$64 = "Status_fadeInHalf_35b9a31c",
-  fadeOut$64 = "Status_fadeOut_35b9a31c",
-  fadeInWithScale$64 = "Status_fadeInWithScale_35b9a31c",
-  slideUp$64 = "Status_slideUp_35b9a31c",
-  scale$64 = "Status_scale_35b9a31c",
-  raysAppearance$64 = "Status_raysAppearance_35b9a31c",
-  rotate$64 = "Status_rotate_35b9a31c",
-  glowAppearance$64 = "Status_glowAppearance_35b9a31c",
-  highlightAppearance$64 = "Status_highlightAppearance_35b9a31c",
-  blink$64 = "Status_blink_35b9a31c",
-  slideUpIn$64 = "Status_slideUpIn_35b9a31c",
+  fadeIn$59 = "Status_fadeIn_35b9a31c",
+  fadeInThreeQuarters$59 = "Status_fadeInThreeQuarters_35b9a31c",
+  fadeInHalf$59 = "Status_fadeInHalf_35b9a31c",
+  fadeOut$59 = "Status_fadeOut_35b9a31c",
+  fadeInWithScale$59 = "Status_fadeInWithScale_35b9a31c",
+  slideUp$59 = "Status_slideUp_35b9a31c",
+  scale$59 = "Status_scale_35b9a31c",
+  raysAppearance$59 = "Status_raysAppearance_35b9a31c",
+  rotate$59 = "Status_rotate_35b9a31c",
+  glowAppearance$59 = "Status_glowAppearance_35b9a31c",
+  highlightAppearance$59 = "Status_highlightAppearance_35b9a31c",
+  blink$59 = "Status_blink_35b9a31c",
+  slideUpIn$59 = "Status_slideUpIn_35b9a31c",
   status_module_default = {
-    base: base$58,
+    base: base$53,
     icon: icon$6,
     base__done: base__done$1,
     base__doneSmall: base__doneSmall,
@@ -36646,20 +37587,20 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
     glowInner: glowInner,
     blur: blur,
     glowBig: glowBig,
-    fadeIn: fadeIn$64,
-    fadeInThreeQuarters: fadeInThreeQuarters$64,
-    fadeInHalf: fadeInHalf$64,
-    fadeOut: fadeOut$64,
-    fadeInWithScale: fadeInWithScale$64,
-    slideUp: slideUp$64,
-    scale: scale$64,
-    raysAppearance: raysAppearance$64,
-    rotate: rotate$64,
+    fadeIn: fadeIn$59,
+    fadeInThreeQuarters: fadeInThreeQuarters$59,
+    fadeInHalf: fadeInHalf$59,
+    fadeOut: fadeOut$59,
+    fadeInWithScale: fadeInWithScale$59,
+    slideUp: slideUp$59,
+    scale: scale$59,
+    raysAppearance: raysAppearance$59,
+    rotate: rotate$59,
     "reverse-rotate": "Status_reverse-rotate_35b9a31c",
-    glowAppearance: glowAppearance$64,
-    highlightAppearance: highlightAppearance$64,
-    blink: blink$64,
-    slideUpIn: slideUpIn$64,
+    glowAppearance: glowAppearance$59,
+    highlightAppearance: highlightAppearance$59,
+    blink: blink$59,
+    slideUpIn: slideUpIn$59,
   },
   strings$1 = resources.resolve("strings"),
   Base$27 = defineStyledComponent("Status", status_module_default.base, {
@@ -36715,7 +37656,7 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
       ],
     });
   },
-  base$57 = "Card_f0963ece",
+  base$52 = "Card_f0963ece",
   base__wrapped = "Card_base__wrapped_c6eb8737",
   base__disableMouse = "Card_base__disableMouse_5cd80216",
   base__hover = "Card_base__hover_f4c22d1c",
@@ -36727,21 +37668,21 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
   base__activeHover = "Card_base__activeHover_f4c22d1c",
   base__selectedHover = "Card_base__selectedHover_f4c22d1c",
   centerBorder = "Card_centerBorder_8a0f28ae",
-  fadeIn$63 = "Card_fadeIn_f4c22d1c",
-  fadeInThreeQuarters$63 = "Card_fadeInThreeQuarters_f4c22d1c",
-  fadeInHalf$63 = "Card_fadeInHalf_f4c22d1c",
-  fadeOut$63 = "Card_fadeOut_f4c22d1c",
-  fadeInWithScale$63 = "Card_fadeInWithScale_f4c22d1c",
-  slideUp$63 = "Card_slideUp_f4c22d1c",
-  scale$63 = "Card_scale_f4c22d1c",
-  raysAppearance$63 = "Card_raysAppearance_f4c22d1c",
-  rotate$63 = "Card_rotate_f4c22d1c",
-  glowAppearance$63 = "Card_glowAppearance_f4c22d1c",
-  highlightAppearance$63 = "Card_highlightAppearance_f4c22d1c",
-  blink$63 = "Card_blink_f4c22d1c",
-  slideUpIn$63 = "Card_slideUpIn_f4c22d1c",
+  fadeIn$58 = "Card_fadeIn_f4c22d1c",
+  fadeInThreeQuarters$58 = "Card_fadeInThreeQuarters_f4c22d1c",
+  fadeInHalf$58 = "Card_fadeInHalf_f4c22d1c",
+  fadeOut$58 = "Card_fadeOut_f4c22d1c",
+  fadeInWithScale$58 = "Card_fadeInWithScale_f4c22d1c",
+  slideUp$58 = "Card_slideUp_f4c22d1c",
+  scale$58 = "Card_scale_f4c22d1c",
+  raysAppearance$58 = "Card_raysAppearance_f4c22d1c",
+  rotate$58 = "Card_rotate_f4c22d1c",
+  glowAppearance$58 = "Card_glowAppearance_f4c22d1c",
+  highlightAppearance$58 = "Card_highlightAppearance_f4c22d1c",
+  blink$58 = "Card_blink_f4c22d1c",
+  slideUpIn$58 = "Card_slideUpIn_f4c22d1c",
   card_module_default = {
-    base: base$57,
+    base: base$52,
     base__wrapped: base__wrapped,
     base__disableMouse: base__disableMouse,
     base__hover: base__hover,
@@ -36753,20 +37694,20 @@ var CardsWrapperContextProvider = CardsWrapperContext.Provider,
     base__activeHover: base__activeHover,
     base__selectedHover: base__selectedHover,
     centerBorder: centerBorder,
-    fadeIn: fadeIn$63,
-    fadeInThreeQuarters: fadeInThreeQuarters$63,
-    fadeInHalf: fadeInHalf$63,
-    fadeOut: fadeOut$63,
-    fadeInWithScale: fadeInWithScale$63,
-    slideUp: slideUp$63,
-    scale: scale$63,
-    raysAppearance: raysAppearance$63,
-    rotate: rotate$63,
+    fadeIn: fadeIn$58,
+    fadeInThreeQuarters: fadeInThreeQuarters$58,
+    fadeInHalf: fadeInHalf$58,
+    fadeOut: fadeOut$58,
+    fadeInWithScale: fadeInWithScale$58,
+    slideUp: slideUp$58,
+    scale: scale$58,
+    raysAppearance: raysAppearance$58,
+    rotate: rotate$58,
     "reverse-rotate": "Card_reverse-rotate_f4c22d1c",
-    glowAppearance: glowAppearance$63,
-    highlightAppearance: highlightAppearance$63,
-    blink: blink$63,
-    slideUpIn: slideUpIn$63,
+    glowAppearance: glowAppearance$58,
+    highlightAppearance: highlightAppearance$58,
+    blink: blink$58,
+    slideUpIn: slideUpIn$58,
   },
   Base$26 = defineStyledComponent("Card", card_module_default.base, {
     variants: {
@@ -36971,36 +37912,36 @@ var HORIZONTAL = "H",
   },
   lineInner = "LinesBuilder_lineInner_a52dc157",
   lineOuter = "LinesBuilder_lineOuter_c57514b2",
-  fadeIn$62 = "LinesBuilder_fadeIn_a416ba40",
-  fadeInThreeQuarters$62 = "LinesBuilder_fadeInThreeQuarters_a416ba40",
-  fadeInHalf$62 = "LinesBuilder_fadeInHalf_a416ba40",
-  fadeOut$62 = "LinesBuilder_fadeOut_a416ba40",
-  fadeInWithScale$62 = "LinesBuilder_fadeInWithScale_a416ba40",
-  slideUp$62 = "LinesBuilder_slideUp_a416ba40",
-  scale$62 = "LinesBuilder_scale_a416ba40",
-  raysAppearance$62 = "LinesBuilder_raysAppearance_a416ba40",
-  rotate$62 = "LinesBuilder_rotate_a416ba40",
-  glowAppearance$62 = "LinesBuilder_glowAppearance_a416ba40",
-  highlightAppearance$62 = "LinesBuilder_highlightAppearance_a416ba40",
-  blink$62 = "LinesBuilder_blink_a416ba40",
-  slideUpIn$62 = "LinesBuilder_slideUpIn_a416ba40",
+  fadeIn$57 = "LinesBuilder_fadeIn_a416ba40",
+  fadeInThreeQuarters$57 = "LinesBuilder_fadeInThreeQuarters_a416ba40",
+  fadeInHalf$57 = "LinesBuilder_fadeInHalf_a416ba40",
+  fadeOut$57 = "LinesBuilder_fadeOut_a416ba40",
+  fadeInWithScale$57 = "LinesBuilder_fadeInWithScale_a416ba40",
+  slideUp$57 = "LinesBuilder_slideUp_a416ba40",
+  scale$57 = "LinesBuilder_scale_a416ba40",
+  raysAppearance$57 = "LinesBuilder_raysAppearance_a416ba40",
+  rotate$57 = "LinesBuilder_rotate_a416ba40",
+  glowAppearance$57 = "LinesBuilder_glowAppearance_a416ba40",
+  highlightAppearance$57 = "LinesBuilder_highlightAppearance_a416ba40",
+  blink$57 = "LinesBuilder_blink_a416ba40",
+  slideUpIn$57 = "LinesBuilder_slideUpIn_a416ba40",
   lines_builder_module_default = {
     lineInner: lineInner,
     lineOuter: lineOuter,
-    fadeIn: fadeIn$62,
-    fadeInThreeQuarters: fadeInThreeQuarters$62,
-    fadeInHalf: fadeInHalf$62,
-    fadeOut: fadeOut$62,
-    fadeInWithScale: fadeInWithScale$62,
-    slideUp: slideUp$62,
-    scale: scale$62,
-    raysAppearance: raysAppearance$62,
-    rotate: rotate$62,
+    fadeIn: fadeIn$57,
+    fadeInThreeQuarters: fadeInThreeQuarters$57,
+    fadeInHalf: fadeInHalf$57,
+    fadeOut: fadeOut$57,
+    fadeInWithScale: fadeInWithScale$57,
+    slideUp: slideUp$57,
+    scale: scale$57,
+    raysAppearance: raysAppearance$57,
+    rotate: rotate$57,
     "reverse-rotate": "LinesBuilder_reverse-rotate_a416ba40",
-    glowAppearance: glowAppearance$62,
-    highlightAppearance: highlightAppearance$62,
-    blink: blink$62,
-    slideUpIn: slideUpIn$62,
+    glowAppearance: glowAppearance$57,
+    highlightAppearance: highlightAppearance$57,
+    blink: blink$57,
+    slideUpIn: slideUpIn$57,
   };
 function buildLines(e, t, n) {
   const r = [],
@@ -37065,42 +38006,42 @@ var Lines = (0, import_react.memo)(
       );
     },
   ),
-  base$56 = "CardsWrapper_3b6cc4f6",
+  base$51 = "CardsWrapper_3b6cc4f6",
   card = "CardsWrapper_card_c7fc9ee7",
   centerBorderCommon = "CardsWrapper_centerBorderCommon_b4b27a11",
   outerBorderCommon = "CardsWrapper_outerBorderCommon_f4887371",
-  fadeIn$61 = "CardsWrapper_fadeIn_448219e4",
-  fadeInThreeQuarters$61 = "CardsWrapper_fadeInThreeQuarters_448219e4",
-  fadeInHalf$61 = "CardsWrapper_fadeInHalf_448219e4",
-  fadeOut$61 = "CardsWrapper_fadeOut_448219e4",
-  fadeInWithScale$61 = "CardsWrapper_fadeInWithScale_448219e4",
-  slideUp$61 = "CardsWrapper_slideUp_448219e4",
-  scale$61 = "CardsWrapper_scale_448219e4",
-  raysAppearance$61 = "CardsWrapper_raysAppearance_448219e4",
-  rotate$61 = "CardsWrapper_rotate_448219e4",
-  glowAppearance$61 = "CardsWrapper_glowAppearance_448219e4",
-  highlightAppearance$61 = "CardsWrapper_highlightAppearance_448219e4",
-  blink$61 = "CardsWrapper_blink_448219e4",
-  slideUpIn$61 = "CardsWrapper_slideUpIn_448219e4",
+  fadeIn$56 = "CardsWrapper_fadeIn_448219e4",
+  fadeInThreeQuarters$56 = "CardsWrapper_fadeInThreeQuarters_448219e4",
+  fadeInHalf$56 = "CardsWrapper_fadeInHalf_448219e4",
+  fadeOut$56 = "CardsWrapper_fadeOut_448219e4",
+  fadeInWithScale$56 = "CardsWrapper_fadeInWithScale_448219e4",
+  slideUp$56 = "CardsWrapper_slideUp_448219e4",
+  scale$56 = "CardsWrapper_scale_448219e4",
+  raysAppearance$56 = "CardsWrapper_raysAppearance_448219e4",
+  rotate$56 = "CardsWrapper_rotate_448219e4",
+  glowAppearance$56 = "CardsWrapper_glowAppearance_448219e4",
+  highlightAppearance$56 = "CardsWrapper_highlightAppearance_448219e4",
+  blink$56 = "CardsWrapper_blink_448219e4",
+  slideUpIn$56 = "CardsWrapper_slideUpIn_448219e4",
   cards_wrapper_module_default = {
-    base: base$56,
+    base: base$51,
     card: card,
     centerBorderCommon: centerBorderCommon,
     outerBorderCommon: outerBorderCommon,
-    fadeIn: fadeIn$61,
-    fadeInThreeQuarters: fadeInThreeQuarters$61,
-    fadeInHalf: fadeInHalf$61,
-    fadeOut: fadeOut$61,
-    fadeInWithScale: fadeInWithScale$61,
-    slideUp: slideUp$61,
-    scale: scale$61,
-    raysAppearance: raysAppearance$61,
-    rotate: rotate$61,
+    fadeIn: fadeIn$56,
+    fadeInThreeQuarters: fadeInThreeQuarters$56,
+    fadeInHalf: fadeInHalf$56,
+    fadeOut: fadeOut$56,
+    fadeInWithScale: fadeInWithScale$56,
+    slideUp: slideUp$56,
+    scale: scale$56,
+    raysAppearance: raysAppearance$56,
+    rotate: rotate$56,
     "reverse-rotate": "CardsWrapper_reverse-rotate_448219e4",
-    glowAppearance: glowAppearance$61,
-    highlightAppearance: highlightAppearance$61,
-    blink: blink$61,
-    slideUpIn: slideUpIn$61,
+    glowAppearance: glowAppearance$56,
+    highlightAppearance: highlightAppearance$56,
+    blink: blink$56,
+    slideUpIn: slideUpIn$56,
   },
   Base$25 = defineStyledComponent("CardsWrapper", cards_wrapper_module_default.base),
   CardsWrapper = (0, import_react.forwardRef)(function (
@@ -37179,23 +38120,23 @@ var Lines = (0, import_react.memo)(
     }),
   ),
   statusTypes = { done: "done", locked: "locked", alert: "alert" },
-  base$55 = "Discount_bbbebfd",
+  base$50 = "Discount_bbbebfd",
   percent = "Discount_percent_b7ab402",
-  fadeIn$60 = "Discount_fadeIn_4a3faf4f",
-  fadeInThreeQuarters$60 = "Discount_fadeInThreeQuarters_4a3faf4f",
-  fadeInHalf$60 = "Discount_fadeInHalf_4a3faf4f",
-  fadeOut$60 = "Discount_fadeOut_4a3faf4f",
-  fadeInWithScale$60 = "Discount_fadeInWithScale_4a3faf4f",
-  slideUp$60 = "Discount_slideUp_4a3faf4f",
-  scale$60 = "Discount_scale_4a3faf4f",
-  raysAppearance$60 = "Discount_raysAppearance_4a3faf4f",
-  rotate$60 = "Discount_rotate_4a3faf4f",
-  glowAppearance$60 = "Discount_glowAppearance_4a3faf4f",
-  highlightAppearance$60 = "Discount_highlightAppearance_4a3faf4f",
-  blink$60 = "Discount_blink_4a3faf4f",
-  slideUpIn$60 = "Discount_slideUpIn_4a3faf4f",
+  fadeIn$55 = "Discount_fadeIn_4a3faf4f",
+  fadeInThreeQuarters$55 = "Discount_fadeInThreeQuarters_4a3faf4f",
+  fadeInHalf$55 = "Discount_fadeInHalf_4a3faf4f",
+  fadeOut$55 = "Discount_fadeOut_4a3faf4f",
+  fadeInWithScale$55 = "Discount_fadeInWithScale_4a3faf4f",
+  slideUp$55 = "Discount_slideUp_4a3faf4f",
+  scale$55 = "Discount_scale_4a3faf4f",
+  raysAppearance$55 = "Discount_raysAppearance_4a3faf4f",
+  rotate$55 = "Discount_rotate_4a3faf4f",
+  glowAppearance$55 = "Discount_glowAppearance_4a3faf4f",
+  highlightAppearance$55 = "Discount_highlightAppearance_4a3faf4f",
+  blink$55 = "Discount_blink_4a3faf4f",
+  slideUpIn$55 = "Discount_slideUpIn_4a3faf4f",
   discount_module_default = {
-    base: base$55,
+    base: base$50,
     "base__color-red": "Discount_base__color-red_ce40ab53",
     "base__color-blue": "Discount_base__color-blue_29162735",
     "base__size-medium": "Discount_base__size-medium_50e2ae9a",
@@ -37205,23 +38146,23 @@ var Lines = (0, import_react.memo)(
     "percent__color-red": "Discount_percent__color-red_4a3faf4f",
     "percent__color-blue": "Discount_percent__color-blue_4a3faf4f",
     "percent__size-large": "Discount_percent__size-large_8384c978",
-    fadeIn: fadeIn$60,
-    fadeInThreeQuarters: fadeInThreeQuarters$60,
-    fadeInHalf: fadeInHalf$60,
-    fadeOut: fadeOut$60,
-    fadeInWithScale: fadeInWithScale$60,
-    slideUp: slideUp$60,
-    scale: scale$60,
-    raysAppearance: raysAppearance$60,
-    rotate: rotate$60,
+    fadeIn: fadeIn$55,
+    fadeInThreeQuarters: fadeInThreeQuarters$55,
+    fadeInHalf: fadeInHalf$55,
+    fadeOut: fadeOut$55,
+    fadeInWithScale: fadeInWithScale$55,
+    slideUp: slideUp$55,
+    scale: scale$55,
+    raysAppearance: raysAppearance$55,
+    rotate: rotate$55,
     "reverse-rotate": "Discount_reverse-rotate_4a3faf4f",
-    glowAppearance: glowAppearance$60,
-    highlightAppearance: highlightAppearance$60,
-    blink: blink$60,
-    slideUpIn: slideUpIn$60,
+    glowAppearance: glowAppearance$55,
+    highlightAppearance: highlightAppearance$55,
+    blink: blink$55,
+    slideUpIn: slideUpIn$55,
   },
   colors = { blue: "blue", red: "red" },
-  sizes$14 = { medium: "medium", large: "large" },
+  sizes$13 = { medium: "medium", large: "large" },
   StyledDiscount = defineStyledComponent("Discount", discount_module_default.base, {
     variants: {
       color: {
@@ -37229,13 +38170,13 @@ var Lines = (0, import_react.memo)(
         [colors.red]: discount_module_default["base__color-red"],
       },
       size: {
-        [sizes$14.medium]: discount_module_default["base__size-medium"],
-        [sizes$14.large]: discount_module_default["base__size-large"],
+        [sizes$13.medium]: discount_module_default["base__size-medium"],
+        [sizes$13.large]: discount_module_default["base__size-large"],
       },
     },
   }),
   Discount = import_react.forwardRef(function (
-    { color: e = colors.red, className: t, classNames: n, size: r = sizes$14.large, ...a },
+    { color: e = colors.red, className: t, classNames: n, size: r = sizes$13.large, ...a },
     o,
   ) {
     return (0, import_jsx_runtime.jsxs)(StyledDiscount, {
@@ -37257,76 +38198,57 @@ var Lines = (0, import_react.memo)(
       ],
     });
   });
-((Discount.colors = colors), (Discount.sizes = sizes$14));
-var UB_SIMPLE_TOOLTIPS = R.views.common.tooltip_window.simple_tooltip_content,
-  getTooltipContentId = (e) =>
-    e
-      ? UB_SIMPLE_TOOLTIPS.SimpleTooltipHtmlContent("resId")
-      : UB_SIMPLE_TOOLTIPS.SimpleTooltipContent("resId"),
-  SimpleTooltip = ({ children: e, body: t, header: n, note: r, alert: a, args: o, ...i }) => {
-    const s = (0, import_react.useMemo)(() => {
-      const e = { ...o, body: t, header: n, note: r, alert: a };
-      for (const t in e) void 0 === e[t] && delete e[t];
-      return e;
-    }, [a, t, n, r, o]);
-    return (0, import_jsx_runtime.jsx)(Tooltip$2, {
-      contentId: getTooltipContentId(o?.hasHtmlContent),
-      decoratorId: R.views.common.tooltip_window.tooltip_window.TooltipWindow("resId"),
-      args: s,
-      ...i,
-      children: e,
-    });
-  },
-  background$7 = "Checkbox_background_ae1fc797",
+((Discount.colors = colors), (Discount.sizes = sizes$13));
+var background$7 = "Checkbox_background_ae1fc797",
   border$6 = "Checkbox_border_e1946121",
   overlay$3 = "Checkbox_overlay_de55e0a5",
-  base$54 = "Checkbox_e00b9a0",
+  base$49 = "Checkbox_e00b9a0",
   base__enabled = "Checkbox_base__enabled_5bfdfae9",
   label$4 = "Checkbox_label_58a00a56",
-  base__small$14 = "Checkbox_base__small_70ef629e",
-  base__medium$9 = "Checkbox_base__medium_70ef629e",
+  base__small$12 = "Checkbox_base__small_70ef629e",
+  base__medium$8 = "Checkbox_base__medium_70ef629e",
   base__checked = "Checkbox_base__checked_70ef629e",
   checkIcon = "Checkbox_checkIcon_968885f3",
   check = "Checkbox_check_8341731a",
-  fadeIn$59 = "Checkbox_fadeIn_70ef629e",
-  fadeInThreeQuarters$59 = "Checkbox_fadeInThreeQuarters_70ef629e",
-  fadeInHalf$59 = "Checkbox_fadeInHalf_70ef629e",
-  fadeOut$59 = "Checkbox_fadeOut_70ef629e",
-  fadeInWithScale$59 = "Checkbox_fadeInWithScale_70ef629e",
-  slideUp$59 = "Checkbox_slideUp_70ef629e",
-  scale$59 = "Checkbox_scale_70ef629e",
-  raysAppearance$59 = "Checkbox_raysAppearance_70ef629e",
-  rotate$59 = "Checkbox_rotate_70ef629e",
-  glowAppearance$59 = "Checkbox_glowAppearance_70ef629e",
-  highlightAppearance$59 = "Checkbox_highlightAppearance_70ef629e",
-  blink$59 = "Checkbox_blink_70ef629e",
-  slideUpIn$59 = "Checkbox_slideUpIn_70ef629e",
+  fadeIn$54 = "Checkbox_fadeIn_70ef629e",
+  fadeInThreeQuarters$54 = "Checkbox_fadeInThreeQuarters_70ef629e",
+  fadeInHalf$54 = "Checkbox_fadeInHalf_70ef629e",
+  fadeOut$54 = "Checkbox_fadeOut_70ef629e",
+  fadeInWithScale$54 = "Checkbox_fadeInWithScale_70ef629e",
+  slideUp$54 = "Checkbox_slideUp_70ef629e",
+  scale$54 = "Checkbox_scale_70ef629e",
+  raysAppearance$54 = "Checkbox_raysAppearance_70ef629e",
+  rotate$54 = "Checkbox_rotate_70ef629e",
+  glowAppearance$54 = "Checkbox_glowAppearance_70ef629e",
+  highlightAppearance$54 = "Checkbox_highlightAppearance_70ef629e",
+  blink$54 = "Checkbox_blink_70ef629e",
+  slideUpIn$54 = "Checkbox_slideUpIn_70ef629e",
   checkbox_module_default = {
     background: background$7,
     border: border$6,
     overlay: overlay$3,
-    base: base$54,
+    base: base$49,
     base__enabled: base__enabled,
     label: label$4,
-    base__small: base__small$14,
-    base__medium: base__medium$9,
+    base__small: base__small$12,
+    base__medium: base__medium$8,
     base__checked: base__checked,
     checkIcon: checkIcon,
     check: check,
-    fadeIn: fadeIn$59,
-    fadeInThreeQuarters: fadeInThreeQuarters$59,
-    fadeInHalf: fadeInHalf$59,
-    fadeOut: fadeOut$59,
-    fadeInWithScale: fadeInWithScale$59,
-    slideUp: slideUp$59,
-    scale: scale$59,
-    raysAppearance: raysAppearance$59,
-    rotate: rotate$59,
+    fadeIn: fadeIn$54,
+    fadeInThreeQuarters: fadeInThreeQuarters$54,
+    fadeInHalf: fadeInHalf$54,
+    fadeOut: fadeOut$54,
+    fadeInWithScale: fadeInWithScale$54,
+    slideUp: slideUp$54,
+    scale: scale$54,
+    raysAppearance: raysAppearance$54,
+    rotate: rotate$54,
     "reverse-rotate": "Checkbox_reverse-rotate_70ef629e",
-    glowAppearance: glowAppearance$59,
-    highlightAppearance: highlightAppearance$59,
-    blink: blink$59,
-    slideUpIn: slideUpIn$59,
+    glowAppearance: glowAppearance$54,
+    highlightAppearance: highlightAppearance$54,
+    blink: blink$54,
+    slideUpIn: slideUpIn$54,
   },
   Check = (0, import_react.forwardRef)(function ({ classNames: e, children: t, ...n }, r) {
     return (0, import_jsx_runtime.jsxs)("div", {
@@ -37347,12 +38269,12 @@ var UB_SIMPLE_TOOLTIPS = R.views.common.tooltip_window.simple_tooltip_content,
       ],
     });
   }),
-  sizes$13 = { medium: "medium", small: "small" },
+  sizes$12 = { medium: "medium", small: "small" },
   Base$24 = defineStyledComponent("Checkbox", checkbox_module_default.base, {
     variants: {
       size: {
-        [sizes$13.small]: checkbox_module_default.base__small,
-        [sizes$13.medium]: checkbox_module_default.base__medium,
+        [sizes$12.small]: checkbox_module_default.base__small,
+        [sizes$12.medium]: checkbox_module_default.base__medium,
       },
       checked: { true: checkbox_module_default.base__checked },
       state: { enabled: checkbox_module_default.base__enabled },
@@ -37361,7 +38283,7 @@ var UB_SIMPLE_TOOLTIPS = R.views.common.tooltip_window.simple_tooltip_content,
   HeadlessCheckbox = (0, import_react.forwardRef)(function (
     {
       checked: e,
-      size: t = sizes$13.medium,
+      size: t = sizes$12.medium,
       disabled: n = !1,
       children: r,
       onMouseEnter: a,
@@ -37438,57 +38360,57 @@ var Checkbox = (0, import_react.forwardRef)(function (
   base__x120x96 = "VehicleImage_base__x120x96_32ca06f1",
   base__x190x152 = "VehicleImage_base__x190x152_41379c70",
   base__x380x304 = "VehicleImage_base__x380x304_274f87fe",
-  fadeIn$58 = "VehicleImage_fadeIn_854c1012",
-  fadeInThreeQuarters$58 = "VehicleImage_fadeInThreeQuarters_854c1012",
-  fadeInHalf$58 = "VehicleImage_fadeInHalf_854c1012",
-  fadeOut$58 = "VehicleImage_fadeOut_854c1012",
-  fadeInWithScale$58 = "VehicleImage_fadeInWithScale_854c1012",
-  slideUp$58 = "VehicleImage_slideUp_854c1012",
-  scale$58 = "VehicleImage_scale_854c1012",
-  raysAppearance$58 = "VehicleImage_raysAppearance_854c1012",
-  rotate$58 = "VehicleImage_rotate_854c1012",
-  glowAppearance$58 = "VehicleImage_glowAppearance_854c1012",
-  highlightAppearance$58 = "VehicleImage_highlightAppearance_854c1012",
-  blink$58 = "VehicleImage_blink_854c1012",
-  slideUpIn$58 = "VehicleImage_slideUpIn_854c1012",
+  fadeIn$53 = "VehicleImage_fadeIn_854c1012",
+  fadeInThreeQuarters$53 = "VehicleImage_fadeInThreeQuarters_854c1012",
+  fadeInHalf$53 = "VehicleImage_fadeInHalf_854c1012",
+  fadeOut$53 = "VehicleImage_fadeOut_854c1012",
+  fadeInWithScale$53 = "VehicleImage_fadeInWithScale_854c1012",
+  slideUp$53 = "VehicleImage_slideUp_854c1012",
+  scale$53 = "VehicleImage_scale_854c1012",
+  raysAppearance$53 = "VehicleImage_raysAppearance_854c1012",
+  rotate$53 = "VehicleImage_rotate_854c1012",
+  glowAppearance$53 = "VehicleImage_glowAppearance_854c1012",
+  highlightAppearance$53 = "VehicleImage_highlightAppearance_854c1012",
+  blink$53 = "VehicleImage_blink_854c1012",
+  slideUpIn$53 = "VehicleImage_slideUpIn_854c1012",
   vehicle_image_module_default = {
     base__x120x96: base__x120x96,
     base__x190x152: base__x190x152,
     base__x380x304: base__x380x304,
-    fadeIn: fadeIn$58,
-    fadeInThreeQuarters: fadeInThreeQuarters$58,
-    fadeInHalf: fadeInHalf$58,
-    fadeOut: fadeOut$58,
-    fadeInWithScale: fadeInWithScale$58,
-    slideUp: slideUp$58,
-    scale: scale$58,
-    raysAppearance: raysAppearance$58,
-    rotate: rotate$58,
+    fadeIn: fadeIn$53,
+    fadeInThreeQuarters: fadeInThreeQuarters$53,
+    fadeInHalf: fadeInHalf$53,
+    fadeOut: fadeOut$53,
+    fadeInWithScale: fadeInWithScale$53,
+    slideUp: slideUp$53,
+    scale: scale$53,
+    raysAppearance: raysAppearance$53,
+    rotate: rotate$53,
     "reverse-rotate": "VehicleImage_reverse-rotate_854c1012",
-    glowAppearance: glowAppearance$58,
-    highlightAppearance: highlightAppearance$58,
-    blink: blink$58,
-    slideUpIn: slideUpIn$58,
+    glowAppearance: glowAppearance$53,
+    highlightAppearance: highlightAppearance$53,
+    blink: blink$53,
+    slideUpIn: slideUpIn$53,
   },
-  sizes$12 = { x120x96: "x120x96", x190x152: "x190x152", x380x304: "x380x304" },
+  sizes$11 = { x120x96: "x120x96", x190x152: "x190x152", x380x304: "x380x304" },
   Base$23 = defineStyledComponent("VehicleImage", {
     element: Image$1,
     className: vehicle_image_module_default.base,
     cva: {
       variants: {
         size: {
-          [sizes$12.x120x96]: vehicle_image_module_default.base__x120x96,
-          [sizes$12.x190x152]: vehicle_image_module_default.base__x190x152,
-          [sizes$12.x380x304]: vehicle_image_module_default.base__x380x304,
+          [sizes$11.x120x96]: vehicle_image_module_default.base__x120x96,
+          [sizes$11.x190x152]: vehicle_image_module_default.base__x190x152,
+          [sizes$11.x380x304]: vehicle_image_module_default.base__x380x304,
         },
       },
     },
   });
-function UnknownVehicleImage({ size: e = sizes$12.x380x304, ...t }) {
+function UnknownVehicleImage({ size: e = sizes$11.x380x304, ...t }) {
   return (0, import_jsx_runtime.jsx)(Base$23, { ...t, size: e, path: `vehicle.${e}.tank_empty` });
 }
 var VehicleImage = (0, import_react.forwardRef)(function (
-  { size: e = sizes$12.x380x304, name: t, width: n, height: r, className: a, ...o },
+  { size: e = sizes$11.x380x304, name: t, width: n, height: r, className: a, ...o },
   i,
 ) {
   const s = resources.resolve("images"),
@@ -37533,77 +38455,75 @@ function useCalculateLeftTime(e) {
         ? hours(1)
         : hours(0);
 }
-((VehicleImage.UnknownVehicleImage = UnknownVehicleImage), (VehicleImage.size = sizes$12));
-var base$53 = "IconCounter_33c660e9",
-  fadeIn$57 = "IconCounter_fadeIn_500e1c49",
-  fadeInThreeQuarters$57 = "IconCounter_fadeInThreeQuarters_500e1c49",
-  fadeInHalf$57 = "IconCounter_fadeInHalf_500e1c49",
-  fadeOut$57 = "IconCounter_fadeOut_500e1c49",
-  fadeInWithScale$57 = "IconCounter_fadeInWithScale_500e1c49",
-  slideUp$57 = "IconCounter_slideUp_500e1c49",
-  scale$57 = "IconCounter_scale_500e1c49",
-  raysAppearance$57 = "IconCounter_raysAppearance_500e1c49",
-  rotate$57 = "IconCounter_rotate_500e1c49",
-  glowAppearance$57 = "IconCounter_glowAppearance_500e1c49",
-  highlightAppearance$57 = "IconCounter_highlightAppearance_500e1c49",
-  blink$57 = "IconCounter_blink_500e1c49",
-  slideUpIn$57 = "IconCounter_slideUpIn_500e1c49",
+((VehicleImage.UnknownVehicleImage = UnknownVehicleImage), (VehicleImage.size = sizes$11));
+var base$48 = "IconCounter_33c660e9",
+  fadeIn$52 = "IconCounter_fadeIn_500e1c49",
+  fadeInThreeQuarters$52 = "IconCounter_fadeInThreeQuarters_500e1c49",
+  fadeInHalf$52 = "IconCounter_fadeInHalf_500e1c49",
+  fadeOut$52 = "IconCounter_fadeOut_500e1c49",
+  fadeInWithScale$52 = "IconCounter_fadeInWithScale_500e1c49",
+  slideUp$52 = "IconCounter_slideUp_500e1c49",
+  scale$52 = "IconCounter_scale_500e1c49",
+  raysAppearance$52 = "IconCounter_raysAppearance_500e1c49",
+  rotate$52 = "IconCounter_rotate_500e1c49",
+  glowAppearance$52 = "IconCounter_glowAppearance_500e1c49",
+  highlightAppearance$52 = "IconCounter_highlightAppearance_500e1c49",
+  blink$52 = "IconCounter_blink_500e1c49",
+  slideUpIn$52 = "IconCounter_slideUpIn_500e1c49",
   icon_counter_module_default = {
-    base: base$53,
-    fadeIn: fadeIn$57,
-    fadeInThreeQuarters: fadeInThreeQuarters$57,
-    fadeInHalf: fadeInHalf$57,
-    fadeOut: fadeOut$57,
-    fadeInWithScale: fadeInWithScale$57,
-    slideUp: slideUp$57,
-    scale: scale$57,
-    raysAppearance: raysAppearance$57,
-    rotate: rotate$57,
+    base: base$48,
+    fadeIn: fadeIn$52,
+    fadeInThreeQuarters: fadeInThreeQuarters$52,
+    fadeInHalf: fadeInHalf$52,
+    fadeOut: fadeOut$52,
+    fadeInWithScale: fadeInWithScale$52,
+    slideUp: slideUp$52,
+    scale: scale$52,
+    raysAppearance: raysAppearance$52,
+    rotate: rotate$52,
     "reverse-rotate": "IconCounter_reverse-rotate_500e1c49",
-    glowAppearance: glowAppearance$57,
-    highlightAppearance: highlightAppearance$57,
-    blink: blink$57,
-    slideUpIn: slideUpIn$57,
+    glowAppearance: glowAppearance$52,
+    highlightAppearance: highlightAppearance$52,
+    blink: blink$52,
+    slideUpIn: slideUpIn$52,
   };
 function IconCounter({ className: e }) {
   return (0, import_jsx_runtime.jsx)("div", {
     className: clsx(icon_counter_module_default.base, e),
   });
 }
-var base$52 = "ShortCounter_d2d7b370",
+var base$47 = "ShortCounter_d2d7b370",
   text$2 = "ShortCounter_text_ecf2e742",
-  count$1 = "ShortCounter_count_d7a74fd8",
-  fadeIn$56 = "ShortCounter_fadeIn_d400679e",
-  fadeInThreeQuarters$56 = "ShortCounter_fadeInThreeQuarters_d400679e",
-  fadeInHalf$56 = "ShortCounter_fadeInHalf_d400679e",
-  fadeOut$56 = "ShortCounter_fadeOut_d400679e",
-  fadeInWithScale$56 = "ShortCounter_fadeInWithScale_d400679e",
-  slideUp$56 = "ShortCounter_slideUp_d400679e",
-  scale$56 = "ShortCounter_scale_d400679e",
-  raysAppearance$56 = "ShortCounter_raysAppearance_d400679e",
-  rotate$56 = "ShortCounter_rotate_d400679e",
-  glowAppearance$56 = "ShortCounter_glowAppearance_d400679e",
-  highlightAppearance$56 = "ShortCounter_highlightAppearance_d400679e",
-  blink$56 = "ShortCounter_blink_d400679e",
-  slideUpIn$56 = "ShortCounter_slideUpIn_d400679e",
+  fadeIn$51 = "ShortCounter_fadeIn_d400679e",
+  fadeInThreeQuarters$51 = "ShortCounter_fadeInThreeQuarters_d400679e",
+  fadeInHalf$51 = "ShortCounter_fadeInHalf_d400679e",
+  fadeOut$51 = "ShortCounter_fadeOut_d400679e",
+  fadeInWithScale$51 = "ShortCounter_fadeInWithScale_d400679e",
+  slideUp$51 = "ShortCounter_slideUp_d400679e",
+  scale$51 = "ShortCounter_scale_d400679e",
+  raysAppearance$51 = "ShortCounter_raysAppearance_d400679e",
+  rotate$51 = "ShortCounter_rotate_d400679e",
+  glowAppearance$51 = "ShortCounter_glowAppearance_d400679e",
+  highlightAppearance$51 = "ShortCounter_highlightAppearance_d400679e",
+  blink$51 = "ShortCounter_blink_d400679e",
+  slideUpIn$51 = "ShortCounter_slideUpIn_d400679e",
   short_counter_module_default = {
-    base: base$52,
+    base: base$47,
     text: text$2,
-    count: count$1,
-    fadeIn: fadeIn$56,
-    fadeInThreeQuarters: fadeInThreeQuarters$56,
-    fadeInHalf: fadeInHalf$56,
-    fadeOut: fadeOut$56,
-    fadeInWithScale: fadeInWithScale$56,
-    slideUp: slideUp$56,
-    scale: scale$56,
-    raysAppearance: raysAppearance$56,
-    rotate: rotate$56,
+    fadeIn: fadeIn$51,
+    fadeInThreeQuarters: fadeInThreeQuarters$51,
+    fadeInHalf: fadeInHalf$51,
+    fadeOut: fadeOut$51,
+    fadeInWithScale: fadeInWithScale$51,
+    slideUp: slideUp$51,
+    scale: scale$51,
+    raysAppearance: raysAppearance$51,
+    rotate: rotate$51,
     "reverse-rotate": "ShortCounter_reverse-rotate_d400679e",
-    glowAppearance: glowAppearance$56,
-    highlightAppearance: highlightAppearance$56,
-    blink: blink$56,
-    slideUpIn: slideUpIn$56,
+    glowAppearance: glowAppearance$51,
+    highlightAppearance: highlightAppearance$51,
+    blink: blink$51,
+    slideUpIn: slideUpIn$51,
   },
   ShortCounter = (0, import_react.forwardRef)(function (
     { time: e, wins: t, battles: n, classNames: r, ...a },
@@ -37634,9 +38554,9 @@ var base$52 = "ShortCounter_d2d7b370",
             path: l.path,
             count: l.count,
             params: {
-              count: (0, import_jsx_runtime.jsxs)("span", {
-                className: short_counter_module_default.count,
-                children: [i.formatNumber("integral", l.count), " "],
+              count: (0, import_jsx_runtime.jsx)("span", {
+                className: r?.count,
+                children: i.formatNumber("integral", l.count),
               }),
             },
           }),
@@ -37852,10 +38772,10 @@ var scriptRel = (function () {
     });
   },
   strings = resources.resolve("strings"),
-  intl$1 = resources.resolve("intl"),
+  intl = resources.resolve("intl"),
   keyValue = (e) =>
-    intl$1.toUpperCase(strings.readOr(`readable_key_names.KEY_${e}`, () => EMPTY_VALUE)),
-  EMPTY_VALUE = intl$1.toUpperCase(strings.readOrEmpty("readable_key_names.KEY_NONE_ALT")),
+    intl.toUpperCase(strings.readOr(`readable_key_names.KEY_${e}`, () => EMPTY_VALUE)),
+  EMPTY_VALUE = intl.toUpperCase(strings.readOrEmpty("readable_key_names.KEY_NONE_ALT")),
   keyCodeValue = {
     [keyStringCodes.NONE]: keyValue("NONE_ALT"),
     [keyStringCodes.ESCAPE]: keyValue("ESCAPE"),
@@ -37954,40 +38874,40 @@ function useKeyButtonContext() {
 }
 var background$6 = "KeyButton_background_8a852f95",
   border$5 = "KeyButton_border_b1c50f01",
-  base$51 = "KeyButton_8fd343f8",
+  base$46 = "KeyButton_8fd343f8",
   content$7 = "KeyButton_content_3ab1d990",
-  fadeIn$55 = "KeyButton_fadeIn_910d5882",
-  fadeInThreeQuarters$55 = "KeyButton_fadeInThreeQuarters_910d5882",
-  fadeInHalf$55 = "KeyButton_fadeInHalf_910d5882",
-  fadeOut$55 = "KeyButton_fadeOut_910d5882",
-  fadeInWithScale$55 = "KeyButton_fadeInWithScale_910d5882",
-  slideUp$55 = "KeyButton_slideUp_910d5882",
-  scale$55 = "KeyButton_scale_910d5882",
-  raysAppearance$55 = "KeyButton_raysAppearance_910d5882",
-  rotate$55 = "KeyButton_rotate_910d5882",
-  glowAppearance$55 = "KeyButton_glowAppearance_910d5882",
-  highlightAppearance$55 = "KeyButton_highlightAppearance_910d5882",
-  blink$55 = "KeyButton_blink_910d5882",
-  slideUpIn$55 = "KeyButton_slideUpIn_910d5882",
+  fadeIn$50 = "KeyButton_fadeIn_910d5882",
+  fadeInThreeQuarters$50 = "KeyButton_fadeInThreeQuarters_910d5882",
+  fadeInHalf$50 = "KeyButton_fadeInHalf_910d5882",
+  fadeOut$50 = "KeyButton_fadeOut_910d5882",
+  fadeInWithScale$50 = "KeyButton_fadeInWithScale_910d5882",
+  slideUp$50 = "KeyButton_slideUp_910d5882",
+  scale$50 = "KeyButton_scale_910d5882",
+  raysAppearance$50 = "KeyButton_raysAppearance_910d5882",
+  rotate$50 = "KeyButton_rotate_910d5882",
+  glowAppearance$50 = "KeyButton_glowAppearance_910d5882",
+  highlightAppearance$50 = "KeyButton_highlightAppearance_910d5882",
+  blink$50 = "KeyButton_blink_910d5882",
+  slideUpIn$50 = "KeyButton_slideUpIn_910d5882",
   key_button_module_default = {
     background: background$6,
     border: border$5,
-    base: base$51,
+    base: base$46,
     content: content$7,
-    fadeIn: fadeIn$55,
-    fadeInThreeQuarters: fadeInThreeQuarters$55,
-    fadeInHalf: fadeInHalf$55,
-    fadeOut: fadeOut$55,
-    fadeInWithScale: fadeInWithScale$55,
-    slideUp: slideUp$55,
-    scale: scale$55,
-    raysAppearance: raysAppearance$55,
-    rotate: rotate$55,
+    fadeIn: fadeIn$50,
+    fadeInThreeQuarters: fadeInThreeQuarters$50,
+    fadeInHalf: fadeInHalf$50,
+    fadeOut: fadeOut$50,
+    fadeInWithScale: fadeInWithScale$50,
+    slideUp: slideUp$50,
+    scale: scale$50,
+    raysAppearance: raysAppearance$50,
+    rotate: rotate$50,
     "reverse-rotate": "KeyButton_reverse-rotate_910d5882",
-    glowAppearance: glowAppearance$55,
-    highlightAppearance: highlightAppearance$55,
-    blink: blink$55,
-    slideUpIn: slideUpIn$55,
+    glowAppearance: glowAppearance$50,
+    highlightAppearance: highlightAppearance$50,
+    blink: blink$50,
+    slideUpIn: slideUpIn$50,
   },
   StyledBase = defineStyledComponent("KeyButton", key_button_module_default.base);
 function Base$22({ children: e, onClick: t, onMouseEnter: n, ...r }) {
@@ -38069,40 +38989,40 @@ var KeyButton = function ({
   });
 };
 KeyButton.Code = Code;
-var base$50 = "Background_39e8f2ed",
+var base$45 = "Background_39e8f2ed",
   pattern$4 = "Background_pattern_8cad1521",
   noise = "Background_noise_e3254bb3",
-  fadeIn$54 = "Background_fadeIn_26effab7",
-  fadeInThreeQuarters$54 = "Background_fadeInThreeQuarters_26effab7",
-  fadeInHalf$54 = "Background_fadeInHalf_26effab7",
-  fadeOut$54 = "Background_fadeOut_26effab7",
-  fadeInWithScale$54 = "Background_fadeInWithScale_26effab7",
-  slideUp$54 = "Background_slideUp_26effab7",
-  scale$54 = "Background_scale_26effab7",
-  raysAppearance$54 = "Background_raysAppearance_26effab7",
-  rotate$54 = "Background_rotate_26effab7",
-  glowAppearance$54 = "Background_glowAppearance_26effab7",
-  highlightAppearance$54 = "Background_highlightAppearance_26effab7",
-  blink$54 = "Background_blink_26effab7",
-  slideUpIn$54 = "Background_slideUpIn_26effab7",
+  fadeIn$49 = "Background_fadeIn_26effab7",
+  fadeInThreeQuarters$49 = "Background_fadeInThreeQuarters_26effab7",
+  fadeInHalf$49 = "Background_fadeInHalf_26effab7",
+  fadeOut$49 = "Background_fadeOut_26effab7",
+  fadeInWithScale$49 = "Background_fadeInWithScale_26effab7",
+  slideUp$49 = "Background_slideUp_26effab7",
+  scale$49 = "Background_scale_26effab7",
+  raysAppearance$49 = "Background_raysAppearance_26effab7",
+  rotate$49 = "Background_rotate_26effab7",
+  glowAppearance$49 = "Background_glowAppearance_26effab7",
+  highlightAppearance$49 = "Background_highlightAppearance_26effab7",
+  blink$49 = "Background_blink_26effab7",
+  slideUpIn$49 = "Background_slideUpIn_26effab7",
   background_module_default = {
-    base: base$50,
+    base: base$45,
     pattern: pattern$4,
     noise: noise,
-    fadeIn: fadeIn$54,
-    fadeInThreeQuarters: fadeInThreeQuarters$54,
-    fadeInHalf: fadeInHalf$54,
-    fadeOut: fadeOut$54,
-    fadeInWithScale: fadeInWithScale$54,
-    slideUp: slideUp$54,
-    scale: scale$54,
-    raysAppearance: raysAppearance$54,
-    rotate: rotate$54,
+    fadeIn: fadeIn$49,
+    fadeInThreeQuarters: fadeInThreeQuarters$49,
+    fadeInHalf: fadeInHalf$49,
+    fadeOut: fadeOut$49,
+    fadeInWithScale: fadeInWithScale$49,
+    slideUp: slideUp$49,
+    scale: scale$49,
+    raysAppearance: raysAppearance$49,
+    rotate: rotate$49,
     "reverse-rotate": "Background_reverse-rotate_26effab7",
-    glowAppearance: glowAppearance$54,
-    highlightAppearance: highlightAppearance$54,
-    blink: blink$54,
-    slideUpIn: slideUpIn$54,
+    glowAppearance: glowAppearance$49,
+    highlightAppearance: highlightAppearance$49,
+    blink: blink$49,
+    slideUpIn: slideUpIn$49,
   };
 function Background({ className: e, classNames: t }) {
   return (0, import_jsx_runtime.jsxs)("div", {
@@ -38117,38 +39037,38 @@ function Background({ className: e, classNames: t }) {
     ],
   });
 }
-var base$49 = "ScrollVelocityGuardContent_6b5de46d",
+var base$44 = "ScrollVelocityGuardContent_6b5de46d",
   base__disableInteractivity = "ScrollVelocityGuardContent_base__disableInteractivity_e6c30513",
-  fadeIn$53 = "ScrollVelocityGuardContent_fadeIn_e3cc5a39",
-  fadeInThreeQuarters$53 = "ScrollVelocityGuardContent_fadeInThreeQuarters_e3cc5a39",
-  fadeInHalf$53 = "ScrollVelocityGuardContent_fadeInHalf_e3cc5a39",
-  fadeOut$53 = "ScrollVelocityGuardContent_fadeOut_e3cc5a39",
-  fadeInWithScale$53 = "ScrollVelocityGuardContent_fadeInWithScale_e3cc5a39",
-  slideUp$53 = "ScrollVelocityGuardContent_slideUp_e3cc5a39",
-  scale$53 = "ScrollVelocityGuardContent_scale_e3cc5a39",
-  raysAppearance$53 = "ScrollVelocityGuardContent_raysAppearance_e3cc5a39",
-  rotate$53 = "ScrollVelocityGuardContent_rotate_e3cc5a39",
-  glowAppearance$53 = "ScrollVelocityGuardContent_glowAppearance_e3cc5a39",
-  highlightAppearance$53 = "ScrollVelocityGuardContent_highlightAppearance_e3cc5a39",
-  blink$53 = "ScrollVelocityGuardContent_blink_e3cc5a39",
-  slideUpIn$53 = "ScrollVelocityGuardContent_slideUpIn_e3cc5a39",
+  fadeIn$48 = "ScrollVelocityGuardContent_fadeIn_e3cc5a39",
+  fadeInThreeQuarters$48 = "ScrollVelocityGuardContent_fadeInThreeQuarters_e3cc5a39",
+  fadeInHalf$48 = "ScrollVelocityGuardContent_fadeInHalf_e3cc5a39",
+  fadeOut$48 = "ScrollVelocityGuardContent_fadeOut_e3cc5a39",
+  fadeInWithScale$48 = "ScrollVelocityGuardContent_fadeInWithScale_e3cc5a39",
+  slideUp$48 = "ScrollVelocityGuardContent_slideUp_e3cc5a39",
+  scale$48 = "ScrollVelocityGuardContent_scale_e3cc5a39",
+  raysAppearance$48 = "ScrollVelocityGuardContent_raysAppearance_e3cc5a39",
+  rotate$48 = "ScrollVelocityGuardContent_rotate_e3cc5a39",
+  glowAppearance$48 = "ScrollVelocityGuardContent_glowAppearance_e3cc5a39",
+  highlightAppearance$48 = "ScrollVelocityGuardContent_highlightAppearance_e3cc5a39",
+  blink$48 = "ScrollVelocityGuardContent_blink_e3cc5a39",
+  slideUpIn$48 = "ScrollVelocityGuardContent_slideUpIn_e3cc5a39",
   scroll_velocity_guard_content_module_default = {
-    base: base$49,
+    base: base$44,
     base__disableInteractivity: base__disableInteractivity,
-    fadeIn: fadeIn$53,
-    fadeInThreeQuarters: fadeInThreeQuarters$53,
-    fadeInHalf: fadeInHalf$53,
-    fadeOut: fadeOut$53,
-    fadeInWithScale: fadeInWithScale$53,
-    slideUp: slideUp$53,
-    scale: scale$53,
-    raysAppearance: raysAppearance$53,
-    rotate: rotate$53,
+    fadeIn: fadeIn$48,
+    fadeInThreeQuarters: fadeInThreeQuarters$48,
+    fadeInHalf: fadeInHalf$48,
+    fadeOut: fadeOut$48,
+    fadeInWithScale: fadeInWithScale$48,
+    slideUp: slideUp$48,
+    scale: scale$48,
+    raysAppearance: raysAppearance$48,
+    rotate: rotate$48,
     "reverse-rotate": "ScrollVelocityGuardContent_reverse-rotate_e3cc5a39",
-    glowAppearance: glowAppearance$53,
-    highlightAppearance: highlightAppearance$53,
-    blink: blink$53,
-    slideUpIn: slideUpIn$53,
+    glowAppearance: glowAppearance$48,
+    highlightAppearance: highlightAppearance$48,
+    blink: blink$48,
+    slideUpIn: slideUpIn$48,
   },
   DEFAULT_VELOCITY_LIMITATION = 1;
 function ScrollVelocityGuardContent({
@@ -38356,7 +39276,7 @@ var Sound = {
       e
     );
   })({}),
-  base$48 = "Cbutton_24fc9a0c",
+  base$43 = "Cbutton_24fc9a0c",
   base__main = "Cbutton_base__main_2f199578",
   base__primary = "Cbutton_base__primary_9da8a692",
   base__primaryGreen = "Cbutton_base__primaryGreen_74301f4e",
@@ -38364,10 +39284,10 @@ var Sound = {
   base__secondary = "Cbutton_base__secondary_22ff48c2",
   base__ghost = "Cbutton_base__ghost_fd3acf91",
   base__extraSmall = "Cbutton_base__extraSmall_f64ebb9e",
-  base__small$13 = "Cbutton_base__small_a71bc2a9",
-  base__medium$8 = "Cbutton_base__medium_d82a1b14",
+  base__small$11 = "Cbutton_base__small_a71bc2a9",
+  base__medium$7 = "Cbutton_base__medium_d82a1b14",
   base__large$1 = "Cbutton_base__large_f02aee17",
-  base__disabled$6 = "Cbutton_base__disabled_96f239bb",
+  base__disabled$7 = "Cbutton_base__disabled_96f239bb",
   back = "Cbutton_back_ffaa618f",
   texture = "Cbutton_texture_f462b307",
   state = "Cbutton_state_bf8d0bab",
@@ -38377,21 +39297,21 @@ var Sound = {
   stateDisabled = "Cbutton_stateDisabled_7b91392f",
   base__highlightActive = "Cbutton_base__highlightActive_180a9717",
   content$6 = "Cbutton_content_faaa9067",
-  fadeIn$52 = "Cbutton_fadeIn_180a9717",
-  fadeInThreeQuarters$52 = "Cbutton_fadeInThreeQuarters_180a9717",
-  fadeInHalf$52 = "Cbutton_fadeInHalf_180a9717",
-  fadeOut$52 = "Cbutton_fadeOut_180a9717",
-  fadeInWithScale$52 = "Cbutton_fadeInWithScale_180a9717",
-  slideUp$52 = "Cbutton_slideUp_180a9717",
-  scale$52 = "Cbutton_scale_180a9717",
-  raysAppearance$52 = "Cbutton_raysAppearance_180a9717",
-  rotate$52 = "Cbutton_rotate_180a9717",
-  glowAppearance$52 = "Cbutton_glowAppearance_180a9717",
-  highlightAppearance$52 = "Cbutton_highlightAppearance_180a9717",
-  blink$52 = "Cbutton_blink_180a9717",
-  slideUpIn$52 = "Cbutton_slideUpIn_180a9717",
+  fadeIn$47 = "Cbutton_fadeIn_180a9717",
+  fadeInThreeQuarters$47 = "Cbutton_fadeInThreeQuarters_180a9717",
+  fadeInHalf$47 = "Cbutton_fadeInHalf_180a9717",
+  fadeOut$47 = "Cbutton_fadeOut_180a9717",
+  fadeInWithScale$47 = "Cbutton_fadeInWithScale_180a9717",
+  slideUp$47 = "Cbutton_slideUp_180a9717",
+  scale$47 = "Cbutton_scale_180a9717",
+  raysAppearance$47 = "Cbutton_raysAppearance_180a9717",
+  rotate$47 = "Cbutton_rotate_180a9717",
+  glowAppearance$47 = "Cbutton_glowAppearance_180a9717",
+  highlightAppearance$47 = "Cbutton_highlightAppearance_180a9717",
+  blink$47 = "Cbutton_blink_180a9717",
+  slideUpIn$47 = "Cbutton_slideUpIn_180a9717",
   CButton_module_default = {
-    base: base$48,
+    base: base$43,
     base__main: base__main,
     base__primary: base__primary,
     base__primaryGreen: base__primaryGreen,
@@ -38399,10 +39319,10 @@ var Sound = {
     base__secondary: base__secondary,
     base__ghost: base__ghost,
     base__extraSmall: base__extraSmall,
-    base__small: base__small$13,
-    base__medium: base__medium$8,
+    base__small: base__small$11,
+    base__medium: base__medium$7,
     base__large: base__large$1,
-    base__disabled: base__disabled$6,
+    base__disabled: base__disabled$7,
     back: back,
     texture: texture,
     state: state,
@@ -38412,20 +39332,20 @@ var Sound = {
     stateDisabled: stateDisabled,
     base__highlightActive: base__highlightActive,
     content: content$6,
-    fadeIn: fadeIn$52,
-    fadeInThreeQuarters: fadeInThreeQuarters$52,
-    fadeInHalf: fadeInHalf$52,
-    fadeOut: fadeOut$52,
-    fadeInWithScale: fadeInWithScale$52,
-    slideUp: slideUp$52,
-    scale: scale$52,
-    raysAppearance: raysAppearance$52,
-    rotate: rotate$52,
+    fadeIn: fadeIn$47,
+    fadeInThreeQuarters: fadeInThreeQuarters$47,
+    fadeInHalf: fadeInHalf$47,
+    fadeOut: fadeOut$47,
+    fadeInWithScale: fadeInWithScale$47,
+    slideUp: slideUp$47,
+    scale: scale$47,
+    raysAppearance: raysAppearance$47,
+    rotate: rotate$47,
     "reverse-rotate": "Cbutton_reverse-rotate_180a9717",
-    glowAppearance: glowAppearance$52,
-    highlightAppearance: highlightAppearance$52,
-    blink: blink$52,
-    slideUpIn: slideUpIn$52,
+    glowAppearance: glowAppearance$47,
+    highlightAppearance: highlightAppearance$47,
+    blink: blink$47,
+    slideUpIn: slideUpIn$47,
   },
   Button = ({
     children: e,
@@ -38530,42 +39450,42 @@ var Sound = {
     );
   },
   CButton = Button,
-  base$47 = "Error_741eaf3c",
+  base$42 = "Error_741eaf3c",
   alertIcon = "Error_alertIcon_e771a05c",
   errorCaption = "Error_errorCaption_89c19a4f",
   button$1 = "Error_button_2d8a41b6",
-  fadeIn$51 = "Error_fadeIn_a3398d5e",
-  fadeInThreeQuarters$51 = "Error_fadeInThreeQuarters_a3398d5e",
-  fadeInHalf$51 = "Error_fadeInHalf_a3398d5e",
-  fadeOut$51 = "Error_fadeOut_a3398d5e",
-  fadeInWithScale$51 = "Error_fadeInWithScale_a3398d5e",
-  slideUp$51 = "Error_slideUp_a3398d5e",
-  scale$51 = "Error_scale_a3398d5e",
-  raysAppearance$51 = "Error_raysAppearance_a3398d5e",
-  rotate$51 = "Error_rotate_a3398d5e",
-  glowAppearance$51 = "Error_glowAppearance_a3398d5e",
-  highlightAppearance$51 = "Error_highlightAppearance_a3398d5e",
-  blink$51 = "Error_blink_a3398d5e",
-  slideUpIn$51 = "Error_slideUpIn_a3398d5e",
+  fadeIn$46 = "Error_fadeIn_a3398d5e",
+  fadeInThreeQuarters$46 = "Error_fadeInThreeQuarters_a3398d5e",
+  fadeInHalf$46 = "Error_fadeInHalf_a3398d5e",
+  fadeOut$46 = "Error_fadeOut_a3398d5e",
+  fadeInWithScale$46 = "Error_fadeInWithScale_a3398d5e",
+  slideUp$46 = "Error_slideUp_a3398d5e",
+  scale$46 = "Error_scale_a3398d5e",
+  raysAppearance$46 = "Error_raysAppearance_a3398d5e",
+  rotate$46 = "Error_rotate_a3398d5e",
+  glowAppearance$46 = "Error_glowAppearance_a3398d5e",
+  highlightAppearance$46 = "Error_highlightAppearance_a3398d5e",
+  blink$46 = "Error_blink_a3398d5e",
+  slideUpIn$46 = "Error_slideUpIn_a3398d5e",
   Error_module_default = {
-    base: base$47,
+    base: base$42,
     alertIcon: alertIcon,
     errorCaption: errorCaption,
     button: button$1,
-    fadeIn: fadeIn$51,
-    fadeInThreeQuarters: fadeInThreeQuarters$51,
-    fadeInHalf: fadeInHalf$51,
-    fadeOut: fadeOut$51,
-    fadeInWithScale: fadeInWithScale$51,
-    slideUp: slideUp$51,
-    scale: scale$51,
-    raysAppearance: raysAppearance$51,
-    rotate: rotate$51,
+    fadeIn: fadeIn$46,
+    fadeInThreeQuarters: fadeInThreeQuarters$46,
+    fadeInHalf: fadeInHalf$46,
+    fadeOut: fadeOut$46,
+    fadeInWithScale: fadeInWithScale$46,
+    slideUp: slideUp$46,
+    scale: scale$46,
+    raysAppearance: raysAppearance$46,
+    rotate: rotate$46,
     "reverse-rotate": "Error_reverse-rotate_a3398d5e",
-    glowAppearance: glowAppearance$51,
-    highlightAppearance: highlightAppearance$51,
-    blink: blink$51,
-    slideUpIn: slideUpIn$51,
+    glowAppearance: glowAppearance$46,
+    highlightAppearance: highlightAppearance$46,
+    blink: blink$46,
+    slideUpIn: slideUpIn$46,
   },
   Error$1 = ({ errorBtnClickHandler: e, errorBtnLabel: t, errorMessage: n }) =>
     (0, import_jsx_runtime.jsxs)("div", {
@@ -38584,94 +39504,38 @@ var Sound = {
         }),
       ],
     }),
-  base$46 = "Spinner_9ec19f90",
-  caption$1 = "Spinner_caption_a44b585",
-  gear = "Spinner_gear_13ca7433",
-  spin = "Spinner_spin_88c33ad6",
-  logo = "Spinner_logo_22e624b",
-  fadeIn$50 = "Spinner_fadeIn_88c33ad6",
-  fadeInThreeQuarters$50 = "Spinner_fadeInThreeQuarters_88c33ad6",
-  fadeInHalf$50 = "Spinner_fadeInHalf_88c33ad6",
-  fadeOut$50 = "Spinner_fadeOut_88c33ad6",
-  fadeInWithScale$50 = "Spinner_fadeInWithScale_88c33ad6",
-  slideUp$50 = "Spinner_slideUp_88c33ad6",
-  scale$50 = "Spinner_scale_88c33ad6",
-  raysAppearance$50 = "Spinner_raysAppearance_88c33ad6",
-  rotate$50 = "Spinner_rotate_88c33ad6",
-  glowAppearance$50 = "Spinner_glowAppearance_88c33ad6",
-  highlightAppearance$50 = "Spinner_highlightAppearance_88c33ad6",
-  blink$50 = "Spinner_blink_88c33ad6",
-  slideUpIn$50 = "Spinner_slideUpIn_88c33ad6",
-  Spinner_module_default = {
-    base: base$46,
-    caption: caption$1,
-    gear: gear,
-    spin: spin,
-    logo: logo,
-    fadeIn: fadeIn$50,
-    fadeInThreeQuarters: fadeInThreeQuarters$50,
-    fadeInHalf: fadeInHalf$50,
-    fadeOut: fadeOut$50,
-    fadeInWithScale: fadeInWithScale$50,
-    slideUp: slideUp$50,
-    scale: scale$50,
-    raysAppearance: raysAppearance$50,
-    rotate: rotate$50,
-    "reverse-rotate": "Spinner_reverse-rotate_88c33ad6",
-    glowAppearance: glowAppearance$50,
-    highlightAppearance: highlightAppearance$50,
-    blink: blink$50,
-    slideUpIn: slideUpIn$50,
-  },
-  Spinner = ({ message: e, className: t, classNames: n }) =>
-    (0, import_jsx_runtime.jsxs)("div", {
-      className: (0, import_classnames.default)(Spinner_module_default.base, t),
-      children: [
-        e &&
-          (0, import_jsx_runtime.jsx)("div", {
-            className: (0, import_classnames.default)(Spinner_module_default.caption, n?.caption),
-            children: e,
-          }),
-        (0, import_jsx_runtime.jsx)("div", {
-          className: (0, import_classnames.default)(Spinner_module_default.gear, n?.gear),
-        }),
-        (0, import_jsx_runtime.jsx)("div", {
-          className: (0, import_classnames.default)(Spinner_module_default.logo, n?.logo),
-        }),
-      ],
-    }),
-  base$45 = "Waiting_f97f6e4b",
+  base$41 = "Waiting_f97f6e4b",
   blackOverlay = "Waiting_blackOverlay_e659a6de",
-  fadeIn$49 = "Waiting_fadeIn_3972b51e",
-  fadeInThreeQuarters$49 = "Waiting_fadeInThreeQuarters_3972b51e",
-  fadeInHalf$49 = "Waiting_fadeInHalf_3972b51e",
-  fadeOut$49 = "Waiting_fadeOut_3972b51e",
-  fadeInWithScale$49 = "Waiting_fadeInWithScale_3972b51e",
-  slideUp$49 = "Waiting_slideUp_3972b51e",
-  scale$49 = "Waiting_scale_3972b51e",
-  raysAppearance$49 = "Waiting_raysAppearance_3972b51e",
-  rotate$49 = "Waiting_rotate_3972b51e",
-  glowAppearance$49 = "Waiting_glowAppearance_3972b51e",
-  highlightAppearance$49 = "Waiting_highlightAppearance_3972b51e",
-  blink$49 = "Waiting_blink_3972b51e",
-  slideUpIn$49 = "Waiting_slideUpIn_3972b51e",
+  fadeIn$45 = "Waiting_fadeIn_3972b51e",
+  fadeInThreeQuarters$45 = "Waiting_fadeInThreeQuarters_3972b51e",
+  fadeInHalf$45 = "Waiting_fadeInHalf_3972b51e",
+  fadeOut$45 = "Waiting_fadeOut_3972b51e",
+  fadeInWithScale$45 = "Waiting_fadeInWithScale_3972b51e",
+  slideUp$45 = "Waiting_slideUp_3972b51e",
+  scale$45 = "Waiting_scale_3972b51e",
+  raysAppearance$45 = "Waiting_raysAppearance_3972b51e",
+  rotate$45 = "Waiting_rotate_3972b51e",
+  glowAppearance$45 = "Waiting_glowAppearance_3972b51e",
+  highlightAppearance$45 = "Waiting_highlightAppearance_3972b51e",
+  blink$45 = "Waiting_blink_3972b51e",
+  slideUpIn$45 = "Waiting_slideUpIn_3972b51e",
   Waiting_module_default = {
-    base: base$45,
+    base: base$41,
     blackOverlay: blackOverlay,
-    fadeIn: fadeIn$49,
-    fadeInThreeQuarters: fadeInThreeQuarters$49,
-    fadeInHalf: fadeInHalf$49,
-    fadeOut: fadeOut$49,
-    fadeInWithScale: fadeInWithScale$49,
-    slideUp: slideUp$49,
-    scale: scale$49,
-    raysAppearance: raysAppearance$49,
-    rotate: rotate$49,
+    fadeIn: fadeIn$45,
+    fadeInThreeQuarters: fadeInThreeQuarters$45,
+    fadeInHalf: fadeInHalf$45,
+    fadeOut: fadeOut$45,
+    fadeInWithScale: fadeInWithScale$45,
+    slideUp: slideUp$45,
+    scale: scale$45,
+    raysAppearance: raysAppearance$45,
+    rotate: rotate$45,
     "reverse-rotate": "Waiting_reverse-rotate_3972b51e",
-    glowAppearance: glowAppearance$49,
-    highlightAppearance: highlightAppearance$49,
-    blink: blink$49,
-    slideUpIn: slideUpIn$49,
+    glowAppearance: glowAppearance$45,
+    highlightAppearance: highlightAppearance$45,
+    blink: blink$45,
+    slideUpIn: slideUpIn$45,
   },
   Waiting = ({
     errorBtnClickHandler: e,
@@ -38717,8 +39581,8 @@ var background$5 = "Switcher_background_a88161d0",
   selectedOverlay$1 = "Switcher_selectedOverlay_959b7a8f",
   selectedItemBackground = "Switcher_selectedItemBackground_f3f7ed7e",
   selectedItemBorder = "Switcher_selectedItemBorder_7a1a3dd5",
-  base$44 = "Switcher_825add0a",
-  base__disabled$5 = "Switcher_base__disabled_863a5f47",
+  base$40 = "Switcher_825add0a",
+  base__disabled$6 = "Switcher_base__disabled_863a5f47",
   content$5 = "Switcher_content_c83e02e5",
   content__fontAligned = "Switcher_content__fontAligned_9342bb29",
   item = "Switcher_item_ecea23cf",
@@ -38726,19 +39590,19 @@ var background$5 = "Switcher_background_a88161d0",
   selectedItem = "Switcher_selectedItem_c6995287",
   selectedItem__moved = "Switcher_selectedItem__moved_5f74b720",
   selectedItemContent = "Switcher_selectedItemContent_34994102",
-  fadeIn$48 = "Switcher_fadeIn_9ba1e4f",
-  fadeInThreeQuarters$48 = "Switcher_fadeInThreeQuarters_9ba1e4f",
-  fadeInHalf$48 = "Switcher_fadeInHalf_9ba1e4f",
-  fadeOut$48 = "Switcher_fadeOut_9ba1e4f",
-  fadeInWithScale$48 = "Switcher_fadeInWithScale_9ba1e4f",
-  slideUp$48 = "Switcher_slideUp_9ba1e4f",
-  scale$48 = "Switcher_scale_9ba1e4f",
-  raysAppearance$48 = "Switcher_raysAppearance_9ba1e4f",
-  rotate$48 = "Switcher_rotate_9ba1e4f",
-  glowAppearance$48 = "Switcher_glowAppearance_9ba1e4f",
-  highlightAppearance$48 = "Switcher_highlightAppearance_9ba1e4f",
-  blink$48 = "Switcher_blink_9ba1e4f",
-  slideUpIn$48 = "Switcher_slideUpIn_9ba1e4f",
+  fadeIn$44 = "Switcher_fadeIn_9ba1e4f",
+  fadeInThreeQuarters$44 = "Switcher_fadeInThreeQuarters_9ba1e4f",
+  fadeInHalf$44 = "Switcher_fadeInHalf_9ba1e4f",
+  fadeOut$44 = "Switcher_fadeOut_9ba1e4f",
+  fadeInWithScale$44 = "Switcher_fadeInWithScale_9ba1e4f",
+  slideUp$44 = "Switcher_slideUp_9ba1e4f",
+  scale$44 = "Switcher_scale_9ba1e4f",
+  raysAppearance$44 = "Switcher_raysAppearance_9ba1e4f",
+  rotate$44 = "Switcher_rotate_9ba1e4f",
+  glowAppearance$44 = "Switcher_glowAppearance_9ba1e4f",
+  highlightAppearance$44 = "Switcher_highlightAppearance_9ba1e4f",
+  blink$44 = "Switcher_blink_9ba1e4f",
+  slideUpIn$44 = "Switcher_slideUpIn_9ba1e4f",
   switcher_module_default = {
     background: background$5,
     border: border$4,
@@ -38746,8 +39610,8 @@ var background$5 = "Switcher_background_a88161d0",
     selectedOverlay: selectedOverlay$1,
     selectedItemBackground: selectedItemBackground,
     selectedItemBorder: selectedItemBorder,
-    base: base$44,
-    base__disabled: base__disabled$5,
+    base: base$40,
+    base__disabled: base__disabled$6,
     "base__size-small": "Switcher_base__size-small_df4dee40",
     "base__size-medium": "Switcher_base__size-medium_d287fe48",
     content: content$5,
@@ -38759,20 +39623,20 @@ var background$5 = "Switcher_background_a88161d0",
     selectedItem: selectedItem,
     selectedItem__moved: selectedItem__moved,
     selectedItemContent: selectedItemContent,
-    fadeIn: fadeIn$48,
-    fadeInThreeQuarters: fadeInThreeQuarters$48,
-    fadeInHalf: fadeInHalf$48,
-    fadeOut: fadeOut$48,
-    fadeInWithScale: fadeInWithScale$48,
-    slideUp: slideUp$48,
-    scale: scale$48,
-    raysAppearance: raysAppearance$48,
-    rotate: rotate$48,
+    fadeIn: fadeIn$44,
+    fadeInThreeQuarters: fadeInThreeQuarters$44,
+    fadeInHalf: fadeInHalf$44,
+    fadeOut: fadeOut$44,
+    fadeInWithScale: fadeInWithScale$44,
+    slideUp: slideUp$44,
+    scale: scale$44,
+    raysAppearance: raysAppearance$44,
+    rotate: rotate$44,
     "reverse-rotate": "Switcher_reverse-rotate_9ba1e4f",
-    glowAppearance: glowAppearance$48,
-    highlightAppearance: highlightAppearance$48,
-    blink: blink$48,
-    slideUpIn: slideUpIn$48,
+    glowAppearance: glowAppearance$44,
+    highlightAppearance: highlightAppearance$44,
+    blink: blink$44,
+    slideUpIn: slideUpIn$44,
   };
 function SelectedItem({ children: e, classNames: t }) {
   const { checked: n } = useSwitcherContext();
@@ -38803,31 +39667,31 @@ function SelectedItem({ children: e, classNames: t }) {
     }),
   });
 }
-var sizes$11 = { small: "small", medium: "medium" },
-  types$2 = { vertical: "vertical", horizontal: "horizontal" },
+var sizes$10 = { small: "small", medium: "medium" },
+  types$1 = { vertical: "vertical", horizontal: "horizontal" },
   Base$21 = defineStyledComponent("Button", switcher_module_default.base, {
     variants: {
       type: {
-        [types$2.horizontal]: switcher_module_default["base__type-horizontal"],
-        [types$2.vertical]: switcher_module_default["base__type-vertical"],
+        [types$1.horizontal]: switcher_module_default["base__type-horizontal"],
+        [types$1.vertical]: switcher_module_default["base__type-vertical"],
       },
       size: {
-        [sizes$11.small]: switcher_module_default["base__size-small"],
-        [sizes$11.medium]: switcher_module_default["base__size-medium"],
+        [sizes$10.small]: switcher_module_default["base__size-small"],
+        [sizes$10.medium]: switcher_module_default["base__size-medium"],
       },
       state: { disabled: switcher_module_default.base__disabled },
     },
-    defaultVariants: { type: types$2.vertical, size: sizes$11.small },
+    defaultVariants: { type: types$1.vertical, size: sizes$10.small },
   }),
   Item = defineStyledComponent("ButtonItem", switcher_module_default.item),
   Switcher$1 = (0, import_react.forwardRef)(function (
     {
-      type: e = types$2.vertical,
+      type: e = types$1.vertical,
       checked: t,
       onMouseEnter: n,
       onSwitch: r,
       onClick: a,
-      size: o = sizes$11.small,
+      size: o = sizes$10.small,
       disabled: i = !1,
       autoAlignContent: s = !1,
       classNames: l,
@@ -38879,14 +39743,14 @@ var sizes$11 = { small: "small", medium: "medium" },
   });
 ((Switcher$1.Item = Item),
   (Switcher$1.SelectedItem = SelectedItem),
-  (Switcher$1.types = types$2),
-  (Switcher$1.sizes = sizes$11));
+  (Switcher$1.types = types$1),
+  (Switcher$1.sizes = sizes$10));
 var context = (0, import_react.createContext)(null);
 function useDragAndDrop() {
   const e = (0, import_react.useContext)(context);
   return (assert$1(null !== e, "DragAndDropContext is null"), e);
 }
-var sizes$10 = {
+var sizes$9 = {
     s24x24: "s24x24",
     s48x48: "s48x48",
     s64x64: "s64x64",
@@ -38914,25 +39778,25 @@ var sizes$10 = {
     overlayTypes.directiveSubstitute,
     overlayTypes.builtInEquipment,
   ],
-  imageSizes$1 = {
-    [sizes$10.s24x24]: { width: 24, height: 24 },
-    [sizes$10.s48x48]: { width: 48, height: 48 },
-    [sizes$10.s64x64]: { width: 64, height: 64 },
-    [sizes$10.s80x80]: { width: 80, height: 80 },
-    [sizes$10.s180x135]: { width: 180, height: 135 },
-    [sizes$10.s232x174]: { width: 232, height: 174 },
-    [sizes$10.s296x222]: { width: 296, height: 222 },
-    [sizes$10.s360x270]: { width: 360, height: 270 },
-    [sizes$10.s400x300]: { width: 400, height: 300 },
-    [sizes$10.s600x450]: { width: 600, height: 450 },
+  imageSizes = {
+    [sizes$9.s24x24]: { width: 24, height: 24 },
+    [sizes$9.s48x48]: { width: 48, height: 48 },
+    [sizes$9.s64x64]: { width: 64, height: 64 },
+    [sizes$9.s80x80]: { width: 80, height: 80 },
+    [sizes$9.s180x135]: { width: 180, height: 135 },
+    [sizes$9.s232x174]: { width: 232, height: 174 },
+    [sizes$9.s296x222]: { width: 296, height: 222 },
+    [sizes$9.s360x270]: { width: 360, height: 270 },
+    [sizes$9.s400x300]: { width: 400, height: 300 },
+    [sizes$9.s600x450]: { width: 600, height: 450 },
   },
   Base$20 = defineStyledComponent("LoadoutItem", { element: Image$1 });
 function getItemSizeFolderName(e) {
   switch (e) {
-    case sizes$10.s80x80:
-    case sizes$10.s64x64:
+    case sizes$9.s80x80:
+    case sizes$9.s64x64:
       return "big";
-    case sizes$10.s48x48:
+    case sizes$9.s48x48:
       return "small";
     default:
       return e;
@@ -38956,7 +39820,7 @@ var LoadoutItem = (0, import_react.forwardRef)(function (
 ) {
   const p =
       t ||
-      (r === sizes$10.s24x24
+      (r === sizes$9.s24x24
         ? `vehParams.tooltips.bonuses.${e}`
         : `quests.bonuses.${getItemSizeFolderName(r)}.${e}`),
     f = (() => {
@@ -38964,14 +39828,14 @@ var LoadoutItem = (0, import_react.forwardRef)(function (
       if (a === overlayTypes.custom)
         return void console.error("custom overlay passed without image source path");
       if (a === overlayTypes.none) return;
-      const e = r === sizes$10.s64x64 ? sizes$10.s80x80 : r;
+      const e = r === sizes$9.s64x64 ? sizes$9.s80x80 : r;
       return overlayTypesWithoutLevel.includes(a)
         ? `components.loadout_item.overlays.${e}.${a}`
         : o
           ? `components.loadout_item.overlays.${e}.${a}_${o}_level`
           : void console.error("Item level is not provided, but required!");
     })(),
-    _ = imageSizes$1[r];
+    _ = imageSizes[r];
   return (0, import_jsx_runtime.jsx)(Base$20, {
     ...c,
     ref: d,
@@ -38985,7 +39849,7 @@ var LoadoutItem = (0, import_react.forwardRef)(function (
       (0, import_jsx_runtime.jsx)(Image$1, { path: f, width: "100%", height: "100%" }),
   });
 });
-((LoadoutItem.sizes = sizes$10), (LoadoutItem.overlayTypes = overlayTypes));
+((LoadoutItem.sizes = sizes$9), (LoadoutItem.overlayTypes = overlayTypes));
 var selectedOverlay = "Slot_selectedOverlay_5b63484a",
   disabledOverlay = "Slot_disabledOverlay_4d0ab64b",
   content$4 = "Slot_content_dbf98123",
@@ -38997,19 +39861,19 @@ var selectedOverlay = "Slot_selectedOverlay_5b63484a",
   slot__extraLarge = "Slot_slot__extraLarge_d8070c25",
   content__disabled = "Slot_content__disabled_1d609e12",
   emptyContent = "Slot_emptyContent_ba97d4d8",
-  fadeIn$47 = "Slot_fadeIn_71f19f5c",
-  fadeInThreeQuarters$47 = "Slot_fadeInThreeQuarters_71f19f5c",
-  fadeInHalf$47 = "Slot_fadeInHalf_71f19f5c",
-  fadeOut$47 = "Slot_fadeOut_71f19f5c",
-  fadeInWithScale$47 = "Slot_fadeInWithScale_71f19f5c",
-  slideUp$47 = "Slot_slideUp_71f19f5c",
-  scale$47 = "Slot_scale_71f19f5c",
-  raysAppearance$47 = "Slot_raysAppearance_71f19f5c",
-  rotate$47 = "Slot_rotate_71f19f5c",
-  glowAppearance$47 = "Slot_glowAppearance_71f19f5c",
-  highlightAppearance$47 = "Slot_highlightAppearance_71f19f5c",
-  blink$47 = "Slot_blink_71f19f5c",
-  slideUpIn$47 = "Slot_slideUpIn_71f19f5c",
+  fadeIn$43 = "Slot_fadeIn_71f19f5c",
+  fadeInThreeQuarters$43 = "Slot_fadeInThreeQuarters_71f19f5c",
+  fadeInHalf$43 = "Slot_fadeInHalf_71f19f5c",
+  fadeOut$43 = "Slot_fadeOut_71f19f5c",
+  fadeInWithScale$43 = "Slot_fadeInWithScale_71f19f5c",
+  slideUp$43 = "Slot_slideUp_71f19f5c",
+  scale$43 = "Slot_scale_71f19f5c",
+  raysAppearance$43 = "Slot_raysAppearance_71f19f5c",
+  rotate$43 = "Slot_rotate_71f19f5c",
+  glowAppearance$43 = "Slot_glowAppearance_71f19f5c",
+  highlightAppearance$43 = "Slot_highlightAppearance_71f19f5c",
+  blink$43 = "Slot_blink_71f19f5c",
+  slideUpIn$43 = "Slot_slideUpIn_71f19f5c",
   slot_module_default = {
     selectedOverlay: selectedOverlay,
     disabledOverlay: disabledOverlay,
@@ -39022,30 +39886,30 @@ var selectedOverlay = "Slot_selectedOverlay_5b63484a",
     slot__extraLarge: slot__extraLarge,
     content__disabled: content__disabled,
     emptyContent: emptyContent,
-    fadeIn: fadeIn$47,
-    fadeInThreeQuarters: fadeInThreeQuarters$47,
-    fadeInHalf: fadeInHalf$47,
-    fadeOut: fadeOut$47,
-    fadeInWithScale: fadeInWithScale$47,
-    slideUp: slideUp$47,
-    scale: scale$47,
-    raysAppearance: raysAppearance$47,
-    rotate: rotate$47,
+    fadeIn: fadeIn$43,
+    fadeInThreeQuarters: fadeInThreeQuarters$43,
+    fadeInHalf: fadeInHalf$43,
+    fadeOut: fadeOut$43,
+    fadeInWithScale: fadeInWithScale$43,
+    slideUp: slideUp$43,
+    scale: scale$43,
+    raysAppearance: raysAppearance$43,
+    rotate: rotate$43,
     "reverse-rotate": "Slot_reverse-rotate_71f19f5c",
-    glowAppearance: glowAppearance$47,
-    highlightAppearance: highlightAppearance$47,
-    blink: blink$47,
-    slideUpIn: slideUpIn$47,
+    glowAppearance: glowAppearance$43,
+    highlightAppearance: highlightAppearance$43,
+    blink: blink$43,
+    slideUpIn: slideUpIn$43,
   },
-  sizes$9 = { small: "small", medium: "medium", large: "large", extraLarge: "extraLarge" },
+  sizes$8 = { small: "small", medium: "medium", large: "large", extraLarge: "extraLarge" },
   Content$1 = defineStyledComponent("SlotContent"),
   Base$19 = defineStyledComponent("Slot", slot_module_default.slot, {
     variants: {
       size: {
-        [sizes$9.small]: slot_module_default.slot__small,
-        [sizes$9.medium]: slot_module_default.slot__medium,
-        [sizes$9.large]: slot_module_default.slot__large,
-        [sizes$9.extraLarge]: slot_module_default.slot__extraLarge,
+        [sizes$8.small]: slot_module_default.slot__small,
+        [sizes$8.medium]: slot_module_default.slot__medium,
+        [sizes$8.large]: slot_module_default.slot__large,
+        [sizes$8.extraLarge]: slot_module_default.slot__extraLarge,
       },
       hovered: { true: slot_module_default.slot__hovered },
       selected: { true: slot_module_default.slot__selected },
@@ -39096,7 +39960,7 @@ var selectedOverlay = "Slot_selectedOverlay_5b63484a",
       ],
     });
   });
-((Slot.sizes = sizes$9), (Slot.Empty = EmptySlot));
+((Slot.sizes = sizes$8), (Slot.Empty = EmptySlot));
 var DragArea = (0, import_react.forwardRef)(({ children: e, ...t }, n) => {
     const r = (0, import_react.useRef)(null),
       a = useDragAndDrop();
@@ -39290,38 +40154,38 @@ function isSerializableReactNode(e) {
 ((DragAndDrop.DragArea = DragArea),
   (DragAndDrop.DropArea = DropArea),
   (DragAndDrop.VirtualItem = VirtualItem));
-var base$43 = "MultilineOverflow_ec9f8e47",
+var base$39 = "MultilineOverflow_ec9f8e47",
   content$3 = "MultilineOverflow_content_b539970d",
-  fadeIn$46 = "MultilineOverflow_fadeIn_f602d646",
-  fadeInThreeQuarters$46 = "MultilineOverflow_fadeInThreeQuarters_f602d646",
-  fadeInHalf$46 = "MultilineOverflow_fadeInHalf_f602d646",
-  fadeOut$46 = "MultilineOverflow_fadeOut_f602d646",
-  fadeInWithScale$46 = "MultilineOverflow_fadeInWithScale_f602d646",
-  slideUp$46 = "MultilineOverflow_slideUp_f602d646",
-  scale$46 = "MultilineOverflow_scale_f602d646",
-  raysAppearance$46 = "MultilineOverflow_raysAppearance_f602d646",
-  rotate$46 = "MultilineOverflow_rotate_f602d646",
-  glowAppearance$46 = "MultilineOverflow_glowAppearance_f602d646",
-  highlightAppearance$46 = "MultilineOverflow_highlightAppearance_f602d646",
-  blink$46 = "MultilineOverflow_blink_f602d646",
-  slideUpIn$46 = "MultilineOverflow_slideUpIn_f602d646",
+  fadeIn$42 = "MultilineOverflow_fadeIn_f602d646",
+  fadeInThreeQuarters$42 = "MultilineOverflow_fadeInThreeQuarters_f602d646",
+  fadeInHalf$42 = "MultilineOverflow_fadeInHalf_f602d646",
+  fadeOut$42 = "MultilineOverflow_fadeOut_f602d646",
+  fadeInWithScale$42 = "MultilineOverflow_fadeInWithScale_f602d646",
+  slideUp$42 = "MultilineOverflow_slideUp_f602d646",
+  scale$42 = "MultilineOverflow_scale_f602d646",
+  raysAppearance$42 = "MultilineOverflow_raysAppearance_f602d646",
+  rotate$42 = "MultilineOverflow_rotate_f602d646",
+  glowAppearance$42 = "MultilineOverflow_glowAppearance_f602d646",
+  highlightAppearance$42 = "MultilineOverflow_highlightAppearance_f602d646",
+  blink$42 = "MultilineOverflow_blink_f602d646",
+  slideUpIn$42 = "MultilineOverflow_slideUpIn_f602d646",
   multiline_overflow_module_default = {
-    base: base$43,
+    base: base$39,
     content: content$3,
-    fadeIn: fadeIn$46,
-    fadeInThreeQuarters: fadeInThreeQuarters$46,
-    fadeInHalf: fadeInHalf$46,
-    fadeOut: fadeOut$46,
-    fadeInWithScale: fadeInWithScale$46,
-    slideUp: slideUp$46,
-    scale: scale$46,
-    raysAppearance: raysAppearance$46,
-    rotate: rotate$46,
+    fadeIn: fadeIn$42,
+    fadeInThreeQuarters: fadeInThreeQuarters$42,
+    fadeInHalf: fadeInHalf$42,
+    fadeOut: fadeOut$42,
+    fadeInWithScale: fadeInWithScale$42,
+    slideUp: slideUp$42,
+    scale: scale$42,
+    raysAppearance: raysAppearance$42,
+    rotate: rotate$42,
     "reverse-rotate": "MultilineOverflow_reverse-rotate_f602d646",
-    glowAppearance: glowAppearance$46,
-    highlightAppearance: highlightAppearance$46,
-    blink: blink$46,
-    slideUpIn: slideUpIn$46,
+    glowAppearance: glowAppearance$42,
+    highlightAppearance: highlightAppearance$42,
+    blink: blink$42,
+    slideUpIn: slideUpIn$42,
   };
 function isSerializableParams(e) {
   return !e || Object.values(e).every(isSerializableReactNode);
@@ -39502,14 +40366,14 @@ var formats = {
     default: "default",
     detailed: "detailed",
   },
-  sizes$8 = {
+  sizes$7 = {
     x16x16: "x16x16",
     x24x24: "x24x24",
     x32x32: "x32x32",
     x48x48: "x48x48",
     x80x80: "x80x80",
   },
-  types$1 = { accent: "accent", cooldown: "cooldown" },
+  types = { accent: "accent", cooldown: "cooldown" },
   item__x16x16 = "FormattedValue_item__x16x16_9eb36ff5",
   item__x24x24 = "FormattedValue_item__x24x24_9eb36ff5",
   item__x32x32 = "FormattedValue_item__x32x32_bd66be3c",
@@ -39526,19 +40390,19 @@ var formats = {
   detailedSeparator__x32x32 = "FormattedValue_detailedSeparator__x32x32_bc7822fa",
   detailedSeparator__x48x48 = "FormattedValue_detailedSeparator__x48x48_4cb1e66b",
   detailedSeparator__x80x80 = "FormattedValue_detailedSeparator__x80x80_2c1c84ee",
-  fadeIn$45 = "FormattedValue_fadeIn_30bfaeef",
-  fadeInThreeQuarters$45 = "FormattedValue_fadeInThreeQuarters_30bfaeef",
-  fadeInHalf$45 = "FormattedValue_fadeInHalf_30bfaeef",
-  fadeOut$45 = "FormattedValue_fadeOut_30bfaeef",
-  fadeInWithScale$45 = "FormattedValue_fadeInWithScale_30bfaeef",
-  slideUp$45 = "FormattedValue_slideUp_30bfaeef",
-  scale$45 = "FormattedValue_scale_30bfaeef",
-  raysAppearance$45 = "FormattedValue_raysAppearance_30bfaeef",
-  rotate$45 = "FormattedValue_rotate_30bfaeef",
-  glowAppearance$45 = "FormattedValue_glowAppearance_30bfaeef",
-  highlightAppearance$45 = "FormattedValue_highlightAppearance_30bfaeef",
-  blink$45 = "FormattedValue_blink_30bfaeef",
-  slideUpIn$45 = "FormattedValue_slideUpIn_30bfaeef",
+  fadeIn$41 = "FormattedValue_fadeIn_30bfaeef",
+  fadeInThreeQuarters$41 = "FormattedValue_fadeInThreeQuarters_30bfaeef",
+  fadeInHalf$41 = "FormattedValue_fadeInHalf_30bfaeef",
+  fadeOut$41 = "FormattedValue_fadeOut_30bfaeef",
+  fadeInWithScale$41 = "FormattedValue_fadeInWithScale_30bfaeef",
+  slideUp$41 = "FormattedValue_slideUp_30bfaeef",
+  scale$41 = "FormattedValue_scale_30bfaeef",
+  raysAppearance$41 = "FormattedValue_raysAppearance_30bfaeef",
+  rotate$41 = "FormattedValue_rotate_30bfaeef",
+  glowAppearance$41 = "FormattedValue_glowAppearance_30bfaeef",
+  highlightAppearance$41 = "FormattedValue_highlightAppearance_30bfaeef",
+  blink$41 = "FormattedValue_blink_30bfaeef",
+  slideUpIn$41 = "FormattedValue_slideUpIn_30bfaeef",
   formatted_value_module_default = {
     item__x16x16: item__x16x16,
     item__x24x24: item__x24x24,
@@ -39556,20 +40420,20 @@ var formats = {
     detailedSeparator__x32x32: detailedSeparator__x32x32,
     detailedSeparator__x48x48: detailedSeparator__x48x48,
     detailedSeparator__x80x80: detailedSeparator__x80x80,
-    fadeIn: fadeIn$45,
-    fadeInThreeQuarters: fadeInThreeQuarters$45,
-    fadeInHalf: fadeInHalf$45,
-    fadeOut: fadeOut$45,
-    fadeInWithScale: fadeInWithScale$45,
-    slideUp: slideUp$45,
-    scale: scale$45,
-    raysAppearance: raysAppearance$45,
-    rotate: rotate$45,
+    fadeIn: fadeIn$41,
+    fadeInThreeQuarters: fadeInThreeQuarters$41,
+    fadeInHalf: fadeInHalf$41,
+    fadeOut: fadeOut$41,
+    fadeInWithScale: fadeInWithScale$41,
+    slideUp: slideUp$41,
+    scale: scale$41,
+    raysAppearance: raysAppearance$41,
+    rotate: rotate$41,
     "reverse-rotate": "FormattedValue_reverse-rotate_30bfaeef",
-    glowAppearance: glowAppearance$45,
-    highlightAppearance: highlightAppearance$45,
-    blink: blink$45,
-    slideUpIn: slideUpIn$45,
+    glowAppearance: glowAppearance$41,
+    highlightAppearance: highlightAppearance$41,
+    blink: blink$41,
+    slideUpIn: slideUpIn$41,
   };
 function FormattedValue({ size: e, preFormatted: t }) {
   const n = [];
@@ -39677,7 +40541,7 @@ function compactFormatter(e, t) {
   return ((a.items = [LOCALE_FORMATTERS[MINUTES_FORMAT]?.(DEFAULT_MIN_VALUE)]), a);
 }
 var formatValue = (e, t) => FORMATTER[t]?.(format$2(e, FORMAT_PARTS[t]), t),
-  base$42 = "Timer_dac0a0aa",
+  base$38 = "Timer_dac0a0aa",
   icon$5 = "Timer_icon_a61415df",
   icon__x16x16 = "Timer_icon__x16x16_5bab55e2",
   icon__accent = "Timer_icon__accent_2cf70c3b",
@@ -39694,21 +40558,21 @@ var formatValue = (e, t) => FORMATTER[t]?.(format$2(e, FORMAT_PARTS[t]), t),
   label__x80x80 = "Timer_label__x80x80_10a84ee6",
   label__accent = "Timer_label__accent_ac7d4f7b",
   label__cooldown = "Timer_label__cooldown_c2349ab9",
-  fadeIn$44 = "Timer_fadeIn_6ee5dd6c",
-  fadeInThreeQuarters$44 = "Timer_fadeInThreeQuarters_6ee5dd6c",
-  fadeInHalf$44 = "Timer_fadeInHalf_6ee5dd6c",
-  fadeOut$44 = "Timer_fadeOut_6ee5dd6c",
-  fadeInWithScale$44 = "Timer_fadeInWithScale_6ee5dd6c",
-  slideUp$44 = "Timer_slideUp_6ee5dd6c",
-  scale$44 = "Timer_scale_6ee5dd6c",
-  raysAppearance$44 = "Timer_raysAppearance_6ee5dd6c",
-  rotate$44 = "Timer_rotate_6ee5dd6c",
-  glowAppearance$44 = "Timer_glowAppearance_6ee5dd6c",
-  highlightAppearance$44 = "Timer_highlightAppearance_6ee5dd6c",
-  blink$44 = "Timer_blink_6ee5dd6c",
-  slideUpIn$44 = "Timer_slideUpIn_6ee5dd6c",
+  fadeIn$40 = "Timer_fadeIn_6ee5dd6c",
+  fadeInThreeQuarters$40 = "Timer_fadeInThreeQuarters_6ee5dd6c",
+  fadeInHalf$40 = "Timer_fadeInHalf_6ee5dd6c",
+  fadeOut$40 = "Timer_fadeOut_6ee5dd6c",
+  fadeInWithScale$40 = "Timer_fadeInWithScale_6ee5dd6c",
+  slideUp$40 = "Timer_slideUp_6ee5dd6c",
+  scale$40 = "Timer_scale_6ee5dd6c",
+  raysAppearance$40 = "Timer_raysAppearance_6ee5dd6c",
+  rotate$40 = "Timer_rotate_6ee5dd6c",
+  glowAppearance$40 = "Timer_glowAppearance_6ee5dd6c",
+  highlightAppearance$40 = "Timer_highlightAppearance_6ee5dd6c",
+  blink$40 = "Timer_blink_6ee5dd6c",
+  slideUpIn$40 = "Timer_slideUpIn_6ee5dd6c",
   timer_module_default = {
-    base: base$42,
+    base: base$38,
     icon: icon$5,
     icon__x16x16: icon__x16x16,
     icon__accent: icon__accent,
@@ -39725,27 +40589,27 @@ var formatValue = (e, t) => FORMATTER[t]?.(format$2(e, FORMAT_PARTS[t]), t),
     label__x80x80: label__x80x80,
     label__accent: label__accent,
     label__cooldown: label__cooldown,
-    fadeIn: fadeIn$44,
-    fadeInThreeQuarters: fadeInThreeQuarters$44,
-    fadeInHalf: fadeInHalf$44,
-    fadeOut: fadeOut$44,
-    fadeInWithScale: fadeInWithScale$44,
-    slideUp: slideUp$44,
-    scale: scale$44,
-    raysAppearance: raysAppearance$44,
-    rotate: rotate$44,
+    fadeIn: fadeIn$40,
+    fadeInThreeQuarters: fadeInThreeQuarters$40,
+    fadeInHalf: fadeInHalf$40,
+    fadeOut: fadeOut$40,
+    fadeInWithScale: fadeInWithScale$40,
+    slideUp: slideUp$40,
+    scale: scale$40,
+    raysAppearance: raysAppearance$40,
+    rotate: rotate$40,
     "reverse-rotate": "Timer_reverse-rotate_6ee5dd6c",
-    glowAppearance: glowAppearance$44,
-    highlightAppearance: highlightAppearance$44,
-    blink: blink$44,
-    slideUpIn: slideUpIn$44,
+    glowAppearance: glowAppearance$40,
+    highlightAppearance: highlightAppearance$40,
+    blink: blink$40,
+    slideUpIn: slideUpIn$40,
   };
 function Timer({
   start: e,
   limit: t = 0,
   tick: n = 1,
-  size: r = sizes$8.x24x24,
-  type: a = types$1.accent,
+  size: r = sizes$7.x24x24,
+  type: a = types.accent,
   format: o = formats.default,
   autostart: i = !0,
   className: s,
@@ -39790,7 +40654,7 @@ function Timer({
     ],
   });
 }
-((Timer.format = formats), (Timer.size = sizes$8), (Timer.type = types$1));
+((Timer.format = formats), (Timer.size = sizes$7), (Timer.type = types));
 var Context$2 = (0, import_react.createContext)(void 0);
 function useProgressBar$1() {
   const e = (0, import_react.useContext)(Context$2);
@@ -39803,19 +40667,19 @@ var fill = "Filled_fill_32930ca9",
   filled__small = "Filled_filled__small_94d1350d",
   pattern$3 = "Filled_pattern_6ec8608d",
   filled__medium = "Filled_filled__medium_94d1350d",
-  fadeIn$43 = "Filled_fadeIn_94d1350d",
-  fadeInThreeQuarters$43 = "Filled_fadeInThreeQuarters_94d1350d",
-  fadeInHalf$43 = "Filled_fadeInHalf_94d1350d",
-  fadeOut$43 = "Filled_fadeOut_94d1350d",
-  fadeInWithScale$43 = "Filled_fadeInWithScale_94d1350d",
-  slideUp$43 = "Filled_slideUp_94d1350d",
-  scale$43 = "Filled_scale_94d1350d",
-  raysAppearance$43 = "Filled_raysAppearance_94d1350d",
-  rotate$43 = "Filled_rotate_94d1350d",
-  glowAppearance$43 = "Filled_glowAppearance_94d1350d",
-  highlightAppearance$43 = "Filled_highlightAppearance_94d1350d",
-  blink$43 = "Filled_blink_94d1350d",
-  slideUpIn$43 = "Filled_slideUpIn_94d1350d",
+  fadeIn$39 = "Filled_fadeIn_94d1350d",
+  fadeInThreeQuarters$39 = "Filled_fadeInThreeQuarters_94d1350d",
+  fadeInHalf$39 = "Filled_fadeInHalf_94d1350d",
+  fadeOut$39 = "Filled_fadeOut_94d1350d",
+  fadeInWithScale$39 = "Filled_fadeInWithScale_94d1350d",
+  slideUp$39 = "Filled_slideUp_94d1350d",
+  scale$39 = "Filled_scale_94d1350d",
+  raysAppearance$39 = "Filled_raysAppearance_94d1350d",
+  rotate$39 = "Filled_rotate_94d1350d",
+  glowAppearance$39 = "Filled_glowAppearance_94d1350d",
+  highlightAppearance$39 = "Filled_highlightAppearance_94d1350d",
+  blink$39 = "Filled_blink_94d1350d",
+  slideUpIn$39 = "Filled_slideUpIn_94d1350d",
   filled_module_default = {
     fill: fill,
     filled: filled$1,
@@ -39823,20 +40687,20 @@ var fill = "Filled_fill_32930ca9",
     filled__small: filled__small,
     pattern: pattern$3,
     filled__medium: filled__medium,
-    fadeIn: fadeIn$43,
-    fadeInThreeQuarters: fadeInThreeQuarters$43,
-    fadeInHalf: fadeInHalf$43,
-    fadeOut: fadeOut$43,
-    fadeInWithScale: fadeInWithScale$43,
-    slideUp: slideUp$43,
-    scale: scale$43,
-    raysAppearance: raysAppearance$43,
-    rotate: rotate$43,
+    fadeIn: fadeIn$39,
+    fadeInThreeQuarters: fadeInThreeQuarters$39,
+    fadeInHalf: fadeInHalf$39,
+    fadeOut: fadeOut$39,
+    fadeInWithScale: fadeInWithScale$39,
+    slideUp: slideUp$39,
+    scale: scale$39,
+    raysAppearance: raysAppearance$39,
+    rotate: rotate$39,
     "reverse-rotate": "Filled_reverse-rotate_94d1350d",
-    glowAppearance: glowAppearance$43,
-    highlightAppearance: highlightAppearance$43,
-    blink: blink$43,
-    slideUpIn: slideUpIn$43,
+    glowAppearance: glowAppearance$39,
+    highlightAppearance: highlightAppearance$39,
+    blink: blink$39,
+    slideUpIn: slideUpIn$39,
   };
 function HeadlessFilled({
   className: e,
@@ -39918,49 +40782,49 @@ function ProgressBarProvider$1(e) {
   return (0, import_jsx_runtime.jsx)(Context$2.Provider, { value: d, children: e.children });
 }
 var background$4 = "ProgressBar_background_b40cdfdf",
-  base$41 = "ProgressBar_27c2305c",
-  base__small$12 = "ProgressBar_base__small_61ccd4be",
-  base__medium$7 = "ProgressBar_base__medium_478d985a",
+  base$37 = "ProgressBar_27c2305c",
+  base__small$10 = "ProgressBar_base__small_61ccd4be",
+  base__medium$6 = "ProgressBar_base__medium_478d985a",
   base__full$1 = "ProgressBar_base__full_be7f12da",
   base_full = "ProgressBar_base_full_13ab2776",
   base_small = "ProgressBar_base_small_13ab2776",
   backgroundPattern$3 = "ProgressBar_backgroundPattern_7e932276",
-  fadeIn$42 = "ProgressBar_fadeIn_13ab2776",
-  fadeInThreeQuarters$42 = "ProgressBar_fadeInThreeQuarters_13ab2776",
-  fadeInHalf$42 = "ProgressBar_fadeInHalf_13ab2776",
-  fadeOut$42 = "ProgressBar_fadeOut_13ab2776",
-  fadeInWithScale$42 = "ProgressBar_fadeInWithScale_13ab2776",
-  slideUp$42 = "ProgressBar_slideUp_13ab2776",
-  scale$42 = "ProgressBar_scale_13ab2776",
-  raysAppearance$42 = "ProgressBar_raysAppearance_13ab2776",
-  rotate$42 = "ProgressBar_rotate_13ab2776",
-  glowAppearance$42 = "ProgressBar_glowAppearance_13ab2776",
-  highlightAppearance$42 = "ProgressBar_highlightAppearance_13ab2776",
-  blink$42 = "ProgressBar_blink_13ab2776",
-  slideUpIn$42 = "ProgressBar_slideUpIn_13ab2776",
+  fadeIn$38 = "ProgressBar_fadeIn_13ab2776",
+  fadeInThreeQuarters$38 = "ProgressBar_fadeInThreeQuarters_13ab2776",
+  fadeInHalf$38 = "ProgressBar_fadeInHalf_13ab2776",
+  fadeOut$38 = "ProgressBar_fadeOut_13ab2776",
+  fadeInWithScale$38 = "ProgressBar_fadeInWithScale_13ab2776",
+  slideUp$38 = "ProgressBar_slideUp_13ab2776",
+  scale$38 = "ProgressBar_scale_13ab2776",
+  raysAppearance$38 = "ProgressBar_raysAppearance_13ab2776",
+  rotate$38 = "ProgressBar_rotate_13ab2776",
+  glowAppearance$38 = "ProgressBar_glowAppearance_13ab2776",
+  highlightAppearance$38 = "ProgressBar_highlightAppearance_13ab2776",
+  blink$38 = "ProgressBar_blink_13ab2776",
+  slideUpIn$38 = "ProgressBar_slideUpIn_13ab2776",
   progress_bar_module_default$1 = {
     background: background$4,
-    base: base$41,
-    base__small: base__small$12,
-    base__medium: base__medium$7,
+    base: base$37,
+    base__small: base__small$10,
+    base__medium: base__medium$6,
     base__full: base__full$1,
     base_full: base_full,
     base_small: base_small,
     backgroundPattern: backgroundPattern$3,
-    fadeIn: fadeIn$42,
-    fadeInThreeQuarters: fadeInThreeQuarters$42,
-    fadeInHalf: fadeInHalf$42,
-    fadeOut: fadeOut$42,
-    fadeInWithScale: fadeInWithScale$42,
-    slideUp: slideUp$42,
-    scale: scale$42,
-    raysAppearance: raysAppearance$42,
-    rotate: rotate$42,
+    fadeIn: fadeIn$38,
+    fadeInThreeQuarters: fadeInThreeQuarters$38,
+    fadeInHalf: fadeInHalf$38,
+    fadeOut: fadeOut$38,
+    fadeInWithScale: fadeInWithScale$38,
+    slideUp: slideUp$38,
+    scale: scale$38,
+    raysAppearance: raysAppearance$38,
+    rotate: rotate$38,
     "reverse-rotate": "ProgressBar_reverse-rotate_13ab2776",
-    glowAppearance: glowAppearance$42,
-    highlightAppearance: highlightAppearance$42,
-    blink: blink$42,
-    slideUpIn: slideUpIn$42,
+    glowAppearance: glowAppearance$38,
+    highlightAppearance: highlightAppearance$38,
+    blink: blink$38,
+    slideUpIn: slideUpIn$38,
   },
   Base$18 = defineStyledComponent("ProgressBar", progress_bar_module_default$1.base, {
     variants: {
@@ -39998,7 +40862,7 @@ function ProgressBar$2({
     }),
   });
 }
-var RewardType$1 = (function (e) {
+var RewardType = (function (e) {
     return (
       (e.Items = "items"),
       (e.Equipment = "equipment"),
@@ -40050,7 +40914,7 @@ var RewardType$1 = (function (e) {
       e
     );
   })({}),
-  ImageSize$1 = (function (e) {
+  ImageSize = (function (e) {
     return (
       (e.Big = "big"),
       (e.Small = "small"),
@@ -40070,7 +40934,7 @@ var RewardType$1 = (function (e) {
       e
     );
   })({}),
-  ValueTypes$1 = (function (e) {
+  ValueTypes = (function (e) {
     return (
       (e.MULTI = "multi"),
       (e.CURRENCY = "currency"),
@@ -40080,7 +40944,7 @@ var RewardType$1 = (function (e) {
       e
     );
   })({}),
-  Specials$1 = (function (e) {
+  Specials = (function (e) {
     return (
       (e.ATTACHMENT_RARE = "rare"),
       (e.ATTACHMENT_EPIC = "epic"),
@@ -40103,10 +40967,10 @@ var RewardType$1 = (function (e) {
       e
     );
   })({}),
-  HighlightClasses$1 = (function (e) {
+  HighlightClasses = (function (e) {
     return ((e.BATTLE_BOOSTER = "battleBooster"), e);
   })({}),
-  OverlayClasses$1 = (function (e) {
+  OverlayClasses = (function (e) {
     return (
       (e.ATTACHMENT_RARE = "rare"),
       (e.ATTACHMENT_EPIC = "epic"),
@@ -40129,87 +40993,82 @@ var RewardType$1 = (function (e) {
       e
     );
   })({}),
-  multiValueTypes$1 = [
-    RewardType$1.Items,
-    RewardType$1.Equipment,
-    RewardType$1.Xp,
-    RewardType$1.XpFactor,
-    RewardType$1.Blueprints,
-    RewardType$1.BlueprintsAny,
-    RewardType$1.Goodies,
-    RewardType$1.Berths,
-    RewardType$1.Slots,
-    RewardType$1.Tokens,
-    RewardType$1.CrewSkins,
-    RewardType$1.CrewBooks,
-    RewardType$1.Customizations,
-    RewardType$1.CreditsFactor,
-    RewardType$1.TankmenXp,
-    RewardType$1.TankmenXpFactor,
-    RewardType$1.FreeXpFactor,
-    RewardType$1.BattleToken,
-    RewardType$1.LootBox,
-    RewardType$1.PremiumUniversal,
-    RewardType$1.NaturalCover,
-    RewardType$1.BpCoin,
-    RewardType$1.BattlePassSelectToken,
-    RewardType$1.BattlaPassFinalAchievement,
-    RewardType$1.BattleBadge,
-    RewardType$1.BonusX5,
-    RewardType$1.CrewBonusX3,
-    RewardType$1.EpicSelectToken,
-    RewardType$1.Comp7TokenWeeklyReward,
-    RewardType$1.DeluxeGift,
-    RewardType$1.BattleBoosterGift,
-    RewardType$1.OptionalDevice,
-    RewardType$1.TmanToken,
-    RewardType$1.Pet,
+  multiValueTypes = [
+    RewardType.Items,
+    RewardType.Equipment,
+    RewardType.Xp,
+    RewardType.XpFactor,
+    RewardType.Blueprints,
+    RewardType.BlueprintsAny,
+    RewardType.Goodies,
+    RewardType.Berths,
+    RewardType.Slots,
+    RewardType.Tokens,
+    RewardType.CrewSkins,
+    RewardType.CrewBooks,
+    RewardType.Customizations,
+    RewardType.CreditsFactor,
+    RewardType.TankmenXp,
+    RewardType.TankmenXpFactor,
+    RewardType.FreeXpFactor,
+    RewardType.BattleToken,
+    RewardType.LootBox,
+    RewardType.PremiumUniversal,
+    RewardType.NaturalCover,
+    RewardType.BpCoin,
+    RewardType.BattlePassSelectToken,
+    RewardType.BattlaPassFinalAchievement,
+    RewardType.BattleBadge,
+    RewardType.BonusX5,
+    RewardType.CrewBonusX3,
+    RewardType.EpicSelectToken,
+    RewardType.Comp7TokenWeeklyReward,
+    RewardType.DeluxeGift,
+    RewardType.BattleBoosterGift,
+    RewardType.OptionalDevice,
+    RewardType.TmanToken,
+    RewardType.Pet,
   ],
-  currencyValueTypes$1 = [
-    RewardType$1.Gold,
-    RewardType$1.Credits,
-    RewardType$1.Crystal,
-    RewardType$1.FreeXp,
-  ],
-  numberValueTypes$1 = [RewardType$1.BattlePassPoints, RewardType$1.EquipCoin],
-  premiumValueTypes$1 = [RewardType$1.PremiumPlus, RewardType$1.Premium],
-  getSizeFolder$1 = (e) => {
+  currencyValueTypes = [RewardType.Gold, RewardType.Credits, RewardType.Crystal, RewardType.FreeXp],
+  numberValueTypes = [RewardType.BattlePassPoints, RewardType.EquipCoin],
+  premiumValueTypes = [RewardType.PremiumPlus, RewardType.Premium],
+  getSizeFolder = (e) => {
     switch (e) {
-      case ImageSize$1.S600x450:
+      case ImageSize.S600x450:
         return "c_600x450";
-      case ImageSize$1.S400x300:
+      case ImageSize.S400x300:
         return "c_400x300";
-      case ImageSize$1.S296x222:
+      case ImageSize.S296x222:
         return "c_296x222";
-      case ImageSize$1.S232x174:
+      case ImageSize.S232x174:
         return "c_232x174";
-      case ImageSize$1.Big:
+      case ImageSize.Big:
         return "c_80x80";
-      case ImageSize$1.Small:
+      case ImageSize.Small:
         return "c_48x48";
       default:
         return e;
     }
   },
-  getRewardValueType$1 = (e) =>
-    multiValueTypes$1.includes(e)
-      ? ValueTypes$1.MULTI
-      : currencyValueTypes$1.includes(e)
-        ? ValueTypes$1.CURRENCY
-        : numberValueTypes$1.includes(e)
-          ? ValueTypes$1.NUMBER
-          : premiumValueTypes$1.includes(e)
-            ? ValueTypes$1.PREMIUM_PLUS
-            : ValueTypes$1.STRING,
-  DOG_TAG_FOLDER_NAMES$1 = ["engravings", "backgrounds"],
-  DOG_TAG_DEFAULT_ICON_NAME$1 = ["engraving", "background"],
-  getDogTypeImage$1 = (e, t, n) => {
-    const r = DOG_TAG_FOLDER_NAMES$1[e];
+  getRewardValueType = (e) =>
+    multiValueTypes.includes(e)
+      ? ValueTypes.MULTI
+      : currencyValueTypes.includes(e)
+        ? ValueTypes.CURRENCY
+        : numberValueTypes.includes(e)
+          ? ValueTypes.NUMBER
+          : premiumValueTypes.includes(e)
+            ? ValueTypes.PREMIUM_PLUS
+            : ValueTypes.STRING,
+  DOG_TAG_FOLDER_NAMES = ["engravings", "backgrounds"],
+  DOG_TAG_DEFAULT_ICON_NAME = ["engraving", "background"],
+  getDogTypeImage = (e, t, n) => {
+    const r = DOG_TAG_FOLDER_NAMES[e];
     if (r) {
       const a = R.images.gui.maps.icons.dogtags.$dyn(t).$dyn(r),
         o = a.$dyn(n);
-      return !o && DOG_TAG_DEFAULT_ICON_NAME$1[e]
-        ? `${a.$dyn(DOG_TAG_DEFAULT_ICON_NAME$1[e])}`
+      return !o && DOG_TAG_DEFAULT_ICON_NAME[e]
+        ? `${a.$dyn(DOG_TAG_DEFAULT_ICON_NAME[e])}`
         : `${o}`;
     }
     return (
@@ -40219,10 +41078,10 @@ var RewardType$1 = (function (e) {
       ""
     );
   },
-  getRewardImage$1 = (e, t = ImageSize$1.Small) => {
+  getRewardImage = (e, t = ImageSize.Small) => {
     const { name: n, type: r, value: a, icon: o, item: i, dogTagType: s } = e,
-      l = t === ImageSize$1.S24x24 ? ImageSize$1.Small : t,
-      u = getSizeFolder$1(l);
+      l = t === ImageSize.S24x24 ? ImageSize.Small : t,
+      u = getSizeFolder(l);
     switch (n) {
       case "basic":
       case "plus":
@@ -40254,7 +41113,7 @@ var RewardType$1 = (function (e) {
       case "crewBooks":
         return `R.images.gui.maps.icons.crewBooks.books.${l}.${o}`;
       case "dogTagComponents":
-        return getDogTypeImage$1(s, l, o);
+        return getDogTypeImage(s, l, o);
       case "dossier_badge":
         return `R.images.gui.maps.icons.quests.bonuses.badges.${u}.${o}`;
       case "dossier_achievement":
@@ -40279,68 +41138,68 @@ var RewardType$1 = (function (e) {
         return `R.images.gui.maps.icons.quests.bonuses.${l}.${n}`;
     }
   },
-  SIZES_WITH_BOTTOM_HIGHLIGHT$1 = [ImageSize$1.Small, ImageSize$1.Big],
-  getBottomHighlight$1 = (e, t) => {
-    if (void 0 === t || !SIZES_WITH_BOTTOM_HIGHLIGHT$1.includes(e)) return null;
+  SIZES_WITH_BOTTOM_HIGHLIGHT = [ImageSize.Small, ImageSize.Big],
+  getBottomHighlight = (e, t) => {
+    if (void 0 === t || !SIZES_WITH_BOTTOM_HIGHLIGHT.includes(e)) return null;
     switch (t) {
-      case Specials$1.BATTLE_BOOSTER:
-      case Specials$1.BATTLE_BOOSTER_REPLACE:
-        return HighlightClasses$1.BATTLE_BOOSTER;
+      case Specials.BATTLE_BOOSTER:
+      case Specials.BATTLE_BOOSTER_REPLACE:
+        return HighlightClasses.BATTLE_BOOSTER;
     }
   },
-  getOverlay$1 = (e) => {
+  getOverlay = (e) => {
     if (void 0 === e) return null;
     switch (e) {
-      case Specials$1.BATTLE_BOOSTER:
-        return OverlayClasses$1.BATTLE_BOOSTER;
-      case Specials$1.BATTLE_BOOSTER_REPLACE:
-        return OverlayClasses$1.BATTLE_BOOSTER_REPLACE;
-      case Specials$1.BUILT_IN_EQUIPMENT:
-        return OverlayClasses$1.BUILT_IN_EQUIPMENT;
-      case Specials$1.EQUIPMENT_PLUS:
-        return OverlayClasses$1.EQUIPMENT_PLUS;
-      case Specials$1.EQUIPMENT_TROPHY_BASIC:
-        return OverlayClasses$1.EQUIPMENT_TROPHY_BASIC;
-      case Specials$1.EQUIPMENT_TROPHY_UPGRADED:
-        return OverlayClasses$1.EQUIPMENT_TROPHY_UPGRADED;
-      case Specials$1.EQUIPMENT_MODERNIZED_UPGRADED_1:
-        return OverlayClasses$1.EQUIPMENT_MODERNIZED_UPGRADED_1;
-      case Specials$1.EQUIPMENT_MODERNIZED_UPGRADED_2:
-        return OverlayClasses$1.EQUIPMENT_MODERNIZED_UPGRADED_2;
-      case Specials$1.EQUIPMENT_MODERNIZED_UPGRADED_3:
-        return OverlayClasses$1.EQUIPMENT_MODERNIZED_UPGRADED_3;
-      case Specials$1.PROGRESSION_STYLE_UPGRADED_1:
-        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_1;
-      case Specials$1.PROGRESSION_STYLE_UPGRADED_2:
-        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_2;
-      case Specials$1.PROGRESSION_STYLE_UPGRADED_3:
-        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_3;
-      case Specials$1.PROGRESSION_STYLE_UPGRADED_4:
-        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_4;
-      case Specials$1.PROGRESSION_STYLE_UPGRADED_5:
-        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_5;
-      case Specials$1.PROGRESSION_STYLE_UPGRADED_6:
-        return OverlayClasses$1.PROGRESSION_STYLE_UPGRADED_6;
-      case Specials$1.ATTACHMENT_RARE:
-        return OverlayClasses$1.ATTACHMENT_RARE;
-      case Specials$1.ATTACHMENT_EPIC:
-        return OverlayClasses$1.ATTACHMENT_EPIC;
-      case Specials$1.ATTACHMENT_LEGENDARY:
-        return OverlayClasses$1.ATTACHMENT_LEGENDARY;
+      case Specials.BATTLE_BOOSTER:
+        return OverlayClasses.BATTLE_BOOSTER;
+      case Specials.BATTLE_BOOSTER_REPLACE:
+        return OverlayClasses.BATTLE_BOOSTER_REPLACE;
+      case Specials.BUILT_IN_EQUIPMENT:
+        return OverlayClasses.BUILT_IN_EQUIPMENT;
+      case Specials.EQUIPMENT_PLUS:
+        return OverlayClasses.EQUIPMENT_PLUS;
+      case Specials.EQUIPMENT_TROPHY_BASIC:
+        return OverlayClasses.EQUIPMENT_TROPHY_BASIC;
+      case Specials.EQUIPMENT_TROPHY_UPGRADED:
+        return OverlayClasses.EQUIPMENT_TROPHY_UPGRADED;
+      case Specials.EQUIPMENT_MODERNIZED_UPGRADED_1:
+        return OverlayClasses.EQUIPMENT_MODERNIZED_UPGRADED_1;
+      case Specials.EQUIPMENT_MODERNIZED_UPGRADED_2:
+        return OverlayClasses.EQUIPMENT_MODERNIZED_UPGRADED_2;
+      case Specials.EQUIPMENT_MODERNIZED_UPGRADED_3:
+        return OverlayClasses.EQUIPMENT_MODERNIZED_UPGRADED_3;
+      case Specials.PROGRESSION_STYLE_UPGRADED_1:
+        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_1;
+      case Specials.PROGRESSION_STYLE_UPGRADED_2:
+        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_2;
+      case Specials.PROGRESSION_STYLE_UPGRADED_3:
+        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_3;
+      case Specials.PROGRESSION_STYLE_UPGRADED_4:
+        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_4;
+      case Specials.PROGRESSION_STYLE_UPGRADED_5:
+        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_5;
+      case Specials.PROGRESSION_STYLE_UPGRADED_6:
+        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_6;
+      case Specials.ATTACHMENT_RARE:
+        return OverlayClasses.ATTACHMENT_RARE;
+      case Specials.ATTACHMENT_EPIC:
+        return OverlayClasses.ATTACHMENT_EPIC;
+      case Specials.ATTACHMENT_LEGENDARY:
+        return OverlayClasses.ATTACHMENT_LEGENDARY;
     }
   },
-  getFormattedValue$1 = (e, t) => {
+  getFormattedValue = (e, t) => {
     const n = resources.resolve("intl");
     if (void 0 === e) return null;
     switch (t) {
-      case ValueTypes$1.MULTI: {
+      case ValueTypes.MULTI: {
         const t = Number(e);
         return isFinite(t) && t > 1 ? `x${Math.floor(t)}` : null;
       }
-      case ValueTypes$1.CURRENCY:
-      case ValueTypes$1.NUMBER:
+      case ValueTypes.CURRENCY:
+      case ValueTypes.NUMBER:
         return n.formatNumber(n.numberFormats[0] || "integral", Number(e));
-      case ValueTypes$1.PREMIUM_PLUS: {
+      case ValueTypes.PREMIUM_PLUS: {
         const t = Number(e);
         return isNaN(t) ? e : null;
       }
@@ -40354,24 +41213,24 @@ var RewardType$1 = (function (e) {
       return String(t[e.slice(n, -n)]);
     }),
   base__s24x24 = "Reward_base__s24x24_954b5cee",
-  base__s48x48$1 = "Reward_base__s48x48_21f091ec",
-  base__small$11 = "Reward_base__small_3eddf28d",
-  base__s80x80$1 = "Reward_base__s80x80_21f091ec",
-  base__big$2 = "Reward_base__big_e23f2c77",
-  base__s128x100$1 = "Reward_base__s128x100_1e08e04b",
-  base__s180x135$1 = "Reward_base__s180x135_93fc57c",
-  base__s232x174$1 = "Reward_base__s232x174_2904ea89",
-  base__s296x222$1 = "Reward_base__s296x222_52f0615b",
-  base__s400x300$1 = "Reward_base__s400x300_a8627e1b",
-  base__s600x450$1 = "Reward_base__s600x450_e27f3852",
+  base__s48x48 = "Reward_base__s48x48_21f091ec",
+  base__small$9 = "Reward_base__small_3eddf28d",
+  base__s80x80 = "Reward_base__s80x80_21f091ec",
+  base__big$1 = "Reward_base__big_e23f2c77",
+  base__s128x100 = "Reward_base__s128x100_1e08e04b",
+  base__s180x135 = "Reward_base__s180x135_93fc57c",
+  base__s232x174 = "Reward_base__s232x174_2904ea89",
+  base__s296x222 = "Reward_base__s296x222_52f0615b",
+  base__s400x300 = "Reward_base__s400x300_a8627e1b",
+  base__s600x450 = "Reward_base__s600x450_e27f3852",
   base__s300x300 = "Reward_base__s300x300_b3d79936",
   base__s450x450 = "Reward_base__s450x450_8b0abaf7",
-  base$40 = "Reward_d65e1e12",
+  base$36 = "Reward_d65e1e12",
   base__dynamicBox = "Reward_base__dynamicBox_45d7782b",
-  tooltipWrapper$1 = "Reward_tooltipWrapper_75b925a5",
+  tooltipWrapper = "Reward_tooltipWrapper_75b925a5",
   icon$4 = "Reward_icon_e152f13b",
   overlay$1 = "Reward_overlay_8cbe65c9",
-  highlight$2 = "Reward_highlight_f1cd08e0",
+  highlight$1 = "Reward_highlight_f1cd08e0",
   image__s24x24 = "Reward_image__s24x24_954b5cee",
   image__s48x48 = "Reward_image__s48x48_21f091ec",
   image__small = "Reward_image__small_3eddf28d",
@@ -40385,49 +41244,49 @@ var RewardType$1 = (function (e) {
   image__s600x450 = "Reward_image__s600x450_e27f3852",
   image__s300x300 = "Reward_image__s300x300_b3d79936",
   image__s450x450 = "Reward_image__s450x450_8b0abaf7",
-  image$1 = "Reward_image_810ec3a2",
+  image = "Reward_image_810ec3a2",
   image__fixedBox = "Reward_image__fixedBox_e45bdd8a",
-  info$1 = "Reward_info_26d38c48",
-  info__multi$1 = "Reward_info__multi_465d34bd",
-  info__credits$1 = "Reward_info__credits_1643219",
-  info__gold$1 = "Reward_info__gold_c751be5d",
-  info__crystal$1 = "Reward_info__crystal_18ccfdd0",
-  info__premiumTank$1 = "Reward_info__premiumTank_7862152",
-  title$2 = "Reward_title_fbcf4b5",
-  timer$1 = "Reward_timer_22ba7b8b",
-  fadeIn$41 = "Reward_fadeIn_21f091ec",
-  fadeInThreeQuarters$41 = "Reward_fadeInThreeQuarters_21f091ec",
-  fadeInHalf$41 = "Reward_fadeInHalf_21f091ec",
-  fadeOut$41 = "Reward_fadeOut_21f091ec",
-  fadeInWithScale$41 = "Reward_fadeInWithScale_21f091ec",
-  slideUp$41 = "Reward_slideUp_21f091ec",
-  scale$41 = "Reward_scale_21f091ec",
-  raysAppearance$41 = "Reward_raysAppearance_21f091ec",
-  rotate$41 = "Reward_rotate_21f091ec",
-  glowAppearance$41 = "Reward_glowAppearance_21f091ec",
-  highlightAppearance$41 = "Reward_highlightAppearance_21f091ec",
-  blink$41 = "Reward_blink_21f091ec",
-  slideUpIn$41 = "Reward_slideUpIn_21f091ec",
+  info = "Reward_info_26d38c48",
+  info__multi = "Reward_info__multi_465d34bd",
+  info__credits = "Reward_info__credits_1643219",
+  info__gold = "Reward_info__gold_c751be5d",
+  info__crystal = "Reward_info__crystal_18ccfdd0",
+  info__premiumTank = "Reward_info__premiumTank_7862152",
+  title$1 = "Reward_title_fbcf4b5",
+  timer = "Reward_timer_22ba7b8b",
+  fadeIn$37 = "Reward_fadeIn_21f091ec",
+  fadeInThreeQuarters$37 = "Reward_fadeInThreeQuarters_21f091ec",
+  fadeInHalf$37 = "Reward_fadeInHalf_21f091ec",
+  fadeOut$37 = "Reward_fadeOut_21f091ec",
+  fadeInWithScale$37 = "Reward_fadeInWithScale_21f091ec",
+  slideUp$37 = "Reward_slideUp_21f091ec",
+  scale$37 = "Reward_scale_21f091ec",
+  raysAppearance$37 = "Reward_raysAppearance_21f091ec",
+  rotate$37 = "Reward_rotate_21f091ec",
+  glowAppearance$37 = "Reward_glowAppearance_21f091ec",
+  highlightAppearance$37 = "Reward_highlightAppearance_21f091ec",
+  blink$37 = "Reward_blink_21f091ec",
+  slideUpIn$37 = "Reward_slideUpIn_21f091ec",
   reward_module_default = {
     base__s24x24: base__s24x24,
-    base__s48x48: base__s48x48$1,
-    base__small: base__small$11,
-    base__s80x80: base__s80x80$1,
-    base__big: base__big$2,
-    base__s128x100: base__s128x100$1,
-    base__s180x135: base__s180x135$1,
-    base__s232x174: base__s232x174$1,
-    base__s296x222: base__s296x222$1,
-    base__s400x300: base__s400x300$1,
-    base__s600x450: base__s600x450$1,
+    base__s48x48: base__s48x48,
+    base__small: base__small$9,
+    base__s80x80: base__s80x80,
+    base__big: base__big$1,
+    base__s128x100: base__s128x100,
+    base__s180x135: base__s180x135,
+    base__s232x174: base__s232x174,
+    base__s296x222: base__s296x222,
+    base__s400x300: base__s400x300,
+    base__s600x450: base__s600x450,
     base__s300x300: base__s300x300,
     base__s450x450: base__s450x450,
-    base: base$40,
+    base: base$36,
     base__dynamicBox: base__dynamicBox,
-    tooltipWrapper: tooltipWrapper$1,
+    tooltipWrapper: tooltipWrapper,
     icon: icon$4,
     overlay: overlay$1,
-    highlight: highlight$2,
+    highlight: highlight$1,
     image__s24x24: image__s24x24,
     image__s48x48: image__s48x48,
     image__small: image__small,
@@ -40441,42 +41300,42 @@ var RewardType$1 = (function (e) {
     image__s600x450: image__s600x450,
     image__s300x300: image__s300x300,
     image__s450x450: image__s450x450,
-    image: image$1,
+    image: image,
     image__fixedBox: image__fixedBox,
-    info: info$1,
-    info__multi: info__multi$1,
-    info__credits: info__credits$1,
-    info__gold: info__gold$1,
-    info__crystal: info__crystal$1,
-    info__premiumTank: info__premiumTank$1,
-    title: title$2,
-    timer: timer$1,
-    fadeIn: fadeIn$41,
-    fadeInThreeQuarters: fadeInThreeQuarters$41,
-    fadeInHalf: fadeInHalf$41,
-    fadeOut: fadeOut$41,
-    fadeInWithScale: fadeInWithScale$41,
-    slideUp: slideUp$41,
-    scale: scale$41,
-    raysAppearance: raysAppearance$41,
-    rotate: rotate$41,
+    info: info,
+    info__multi: info__multi,
+    info__credits: info__credits,
+    info__gold: info__gold,
+    info__crystal: info__crystal,
+    info__premiumTank: info__premiumTank,
+    title: title$1,
+    timer: timer,
+    fadeIn: fadeIn$37,
+    fadeInThreeQuarters: fadeInThreeQuarters$37,
+    fadeInHalf: fadeInHalf$37,
+    fadeOut: fadeOut$37,
+    fadeInWithScale: fadeInWithScale$37,
+    slideUp: slideUp$37,
+    scale: scale$37,
+    raysAppearance: raysAppearance$37,
+    rotate: rotate$37,
     "reverse-rotate": "Reward_reverse-rotate_21f091ec",
-    glowAppearance: glowAppearance$41,
-    highlightAppearance: highlightAppearance$41,
-    blink: blink$41,
-    slideUpIn: slideUpIn$41,
+    glowAppearance: glowAppearance$37,
+    highlightAppearance: highlightAppearance$37,
+    blink: blink$37,
+    slideUpIn: slideUpIn$37,
   },
   images = resources.resolve("images"),
   SIZE_MAP = new Map([
-    [ImageSize$1.S24x24, ImageSize$1.Small],
-    [ImageSize$1.S48x48, ImageSize$1.Small],
+    [ImageSize.S24x24, ImageSize.Small],
+    [ImageSize.S48x48, ImageSize.Small],
   ]),
-  Reward$1 = ({
+  Reward = ({
     name: e,
     image: t,
     isPeriodic: n = !1,
     isFixedBoxSize: r = !0,
-    size: a = ImageSize$1.Big,
+    size: a = ImageSize.Big,
     special: o,
     value: i,
     valueType: s,
@@ -40488,9 +41347,9 @@ var RewardType$1 = (function (e) {
     periodicIconTooltipArgs: f,
   }) => {
     const _ = SIZE_MAP.has(a) ? SIZE_MAP.get(a) : a,
-      m = getBottomHighlight$1(a, o),
-      h = getOverlay$1(o),
-      g = getFormattedValue$1(i, s),
+      m = getBottomHighlight(a, o),
+      h = getOverlay(o),
+      g = getFormattedValue(i, s),
       b = useTooltip({
         contentId: p?.contentId ?? 0,
         args: p?.args,
@@ -40552,7 +41411,7 @@ var RewardType$1 = (function (e) {
                 className: (0, import_classnames.default)(
                   reward_module_default.info,
                   reward_module_default[`info__${e}`],
-                  s === ValueTypes$1.MULTI && reward_module_default.info__multi,
+                  s === ValueTypes.MULTI && reward_module_default.info__multi,
                   d?.info,
                 ),
                 children: g,
@@ -40572,53 +41431,50 @@ var RewardType$1 = (function (e) {
       ],
     });
   },
-  base$39 = "RewardsList_b956755b",
+  base$35 = "RewardsList_b956755b",
   base__vertical$1 = "RewardsList_base__vertical_59db3c9f",
   reward$1 = "RewardsList_reward_fc200613",
   reward__vertical$1 = "RewardsList_reward__vertical_5f09c6e0",
   boxRewardClassName = "RewardsList_boxRewardClassName_882c908d",
-  fadeIn$40 = "RewardsList_fadeIn_bed41ebf",
-  fadeInThreeQuarters$40 = "RewardsList_fadeInThreeQuarters_bed41ebf",
-  fadeInHalf$40 = "RewardsList_fadeInHalf_bed41ebf",
-  fadeOut$40 = "RewardsList_fadeOut_bed41ebf",
-  fadeInWithScale$40 = "RewardsList_fadeInWithScale_bed41ebf",
-  slideUp$40 = "RewardsList_slideUp_bed41ebf",
-  scale$40 = "RewardsList_scale_bed41ebf",
-  raysAppearance$40 = "RewardsList_raysAppearance_bed41ebf",
-  rotate$40 = "RewardsList_rotate_bed41ebf",
-  glowAppearance$40 = "RewardsList_glowAppearance_bed41ebf",
-  highlightAppearance$40 = "RewardsList_highlightAppearance_bed41ebf",
-  blink$40 = "RewardsList_blink_bed41ebf",
-  slideUpIn$40 = "RewardsList_slideUpIn_bed41ebf",
+  fadeIn$36 = "RewardsList_fadeIn_bed41ebf",
+  fadeInThreeQuarters$36 = "RewardsList_fadeInThreeQuarters_bed41ebf",
+  fadeInHalf$36 = "RewardsList_fadeInHalf_bed41ebf",
+  fadeOut$36 = "RewardsList_fadeOut_bed41ebf",
+  fadeInWithScale$36 = "RewardsList_fadeInWithScale_bed41ebf",
+  slideUp$36 = "RewardsList_slideUp_bed41ebf",
+  scale$36 = "RewardsList_scale_bed41ebf",
+  raysAppearance$36 = "RewardsList_raysAppearance_bed41ebf",
+  rotate$36 = "RewardsList_rotate_bed41ebf",
+  glowAppearance$36 = "RewardsList_glowAppearance_bed41ebf",
+  highlightAppearance$36 = "RewardsList_highlightAppearance_bed41ebf",
+  blink$36 = "RewardsList_blink_bed41ebf",
+  slideUpIn$36 = "RewardsList_slideUpIn_bed41ebf",
   rewards_list_module_default = {
-    base: base$39,
+    base: base$35,
     base__vertical: base__vertical$1,
     reward: reward$1,
     reward__vertical: reward__vertical$1,
     boxRewardClassName: boxRewardClassName,
-    fadeIn: fadeIn$40,
-    fadeInThreeQuarters: fadeInThreeQuarters$40,
-    fadeInHalf: fadeInHalf$40,
-    fadeOut: fadeOut$40,
-    fadeInWithScale: fadeInWithScale$40,
-    slideUp: slideUp$40,
-    scale: scale$40,
-    raysAppearance: raysAppearance$40,
-    rotate: rotate$40,
+    fadeIn: fadeIn$36,
+    fadeInThreeQuarters: fadeInThreeQuarters$36,
+    fadeInHalf: fadeInHalf$36,
+    fadeOut: fadeOut$36,
+    fadeInWithScale: fadeInWithScale$36,
+    slideUp: slideUp$36,
+    scale: scale$36,
+    raysAppearance: raysAppearance$36,
+    rotate: rotate$36,
     "reverse-rotate": "RewardsList_reverse-rotate_bed41ebf",
-    glowAppearance: glowAppearance$40,
-    highlightAppearance: highlightAppearance$40,
-    blink: blink$40,
-    slideUpIn: slideUpIn$40,
+    glowAppearance: glowAppearance$36,
+    highlightAppearance: highlightAppearance$36,
+    blink: blink$36,
+    slideUpIn: slideUpIn$36,
   },
-  sizeToDefault = {
-    [ImageSize$1.S24x24]: ImageSize$1.Small,
-    [ImageSize$1.S48x48]: ImageSize$1.Small,
-  },
+  sizeToDefault = { [ImageSize.S24x24]: ImageSize.Small, [ImageSize.S48x48]: ImageSize.Small },
   Rewards$1 = (0, import_react.memo)(function ({
     data: e,
     isFixedBoxSize: t,
-    size: n = ImageSize$1.Big,
+    size: n = ImageSize.Big,
     isVertical: r = !1,
     count: a,
     classMix: o,
@@ -40660,7 +41516,7 @@ var RewardType$1 = (function (e) {
                           r && rewards_list_module_default.reward__vertical,
                           i,
                         ),
-                        children: (0, import_jsx_runtime.jsx)(Reward$1, {
+                        children: (0, import_jsx_runtime.jsx)(Reward, {
                           size: n,
                           isFixedBoxSize: t,
                           ...e,
@@ -40675,7 +41531,7 @@ var RewardType$1 = (function (e) {
                     r && rewards_list_module_default.reward__vertical,
                     i,
                   ),
-                  children: (0, import_jsx_runtime.jsx)(Reward$1, {
+                  children: (0, import_jsx_runtime.jsx)(Reward, {
                     name: "more",
                     isFixedBoxSize: t,
                     image: f,
@@ -40700,7 +41556,7 @@ var RewardType$1 = (function (e) {
                     r && rewards_list_module_default.reward__vertical,
                     i,
                   ),
-                  children: (0, import_jsx_runtime.jsx)(Reward$1, {
+                  children: (0, import_jsx_runtime.jsx)(Reward, {
                     size: n,
                     isFixedBoxSize: t,
                     ...e,
@@ -40711,38 +41567,38 @@ var RewardType$1 = (function (e) {
             ),
     });
   }),
-  base$38 = "Tooltip_6d997cee",
+  base$34 = "Tooltip_6d997cee",
   decorator = "Tooltip_decorator_b3486d4e",
-  fadeIn$39 = "Tooltip_fadeIn_648bdb8d",
-  fadeInThreeQuarters$39 = "Tooltip_fadeInThreeQuarters_648bdb8d",
-  fadeInHalf$39 = "Tooltip_fadeInHalf_648bdb8d",
-  fadeOut$39 = "Tooltip_fadeOut_648bdb8d",
-  fadeInWithScale$39 = "Tooltip_fadeInWithScale_648bdb8d",
-  slideUp$39 = "Tooltip_slideUp_648bdb8d",
-  scale$39 = "Tooltip_scale_648bdb8d",
-  raysAppearance$39 = "Tooltip_raysAppearance_648bdb8d",
-  rotate$39 = "Tooltip_rotate_648bdb8d",
-  glowAppearance$39 = "Tooltip_glowAppearance_648bdb8d",
-  highlightAppearance$39 = "Tooltip_highlightAppearance_648bdb8d",
-  blink$39 = "Tooltip_blink_648bdb8d",
-  slideUpIn$39 = "Tooltip_slideUpIn_648bdb8d",
+  fadeIn$35 = "Tooltip_fadeIn_648bdb8d",
+  fadeInThreeQuarters$35 = "Tooltip_fadeInThreeQuarters_648bdb8d",
+  fadeInHalf$35 = "Tooltip_fadeInHalf_648bdb8d",
+  fadeOut$35 = "Tooltip_fadeOut_648bdb8d",
+  fadeInWithScale$35 = "Tooltip_fadeInWithScale_648bdb8d",
+  slideUp$35 = "Tooltip_slideUp_648bdb8d",
+  scale$35 = "Tooltip_scale_648bdb8d",
+  raysAppearance$35 = "Tooltip_raysAppearance_648bdb8d",
+  rotate$35 = "Tooltip_rotate_648bdb8d",
+  glowAppearance$35 = "Tooltip_glowAppearance_648bdb8d",
+  highlightAppearance$35 = "Tooltip_highlightAppearance_648bdb8d",
+  blink$35 = "Tooltip_blink_648bdb8d",
+  slideUpIn$35 = "Tooltip_slideUpIn_648bdb8d",
   tooltip_module_default = {
-    base: base$38,
+    base: base$34,
     decorator: decorator,
-    fadeIn: fadeIn$39,
-    fadeInThreeQuarters: fadeInThreeQuarters$39,
-    fadeInHalf: fadeInHalf$39,
-    fadeOut: fadeOut$39,
-    fadeInWithScale: fadeInWithScale$39,
-    slideUp: slideUp$39,
-    scale: scale$39,
-    raysAppearance: raysAppearance$39,
-    rotate: rotate$39,
+    fadeIn: fadeIn$35,
+    fadeInThreeQuarters: fadeInThreeQuarters$35,
+    fadeInHalf: fadeInHalf$35,
+    fadeOut: fadeOut$35,
+    fadeInWithScale: fadeInWithScale$35,
+    slideUp: slideUp$35,
+    scale: scale$35,
+    raysAppearance: raysAppearance$35,
+    rotate: rotate$35,
     "reverse-rotate": "Tooltip_reverse-rotate_648bdb8d",
-    glowAppearance: glowAppearance$39,
-    highlightAppearance: highlightAppearance$39,
-    blink: blink$39,
-    slideUpIn: slideUpIn$39,
+    glowAppearance: glowAppearance$35,
+    highlightAppearance: highlightAppearance$35,
+    blink: blink$35,
+    slideUpIn: slideUpIn$35,
   },
   Base$17 = defineStyledComponent("Base", tooltip_module_default.base),
   Decorator = defineStyledComponent("Decorator", tooltip_module_default.decorator),
@@ -40757,17 +41613,18 @@ var RewardType$1 = (function (e) {
       useRefResizeObserver(r, (e) => {
         const t = e.target;
         if (!(t instanceof HTMLElement)) return;
-        const n = t.scrollWidth,
-          r = t.scrollHeight;
-        (resize$1(n, r),
-          (document.body.style.width = `${n}px`),
-          (document.body.style.height = `${r}px`));
-        const a = window.getComputedStyle(t);
+        const n = t.getBoundingClientRect(),
+          r = Math.ceil(pxToRem$1(Math.max(t.scrollWidth, n.width))),
+          a = Math.ceil(pxToRem$1(Math.max(t.scrollHeight, n.height)));
+        (resize$1(r, a, "rem"),
+          (document.body.style.width = `${r}rem`),
+          (document.body.style.height = `${a}rem`));
+        const o = window.getComputedStyle(t);
         setSidePaddingsRem$1({
-          top: parseInt(a.getPropertyValue("padding-top"), 10),
-          left: parseInt(a.getPropertyValue("padding-left"), 10),
-          right: parseInt(a.getPropertyValue("padding-right"), 10),
-          bottom: parseInt(a.getPropertyValue("padding-bottom"), 10),
+          top: parseInt(o.getPropertyValue("padding-top"), 10),
+          left: parseInt(o.getPropertyValue("padding-left"), 10),
+          right: parseInt(o.getPropertyValue("padding-right"), 10),
+          bottom: parseInt(o.getPropertyValue("padding-bottom"), 10),
         });
       }),
       (0, import_jsx_runtime.jsx)(Base$17, {
@@ -40786,44 +41643,44 @@ var Size = (function (e) {
   AnimationType = (function (e) {
     return ((e[(e.Simple = 0)] = "Simple"), (e[(e.Growing = 1)] = "Growing"), e);
   })({}),
-  base$37 = "Progressbar_a6e35bd7",
-  base__small$10 = "Progressbar_base__small_7338ff19",
+  base$33 = "Progressbar_a6e35bd7",
+  base__small$8 = "Progressbar_base__small_7338ff19",
   background$3 = "Progressbar_background_27d9dd7c",
   background__small = "Progressbar_background__small_7338ff19",
   lineWrapper = "Progressbar_lineWrapper_fc5022a6",
-  fadeIn$38 = "Progressbar_fadeIn_27f917f7",
-  fadeInThreeQuarters$38 = "Progressbar_fadeInThreeQuarters_27f917f7",
-  fadeInHalf$38 = "Progressbar_fadeInHalf_27f917f7",
-  fadeOut$38 = "Progressbar_fadeOut_27f917f7",
-  fadeInWithScale$38 = "Progressbar_fadeInWithScale_27f917f7",
-  slideUp$38 = "Progressbar_slideUp_27f917f7",
-  scale$38 = "Progressbar_scale_27f917f7",
-  raysAppearance$38 = "Progressbar_raysAppearance_27f917f7",
-  rotate$38 = "Progressbar_rotate_27f917f7",
-  glowAppearance$38 = "Progressbar_glowAppearance_27f917f7",
-  highlightAppearance$38 = "Progressbar_highlightAppearance_27f917f7",
-  blink$38 = "Progressbar_blink_27f917f7",
-  slideUpIn$38 = "Progressbar_slideUpIn_27f917f7",
+  fadeIn$34 = "Progressbar_fadeIn_27f917f7",
+  fadeInThreeQuarters$34 = "Progressbar_fadeInThreeQuarters_27f917f7",
+  fadeInHalf$34 = "Progressbar_fadeInHalf_27f917f7",
+  fadeOut$34 = "Progressbar_fadeOut_27f917f7",
+  fadeInWithScale$34 = "Progressbar_fadeInWithScale_27f917f7",
+  slideUp$34 = "Progressbar_slideUp_27f917f7",
+  scale$34 = "Progressbar_scale_27f917f7",
+  raysAppearance$34 = "Progressbar_raysAppearance_27f917f7",
+  rotate$34 = "Progressbar_rotate_27f917f7",
+  glowAppearance$34 = "Progressbar_glowAppearance_27f917f7",
+  highlightAppearance$34 = "Progressbar_highlightAppearance_27f917f7",
+  blink$34 = "Progressbar_blink_27f917f7",
+  slideUpIn$34 = "Progressbar_slideUpIn_27f917f7",
   ProgressBar_module_default = {
-    base: base$37,
-    base__small: base__small$10,
+    base: base$33,
+    base__small: base__small$8,
     background: background$3,
     background__small: background__small,
     lineWrapper: lineWrapper,
-    fadeIn: fadeIn$38,
-    fadeInThreeQuarters: fadeInThreeQuarters$38,
-    fadeInHalf: fadeInHalf$38,
-    fadeOut: fadeOut$38,
-    fadeInWithScale: fadeInWithScale$38,
-    slideUp: slideUp$38,
-    scale: scale$38,
-    raysAppearance: raysAppearance$38,
-    rotate: rotate$38,
+    fadeIn: fadeIn$34,
+    fadeInThreeQuarters: fadeInThreeQuarters$34,
+    fadeInHalf: fadeInHalf$34,
+    fadeOut: fadeOut$34,
+    fadeInWithScale: fadeInWithScale$34,
+    slideUp: slideUp$34,
+    scale: scale$34,
+    raysAppearance: raysAppearance$34,
+    rotate: rotate$34,
     "reverse-rotate": "Progressbar_reverse-rotate_27f917f7",
-    glowAppearance: glowAppearance$38,
-    highlightAppearance: highlightAppearance$38,
-    blink: blink$38,
-    slideUpIn: slideUpIn$38,
+    glowAppearance: glowAppearance$34,
+    highlightAppearance: highlightAppearance$34,
+    blink: blink$34,
+    slideUpIn: slideUpIn$34,
   },
   ProgressBarBackground = ({ size: e = Size.Default }) =>
     (0, import_jsx_runtime.jsx)("div", {
@@ -40832,38 +41689,38 @@ var Size = (function (e) {
         ProgressBar_module_default[`background__${e}`],
       ),
     }),
-  base$36 = "Progressbarblink_c6146c1c",
-  base__small$9 = "Progressbarblink_base__small_9a4d3786",
-  fadeIn$37 = "Progressbarblink_fadeIn_6fa3e54",
-  fadeInThreeQuarters$37 = "Progressbarblink_fadeInThreeQuarters_6fa3e54",
-  fadeInHalf$37 = "Progressbarblink_fadeInHalf_6fa3e54",
-  fadeOut$37 = "Progressbarblink_fadeOut_6fa3e54",
-  fadeInWithScale$37 = "Progressbarblink_fadeInWithScale_6fa3e54",
-  slideUp$37 = "Progressbarblink_slideUp_6fa3e54",
-  scale$37 = "Progressbarblink_scale_6fa3e54",
-  raysAppearance$37 = "Progressbarblink_raysAppearance_6fa3e54",
-  rotate$37 = "Progressbarblink_rotate_6fa3e54",
-  glowAppearance$37 = "Progressbarblink_glowAppearance_6fa3e54",
-  highlightAppearance$37 = "Progressbarblink_highlightAppearance_6fa3e54",
-  blink$37 = "Progressbarblink_blink_6fa3e54",
-  slideUpIn$37 = "Progressbarblink_slideUpIn_6fa3e54",
+  base$32 = "Progressbarblink_c6146c1c",
+  base__small$7 = "Progressbarblink_base__small_9a4d3786",
+  fadeIn$33 = "Progressbarblink_fadeIn_6fa3e54",
+  fadeInThreeQuarters$33 = "Progressbarblink_fadeInThreeQuarters_6fa3e54",
+  fadeInHalf$33 = "Progressbarblink_fadeInHalf_6fa3e54",
+  fadeOut$33 = "Progressbarblink_fadeOut_6fa3e54",
+  fadeInWithScale$33 = "Progressbarblink_fadeInWithScale_6fa3e54",
+  slideUp$33 = "Progressbarblink_slideUp_6fa3e54",
+  scale$33 = "Progressbarblink_scale_6fa3e54",
+  raysAppearance$33 = "Progressbarblink_raysAppearance_6fa3e54",
+  rotate$33 = "Progressbarblink_rotate_6fa3e54",
+  glowAppearance$33 = "Progressbarblink_glowAppearance_6fa3e54",
+  highlightAppearance$33 = "Progressbarblink_highlightAppearance_6fa3e54",
+  blink$33 = "Progressbarblink_blink_6fa3e54",
+  slideUpIn$33 = "Progressbarblink_slideUpIn_6fa3e54",
   ProgressBarBlink_module_default = {
-    base: base$36,
-    base__small: base__small$9,
-    fadeIn: fadeIn$37,
-    fadeInThreeQuarters: fadeInThreeQuarters$37,
-    fadeInHalf: fadeInHalf$37,
-    fadeOut: fadeOut$37,
-    fadeInWithScale: fadeInWithScale$37,
-    slideUp: slideUp$37,
-    scale: scale$37,
-    raysAppearance: raysAppearance$37,
-    rotate: rotate$37,
+    base: base$32,
+    base__small: base__small$7,
+    fadeIn: fadeIn$33,
+    fadeInThreeQuarters: fadeInThreeQuarters$33,
+    fadeInHalf: fadeInHalf$33,
+    fadeOut: fadeOut$33,
+    fadeInWithScale: fadeInWithScale$33,
+    slideUp: slideUp$33,
+    scale: scale$33,
+    raysAppearance: raysAppearance$33,
+    rotate: rotate$33,
     "reverse-rotate": "Progressbarblink_reverse-rotate_6fa3e54",
-    glowAppearance: glowAppearance$37,
-    highlightAppearance: highlightAppearance$37,
-    blink: blink$37,
-    slideUpIn: slideUpIn$37,
+    glowAppearance: glowAppearance$33,
+    highlightAppearance: highlightAppearance$33,
+    blink: blink$33,
+    slideUpIn: slideUpIn$33,
   },
   ProgressBarBlink = ({ size: e }) =>
     (0, import_jsx_runtime.jsx)("div", {
@@ -40872,52 +41729,52 @@ var Size = (function (e) {
         ProgressBarBlink_module_default[`base__${e}`],
       ),
     }),
-  base$35 = "Progresslineimpose_24e17c02",
-  base__disabled$4 = "Progresslineimpose_base__disabled_bcd461f4",
+  base$31 = "Progresslineimpose_24e17c02",
+  base__disabled$5 = "Progresslineimpose_base__disabled_bcd461f4",
   base__finished = "Progresslineimpose_base__finished_803677d6",
   base__withoutBounce$1 = "Progresslineimpose_base__withoutBounce_df0aed59",
   pattern$2 = "Progresslineimpose_pattern_491cb9c0",
-  base__small$8 = "Progresslineimpose_base__small_577e82cf",
+  base__small$6 = "Progresslineimpose_base__small_577e82cf",
   gradient = "Progresslineimpose_gradient_513e2b1d",
   glow$2 = "Progresslineimpose_glow_76f8072f",
   glow__left = "Progresslineimpose_glow__left_c2e964b3",
-  fadeIn$36 = "Progresslineimpose_fadeIn_577e82cf",
-  fadeInThreeQuarters$36 = "Progresslineimpose_fadeInThreeQuarters_577e82cf",
-  fadeInHalf$36 = "Progresslineimpose_fadeInHalf_577e82cf",
-  fadeOut$36 = "Progresslineimpose_fadeOut_577e82cf",
-  fadeInWithScale$36 = "Progresslineimpose_fadeInWithScale_577e82cf",
-  slideUp$36 = "Progresslineimpose_slideUp_577e82cf",
-  scale$36 = "Progresslineimpose_scale_577e82cf",
-  raysAppearance$36 = "Progresslineimpose_raysAppearance_577e82cf",
-  rotate$36 = "Progresslineimpose_rotate_577e82cf",
-  glowAppearance$36 = "Progresslineimpose_glowAppearance_577e82cf",
-  highlightAppearance$36 = "Progresslineimpose_highlightAppearance_577e82cf",
-  blink$36 = "Progresslineimpose_blink_577e82cf",
-  slideUpIn$36 = "Progresslineimpose_slideUpIn_577e82cf",
+  fadeIn$32 = "Progresslineimpose_fadeIn_577e82cf",
+  fadeInThreeQuarters$32 = "Progresslineimpose_fadeInThreeQuarters_577e82cf",
+  fadeInHalf$32 = "Progresslineimpose_fadeInHalf_577e82cf",
+  fadeOut$32 = "Progresslineimpose_fadeOut_577e82cf",
+  fadeInWithScale$32 = "Progresslineimpose_fadeInWithScale_577e82cf",
+  slideUp$32 = "Progresslineimpose_slideUp_577e82cf",
+  scale$32 = "Progresslineimpose_scale_577e82cf",
+  raysAppearance$32 = "Progresslineimpose_raysAppearance_577e82cf",
+  rotate$32 = "Progresslineimpose_rotate_577e82cf",
+  glowAppearance$32 = "Progresslineimpose_glowAppearance_577e82cf",
+  highlightAppearance$32 = "Progresslineimpose_highlightAppearance_577e82cf",
+  blink$32 = "Progresslineimpose_blink_577e82cf",
+  slideUpIn$32 = "Progresslineimpose_slideUpIn_577e82cf",
   ProgressLineImpose_module_default = {
-    base: base$35,
-    base__disabled: base__disabled$4,
+    base: base$31,
+    base__disabled: base__disabled$5,
     base__finished: base__finished,
     base__withoutBounce: base__withoutBounce$1,
     pattern: pattern$2,
-    base__small: base__small$8,
+    base__small: base__small$6,
     gradient: gradient,
     glow: glow$2,
     glow__left: glow__left,
-    fadeIn: fadeIn$36,
-    fadeInThreeQuarters: fadeInThreeQuarters$36,
-    fadeInHalf: fadeInHalf$36,
-    fadeOut: fadeOut$36,
-    fadeInWithScale: fadeInWithScale$36,
-    slideUp: slideUp$36,
-    scale: scale$36,
-    raysAppearance: raysAppearance$36,
-    rotate: rotate$36,
+    fadeIn: fadeIn$32,
+    fadeInThreeQuarters: fadeInThreeQuarters$32,
+    fadeInHalf: fadeInHalf$32,
+    fadeOut: fadeOut$32,
+    fadeInWithScale: fadeInWithScale$32,
+    slideUp: slideUp$32,
+    scale: scale$32,
+    raysAppearance: raysAppearance$32,
+    rotate: rotate$32,
     "reverse-rotate": "Progresslineimpose_reverse-rotate_577e82cf",
-    glowAppearance: glowAppearance$36,
-    highlightAppearance: highlightAppearance$36,
-    blink: blink$36,
-    slideUpIn: slideUpIn$36,
+    glowAppearance: glowAppearance$32,
+    highlightAppearance: highlightAppearance$32,
+    blink: blink$32,
+    slideUpIn: slideUpIn$32,
   },
   ProgressLineImposeComponent = ({
     size: e,
@@ -40951,46 +41808,55 @@ var Size = (function (e) {
     });
   },
   ProgressLineImpose = (0, import_react.memo)(ProgressLineImposeComponent),
+  createTimeoutInEffect = (e, t) => {
+    let n;
+    const r = setTimeout(() => {
+      n = e();
+    }, t);
+    return () => {
+      ("function" == typeof n && n(), clearTimeout(r));
+    };
+  },
   GrowAnimationState = (function (e) {
     return ((e.Idle = "Idle"), (e.Grow = "Grow"), (e.Shrink = "Shrink"), (e.End = "End"), e);
   })({}),
   SimpleAnimationState = (function (e) {
     return ((e.Idle = "Idle"), (e.In = "In"), (e.End = "End"), e);
   })({}),
-  base$34 = "Progressbardeltagrow_c42a7a2c",
+  base$30 = "Progressbardeltagrow_c42a7a2c",
   base__withoutBounce = "Progressbardeltagrow_base__withoutBounce_8900411d",
   glow$1 = "Progressbardeltagrow_glow_e08fafeb",
-  fadeIn$35 = "Progressbardeltagrow_fadeIn_981f0dfd",
-  fadeInThreeQuarters$35 = "Progressbardeltagrow_fadeInThreeQuarters_981f0dfd",
-  fadeInHalf$35 = "Progressbardeltagrow_fadeInHalf_981f0dfd",
-  fadeOut$35 = "Progressbardeltagrow_fadeOut_981f0dfd",
-  fadeInWithScale$35 = "Progressbardeltagrow_fadeInWithScale_981f0dfd",
-  slideUp$35 = "Progressbardeltagrow_slideUp_981f0dfd",
-  scale$35 = "Progressbardeltagrow_scale_981f0dfd",
-  raysAppearance$35 = "Progressbardeltagrow_raysAppearance_981f0dfd",
-  rotate$35 = "Progressbardeltagrow_rotate_981f0dfd",
-  glowAppearance$35 = "Progressbardeltagrow_glowAppearance_981f0dfd",
-  highlightAppearance$35 = "Progressbardeltagrow_highlightAppearance_981f0dfd",
-  blink$35 = "Progressbardeltagrow_blink_981f0dfd",
-  slideUpIn$35 = "Progressbardeltagrow_slideUpIn_981f0dfd",
+  fadeIn$31 = "Progressbardeltagrow_fadeIn_981f0dfd",
+  fadeInThreeQuarters$31 = "Progressbardeltagrow_fadeInThreeQuarters_981f0dfd",
+  fadeInHalf$31 = "Progressbardeltagrow_fadeInHalf_981f0dfd",
+  fadeOut$31 = "Progressbardeltagrow_fadeOut_981f0dfd",
+  fadeInWithScale$31 = "Progressbardeltagrow_fadeInWithScale_981f0dfd",
+  slideUp$31 = "Progressbardeltagrow_slideUp_981f0dfd",
+  scale$31 = "Progressbardeltagrow_scale_981f0dfd",
+  raysAppearance$31 = "Progressbardeltagrow_raysAppearance_981f0dfd",
+  rotate$31 = "Progressbardeltagrow_rotate_981f0dfd",
+  glowAppearance$31 = "Progressbardeltagrow_glowAppearance_981f0dfd",
+  highlightAppearance$31 = "Progressbardeltagrow_highlightAppearance_981f0dfd",
+  blink$31 = "Progressbardeltagrow_blink_981f0dfd",
+  slideUpIn$31 = "Progressbardeltagrow_slideUpIn_981f0dfd",
   ProgressBarDeltaGrow_module_default = {
-    base: base$34,
+    base: base$30,
     base__withoutBounce: base__withoutBounce,
     glow: glow$1,
-    fadeIn: fadeIn$35,
-    fadeInThreeQuarters: fadeInThreeQuarters$35,
-    fadeInHalf: fadeInHalf$35,
-    fadeOut: fadeOut$35,
-    fadeInWithScale: fadeInWithScale$35,
-    slideUp: slideUp$35,
-    scale: scale$35,
-    raysAppearance: raysAppearance$35,
-    rotate: rotate$35,
+    fadeIn: fadeIn$31,
+    fadeInThreeQuarters: fadeInThreeQuarters$31,
+    fadeInHalf: fadeInHalf$31,
+    fadeOut: fadeOut$31,
+    fadeInWithScale: fadeInWithScale$31,
+    slideUp: slideUp$31,
+    scale: scale$31,
+    raysAppearance: raysAppearance$31,
+    rotate: rotate$31,
     "reverse-rotate": "Progressbardeltagrow_reverse-rotate_981f0dfd",
-    glowAppearance: glowAppearance$35,
-    highlightAppearance: highlightAppearance$35,
-    blink: blink$35,
-    slideUpIn: slideUpIn$35,
+    glowAppearance: glowAppearance$31,
+    highlightAppearance: highlightAppearance$31,
+    blink: blink$31,
+    slideUpIn: slideUpIn$31,
   },
   getGlowSideWithReverse = (e) => (e ? { left: 0 } : { right: 0 }),
   getBaseSideWithReverse = (e, t) => (e ? { right: 100 - t + "%" } : { left: `${t}%` }),
@@ -41122,38 +41988,38 @@ var Size = (function (e) {
     });
   },
   ProgressBarGrowLine = (0, import_react.memo)(ProgressBarGrowLineComponent),
-  base$33 = "Progressbardeltasimple_4b8901e3",
+  base$29 = "Progressbardeltasimple_4b8901e3",
   delta$1 = "Progressbardeltasimple_delta_9a540ec7",
-  fadeIn$34 = "Progressbardeltasimple_fadeIn_b0cd652c",
-  fadeInThreeQuarters$34 = "Progressbardeltasimple_fadeInThreeQuarters_b0cd652c",
-  fadeInHalf$34 = "Progressbardeltasimple_fadeInHalf_b0cd652c",
-  fadeOut$34 = "Progressbardeltasimple_fadeOut_b0cd652c",
-  fadeInWithScale$34 = "Progressbardeltasimple_fadeInWithScale_b0cd652c",
-  slideUp$34 = "Progressbardeltasimple_slideUp_b0cd652c",
-  scale$34 = "Progressbardeltasimple_scale_b0cd652c",
-  raysAppearance$34 = "Progressbardeltasimple_raysAppearance_b0cd652c",
-  rotate$34 = "Progressbardeltasimple_rotate_b0cd652c",
-  glowAppearance$34 = "Progressbardeltasimple_glowAppearance_b0cd652c",
-  highlightAppearance$34 = "Progressbardeltasimple_highlightAppearance_b0cd652c",
-  blink$34 = "Progressbardeltasimple_blink_b0cd652c",
-  slideUpIn$34 = "Progressbardeltasimple_slideUpIn_b0cd652c",
+  fadeIn$30 = "Progressbardeltasimple_fadeIn_b0cd652c",
+  fadeInThreeQuarters$30 = "Progressbardeltasimple_fadeInThreeQuarters_b0cd652c",
+  fadeInHalf$30 = "Progressbardeltasimple_fadeInHalf_b0cd652c",
+  fadeOut$30 = "Progressbardeltasimple_fadeOut_b0cd652c",
+  fadeInWithScale$30 = "Progressbardeltasimple_fadeInWithScale_b0cd652c",
+  slideUp$30 = "Progressbardeltasimple_slideUp_b0cd652c",
+  scale$30 = "Progressbardeltasimple_scale_b0cd652c",
+  raysAppearance$30 = "Progressbardeltasimple_raysAppearance_b0cd652c",
+  rotate$30 = "Progressbardeltasimple_rotate_b0cd652c",
+  glowAppearance$30 = "Progressbardeltasimple_glowAppearance_b0cd652c",
+  highlightAppearance$30 = "Progressbardeltasimple_highlightAppearance_b0cd652c",
+  blink$30 = "Progressbardeltasimple_blink_b0cd652c",
+  slideUpIn$30 = "Progressbardeltasimple_slideUpIn_b0cd652c",
   ProgressBarDeltaSimple_module_default = {
-    base: base$33,
+    base: base$29,
     delta: delta$1,
-    fadeIn: fadeIn$34,
-    fadeInThreeQuarters: fadeInThreeQuarters$34,
-    fadeInHalf: fadeInHalf$34,
-    fadeOut: fadeOut$34,
-    fadeInWithScale: fadeInWithScale$34,
-    slideUp: slideUp$34,
-    scale: scale$34,
-    raysAppearance: raysAppearance$34,
-    rotate: rotate$34,
+    fadeIn: fadeIn$30,
+    fadeInThreeQuarters: fadeInThreeQuarters$30,
+    fadeInHalf: fadeInHalf$30,
+    fadeOut: fadeOut$30,
+    fadeInWithScale: fadeInWithScale$30,
+    slideUp: slideUp$30,
+    scale: scale$30,
+    raysAppearance: raysAppearance$30,
+    rotate: rotate$30,
     "reverse-rotate": "Progressbardeltasimple_reverse-rotate_b0cd652c",
-    glowAppearance: glowAppearance$34,
-    highlightAppearance: highlightAppearance$34,
-    blink: blink$34,
-    slideUpIn: slideUpIn$34,
+    glowAppearance: glowAppearance$30,
+    highlightAppearance: highlightAppearance$30,
+    blink: blink$30,
+    slideUpIn: slideUpIn$30,
   },
   ProgressBarDeltaSimpleComponent = ({
     transitionDuration: e,
@@ -41452,11 +42318,10 @@ var Size = (function (e) {
       bgImageFinished: "R.images.gui.maps.icons.components.progress_bar.green_noise_pattern_base",
     },
   },
-  clamp = (e, t, n) => (n < e ? e : n > t ? t : n),
-  prepareDeltaFrom = (e, t, n) => ("number" == typeof n ? (clamp(0, t, n) / t) * 100 : e);
+  prepareDeltaFrom = (e, t, n) => ("number" == typeof n ? (clamp$1(0, t, n) / t) * 100 : e);
 function useCalculatePercents(e, t, n) {
   return (0, import_react.useMemo)(() => {
-    const r = (clamp(0, t, e) / t) * 100;
+    const r = (clamp$1(0, t, e) / t) * 100;
     return { value: r, deltaFrom: prepareDeltaFrom(r, t, n) };
   }, [n, t, e]);
 }
@@ -41509,59 +42374,37 @@ var defaultTheme = Orange,
       ],
     });
   },
-  ProgressBar$1 = (0, import_react.memo)(ProgressBarComponent);
-function getNumberFormatType(e) {
-  return "gold" === e ? NumberFormatType.GOLD : NumberFormatType.INTEGRAL;
-}
-var FormatNumber = ({ value: e, format: t = "integral" }) => {
-    const n = getNumberFormatType(t),
-      r = SystemLocale.getNumberFormat(e, n);
-    return void 0 !== e && void 0 !== r ? r : null;
-  },
-  createLayoutReadyInEffect = (e) => {
-    let t,
-      n = null;
-    return (
-      (n = requestAnimationFrame(() => {
-        n = requestAnimationFrame(() => {
-          ((n = null), (t = e()));
-        });
-      })),
-      () => {
-        ("function" == typeof t && t(), null !== n && cancelAnimationFrame(n));
-      }
-    );
-  },
-  base$32 = "Textoverflow_3e47b075",
-  fadeIn$33 = "Textoverflow_fadeIn_97eb19e2",
-  fadeInThreeQuarters$33 = "Textoverflow_fadeInThreeQuarters_97eb19e2",
-  fadeInHalf$33 = "Textoverflow_fadeInHalf_97eb19e2",
-  fadeOut$33 = "Textoverflow_fadeOut_97eb19e2",
-  fadeInWithScale$33 = "Textoverflow_fadeInWithScale_97eb19e2",
-  slideUp$33 = "Textoverflow_slideUp_97eb19e2",
-  scale$33 = "Textoverflow_scale_97eb19e2",
-  raysAppearance$33 = "Textoverflow_raysAppearance_97eb19e2",
-  rotate$33 = "Textoverflow_rotate_97eb19e2",
-  glowAppearance$33 = "Textoverflow_glowAppearance_97eb19e2",
-  highlightAppearance$33 = "Textoverflow_highlightAppearance_97eb19e2",
-  blink$33 = "Textoverflow_blink_97eb19e2",
-  slideUpIn$33 = "Textoverflow_slideUpIn_97eb19e2",
+  ProgressBar$1 = (0, import_react.memo)(ProgressBarComponent),
+  base$28 = "Textoverflow_3e47b075",
+  fadeIn$29 = "Textoverflow_fadeIn_97eb19e2",
+  fadeInThreeQuarters$29 = "Textoverflow_fadeInThreeQuarters_97eb19e2",
+  fadeInHalf$29 = "Textoverflow_fadeInHalf_97eb19e2",
+  fadeOut$29 = "Textoverflow_fadeOut_97eb19e2",
+  fadeInWithScale$29 = "Textoverflow_fadeInWithScale_97eb19e2",
+  slideUp$29 = "Textoverflow_slideUp_97eb19e2",
+  scale$29 = "Textoverflow_scale_97eb19e2",
+  raysAppearance$29 = "Textoverflow_raysAppearance_97eb19e2",
+  rotate$29 = "Textoverflow_rotate_97eb19e2",
+  glowAppearance$29 = "Textoverflow_glowAppearance_97eb19e2",
+  highlightAppearance$29 = "Textoverflow_highlightAppearance_97eb19e2",
+  blink$29 = "Textoverflow_blink_97eb19e2",
+  slideUpIn$29 = "Textoverflow_slideUpIn_97eb19e2",
   TextOverflow_module_default = {
-    base: base$32,
-    fadeIn: fadeIn$33,
-    fadeInThreeQuarters: fadeInThreeQuarters$33,
-    fadeInHalf: fadeInHalf$33,
-    fadeOut: fadeOut$33,
-    fadeInWithScale: fadeInWithScale$33,
-    slideUp: slideUp$33,
-    scale: scale$33,
-    raysAppearance: raysAppearance$33,
-    rotate: rotate$33,
+    base: base$28,
+    fadeIn: fadeIn$29,
+    fadeInThreeQuarters: fadeInThreeQuarters$29,
+    fadeInHalf: fadeInHalf$29,
+    fadeOut: fadeOut$29,
+    fadeInWithScale: fadeInWithScale$29,
+    slideUp: slideUp$29,
+    scale: scale$29,
+    raysAppearance: raysAppearance$29,
+    rotate: rotate$29,
     "reverse-rotate": "Textoverflow_reverse-rotate_97eb19e2",
-    glowAppearance: glowAppearance$33,
-    highlightAppearance: highlightAppearance$33,
-    blink: blink$33,
-    slideUpIn: slideUpIn$33,
+    glowAppearance: glowAppearance$29,
+    highlightAppearance: highlightAppearance$29,
+    blink: blink$29,
+    slideUpIn: slideUpIn$29,
   },
   TextOverflow = ({ content: e, classMix: t, className: n, ...r }) => {
     const a = (0, import_react.useRef)(null),
@@ -41573,7 +42416,7 @@ var FormatNumber = ({ value: e, format: t = "integral" }) => {
           e && e.offsetWidth >= e.scrollWidth && i(!1);
         }),
       ),
-      (0, import_jsx_runtime.jsx)(SimpleTooltip, {
+      (0, import_jsx_runtime.jsx)(SimpleTooltip$1, {
         isEnabled: o,
         body: e,
         children: (0, import_jsx_runtime.jsx)("div", {
@@ -41585,44 +42428,44 @@ var FormatNumber = ({ value: e, format: t = "integral" }) => {
       })
     );
   },
-  base$31 = "SceneWrapper_52fcfc1e",
-  base__down$1 = "SceneWrapper_base__down_4ece5089",
-  base__moveSpaceDisabled$1 = "SceneWrapper_base__moveSpaceDisabled_1b1cd939",
-  fadeIn$32 = "SceneWrapper_fadeIn_af92b2b4",
-  fadeInThreeQuarters$32 = "SceneWrapper_fadeInThreeQuarters_af92b2b4",
-  fadeInHalf$32 = "SceneWrapper_fadeInHalf_af92b2b4",
-  fadeOut$32 = "SceneWrapper_fadeOut_af92b2b4",
-  fadeInWithScale$32 = "SceneWrapper_fadeInWithScale_af92b2b4",
-  slideUp$32 = "SceneWrapper_slideUp_af92b2b4",
-  scale$32 = "SceneWrapper_scale_af92b2b4",
-  raysAppearance$32 = "SceneWrapper_raysAppearance_af92b2b4",
-  rotate$32 = "SceneWrapper_rotate_af92b2b4",
-  glowAppearance$32 = "SceneWrapper_glowAppearance_af92b2b4",
-  highlightAppearance$32 = "SceneWrapper_highlightAppearance_af92b2b4",
-  blink$32 = "SceneWrapper_blink_af92b2b4",
-  slideUpIn$32 = "SceneWrapper_slideUpIn_af92b2b4",
+  base$27 = "SceneWrapper_52fcfc1e",
+  base__down = "SceneWrapper_base__down_4ece5089",
+  base__moveSpaceDisabled = "SceneWrapper_base__moveSpaceDisabled_1b1cd939",
+  fadeIn$28 = "SceneWrapper_fadeIn_af92b2b4",
+  fadeInThreeQuarters$28 = "SceneWrapper_fadeInThreeQuarters_af92b2b4",
+  fadeInHalf$28 = "SceneWrapper_fadeInHalf_af92b2b4",
+  fadeOut$28 = "SceneWrapper_fadeOut_af92b2b4",
+  fadeInWithScale$28 = "SceneWrapper_fadeInWithScale_af92b2b4",
+  slideUp$28 = "SceneWrapper_slideUp_af92b2b4",
+  scale$28 = "SceneWrapper_scale_af92b2b4",
+  raysAppearance$28 = "SceneWrapper_raysAppearance_af92b2b4",
+  rotate$28 = "SceneWrapper_rotate_af92b2b4",
+  glowAppearance$28 = "SceneWrapper_glowAppearance_af92b2b4",
+  highlightAppearance$28 = "SceneWrapper_highlightAppearance_af92b2b4",
+  blink$28 = "SceneWrapper_blink_af92b2b4",
+  slideUpIn$28 = "SceneWrapper_slideUpIn_af92b2b4",
   scene_wrapper_module_default = {
-    base: base$31,
-    base__down: base__down$1,
-    base__moveSpaceDisabled: base__moveSpaceDisabled$1,
-    fadeIn: fadeIn$32,
-    fadeInThreeQuarters: fadeInThreeQuarters$32,
-    fadeInHalf: fadeInHalf$32,
-    fadeOut: fadeOut$32,
-    fadeInWithScale: fadeInWithScale$32,
-    slideUp: slideUp$32,
-    scale: scale$32,
-    raysAppearance: raysAppearance$32,
-    rotate: rotate$32,
+    base: base$27,
+    base__down: base__down,
+    base__moveSpaceDisabled: base__moveSpaceDisabled,
+    fadeIn: fadeIn$28,
+    fadeInThreeQuarters: fadeInThreeQuarters$28,
+    fadeInHalf: fadeInHalf$28,
+    fadeOut: fadeOut$28,
+    fadeInWithScale: fadeInWithScale$28,
+    slideUp: slideUp$28,
+    scale: scale$28,
+    raysAppearance: raysAppearance$28,
+    rotate: rotate$28,
     "reverse-rotate": "SceneWrapper_reverse-rotate_af92b2b4",
-    glowAppearance: glowAppearance$32,
-    highlightAppearance: highlightAppearance$32,
-    blink: blink$32,
-    slideUpIn: slideUpIn$32,
+    glowAppearance: glowAppearance$28,
+    highlightAppearance: highlightAppearance$28,
+    blink: blink$28,
+    slideUpIn: slideUpIn$28,
   },
   MOUSE_BUTTONS_LEFT$1 = 1,
   DELTA_Z = 600;
-function SceneWrapper$1({
+function SceneWrapper({
   children: e,
   moveSpace: t,
   onMouseOver3dScene: n,
@@ -41696,7 +42539,188 @@ function SceneWrapper$1({
     })
   );
 }
-var TabsContext = (0, import_react.createContext)(null);
+var CountdownIcon = (function (e) {
+    return (
+      (e.Timer = "timer"),
+      (e.Countdown = "countdown"),
+      (e.Cooldown = "cooldown"),
+      (e.None = "none"),
+      e
+    );
+  })({}),
+  CountdownStyle = (function (e) {
+    return (
+      (e.Description = "description"),
+      (e.Short = "short"),
+      (e.Long = "long"),
+      (e.Extended = "extended"),
+      e
+    );
+  })({}),
+  DAYS_IN_WEEK = 7,
+  HOURS_IN_DAY = 24,
+  MS_IN_SECOND = 1e3,
+  ONE_MINUTE = 60,
+  ONE_HOUR = 3600,
+  ONE_DAY = 24 * ONE_HOUR,
+  ONE_WEEK = 7 * ONE_DAY,
+  NOW_IN_SECONDS = Date.now() / 1e3,
+  getRegionalDateTime = RegionalDateTime.getRegionalDateTime,
+  getFormattedDateTime = RegionalDateTime.getFormattedDateTime;
+function getTimeUnits(e = 0) {
+  let t = e;
+  const n = Math.trunc(t / ONE_DAY);
+  t -= n * ONE_DAY;
+  const r = Math.trunc(t / ONE_HOUR);
+  t -= r * ONE_HOUR;
+  const a = Math.trunc(t / 60);
+  return ((t -= 60 * a), { days: n, hours: r, minutes: a, seconds: t });
+}
+var getRoundedTimeUnitDescription = (e, t = !0) =>
+    e.days > 7 && t
+      ? format(R.strings.common.duration.days(), { days: e.days })
+      : e.days >= 1
+        ? 0 === e.hours
+          ? format(R.strings.common.duration.days(), { days: e.days })
+          : `${format(R.strings.common.duration.days(), { days: e.days })} ${format(R.strings.common.duration.hours(), { hours: e.hours })}`
+        : e.hours >= 1
+          ? 0 === e.minutes
+            ? format(R.strings.common.duration.hours(), { hours: e.hours })
+            : `${format(R.strings.common.duration.hours(), { hours: e.hours })} ${format(R.strings.common.duration.minutes(), { minutes: e.minutes })}`
+          : format(R.strings.common.duration.minutes(), { minutes: e.minutes || 1 }),
+  defaultOnFinish = () => {},
+  useCountdown$1 = (e = 0, t, n = 0, r = defaultOnFinish) => {
+    const [a, o] = (0, import_react.useState)(e);
+    return (
+      (0, import_react.useEffect)(() => {
+        if (e > 0) {
+          o(e);
+          const a = Date.now(),
+            i = setInterval(
+              () => {
+                const t = e - Math.floor((Date.now() - a) / MS_IN_SECOND);
+                null !== n && t <= n ? (o(n), r && r(), clearInterval(i)) : o(t);
+              },
+              (t || (e > 120 ? 60 : 1)) * MS_IN_SECOND,
+            );
+          return () => {
+            clearInterval(i);
+          };
+        }
+      }, [e, t, n, r]),
+      a
+    );
+  },
+  tracker$1 = DataTracker.instance,
+  tracker = DataTracker.instance,
+  useCountdown = useCountdown$1,
+  useScaleState = () => {
+    const [e, t] = (0, import_react.useState)(env.view.getScale());
+    return (
+      (0, import_react.useEffect)(() => {
+        const e = () => {
+          t(env.view.getScale());
+        };
+        return (
+          window.addEventListener("resize", e),
+          () => {
+            window.removeEventListener("resize", e);
+          }
+        );
+      }, []),
+      e
+    );
+  },
+  base$26 = "Countdown_99fa8328",
+  icon$3 = "Countdown_icon_b50ebafb",
+  description = "Countdown_description_91ad95d2",
+  fadeIn$27 = "Countdown_fadeIn_52ed3dde",
+  fadeInThreeQuarters$27 = "Countdown_fadeInThreeQuarters_52ed3dde",
+  fadeInHalf$27 = "Countdown_fadeInHalf_52ed3dde",
+  fadeOut$27 = "Countdown_fadeOut_52ed3dde",
+  fadeInWithScale$27 = "Countdown_fadeInWithScale_52ed3dde",
+  slideUp$27 = "Countdown_slideUp_52ed3dde",
+  scale$27 = "Countdown_scale_52ed3dde",
+  raysAppearance$27 = "Countdown_raysAppearance_52ed3dde",
+  rotate$27 = "Countdown_rotate_52ed3dde",
+  glowAppearance$27 = "Countdown_glowAppearance_52ed3dde",
+  highlightAppearance$27 = "Countdown_highlightAppearance_52ed3dde",
+  blink$27 = "Countdown_blink_52ed3dde",
+  slideUpIn$27 = "Countdown_slideUpIn_52ed3dde",
+  Countdown_module_default = {
+    base: base$26,
+    icon: icon$3,
+    description: description,
+    fadeIn: fadeIn$27,
+    fadeInThreeQuarters: fadeInThreeQuarters$27,
+    fadeInHalf: fadeInHalf$27,
+    fadeOut: fadeOut$27,
+    fadeInWithScale: fadeInWithScale$27,
+    slideUp: slideUp$27,
+    scale: scale$27,
+    raysAppearance: raysAppearance$27,
+    rotate: rotate$27,
+    "reverse-rotate": "Countdown_reverse-rotate_52ed3dde",
+    glowAppearance: glowAppearance$27,
+    highlightAppearance: highlightAppearance$27,
+    blink: blink$27,
+    slideUpIn: slideUpIn$27,
+  },
+  formatUnit = (e) => e.toString().padStart(2, "0"),
+  formatTimeUnits = (e, t) => {
+    switch (t) {
+      case CountdownStyle.Description:
+        return getRoundedTimeUnitDescription(e);
+      case CountdownStyle.Short:
+        return `${formatUnit(e.minutes)}:${formatUnit(e.seconds)}`;
+      case CountdownStyle.Long:
+        return `${formatUnit(e.hours)}:${formatUnit(e.minutes)}:${formatUnit(e.seconds)}`;
+      case CountdownStyle.Extended:
+        return `${format(R.strings.common.duration.days(), { days: e.days })} | ${formatUnit(e.hours)}:${formatUnit(e.minutes)}:${formatUnit(e.seconds)}`;
+    }
+  },
+  IMAGES = R.images.gui.maps.icons.components.countdown,
+  getIcon = (e, t) => {
+    const n = 2 === t ? IMAGES.big : IMAGES;
+    switch (e) {
+      case CountdownIcon.Timer:
+        return n.clock();
+      case CountdownIcon.Countdown:
+        return n.hourglass();
+      case CountdownIcon.Cooldown:
+        return n.lock();
+    }
+  },
+  Countdown = ({
+    duration: e,
+    icon: t = CountdownIcon.Timer,
+    style: n = CountdownStyle.Description,
+    onTimeReached: r,
+    refreshRate: a,
+    className: o = "",
+    classNames: i = {},
+  }) => {
+    const s = useCountdown(e, a ?? (n !== CountdownStyle.Description ? 1 : void 0)),
+      l = useScaleState();
+    r && r[s] && r[s]();
+    const u = formatTimeUnits(getTimeUnits(s), n);
+    return (0, import_jsx_runtime.jsxs)("div", {
+      className: (0, import_classnames.default)(Countdown_module_default.base, o),
+      children: [
+        t !== CountdownIcon.None &&
+          (0, import_jsx_runtime.jsx)("div", {
+            className: (0, import_classnames.default)(Countdown_module_default.icon, i.icon),
+            style: { backgroundImage: `url('${getIcon(t, l)}')` },
+          }),
+        (0, import_jsx_runtime.jsx)("div", {
+          className: (0, import_classnames.default)(Countdown_module_default.description, i.text),
+          children: u,
+        }),
+      ],
+    });
+  },
+  Countdown_default = (0, import_react.memo)(Countdown),
+  TabsContext = (0, import_react.createContext)(null);
 function useTabsContext() {
   const e = (0, import_react.useContext)(TabsContext);
   return (assert$1(null !== e, "You can use tabs hooks only with Tabs component"), e);
@@ -41710,30 +42734,30 @@ function Content({ children: e, keyOverride: t }) {
   );
 }
 var themes = { primary: "primary", custom: "custom" },
-  sizes$7 = { large: "large", medium: "medium", small: "small" },
+  sizes$6 = { large: "large", medium: "medium", small: "small" },
   background$2 = "HorizontalTabs_background_5e3af03e",
   mainBorderImage = "HorizontalTabs_mainBorderImage_ee367896",
-  base$30 = "HorizontalTabs_69e3c6f3",
+  base$25 = "HorizontalTabs_69e3c6f3",
   outerBorder = "HorizontalTabs_outerBorder_3255d0c5",
   mainBorder = "HorizontalTabs_mainBorder_61e34c2c",
   content$2 = "HorizontalTabs_content_1ae3c4bd",
-  fadeIn$31 = "HorizontalTabs_fadeIn_5e3af03e",
-  fadeInThreeQuarters$31 = "HorizontalTabs_fadeInThreeQuarters_5e3af03e",
-  fadeInHalf$31 = "HorizontalTabs_fadeInHalf_5e3af03e",
-  fadeOut$31 = "HorizontalTabs_fadeOut_5e3af03e",
-  fadeInWithScale$31 = "HorizontalTabs_fadeInWithScale_5e3af03e",
-  slideUp$31 = "HorizontalTabs_slideUp_5e3af03e",
-  scale$31 = "HorizontalTabs_scale_5e3af03e",
-  raysAppearance$31 = "HorizontalTabs_raysAppearance_5e3af03e",
-  rotate$31 = "HorizontalTabs_rotate_5e3af03e",
-  glowAppearance$31 = "HorizontalTabs_glowAppearance_5e3af03e",
-  highlightAppearance$31 = "HorizontalTabs_highlightAppearance_5e3af03e",
-  blink$31 = "HorizontalTabs_blink_5e3af03e",
-  slideUpIn$31 = "HorizontalTabs_slideUpIn_5e3af03e",
+  fadeIn$26 = "HorizontalTabs_fadeIn_5e3af03e",
+  fadeInThreeQuarters$26 = "HorizontalTabs_fadeInThreeQuarters_5e3af03e",
+  fadeInHalf$26 = "HorizontalTabs_fadeInHalf_5e3af03e",
+  fadeOut$26 = "HorizontalTabs_fadeOut_5e3af03e",
+  fadeInWithScale$26 = "HorizontalTabs_fadeInWithScale_5e3af03e",
+  slideUp$26 = "HorizontalTabs_slideUp_5e3af03e",
+  scale$26 = "HorizontalTabs_scale_5e3af03e",
+  raysAppearance$26 = "HorizontalTabs_raysAppearance_5e3af03e",
+  rotate$26 = "HorizontalTabs_rotate_5e3af03e",
+  glowAppearance$26 = "HorizontalTabs_glowAppearance_5e3af03e",
+  highlightAppearance$26 = "HorizontalTabs_highlightAppearance_5e3af03e",
+  blink$26 = "HorizontalTabs_blink_5e3af03e",
+  slideUpIn$26 = "HorizontalTabs_slideUpIn_5e3af03e",
   horizontal_tabs_module_default = {
     background: background$2,
     mainBorderImage: mainBorderImage,
-    base: base$30,
+    base: base$25,
     "base__size-small": "HorizontalTabs_base__size-small_75fae891",
     "base__size-medium": "HorizontalTabs_base__size-medium_afc0934f",
     "base__size-large": "HorizontalTabs_base__size-large_12c75e24",
@@ -41741,27 +42765,27 @@ var themes = { primary: "primary", custom: "custom" },
     "base__theme-primary": "HorizontalTabs_base__theme-primary_5e3af03e",
     mainBorder: mainBorder,
     content: content$2,
-    fadeIn: fadeIn$31,
-    fadeInThreeQuarters: fadeInThreeQuarters$31,
-    fadeInHalf: fadeInHalf$31,
-    fadeOut: fadeOut$31,
-    fadeInWithScale: fadeInWithScale$31,
-    slideUp: slideUp$31,
-    scale: scale$31,
-    raysAppearance: raysAppearance$31,
-    rotate: rotate$31,
+    fadeIn: fadeIn$26,
+    fadeInThreeQuarters: fadeInThreeQuarters$26,
+    fadeInHalf: fadeInHalf$26,
+    fadeOut: fadeOut$26,
+    fadeInWithScale: fadeInWithScale$26,
+    slideUp: slideUp$26,
+    scale: scale$26,
+    raysAppearance: raysAppearance$26,
+    rotate: rotate$26,
     "reverse-rotate": "HorizontalTabs_reverse-rotate_5e3af03e",
-    glowAppearance: glowAppearance$31,
-    highlightAppearance: highlightAppearance$31,
-    blink: blink$31,
-    slideUpIn: slideUpIn$31,
+    glowAppearance: glowAppearance$26,
+    highlightAppearance: highlightAppearance$26,
+    blink: blink$26,
+    slideUpIn: slideUpIn$26,
   },
   Base$16 = defineStyledComponent("Tabs", horizontal_tabs_module_default.base, {
     variants: {
       size: {
-        [sizes$7.large]: horizontal_tabs_module_default["base__size-large"],
-        [sizes$7.medium]: horizontal_tabs_module_default["base__size-medium"],
-        [sizes$7.small]: horizontal_tabs_module_default["base__size-small"],
+        [sizes$6.large]: horizontal_tabs_module_default["base__size-large"],
+        [sizes$6.medium]: horizontal_tabs_module_default["base__size-medium"],
+        [sizes$6.small]: horizontal_tabs_module_default["base__size-small"],
       },
       theme: {
         [themes.primary]: horizontal_tabs_module_default["base__theme-primary"],
@@ -41798,29 +42822,29 @@ var themes = { primary: "primary", custom: "custom" },
   background$1 = "Tab_background_763456",
   backgroundPattern$2 = "Tab_backgroundPattern_32ac7949",
   innerBorderImage = "Tab_innerBorderImage_77cde9e",
-  base$29 = "Tab_806d6908",
+  base$24 = "Tab_806d6908",
   base__active$1 = "Tab_base__active_a872a63f",
   content$1 = "Tab_content_4eefcae7",
   base__inactive = "Tab_base__inactive_0",
-  fadeIn$30 = "Tab_fadeIn_0",
-  fadeInThreeQuarters$30 = "Tab_fadeInThreeQuarters_0",
-  fadeInHalf$30 = "Tab_fadeInHalf_0",
-  fadeOut$30 = "Tab_fadeOut_0",
-  fadeInWithScale$30 = "Tab_fadeInWithScale_0",
-  slideUp$30 = "Tab_slideUp_0",
-  scale$30 = "Tab_scale_0",
-  raysAppearance$30 = "Tab_raysAppearance_0",
-  rotate$30 = "Tab_rotate_0",
-  glowAppearance$30 = "Tab_glowAppearance_0",
-  highlightAppearance$30 = "Tab_highlightAppearance_0",
-  blink$30 = "Tab_blink_0",
-  slideUpIn$30 = "Tab_slideUpIn_0",
+  fadeIn$25 = "Tab_fadeIn_0",
+  fadeInThreeQuarters$25 = "Tab_fadeInThreeQuarters_0",
+  fadeInHalf$25 = "Tab_fadeInHalf_0",
+  fadeOut$25 = "Tab_fadeOut_0",
+  fadeInWithScale$25 = "Tab_fadeInWithScale_0",
+  slideUp$25 = "Tab_slideUp_0",
+  scale$25 = "Tab_scale_0",
+  raysAppearance$25 = "Tab_raysAppearance_0",
+  rotate$25 = "Tab_rotate_0",
+  glowAppearance$25 = "Tab_glowAppearance_0",
+  highlightAppearance$25 = "Tab_highlightAppearance_0",
+  blink$25 = "Tab_blink_0",
+  slideUpIn$25 = "Tab_slideUpIn_0",
   tab_module_default = {
     border: border$3,
     background: background$1,
     backgroundPattern: backgroundPattern$2,
     innerBorderImage: innerBorderImage,
-    base: base$29,
+    base: base$24,
     "base__theme-primary": "Tab_base__theme-primary_209414fd",
     base__active: base__active$1,
     content: content$1,
@@ -41828,27 +42852,27 @@ var themes = { primary: "primary", custom: "custom" },
     "base__size-medium": "Tab_base__size-medium_0",
     "base__size-large": "Tab_base__size-large_0",
     base__inactive: base__inactive,
-    fadeIn: fadeIn$30,
-    fadeInThreeQuarters: fadeInThreeQuarters$30,
-    fadeInHalf: fadeInHalf$30,
-    fadeOut: fadeOut$30,
-    fadeInWithScale: fadeInWithScale$30,
-    slideUp: slideUp$30,
-    scale: scale$30,
-    raysAppearance: raysAppearance$30,
-    rotate: rotate$30,
+    fadeIn: fadeIn$25,
+    fadeInThreeQuarters: fadeInThreeQuarters$25,
+    fadeInHalf: fadeInHalf$25,
+    fadeOut: fadeOut$25,
+    fadeInWithScale: fadeInWithScale$25,
+    slideUp: slideUp$25,
+    scale: scale$25,
+    raysAppearance: raysAppearance$25,
+    rotate: rotate$25,
     "reverse-rotate": "Tab_reverse-rotate_0",
-    glowAppearance: glowAppearance$30,
-    highlightAppearance: highlightAppearance$30,
-    blink: blink$30,
-    slideUpIn: slideUpIn$30,
+    glowAppearance: glowAppearance$25,
+    highlightAppearance: highlightAppearance$25,
+    blink: blink$25,
+    slideUpIn: slideUpIn$25,
   },
   Base$15 = defineStyledComponent("Tab", tab_module_default.base, {
     variants: {
       size: {
-        [sizes$7.large]: tab_module_default["base__size-large"],
-        [sizes$7.medium]: tab_module_default["base__size-medium"],
-        [sizes$7.small]: tab_module_default["base__size-small"],
+        [sizes$6.large]: tab_module_default["base__size-large"],
+        [sizes$6.medium]: tab_module_default["base__size-medium"],
+        [sizes$6.small]: tab_module_default["base__size-small"],
       },
       theme: {
         [themes.primary]: tab_module_default["base__theme-primary"],
@@ -41859,7 +42883,7 @@ var themes = { primary: "primary", custom: "custom" },
         inactive: tab_module_default.base__inactive,
       },
     },
-    defaultVariants: { size: sizes$7.medium, theme: themes.primary },
+    defaultVariants: { size: sizes$6.medium, theme: themes.primary },
   }),
   HeadlessTab = (0, import_react.forwardRef)(function (
     { theme: e, size: t, tabId: n, active: r, children: a, onClick: o, onMouseEnter: i, ...s },
@@ -41881,18 +42905,18 @@ var themes = { primary: "primary", custom: "custom" },
       children: a,
     });
   });
-function Tab$1({ tabId: e, classNames: t, className: n, children: r, ...a }) {
-  const o = useTabsContext();
+function Tab$1({ tabId: e, classNames: t, className: n, children: r, overlay: a, ...o }) {
+  const i = useTabsContext();
   return (0, import_jsx_runtime.jsxs)(HeadlessTab, {
     "data-test-id": `${e}Tab`,
-    ...a,
+    ...o,
     tabId: e,
-    theme: o.theme,
-    size: o.size,
-    active: o.active,
+    theme: i.theme,
+    size: i.size,
+    active: i.active,
     className: clsx(t?.base, n),
     onClick: (t) => {
-      (a.onClick?.(t), o.change(e));
+      (o.onClick?.(t), i.change(e));
     },
     children: [
       (0, import_jsx_runtime.jsx)("div", {
@@ -41909,6 +42933,7 @@ function Tab$1({ tabId: e, classNames: t, className: n, children: r, ...a }) {
         className: clsx(tab_module_default.content, t?.content),
         children: r,
       }),
+      a,
     ],
   });
 }
@@ -41927,7 +42952,7 @@ function Tabs({ active: e, theme: t, size: n, children: r, onActiveChange: a }) 
   );
 }
 ((Tabs.Switcher = Switcher), (Tabs.Tab = Tab$1), (Tabs.Content = Content));
-var sizes$6 = { small: "small", medium: "medium", full: "full" },
+var sizes$5 = { small: "small", medium: "medium", full: "full" },
   positions$1 = { above: "above", below: "below" },
   BASE_COMPONENT_NAME = "Slider";
 function usePlayValueChangeSound() {
@@ -42023,42 +43048,42 @@ function SliderProvider({
     );
   return (0, import_jsx_runtime.jsx)(Context$1.Provider, { value: $, children: s });
 }
-var base$28 = "Controls_9c96becc",
+var base$23 = "Controls_9c96becc",
   button = "Controls_button_1d659791",
   button__plus = "Controls_button__plus_f8015a9d",
   button__disabled = "Controls_button__disabled_ebe779af",
-  fadeIn$29 = "Controls_fadeIn_d43220da",
-  fadeInThreeQuarters$29 = "Controls_fadeInThreeQuarters_d43220da",
-  fadeInHalf$29 = "Controls_fadeInHalf_d43220da",
-  fadeOut$29 = "Controls_fadeOut_d43220da",
-  fadeInWithScale$29 = "Controls_fadeInWithScale_d43220da",
-  slideUp$29 = "Controls_slideUp_d43220da",
-  scale$29 = "Controls_scale_d43220da",
-  raysAppearance$29 = "Controls_raysAppearance_d43220da",
-  rotate$29 = "Controls_rotate_d43220da",
-  glowAppearance$29 = "Controls_glowAppearance_d43220da",
-  highlightAppearance$29 = "Controls_highlightAppearance_d43220da",
-  blink$29 = "Controls_blink_d43220da",
-  slideUpIn$29 = "Controls_slideUpIn_d43220da",
+  fadeIn$24 = "Controls_fadeIn_d43220da",
+  fadeInThreeQuarters$24 = "Controls_fadeInThreeQuarters_d43220da",
+  fadeInHalf$24 = "Controls_fadeInHalf_d43220da",
+  fadeOut$24 = "Controls_fadeOut_d43220da",
+  fadeInWithScale$24 = "Controls_fadeInWithScale_d43220da",
+  slideUp$24 = "Controls_slideUp_d43220da",
+  scale$24 = "Controls_scale_d43220da",
+  raysAppearance$24 = "Controls_raysAppearance_d43220da",
+  rotate$24 = "Controls_rotate_d43220da",
+  glowAppearance$24 = "Controls_glowAppearance_d43220da",
+  highlightAppearance$24 = "Controls_highlightAppearance_d43220da",
+  blink$24 = "Controls_blink_d43220da",
+  slideUpIn$24 = "Controls_slideUpIn_d43220da",
   controls_module_default = {
-    base: base$28,
+    base: base$23,
     button: button,
     button__plus: button__plus,
     button__disabled: button__disabled,
-    fadeIn: fadeIn$29,
-    fadeInThreeQuarters: fadeInThreeQuarters$29,
-    fadeInHalf: fadeInHalf$29,
-    fadeOut: fadeOut$29,
-    fadeInWithScale: fadeInWithScale$29,
-    slideUp: slideUp$29,
-    scale: scale$29,
-    raysAppearance: raysAppearance$29,
-    rotate: rotate$29,
+    fadeIn: fadeIn$24,
+    fadeInThreeQuarters: fadeInThreeQuarters$24,
+    fadeInHalf: fadeInHalf$24,
+    fadeOut: fadeOut$24,
+    fadeInWithScale: fadeInWithScale$24,
+    slideUp: slideUp$24,
+    scale: scale$24,
+    raysAppearance: raysAppearance$24,
+    rotate: rotate$24,
     "reverse-rotate": "Controls_reverse-rotate_d43220da",
-    glowAppearance: glowAppearance$29,
-    highlightAppearance: highlightAppearance$29,
-    blink: blink$29,
-    slideUpIn: slideUpIn$29,
+    glowAppearance: glowAppearance$24,
+    highlightAppearance: highlightAppearance$24,
+    blink: blink$24,
+    slideUpIn: slideUpIn$24,
   },
   Base$14 = defineStyledComponent("Controls", controls_module_default.base);
 function Controls({ classNames: e, ref: t, ...n }) {
@@ -42105,36 +43130,36 @@ function Controls({ classNames: e, ref: t, ...n }) {
         ],
       });
 }
-var base$27 = "CurrentValue_4191c6b5",
-  fadeIn$28 = "CurrentValue_fadeIn_e716bf07",
-  fadeInThreeQuarters$28 = "CurrentValue_fadeInThreeQuarters_e716bf07",
-  fadeInHalf$28 = "CurrentValue_fadeInHalf_e716bf07",
-  fadeOut$28 = "CurrentValue_fadeOut_e716bf07",
-  fadeInWithScale$28 = "CurrentValue_fadeInWithScale_e716bf07",
-  slideUp$28 = "CurrentValue_slideUp_e716bf07",
-  scale$28 = "CurrentValue_scale_e716bf07",
-  raysAppearance$28 = "CurrentValue_raysAppearance_e716bf07",
-  rotate$28 = "CurrentValue_rotate_e716bf07",
-  glowAppearance$28 = "CurrentValue_glowAppearance_e716bf07",
-  highlightAppearance$28 = "CurrentValue_highlightAppearance_e716bf07",
-  blink$28 = "CurrentValue_blink_e716bf07",
-  slideUpIn$28 = "CurrentValue_slideUpIn_e716bf07",
+var base$22 = "CurrentValue_4191c6b5",
+  fadeIn$23 = "CurrentValue_fadeIn_e716bf07",
+  fadeInThreeQuarters$23 = "CurrentValue_fadeInThreeQuarters_e716bf07",
+  fadeInHalf$23 = "CurrentValue_fadeInHalf_e716bf07",
+  fadeOut$23 = "CurrentValue_fadeOut_e716bf07",
+  fadeInWithScale$23 = "CurrentValue_fadeInWithScale_e716bf07",
+  slideUp$23 = "CurrentValue_slideUp_e716bf07",
+  scale$23 = "CurrentValue_scale_e716bf07",
+  raysAppearance$23 = "CurrentValue_raysAppearance_e716bf07",
+  rotate$23 = "CurrentValue_rotate_e716bf07",
+  glowAppearance$23 = "CurrentValue_glowAppearance_e716bf07",
+  highlightAppearance$23 = "CurrentValue_highlightAppearance_e716bf07",
+  blink$23 = "CurrentValue_blink_e716bf07",
+  slideUpIn$23 = "CurrentValue_slideUpIn_e716bf07",
   current_value_module_default = {
-    base: base$27,
-    fadeIn: fadeIn$28,
-    fadeInThreeQuarters: fadeInThreeQuarters$28,
-    fadeInHalf: fadeInHalf$28,
-    fadeOut: fadeOut$28,
-    fadeInWithScale: fadeInWithScale$28,
-    slideUp: slideUp$28,
-    scale: scale$28,
-    raysAppearance: raysAppearance$28,
-    rotate: rotate$28,
+    base: base$22,
+    fadeIn: fadeIn$23,
+    fadeInThreeQuarters: fadeInThreeQuarters$23,
+    fadeInHalf: fadeInHalf$23,
+    fadeOut: fadeOut$23,
+    fadeInWithScale: fadeInWithScale$23,
+    slideUp: slideUp$23,
+    scale: scale$23,
+    raysAppearance: raysAppearance$23,
+    rotate: rotate$23,
     "reverse-rotate": "CurrentValue_reverse-rotate_e716bf07",
-    glowAppearance: glowAppearance$28,
-    highlightAppearance: highlightAppearance$28,
-    blink: blink$28,
-    slideUpIn: slideUpIn$28,
+    glowAppearance: glowAppearance$23,
+    highlightAppearance: highlightAppearance$23,
+    blink: blink$23,
+    slideUpIn: slideUpIn$23,
   };
 function CurrentValue({ className: e, children: t }) {
   const { value: n } = useSlider();
@@ -42166,46 +43191,46 @@ function useHideOverlappingIndicators({ dynamicRef: e, staticRefs: t }) {
       });
     }, [n.previousValue, n.value, e, a, t]));
 }
-var base$26 = "Indicators_f2e99d31",
+var base$21 = "Indicators_f2e99d31",
   step$1 = "Indicators_step_e782b546",
   step__above$1 = "Indicators_step__above_37358f97",
   step__below = "Indicators_step__below_bc3fb991",
   indicator$1 = "Indicators_indicator_8484a8c7",
   label$2 = "Indicators_label_f8c7ff1e",
-  fadeIn$27 = "Indicators_fadeIn_4533c96b",
-  fadeInThreeQuarters$27 = "Indicators_fadeInThreeQuarters_4533c96b",
-  fadeInHalf$27 = "Indicators_fadeInHalf_4533c96b",
-  fadeOut$27 = "Indicators_fadeOut_4533c96b",
-  fadeInWithScale$27 = "Indicators_fadeInWithScale_4533c96b",
-  slideUp$27 = "Indicators_slideUp_4533c96b",
-  scale$27 = "Indicators_scale_4533c96b",
-  raysAppearance$27 = "Indicators_raysAppearance_4533c96b",
-  rotate$27 = "Indicators_rotate_4533c96b",
-  glowAppearance$27 = "Indicators_glowAppearance_4533c96b",
-  highlightAppearance$27 = "Indicators_highlightAppearance_4533c96b",
-  blink$27 = "Indicators_blink_4533c96b",
-  slideUpIn$27 = "Indicators_slideUpIn_4533c96b",
+  fadeIn$22 = "Indicators_fadeIn_4533c96b",
+  fadeInThreeQuarters$22 = "Indicators_fadeInThreeQuarters_4533c96b",
+  fadeInHalf$22 = "Indicators_fadeInHalf_4533c96b",
+  fadeOut$22 = "Indicators_fadeOut_4533c96b",
+  fadeInWithScale$22 = "Indicators_fadeInWithScale_4533c96b",
+  slideUp$22 = "Indicators_slideUp_4533c96b",
+  scale$22 = "Indicators_scale_4533c96b",
+  raysAppearance$22 = "Indicators_raysAppearance_4533c96b",
+  rotate$22 = "Indicators_rotate_4533c96b",
+  glowAppearance$22 = "Indicators_glowAppearance_4533c96b",
+  highlightAppearance$22 = "Indicators_highlightAppearance_4533c96b",
+  blink$22 = "Indicators_blink_4533c96b",
+  slideUpIn$22 = "Indicators_slideUpIn_4533c96b",
   indicators_module_default$1 = {
-    base: base$26,
+    base: base$21,
     step: step$1,
     step__above: step__above$1,
     step__below: step__below,
     indicator: indicator$1,
     label: label$2,
-    fadeIn: fadeIn$27,
-    fadeInThreeQuarters: fadeInThreeQuarters$27,
-    fadeInHalf: fadeInHalf$27,
-    fadeOut: fadeOut$27,
-    fadeInWithScale: fadeInWithScale$27,
-    slideUp: slideUp$27,
-    scale: scale$27,
-    raysAppearance: raysAppearance$27,
-    rotate: rotate$27,
+    fadeIn: fadeIn$22,
+    fadeInThreeQuarters: fadeInThreeQuarters$22,
+    fadeInHalf: fadeInHalf$22,
+    fadeOut: fadeOut$22,
+    fadeInWithScale: fadeInWithScale$22,
+    slideUp: slideUp$22,
+    scale: scale$22,
+    raysAppearance: raysAppearance$22,
+    rotate: rotate$22,
     "reverse-rotate": "Indicators_reverse-rotate_4533c96b",
-    glowAppearance: glowAppearance$27,
-    highlightAppearance: highlightAppearance$27,
-    blink: blink$27,
-    slideUpIn: slideUpIn$27,
+    glowAppearance: glowAppearance$22,
+    highlightAppearance: highlightAppearance$22,
+    blink: blink$22,
+    slideUpIn: slideUpIn$22,
   };
 function Step$1({
   position: e = "above",
@@ -42270,36 +43295,36 @@ function Indicators$1({
   });
 }
 ((Indicators$1.Step = Step$1), (Indicators$1.positions = positions$1));
-var base$25 = "InteractiveArea_8d75e351",
-  fadeIn$26 = "InteractiveArea_fadeIn_5f4adc2a",
-  fadeInThreeQuarters$26 = "InteractiveArea_fadeInThreeQuarters_5f4adc2a",
-  fadeInHalf$26 = "InteractiveArea_fadeInHalf_5f4adc2a",
-  fadeOut$26 = "InteractiveArea_fadeOut_5f4adc2a",
-  fadeInWithScale$26 = "InteractiveArea_fadeInWithScale_5f4adc2a",
-  slideUp$26 = "InteractiveArea_slideUp_5f4adc2a",
-  scale$26 = "InteractiveArea_scale_5f4adc2a",
-  raysAppearance$26 = "InteractiveArea_raysAppearance_5f4adc2a",
-  rotate$26 = "InteractiveArea_rotate_5f4adc2a",
-  glowAppearance$26 = "InteractiveArea_glowAppearance_5f4adc2a",
-  highlightAppearance$26 = "InteractiveArea_highlightAppearance_5f4adc2a",
-  blink$26 = "InteractiveArea_blink_5f4adc2a",
-  slideUpIn$26 = "InteractiveArea_slideUpIn_5f4adc2a",
+var base$20 = "InteractiveArea_8d75e351",
+  fadeIn$21 = "InteractiveArea_fadeIn_5f4adc2a",
+  fadeInThreeQuarters$21 = "InteractiveArea_fadeInThreeQuarters_5f4adc2a",
+  fadeInHalf$21 = "InteractiveArea_fadeInHalf_5f4adc2a",
+  fadeOut$21 = "InteractiveArea_fadeOut_5f4adc2a",
+  fadeInWithScale$21 = "InteractiveArea_fadeInWithScale_5f4adc2a",
+  slideUp$21 = "InteractiveArea_slideUp_5f4adc2a",
+  scale$21 = "InteractiveArea_scale_5f4adc2a",
+  raysAppearance$21 = "InteractiveArea_raysAppearance_5f4adc2a",
+  rotate$21 = "InteractiveArea_rotate_5f4adc2a",
+  glowAppearance$21 = "InteractiveArea_glowAppearance_5f4adc2a",
+  highlightAppearance$21 = "InteractiveArea_highlightAppearance_5f4adc2a",
+  blink$21 = "InteractiveArea_blink_5f4adc2a",
+  slideUpIn$21 = "InteractiveArea_slideUpIn_5f4adc2a",
   interactive_area_module_default = {
-    base: base$25,
-    fadeIn: fadeIn$26,
-    fadeInThreeQuarters: fadeInThreeQuarters$26,
-    fadeInHalf: fadeInHalf$26,
-    fadeOut: fadeOut$26,
-    fadeInWithScale: fadeInWithScale$26,
-    slideUp: slideUp$26,
-    scale: scale$26,
-    raysAppearance: raysAppearance$26,
-    rotate: rotate$26,
+    base: base$20,
+    fadeIn: fadeIn$21,
+    fadeInThreeQuarters: fadeInThreeQuarters$21,
+    fadeInHalf: fadeInHalf$21,
+    fadeOut: fadeOut$21,
+    fadeInWithScale: fadeInWithScale$21,
+    slideUp: slideUp$21,
+    scale: scale$21,
+    raysAppearance: raysAppearance$21,
+    rotate: rotate$21,
     "reverse-rotate": "InteractiveArea_reverse-rotate_5f4adc2a",
-    glowAppearance: glowAppearance$26,
-    highlightAppearance: highlightAppearance$26,
-    blink: blink$26,
-    slideUpIn: slideUpIn$26,
+    glowAppearance: glowAppearance$21,
+    highlightAppearance: highlightAppearance$21,
+    blink: blink$21,
+    slideUpIn: slideUpIn$21,
   };
 function HeadlessInteractiveArea({
   className: e,
@@ -42342,46 +43367,46 @@ function InteractiveArea(e) {
     handleSliderClick: a,
   });
 }
-var base$24 = "LimitationArea_2c45b7ff",
-  base__disabled$3 = "LimitationArea_base__disabled_fc664e1d",
+var base$19 = "LimitationArea_2c45b7ff",
+  base__disabled$4 = "LimitationArea_base__disabled_fc664e1d",
   wrapper = "LimitationArea_wrapper_d530fcbf",
-  base__small$7 = "LimitationArea_base__small_87cf0441",
+  base__small$5 = "LimitationArea_base__small_87cf0441",
   pattern$1 = "LimitationArea_pattern_33f143bb",
-  base__medium$6 = "LimitationArea_base__medium_87cf0441",
-  fadeIn$25 = "LimitationArea_fadeIn_87cf0441",
-  fadeInThreeQuarters$25 = "LimitationArea_fadeInThreeQuarters_87cf0441",
-  fadeInHalf$25 = "LimitationArea_fadeInHalf_87cf0441",
-  fadeOut$25 = "LimitationArea_fadeOut_87cf0441",
-  fadeInWithScale$25 = "LimitationArea_fadeInWithScale_87cf0441",
-  slideUp$25 = "LimitationArea_slideUp_87cf0441",
-  scale$25 = "LimitationArea_scale_87cf0441",
-  raysAppearance$25 = "LimitationArea_raysAppearance_87cf0441",
-  rotate$25 = "LimitationArea_rotate_87cf0441",
-  glowAppearance$25 = "LimitationArea_glowAppearance_87cf0441",
-  highlightAppearance$25 = "LimitationArea_highlightAppearance_87cf0441",
-  blink$25 = "LimitationArea_blink_87cf0441",
-  slideUpIn$25 = "LimitationArea_slideUpIn_87cf0441",
+  base__medium$5 = "LimitationArea_base__medium_87cf0441",
+  fadeIn$20 = "LimitationArea_fadeIn_87cf0441",
+  fadeInThreeQuarters$20 = "LimitationArea_fadeInThreeQuarters_87cf0441",
+  fadeInHalf$20 = "LimitationArea_fadeInHalf_87cf0441",
+  fadeOut$20 = "LimitationArea_fadeOut_87cf0441",
+  fadeInWithScale$20 = "LimitationArea_fadeInWithScale_87cf0441",
+  slideUp$20 = "LimitationArea_slideUp_87cf0441",
+  scale$20 = "LimitationArea_scale_87cf0441",
+  raysAppearance$20 = "LimitationArea_raysAppearance_87cf0441",
+  rotate$20 = "LimitationArea_rotate_87cf0441",
+  glowAppearance$20 = "LimitationArea_glowAppearance_87cf0441",
+  highlightAppearance$20 = "LimitationArea_highlightAppearance_87cf0441",
+  blink$20 = "LimitationArea_blink_87cf0441",
+  slideUpIn$20 = "LimitationArea_slideUpIn_87cf0441",
   limitation_area_module_default = {
-    base: base$24,
-    base__disabled: base__disabled$3,
+    base: base$19,
+    base__disabled: base__disabled$4,
     wrapper: wrapper,
-    base__small: base__small$7,
+    base__small: base__small$5,
     pattern: pattern$1,
-    base__medium: base__medium$6,
-    fadeIn: fadeIn$25,
-    fadeInThreeQuarters: fadeInThreeQuarters$25,
-    fadeInHalf: fadeInHalf$25,
-    fadeOut: fadeOut$25,
-    fadeInWithScale: fadeInWithScale$25,
-    slideUp: slideUp$25,
-    scale: scale$25,
-    raysAppearance: raysAppearance$25,
-    rotate: rotate$25,
+    base__medium: base__medium$5,
+    fadeIn: fadeIn$20,
+    fadeInThreeQuarters: fadeInThreeQuarters$20,
+    fadeInHalf: fadeInHalf$20,
+    fadeOut: fadeOut$20,
+    fadeInWithScale: fadeInWithScale$20,
+    slideUp: slideUp$20,
+    scale: scale$20,
+    raysAppearance: raysAppearance$20,
+    rotate: rotate$20,
     "reverse-rotate": "LimitationArea_reverse-rotate_87cf0441",
-    glowAppearance: glowAppearance$25,
-    highlightAppearance: highlightAppearance$25,
-    blink: blink$25,
-    slideUpIn: slideUpIn$25,
+    glowAppearance: glowAppearance$20,
+    highlightAppearance: highlightAppearance$20,
+    blink: blink$20,
+    slideUpIn: slideUpIn$20,
   };
 function HeadlessLimitationArea({
   className: e,
@@ -42423,48 +43448,52 @@ function LimitationArea(e) {
     disabled: a,
   });
 }
-var base$23 = "Thumb_94183346",
-  base__small$6 = "Thumb_base__small_ecf8adad",
+var base$18 = "Thumb_94183346",
+  base__small$4 = "Thumb_base__small_ecf8adad",
   thumb = "Thumb_caea3cfd",
-  base__medium$5 = "Thumb_base__medium_830942bb",
+  base__medium$4 = "Thumb_base__medium_830942bb",
   grip = "Thumb_grip_b0aabe58",
   base__full = "Thumb_base__full_830942bb",
-  content = "Thumb_content_efe659d0",
-  fadeIn$24 = "Thumb_fadeIn_830942bb",
-  fadeInThreeQuarters$24 = "Thumb_fadeInThreeQuarters_830942bb",
-  fadeInHalf$24 = "Thumb_fadeInHalf_830942bb",
-  fadeOut$24 = "Thumb_fadeOut_830942bb",
-  fadeInWithScale$24 = "Thumb_fadeInWithScale_830942bb",
-  slideUp$24 = "Thumb_slideUp_830942bb",
-  scale$24 = "Thumb_scale_830942bb",
-  raysAppearance$24 = "Thumb_raysAppearance_830942bb",
-  rotate$24 = "Thumb_rotate_830942bb",
-  glowAppearance$24 = "Thumb_glowAppearance_830942bb",
-  highlightAppearance$24 = "Thumb_highlightAppearance_830942bb",
-  blink$24 = "Thumb_blink_830942bb",
-  slideUpIn$24 = "Thumb_slideUpIn_830942bb",
+  base__disabled$3 = "Thumb_base__disabled_830942bb",
+  overlay = "Thumb_overlay_8ecbbee2",
+  content = "Thumb_content_db04f12",
+  fadeIn$19 = "Thumb_fadeIn_830942bb",
+  fadeInThreeQuarters$19 = "Thumb_fadeInThreeQuarters_830942bb",
+  fadeInHalf$19 = "Thumb_fadeInHalf_830942bb",
+  fadeOut$19 = "Thumb_fadeOut_830942bb",
+  fadeInWithScale$19 = "Thumb_fadeInWithScale_830942bb",
+  slideUp$19 = "Thumb_slideUp_830942bb",
+  scale$19 = "Thumb_scale_830942bb",
+  raysAppearance$19 = "Thumb_raysAppearance_830942bb",
+  rotate$19 = "Thumb_rotate_830942bb",
+  glowAppearance$19 = "Thumb_glowAppearance_830942bb",
+  highlightAppearance$19 = "Thumb_highlightAppearance_830942bb",
+  blink$19 = "Thumb_blink_830942bb",
+  slideUpIn$19 = "Thumb_slideUpIn_830942bb",
   thumb_module_default = {
-    base: base$23,
-    base__small: base__small$6,
+    base: base$18,
+    base__small: base__small$4,
     thumb: thumb,
-    base__medium: base__medium$5,
+    base__medium: base__medium$4,
     grip: grip,
     base__full: base__full,
+    base__disabled: base__disabled$3,
+    overlay: overlay,
     content: content,
-    fadeIn: fadeIn$24,
-    fadeInThreeQuarters: fadeInThreeQuarters$24,
-    fadeInHalf: fadeInHalf$24,
-    fadeOut: fadeOut$24,
-    fadeInWithScale: fadeInWithScale$24,
-    slideUp: slideUp$24,
-    scale: scale$24,
-    raysAppearance: raysAppearance$24,
-    rotate: rotate$24,
+    fadeIn: fadeIn$19,
+    fadeInThreeQuarters: fadeInThreeQuarters$19,
+    fadeInHalf: fadeInHalf$19,
+    fadeOut: fadeOut$19,
+    fadeInWithScale: fadeInWithScale$19,
+    slideUp: slideUp$19,
+    scale: scale$19,
+    raysAppearance: raysAppearance$19,
+    rotate: rotate$19,
     "reverse-rotate": "Thumb_reverse-rotate_830942bb",
-    glowAppearance: glowAppearance$24,
-    highlightAppearance: highlightAppearance$24,
-    blink: blink$24,
-    slideUpIn: slideUpIn$24,
+    glowAppearance: glowAppearance$19,
+    highlightAppearance: highlightAppearance$19,
+    blink: blink$19,
+    slideUpIn: slideUpIn$19,
   },
   Base$13 = defineStyledComponent("Base", thumb_module_default.base, {
     variants: {
@@ -42473,6 +43502,7 @@ var base$23 = "Thumb_94183346",
         medium: thumb_module_default.base__medium,
         full: thumb_module_default.base__full,
       },
+      disabled: { true: thumb_module_default.base__disabled },
     },
   });
 function HeadlessThumb({
@@ -42491,13 +43521,18 @@ function HeadlessThumb({
   return (0, import_jsx_runtime.jsx)(Base$13, {
     ...c,
     size: n,
+    disabled: r,
     className: t?.base,
     children: (0, import_jsx_runtime.jsx)(Button$1, {
       ref: u,
       disabled: r,
       theme: "primary",
       className: clsx(thumb_module_default.thumb, t?.thumb, thumb_module_default[`thumb__${n}`], e),
-      classNames: { ...s, content: clsx(thumb_module_default.content, s?.content) },
+      classNames: {
+        ...s,
+        overlay: clsx(thumb_module_default.overlay, s?.overlay),
+        content: clsx(thumb_module_default.content, s?.content),
+      },
       style: { left: 100 * a + "%" },
       onMouseDown: (e) => {
         (o(e), l?.(e));
@@ -42521,51 +43556,51 @@ function Thumb(e) {
   });
 }
 var hover = "Slider_hover_9553506b",
-  base$22 = "Slider_2f883184",
+  base$17 = "Slider_2f883184",
   base__disabled$2 = "Slider_base__disabled_913c9ec5",
-  base__small$5 = "Slider_base__small_263edf46",
-  base__medium$4 = "Slider_base__medium_263edf46",
+  base__small$3 = "Slider_base__small_263edf46",
+  base__medium$3 = "Slider_base__medium_263edf46",
   filledPattern = "Slider_filledPattern_23bea505",
   filledPattern__active = "Slider_filledPattern__active_cb8375a5",
   backgroundPattern$1 = "Slider_backgroundPattern_8ea0dcf1",
   border$2 = "Slider_border_4aa39164",
-  fadeIn$23 = "Slider_fadeIn_263edf46",
-  fadeInThreeQuarters$23 = "Slider_fadeInThreeQuarters_263edf46",
-  fadeInHalf$23 = "Slider_fadeInHalf_263edf46",
-  fadeOut$23 = "Slider_fadeOut_263edf46",
-  fadeInWithScale$23 = "Slider_fadeInWithScale_263edf46",
-  slideUp$23 = "Slider_slideUp_263edf46",
-  scale$23 = "Slider_scale_263edf46",
-  raysAppearance$23 = "Slider_raysAppearance_263edf46",
-  rotate$23 = "Slider_rotate_263edf46",
-  glowAppearance$23 = "Slider_glowAppearance_263edf46",
-  highlightAppearance$23 = "Slider_highlightAppearance_263edf46",
-  blink$23 = "Slider_blink_263edf46",
-  slideUpIn$23 = "Slider_slideUpIn_263edf46",
+  fadeIn$18 = "Slider_fadeIn_263edf46",
+  fadeInThreeQuarters$18 = "Slider_fadeInThreeQuarters_263edf46",
+  fadeInHalf$18 = "Slider_fadeInHalf_263edf46",
+  fadeOut$18 = "Slider_fadeOut_263edf46",
+  fadeInWithScale$18 = "Slider_fadeInWithScale_263edf46",
+  slideUp$18 = "Slider_slideUp_263edf46",
+  scale$18 = "Slider_scale_263edf46",
+  raysAppearance$18 = "Slider_raysAppearance_263edf46",
+  rotate$18 = "Slider_rotate_263edf46",
+  glowAppearance$18 = "Slider_glowAppearance_263edf46",
+  highlightAppearance$18 = "Slider_highlightAppearance_263edf46",
+  blink$18 = "Slider_blink_263edf46",
+  slideUpIn$18 = "Slider_slideUpIn_263edf46",
   slider_module_default = {
     hover: hover,
-    base: base$22,
+    base: base$17,
     base__disabled: base__disabled$2,
-    base__small: base__small$5,
-    base__medium: base__medium$4,
+    base__small: base__small$3,
+    base__medium: base__medium$3,
     filledPattern: filledPattern,
     filledPattern__active: filledPattern__active,
     backgroundPattern: backgroundPattern$1,
     border: border$2,
-    fadeIn: fadeIn$23,
-    fadeInThreeQuarters: fadeInThreeQuarters$23,
-    fadeInHalf: fadeInHalf$23,
-    fadeOut: fadeOut$23,
-    fadeInWithScale: fadeInWithScale$23,
-    slideUp: slideUp$23,
-    scale: scale$23,
-    raysAppearance: raysAppearance$23,
-    rotate: rotate$23,
+    fadeIn: fadeIn$18,
+    fadeInThreeQuarters: fadeInThreeQuarters$18,
+    fadeInHalf: fadeInHalf$18,
+    fadeOut: fadeOut$18,
+    fadeInWithScale: fadeInWithScale$18,
+    slideUp: slideUp$18,
+    scale: scale$18,
+    raysAppearance: raysAppearance$18,
+    rotate: rotate$18,
     "reverse-rotate": "Slider_reverse-rotate_263edf46",
-    glowAppearance: glowAppearance$23,
-    highlightAppearance: highlightAppearance$23,
-    blink: blink$23,
-    slideUpIn: slideUpIn$23,
+    glowAppearance: glowAppearance$18,
+    highlightAppearance: highlightAppearance$18,
+    blink: blink$18,
+    slideUpIn: slideUpIn$18,
   },
   Base$12 = defineStyledComponent(BASE_COMPONENT_NAME, slider_module_default.base, {
     variants: {
@@ -42578,7 +43613,7 @@ var hover = "Slider_hover_9553506b",
   }),
   Slider = function ({
     value: e,
-    size: t = sizes$6.medium,
+    size: t = sizes$5.medium,
     maxValue: n,
     limit: r = n,
     step: a = 1,
@@ -42640,55 +43675,64 @@ var hover = "Slider_hover_9553506b",
       ],
     });
   };
-((Slider.sizes = sizes$6),
+((Slider.sizes = sizes$5),
   (Slider.LimitationArea = LimitationArea),
   (Slider.InteractiveArea = InteractiveArea),
   (Slider.Thumb = Thumb),
   (Slider.Controls = Controls),
   (Slider.Indicators = Indicators$1),
   (Slider.CurrentValue = CurrentValue));
-var base$21 = "Frame_8333acf3",
-  base__small$4 = "Frame_base__small_4e740586",
-  base__medium$3 = "Frame_base__medium_61f5e331",
+var DateTime = ({
+    datetime: e,
+    format: t = DateTimeFormatsEnum.ShortDate,
+    isConvertedToLocal: n = !0,
+  }) =>
+    Object.values(DateTimeFormatsEnum).includes(t)
+      ? getRegionalDateTime(e, t, n)
+      : getFormattedDateTime(e, t, n),
+  DateTime_default = (0, import_react.memo)(DateTime),
+  base$16 = "Frame_8333acf3",
+  base__small$2 = "Frame_base__small_4e740586",
+  base__medium$2 = "Frame_base__medium_61f5e331",
   border$1 = "Frame_border_1889217e",
   border__top = "Frame_border__top_11cb1594",
   border__bottom = "Frame_border__bottom_41c75343",
   arrow = "Frame_arrow_1996d5b1",
-  fadeIn$22 = "Frame_fadeIn_aa0eb5bc",
-  fadeInThreeQuarters$22 = "Frame_fadeInThreeQuarters_aa0eb5bc",
-  fadeInHalf$22 = "Frame_fadeInHalf_aa0eb5bc",
-  fadeOut$22 = "Frame_fadeOut_aa0eb5bc",
-  fadeInWithScale$22 = "Frame_fadeInWithScale_aa0eb5bc",
-  slideUp$22 = "Frame_slideUp_aa0eb5bc",
-  scale$22 = "Frame_scale_aa0eb5bc",
-  raysAppearance$22 = "Frame_raysAppearance_aa0eb5bc",
-  rotate$22 = "Frame_rotate_aa0eb5bc",
-  glowAppearance$22 = "Frame_glowAppearance_aa0eb5bc",
-  highlightAppearance$22 = "Frame_highlightAppearance_aa0eb5bc",
-  blink$22 = "Frame_blink_aa0eb5bc",
-  slideUpIn$22 = "Frame_slideUpIn_aa0eb5bc",
+  fadeIn$17 = "Frame_fadeIn_aa0eb5bc",
+  fadeInThreeQuarters$17 = "Frame_fadeInThreeQuarters_aa0eb5bc",
+  fadeInHalf$17 = "Frame_fadeInHalf_aa0eb5bc",
+  fadeOut$17 = "Frame_fadeOut_aa0eb5bc",
+  fadeInWithScale$17 = "Frame_fadeInWithScale_aa0eb5bc",
+  slideUp$17 = "Frame_slideUp_aa0eb5bc",
+  scale$17 = "Frame_scale_aa0eb5bc",
+  raysAppearance$17 = "Frame_raysAppearance_aa0eb5bc",
+  rotate$17 = "Frame_rotate_aa0eb5bc",
+  glowAppearance$17 = "Frame_glowAppearance_aa0eb5bc",
+  highlightAppearance$17 = "Frame_highlightAppearance_aa0eb5bc",
+  blink$17 = "Frame_blink_aa0eb5bc",
+  slideUpIn$17 = "Frame_slideUpIn_aa0eb5bc",
   Frame_module_default = {
-    base: base$21,
-    base__small: base__small$4,
-    base__medium: base__medium$3,
+    base: base$16,
+    base__small: base__small$2,
+    base__medium: base__medium$2,
     border: border$1,
     border__top: border__top,
     border__bottom: border__bottom,
     arrow: arrow,
-    fadeIn: fadeIn$22,
-    fadeInThreeQuarters: fadeInThreeQuarters$22,
-    fadeInHalf: fadeInHalf$22,
-    fadeOut: fadeOut$22,
-    fadeInWithScale: fadeInWithScale$22,
-    slideUp: slideUp$22,
-    scale: scale$22,
-    raysAppearance: raysAppearance$22,
-    rotate: rotate$22,
+    fadeIn: fadeIn$17,
+    fadeInThreeQuarters: fadeInThreeQuarters$17,
+    fadeInHalf: fadeInHalf$17,
+    fadeOut: fadeOut$17,
+    fadeInWithScale: fadeInWithScale$17,
+    slideUp: slideUp$17,
+    scale: scale$17,
+    raysAppearance: raysAppearance$17,
+    rotate: rotate$17,
     "reverse-rotate": "Frame_reverse-rotate_aa0eb5bc",
-    glowAppearance: glowAppearance$22,
-    highlightAppearance: highlightAppearance$22,
-    blink: blink$22,
-    slideUpIn: slideUpIn$22,
+    glowAppearance: glowAppearance$17,
+    highlightAppearance: highlightAppearance$17,
+    blink: blink$17,
+    slideUpIn: slideUpIn$17,
   },
   Frame = import_react.forwardRef(function (
     { classNames: e, arrowRef: t, size: n = "medium", className: r },
@@ -42725,12 +43769,12 @@ var base$21 = "Frame_8333acf3",
       ],
     });
   }),
-  base$20 = "Tab_f023f60c",
-  base__small$3 = "Tab_base__small_16f0b915",
-  base__medium$2 = "Tab_base__medium_ee9dc247",
+  base$15 = "Tab_f023f60c",
+  base__small$1 = "Tab_base__small_16f0b915",
+  base__medium$1 = "Tab_base__medium_ee9dc247",
   base__active = "Tab_base__active_7fd68b73",
-  highlight$1 = "Tab_highlight_dbeadf40",
-  icon$3 = "Tab_icon_955f2594",
+  highlight = "Tab_highlight_dbeadf40",
+  icon$2 = "Tab_icon_955f2594",
   icon__small$1 = "Tab_icon__small_814721a6",
   icon__medium = "Tab_icon__medium_217e7065",
   notification = "Tab_notification_d9b03d29",
@@ -42739,26 +43783,26 @@ var base$21 = "Frame_8333acf3",
   notification__dot = "Tab_notification__dot_79016c7a",
   notification__medium = "Tab_notification__medium_0",
   notification__large = "Tab_notification__large_310049e4",
-  fadeIn$21 = "Tab_fadeIn_0",
-  fadeInThreeQuarters$21 = "Tab_fadeInThreeQuarters_0",
-  fadeInHalf$21 = "Tab_fadeInHalf_0",
-  fadeOut$21 = "Tab_fadeOut_0",
-  fadeInWithScale$21 = "Tab_fadeInWithScale_0",
-  slideUp$21 = "Tab_slideUp_0",
-  scale$21 = "Tab_scale_0",
-  raysAppearance$21 = "Tab_raysAppearance_0",
-  rotate$21 = "Tab_rotate_0",
-  glowAppearance$21 = "Tab_glowAppearance_0",
-  highlightAppearance$21 = "Tab_highlightAppearance_0",
-  blink$21 = "Tab_blink_0",
-  slideUpIn$21 = "Tab_slideUpIn_0",
+  fadeIn$16 = "Tab_fadeIn_0",
+  fadeInThreeQuarters$16 = "Tab_fadeInThreeQuarters_0",
+  fadeInHalf$16 = "Tab_fadeInHalf_0",
+  fadeOut$16 = "Tab_fadeOut_0",
+  fadeInWithScale$16 = "Tab_fadeInWithScale_0",
+  slideUp$16 = "Tab_slideUp_0",
+  scale$16 = "Tab_scale_0",
+  raysAppearance$16 = "Tab_raysAppearance_0",
+  rotate$16 = "Tab_rotate_0",
+  glowAppearance$16 = "Tab_glowAppearance_0",
+  highlightAppearance$16 = "Tab_highlightAppearance_0",
+  blink$16 = "Tab_blink_0",
+  slideUpIn$16 = "Tab_slideUpIn_0",
   Tab_module_default = {
-    base: base$20,
-    base__small: base__small$3,
-    base__medium: base__medium$2,
+    base: base$15,
+    base__small: base__small$1,
+    base__medium: base__medium$1,
     base__active: base__active,
-    highlight: highlight$1,
-    icon: icon$3,
+    highlight: highlight,
+    icon: icon$2,
     icon__small: icon__small$1,
     icon__medium: icon__medium,
     notification: notification,
@@ -42767,20 +43811,20 @@ var base$21 = "Frame_8333acf3",
     notification__dot: notification__dot,
     notification__medium: notification__medium,
     notification__large: notification__large,
-    fadeIn: fadeIn$21,
-    fadeInThreeQuarters: fadeInThreeQuarters$21,
-    fadeInHalf: fadeInHalf$21,
-    fadeOut: fadeOut$21,
-    fadeInWithScale: fadeInWithScale$21,
-    slideUp: slideUp$21,
-    scale: scale$21,
-    raysAppearance: raysAppearance$21,
-    rotate: rotate$21,
+    fadeIn: fadeIn$16,
+    fadeInThreeQuarters: fadeInThreeQuarters$16,
+    fadeInHalf: fadeInHalf$16,
+    fadeOut: fadeOut$16,
+    fadeInWithScale: fadeInWithScale$16,
+    slideUp: slideUp$16,
+    scale: scale$16,
+    raysAppearance: raysAppearance$16,
+    rotate: rotate$16,
     "reverse-rotate": "Tab_reverse-rotate_0",
-    glowAppearance: glowAppearance$21,
-    highlightAppearance: highlightAppearance$21,
-    blink: blink$21,
-    slideUpIn: slideUpIn$21,
+    glowAppearance: glowAppearance$16,
+    highlightAppearance: highlightAppearance$16,
+    blink: blink$16,
+    slideUpIn: slideUpIn$16,
   },
   defaultSounds = { mouseEnter: "highlight", click: "play" },
   Tab = import_react.forwardRef(function (
@@ -42852,44 +43896,44 @@ var base$21 = "Frame_8333acf3",
       });
     return p ? (0, import_jsx_runtime.jsx)(p, { id: e, children: m }, e) : m;
   }),
-  base$19 = "Verticaltabs_9761053a",
-  title$1 = "Verticaltabs_title_3a5e360",
+  base$14 = "Verticaltabs_9761053a",
+  title = "Verticaltabs_title_3a5e360",
   group = "Verticaltabs_group_b6009a68",
   group__small = "Verticaltabs_group__small_48d59e18",
   group__medium = "Verticaltabs_group__medium_667c5345",
-  fadeIn$20 = "Verticaltabs_fadeIn_86b616cf",
-  fadeInThreeQuarters$20 = "Verticaltabs_fadeInThreeQuarters_86b616cf",
-  fadeInHalf$20 = "Verticaltabs_fadeInHalf_86b616cf",
-  fadeOut$20 = "Verticaltabs_fadeOut_86b616cf",
-  fadeInWithScale$20 = "Verticaltabs_fadeInWithScale_86b616cf",
-  slideUp$20 = "Verticaltabs_slideUp_86b616cf",
-  scale$20 = "Verticaltabs_scale_86b616cf",
-  raysAppearance$20 = "Verticaltabs_raysAppearance_86b616cf",
-  rotate$20 = "Verticaltabs_rotate_86b616cf",
-  glowAppearance$20 = "Verticaltabs_glowAppearance_86b616cf",
-  highlightAppearance$20 = "Verticaltabs_highlightAppearance_86b616cf",
-  blink$20 = "Verticaltabs_blink_86b616cf",
-  slideUpIn$20 = "Verticaltabs_slideUpIn_86b616cf",
+  fadeIn$15 = "Verticaltabs_fadeIn_86b616cf",
+  fadeInThreeQuarters$15 = "Verticaltabs_fadeInThreeQuarters_86b616cf",
+  fadeInHalf$15 = "Verticaltabs_fadeInHalf_86b616cf",
+  fadeOut$15 = "Verticaltabs_fadeOut_86b616cf",
+  fadeInWithScale$15 = "Verticaltabs_fadeInWithScale_86b616cf",
+  slideUp$15 = "Verticaltabs_slideUp_86b616cf",
+  scale$15 = "Verticaltabs_scale_86b616cf",
+  raysAppearance$15 = "Verticaltabs_raysAppearance_86b616cf",
+  rotate$15 = "Verticaltabs_rotate_86b616cf",
+  glowAppearance$15 = "Verticaltabs_glowAppearance_86b616cf",
+  highlightAppearance$15 = "Verticaltabs_highlightAppearance_86b616cf",
+  blink$15 = "Verticaltabs_blink_86b616cf",
+  slideUpIn$15 = "Verticaltabs_slideUpIn_86b616cf",
   VerticalTabs_module_default = {
-    base: base$19,
-    title: title$1,
+    base: base$14,
+    title: title,
     group: group,
     group__small: group__small,
     group__medium: group__medium,
-    fadeIn: fadeIn$20,
-    fadeInThreeQuarters: fadeInThreeQuarters$20,
-    fadeInHalf: fadeInHalf$20,
-    fadeOut: fadeOut$20,
-    fadeInWithScale: fadeInWithScale$20,
-    slideUp: slideUp$20,
-    scale: scale$20,
-    raysAppearance: raysAppearance$20,
-    rotate: rotate$20,
+    fadeIn: fadeIn$15,
+    fadeInThreeQuarters: fadeInThreeQuarters$15,
+    fadeInHalf: fadeInHalf$15,
+    fadeOut: fadeOut$15,
+    fadeInWithScale: fadeInWithScale$15,
+    slideUp: slideUp$15,
+    scale: scale$15,
+    raysAppearance: raysAppearance$15,
+    rotate: rotate$15,
     "reverse-rotate": "Verticaltabs_reverse-rotate_86b616cf",
-    glowAppearance: glowAppearance$20,
-    highlightAppearance: highlightAppearance$20,
-    blink: blink$20,
-    slideUpIn: slideUpIn$20,
+    glowAppearance: glowAppearance$15,
+    highlightAppearance: highlightAppearance$15,
+    blink: blink$15,
+    slideUpIn: slideUpIn$15,
   },
   VerticalTabs = import_react.memo(function ({
     active: e,
@@ -43020,40 +44064,40 @@ var base$21 = "Frame_8333acf3",
   IconSize = (function (e) {
     return ((e.default = "default"), (e.x48 = "x48"), (e.x80 = "x80"), (e.x220 = "x220"), e);
   })({}),
-  base$18 = "Badge_b4595e01",
+  base$13 = "Badge_b4595e01",
   base__default$1 = "Badge_base__default_6aaca100",
   base__x48$1 = "Badge_base__x48_2b129eae",
-  fadeIn$19 = "Badge_fadeIn_8bc2e1a2",
-  fadeInThreeQuarters$19 = "Badge_fadeInThreeQuarters_8bc2e1a2",
-  fadeInHalf$19 = "Badge_fadeInHalf_8bc2e1a2",
-  fadeOut$19 = "Badge_fadeOut_8bc2e1a2",
-  fadeInWithScale$19 = "Badge_fadeInWithScale_8bc2e1a2",
-  slideUp$19 = "Badge_slideUp_8bc2e1a2",
-  scale$19 = "Badge_scale_8bc2e1a2",
-  raysAppearance$19 = "Badge_raysAppearance_8bc2e1a2",
-  rotate$19 = "Badge_rotate_8bc2e1a2",
-  glowAppearance$19 = "Badge_glowAppearance_8bc2e1a2",
-  highlightAppearance$19 = "Badge_highlightAppearance_8bc2e1a2",
-  blink$19 = "Badge_blink_8bc2e1a2",
-  slideUpIn$19 = "Badge_slideUpIn_8bc2e1a2",
+  fadeIn$14 = "Badge_fadeIn_8bc2e1a2",
+  fadeInThreeQuarters$14 = "Badge_fadeInThreeQuarters_8bc2e1a2",
+  fadeInHalf$14 = "Badge_fadeInHalf_8bc2e1a2",
+  fadeOut$14 = "Badge_fadeOut_8bc2e1a2",
+  fadeInWithScale$14 = "Badge_fadeInWithScale_8bc2e1a2",
+  slideUp$14 = "Badge_slideUp_8bc2e1a2",
+  scale$14 = "Badge_scale_8bc2e1a2",
+  raysAppearance$14 = "Badge_raysAppearance_8bc2e1a2",
+  rotate$14 = "Badge_rotate_8bc2e1a2",
+  glowAppearance$14 = "Badge_glowAppearance_8bc2e1a2",
+  highlightAppearance$14 = "Badge_highlightAppearance_8bc2e1a2",
+  blink$14 = "Badge_blink_8bc2e1a2",
+  slideUpIn$14 = "Badge_slideUpIn_8bc2e1a2",
   Badge_module_default = {
-    base: base$18,
+    base: base$13,
     base__default: base__default$1,
     base__x48: base__x48$1,
-    fadeIn: fadeIn$19,
-    fadeInThreeQuarters: fadeInThreeQuarters$19,
-    fadeInHalf: fadeInHalf$19,
-    fadeOut: fadeOut$19,
-    fadeInWithScale: fadeInWithScale$19,
-    slideUp: slideUp$19,
-    scale: scale$19,
-    raysAppearance: raysAppearance$19,
-    rotate: rotate$19,
+    fadeIn: fadeIn$14,
+    fadeInThreeQuarters: fadeInThreeQuarters$14,
+    fadeInHalf: fadeInHalf$14,
+    fadeOut: fadeOut$14,
+    fadeInWithScale: fadeInWithScale$14,
+    slideUp: slideUp$14,
+    scale: scale$14,
+    raysAppearance: raysAppearance$14,
+    rotate: rotate$14,
     "reverse-rotate": "Badge_reverse-rotate_8bc2e1a2",
-    glowAppearance: glowAppearance$19,
-    highlightAppearance: highlightAppearance$19,
-    blink: blink$19,
-    slideUpIn: slideUpIn$19,
+    glowAppearance: glowAppearance$14,
+    highlightAppearance: highlightAppearance$14,
+    blink: blink$14,
+    slideUpIn: slideUpIn$14,
   },
   badgeFolders$1 = {
     [IconSize.default]: "c_24x24",
@@ -43072,7 +44116,7 @@ var base$21 = "Frame_8333acf3",
       style: { backgroundImage: `url(${r.$dyn(`badge_${e}`)})` },
     });
   },
-  base$17 = "Playernickname_23cd38ea",
+  base$12 = "Playernickname_23cd38ea",
   userName = "Playernickname_userName_fcb876e7",
   igrIcon = "Playernickname_igrIcon_c8baaf95",
   base__default = "Playernickname_base__default_4dc1c796",
@@ -43082,21 +44126,21 @@ var base$21 = "Frame_8333acf3",
   base__inverted = "Playernickname_base__inverted_4dc1c796",
   suffixBadge = "Playernickname_suffixBadge_1bf5fe7f",
   anonymizedIcon = "Playernickname_anonymizedIcon_5d7db845",
-  fadeIn$18 = "Playernickname_fadeIn_4dc1c796",
-  fadeInThreeQuarters$18 = "Playernickname_fadeInThreeQuarters_4dc1c796",
-  fadeInHalf$18 = "Playernickname_fadeInHalf_4dc1c796",
-  fadeOut$18 = "Playernickname_fadeOut_4dc1c796",
-  fadeInWithScale$18 = "Playernickname_fadeInWithScale_4dc1c796",
-  slideUp$18 = "Playernickname_slideUp_4dc1c796",
-  scale$18 = "Playernickname_scale_4dc1c796",
-  raysAppearance$18 = "Playernickname_raysAppearance_4dc1c796",
-  rotate$18 = "Playernickname_rotate_4dc1c796",
-  glowAppearance$18 = "Playernickname_glowAppearance_4dc1c796",
-  highlightAppearance$18 = "Playernickname_highlightAppearance_4dc1c796",
-  blink$18 = "Playernickname_blink_4dc1c796",
-  slideUpIn$18 = "Playernickname_slideUpIn_4dc1c796",
+  fadeIn$13 = "Playernickname_fadeIn_4dc1c796",
+  fadeInThreeQuarters$13 = "Playernickname_fadeInThreeQuarters_4dc1c796",
+  fadeInHalf$13 = "Playernickname_fadeInHalf_4dc1c796",
+  fadeOut$13 = "Playernickname_fadeOut_4dc1c796",
+  fadeInWithScale$13 = "Playernickname_fadeInWithScale_4dc1c796",
+  slideUp$13 = "Playernickname_slideUp_4dc1c796",
+  scale$13 = "Playernickname_scale_4dc1c796",
+  raysAppearance$13 = "Playernickname_raysAppearance_4dc1c796",
+  rotate$13 = "Playernickname_rotate_4dc1c796",
+  glowAppearance$13 = "Playernickname_glowAppearance_4dc1c796",
+  highlightAppearance$13 = "Playernickname_highlightAppearance_4dc1c796",
+  blink$13 = "Playernickname_blink_4dc1c796",
+  slideUpIn$13 = "Playernickname_slideUpIn_4dc1c796",
   PlayerNickname_module_default = {
-    base: base$17,
+    base: base$12,
     userName: userName,
     igrIcon: igrIcon,
     base__default: base__default,
@@ -43106,23 +44150,23 @@ var base$21 = "Frame_8333acf3",
     base__inverted: base__inverted,
     suffixBadge: suffixBadge,
     anonymizedIcon: anonymizedIcon,
-    fadeIn: fadeIn$18,
-    fadeInThreeQuarters: fadeInThreeQuarters$18,
-    fadeInHalf: fadeInHalf$18,
-    fadeOut: fadeOut$18,
-    fadeInWithScale: fadeInWithScale$18,
-    slideUp: slideUp$18,
-    scale: scale$18,
-    raysAppearance: raysAppearance$18,
-    rotate: rotate$18,
+    fadeIn: fadeIn$13,
+    fadeInThreeQuarters: fadeInThreeQuarters$13,
+    fadeInHalf: fadeInHalf$13,
+    fadeOut: fadeOut$13,
+    fadeInWithScale: fadeInWithScale$13,
+    slideUp: slideUp$13,
+    scale: scale$13,
+    raysAppearance: raysAppearance$13,
+    rotate: rotate$13,
     "reverse-rotate": "Playernickname_reverse-rotate_4dc1c796",
-    glowAppearance: glowAppearance$18,
-    highlightAppearance: highlightAppearance$18,
-    blink: blink$18,
-    slideUpIn: slideUpIn$18,
+    glowAppearance: glowAppearance$13,
+    highlightAppearance: highlightAppearance$13,
+    blink: blink$13,
+    slideUpIn: slideUpIn$13,
   },
   UsernameAnonymizerComponent = ({ tooltipHeaderName: e }) =>
-    (0, import_jsx_runtime.jsx)(SimpleTooltip, {
+    (0, import_jsx_runtime.jsx)(SimpleTooltip$1, {
       header: (0, import_react.useMemo)(
         () => formatPrintf$1(R.strings.tooltips.anonymizer.teamStats.header(), { name: e }),
         [e],
@@ -43264,202 +44308,6 @@ var base$21 = "Frame_8333acf3",
       contentID: R.views.common.BackportContextMenu("resId"),
       children: e,
     });
-function noop() {}
-var useMount = (e) => {
-    (0, import_react.useEffect)(e, []);
-  },
-  useUnmount = (e) => {
-    (0, import_react.useEffect)(() => e, []);
-  },
-  DEFAULT_NAME_KEYFRAME = "Point",
-  THRESHOLD = 0.02;
-function createLoop(e) {
-  let t = 0;
-  return [
-    function n() {
-      (e(), (t = requestAnimationFrame(n)));
-    },
-    function () {
-      cancelAnimationFrame(t);
-    },
-  ];
-}
-var VideoForwarded = (0, import_react.forwardRef)(function (
-    {
-      src: e,
-      className: t,
-      autoplay: n = !1,
-      style: r,
-      loop: a = !1,
-      isPrebufferKeyframes: o,
-      keyframesNameConfig: i,
-      onClick: s,
-      ...l
-    },
-    u,
-  ) {
-    const c = u,
-      d = (0, import_react.useRef)(null);
-    return (
-      useMount(() => {
-        let e = !1;
-        return env.view.events.onDisplayChanged((t, n) => {
-          const r = d.current;
-          r &&
-            (n === env.view.displayStatus.hidden
-              ? ((e = r.paused), r.pause())
-              : e || n !== env.view.displayStatus.shown || r.play());
-        });
-      }),
-      useMount(() => {
-        let e = !1;
-        return env.client.events.onMinimize((t) => {
-          const n = d.current;
-          n && (t ? ((e = n.paused), n.pause()) : e || n.play());
-        });
-      }),
-      (0, import_react.useEffect)(
-        () =>
-          createLayoutReadyInEffect(() => {
-            const e = d.current;
-            if (!c || !e || !o) return void (e?.cohFastSeek && (e.cohFastSeek = !1));
-            const t = e.cohGetKeyframeTimestamps ? e.cohGetKeyframeTimestamps() : [];
-            t.length > 0
-              ? ((e.cohFastSeek = !0),
-                t.map((t) => {
-                  e?.cohPrebufferKeyframe && e.cohPrebufferKeyframe(t);
-                }))
-              : console.warn("Can't prebuffered keyframes, keyframes was not found");
-          }),
-        [o, c],
-      ),
-      (0, import_react.useEffect)(() => {
-        if (c && d.current) {
-          const e = { changeTimeHandlers: [], changeKeyframeHandlers: [], changeTimeLoop: noop },
-            t = () => {
-              let t = 0;
-              const [n, r] = createLoop(() => {
-                if (d.current) {
-                  const { currentTime: n, duration: r } = d.current;
-                  if (
-                    (t !== n &&
-                      (e.changeTimeHandlers.forEach((e) => e({ currentTime: n, duration: r })),
-                      (t = n)),
-                    d.current.paused || !c || !o)
-                  )
-                    return;
-                  const a = d.current.cohGetKeyframeTimestamps
-                    ? d.current.cohGetKeyframeTimestamps()
-                    : [];
-                  a.forEach((t, r) => {
-                    void 0 !== a[r] &&
-                      n > a[r] - THRESHOLD &&
-                      n < a[r] &&
-                      e.changeKeyframeHandlers.forEach((e) => {
-                        const n = Object.keys(i ?? {})[r];
-                        return e({ time: t, name: `${i ? n : `${DEFAULT_NAME_KEYFRAME}_${r}`}` });
-                      });
-                  });
-                }
-              });
-              return (n(), r);
-            };
-          e.changeTimeLoop = t();
-          const n = (t) => (
-              e.changeTimeHandlers.push(t),
-              () => {
-                const { changeTimeHandlers: n } = e,
-                  r = n.indexOf(t);
-                r < 0
-                  ? console.warn(
-                      "Can't unsubscribe changeTimeHandler, this reference was not found",
-                    )
-                  : n.splice(r, 1);
-              }
-            ),
-            r = (t) => (
-              e.changeKeyframeHandlers.push(t),
-              () => {
-                const { changeKeyframeHandlers: n } = e,
-                  r = n.indexOf(t);
-                r < 0
-                  ? console.warn(
-                      "Can't unsubscribe changeKeyframeHandlers, this reference was not found",
-                    )
-                  : n.splice(r, 1);
-              }
-            ),
-            a = () => d.current?.currentTime,
-            s = () => d.current?.duration,
-            l = (e) => {
-              d.current && (d.current.currentTime = clamp(0, d.current.duration, e));
-            },
-            u = () => d.current?.play(),
-            p = () => d.current?.pause(),
-            f = () => {
-              (p(), l(0));
-            },
-            _ = () =>
-              d.current?.cohGetKeyframeTimestamps ? d.current.cohGetKeyframeTimestamps() : [],
-            m = (e) => {
-              (l(e), u());
-            },
-            h = (e) => {
-              (l(e), p());
-            },
-            g = () => {
-              ((e.changeTimeHandlers = []), (e.changeKeyframeHandlers = []), e.changeTimeLoop?.());
-            },
-            b = (e, t) => (
-              d.current?.addEventListener(e, t),
-              () => d.current?.removeEventListener(e, t)
-            ),
-            v = (e, t) => (
-              d.current?.removeEventListener(e, t),
-              () => d.current?.removeEventListener(e, t)
-            );
-          return (
-            (c.current = {
-              on: b,
-              off: v,
-              play: u,
-              pause: p,
-              stop: f,
-              cleanup: g,
-              getCurrentTime: a,
-              getDuration: s,
-              getCachedKeyframes: _,
-              goToAndPlay: m,
-              goToAndStop: h,
-              setCurrentTime: l,
-              domRef: d.current,
-              onChangeTime: n,
-              onKeyframes: r,
-            }),
-            () => {
-              (g(), (c.current = null));
-            }
-          );
-        }
-      }, [i, c, o]),
-      (0, import_react.useEffect)(() => {
-        d.current && n && d.current.play();
-      }, [n, a]),
-      useUnmount(() => {
-        d.current?.pause();
-      }),
-      (0, import_jsx_runtime.jsx)("video", {
-        src: e,
-        className: t,
-        style: r,
-        loop: a,
-        ref: d,
-        onClick: s,
-        ...l,
-      })
-    );
-  }),
-  Video = (0, import_react.memo)(VideoForwarded);
 function useResize(e, t) {
   (0, import_react.useEffect)(
     () => (window.addEventListener("resize", e), () => window.removeEventListener("resize", e)),
@@ -43511,46 +44359,46 @@ var getCssStyle = (e, t) => window.getComputedStyle(e, null).getPropertyValue(t)
       ? calculateFitLength({ ...e, start: t })
       : calculateFitLength({ ...e, end: t });
   },
-  base$16 = "Multilineoverflow_c23f658d",
+  base$11 = "Multilineoverflow_c23f658d",
   base__truncated = "Multilineoverflow_base__truncated_da38b33f",
   text$1 = "Multilineoverflow_text_224088b3",
   truncatedContent = "Multilineoverflow_truncatedContent_a6e0cfa",
   singleLine = "Multilineoverflow_singleLine_17832ee4",
   line = "Multilineoverflow_line_e6b06631",
-  fadeIn$17 = "Multilineoverflow_fadeIn_da38b33f",
-  fadeInThreeQuarters$17 = "Multilineoverflow_fadeInThreeQuarters_da38b33f",
-  fadeInHalf$17 = "Multilineoverflow_fadeInHalf_da38b33f",
-  fadeOut$17 = "Multilineoverflow_fadeOut_da38b33f",
-  fadeInWithScale$17 = "Multilineoverflow_fadeInWithScale_da38b33f",
-  slideUp$17 = "Multilineoverflow_slideUp_da38b33f",
-  scale$17 = "Multilineoverflow_scale_da38b33f",
-  raysAppearance$17 = "Multilineoverflow_raysAppearance_da38b33f",
-  rotate$17 = "Multilineoverflow_rotate_da38b33f",
-  glowAppearance$17 = "Multilineoverflow_glowAppearance_da38b33f",
-  highlightAppearance$17 = "Multilineoverflow_highlightAppearance_da38b33f",
-  blink$17 = "Multilineoverflow_blink_da38b33f",
-  slideUpIn$17 = "Multilineoverflow_slideUpIn_da38b33f",
+  fadeIn$12 = "Multilineoverflow_fadeIn_da38b33f",
+  fadeInThreeQuarters$12 = "Multilineoverflow_fadeInThreeQuarters_da38b33f",
+  fadeInHalf$12 = "Multilineoverflow_fadeInHalf_da38b33f",
+  fadeOut$12 = "Multilineoverflow_fadeOut_da38b33f",
+  fadeInWithScale$12 = "Multilineoverflow_fadeInWithScale_da38b33f",
+  slideUp$12 = "Multilineoverflow_slideUp_da38b33f",
+  scale$12 = "Multilineoverflow_scale_da38b33f",
+  raysAppearance$12 = "Multilineoverflow_raysAppearance_da38b33f",
+  rotate$12 = "Multilineoverflow_rotate_da38b33f",
+  glowAppearance$12 = "Multilineoverflow_glowAppearance_da38b33f",
+  highlightAppearance$12 = "Multilineoverflow_highlightAppearance_da38b33f",
+  blink$12 = "Multilineoverflow_blink_da38b33f",
+  slideUpIn$12 = "Multilineoverflow_slideUpIn_da38b33f",
   MultilineOverflow_module_default = {
-    base: base$16,
+    base: base$11,
     base__truncated: base__truncated,
     text: text$1,
     truncatedContent: truncatedContent,
     singleLine: singleLine,
     line: line,
-    fadeIn: fadeIn$17,
-    fadeInThreeQuarters: fadeInThreeQuarters$17,
-    fadeInHalf: fadeInHalf$17,
-    fadeOut: fadeOut$17,
-    fadeInWithScale: fadeInWithScale$17,
-    slideUp: slideUp$17,
-    scale: scale$17,
-    raysAppearance: raysAppearance$17,
-    rotate: rotate$17,
+    fadeIn: fadeIn$12,
+    fadeInThreeQuarters: fadeInThreeQuarters$12,
+    fadeInHalf: fadeInHalf$12,
+    fadeOut: fadeOut$12,
+    fadeInWithScale: fadeInWithScale$12,
+    slideUp: slideUp$12,
+    scale: scale$12,
+    raysAppearance: raysAppearance$12,
+    rotate: rotate$12,
     "reverse-rotate": "Multilineoverflow_reverse-rotate_da38b33f",
-    glowAppearance: glowAppearance$17,
-    highlightAppearance: highlightAppearance$17,
-    blink: blink$17,
-    slideUpIn: slideUpIn$17,
+    glowAppearance: glowAppearance$12,
+    highlightAppearance: highlightAppearance$12,
+    blink: blink$12,
+    slideUpIn: slideUpIn$12,
   },
   MultilineOverflow = (0, import_react.forwardRef)(function (
     {
@@ -43653,612 +44501,61 @@ var getCssStyle = (e, t) => window.getComputedStyle(e, null).getPropertyValue(t)
   }),
   MultilineOverflowWithTooltip = (0, import_react.forwardRef)(function (e, t) {
     const [n, r] = (0, import_react.useState)(!1);
-    return (0, import_jsx_runtime.jsx)(SimpleTooltip, {
+    return (0, import_jsx_runtime.jsx)(SimpleTooltip$1, {
       isEnabled: n,
       body: e.text,
       children: (0, import_jsx_runtime.jsx)(MultilineOverflow, { ...e, ref: t, onChange: r }),
     });
   }),
-  DynamicTooltipWrapper = ({ children: e, tooltipArgs: t, className: n }) => {
-    if (!t) return e;
-    const r = (0, import_jsx_runtime.jsx)("div", { className: n, children: e });
-    if (t.header || t.body)
-      return (0, import_jsx_runtime.jsx)(SimpleTooltip, { ...t, children: r });
-    const { contentId: a } = t;
-    return a
-      ? (0, import_jsx_runtime.jsx)(Tooltip$2, { ...t, contentId: a, children: r })
-      : (0, import_jsx_runtime.jsx)(BackportTooltip$1, { ...t, children: r });
-  },
-  RewardType = (function (e) {
-    return (
-      (e.Items = "items"),
-      (e.Equipment = "equipment"),
-      (e.Xp = "xp"),
-      (e.XpFactor = "xpFactor"),
-      (e.Blueprints = "blueprints"),
-      (e.BlueprintsAny = "blueprintsAny"),
-      (e.Goodies = "goodies"),
-      (e.Berths = "berths"),
-      (e.Slots = "slots"),
-      (e.Tokens = "tokens"),
-      (e.CrewSkins = "crewSkins"),
-      (e.CrewBooks = "crewBooks"),
-      (e.Customizations = "customizations"),
-      (e.CreditsFactor = "creditsFactor"),
-      (e.Tankman = "tankman"),
-      (e.Tankwoman = "tankwoman"),
-      (e.TankmenXp = "tankmenXP"),
-      (e.TankmenXpFactor = "tankmenXPFactor"),
-      (e.FreeXpFactor = "freeXPFactor"),
-      (e.BattleToken = "battleToken"),
-      (e.PremiumUniversal = "premium_universal"),
-      (e.Gold = "gold"),
-      (e.Credits = "credits"),
-      (e.Crystal = "crystal"),
-      (e.FreeXp = "freeXP"),
-      (e.Premium = "premium"),
-      (e.PremiumPlus = "premium_plus"),
-      (e.BattlePassPoints = "battlePassPoints"),
-      (e.BattlePassSelectToken = "battlePassSelectToken"),
-      (e.BattlePassTicket = "lootBox_commonTicket"),
-      (e.BattlePassTaler = "bptaler"),
-      (e.StyleProgressToken = "styleProgressToken"),
-      (e.TmanToken = "tmanToken"),
-      (e.NaturalCover = "naturalCover"),
-      (e.BpCoin = "bpcoin"),
-      (e.BattlaPassFinalAchievement = "dossier_achievement"),
-      (e.BattleBadge = "dossier_badge"),
-      (e.BonusX5 = "battle_bonus_x5"),
-      (e.CrewBonusX3 = "crew_bonus_x3"),
-      (e.Vehicles = "vehicles"),
-      (e.EpicSelectToken = "epicSelectToken"),
-      (e.Comp7TokenWeeklyReward = "comp7TokenWeeklyReward"),
-      (e.DeluxeGift = "deluxe_gift"),
-      (e.BattleBoosterGift = "battleBooster_gift"),
-      (e.ModernizedDevicesT1Gift = "modernized_devices_t1_gift"),
-      (e.ModernizedDevicesT2Gift = "modernized_devices_t2_gift"),
-      (e.ModernizedDevicesT3Gift = "modernized_devices_t3_gift"),
-      (e.OptionalDevice = "optionalDevice"),
-      (e.EquipCoin = "equipCoin"),
-      (e.LootBox = "lootBox"),
-      (e.BrCoin = "brcoin"),
-      (e.Attachment = "attachment"),
-      (e.Pet = "pet"),
-      e
-    );
-  })({}),
-  ImageSize = (function (e) {
-    return (
-      (e.Big = "big"),
-      (e.Small = "small"),
-      (e.Mini = "mini"),
-      (e.S600x450 = "s600x450"),
-      (e.S400x300 = "s400x300"),
-      (e.S296x222 = "s296x222"),
-      (e.S232x174 = "s232x174"),
-      (e.S180x135 = "s180x135"),
-      (e.S128x100 = "s128x100"),
-      (e.S80x80 = "s80x80"),
-      (e.S64x64 = "s64x64"),
-      (e.S48x48 = "s48x48"),
-      e
-    );
-  })({}),
-  ValueTypes = (function (e) {
-    return (
-      (e.MULTI = "multi"),
-      (e.CURRENCY = "currency"),
-      (e.PREMIUM_PLUS = "premium_plus"),
-      (e.NUMBER = "number"),
-      (e.STRING = "string"),
-      e
-    );
-  })({}),
-  Specials = (function (e) {
-    return (
-      (e.ATTACHMENT_RARE = "rare"),
-      (e.ATTACHMENT_EPIC = "epic"),
-      (e.ATTACHMENT_LEGENDARY = "legendary"),
-      (e.BATTLE_BOOSTER = "battleBooster"),
-      (e.BATTLE_BOOSTER_REPLACE = "battleBoosterReplace"),
-      (e.BUILT_IN_EQUIPMENT = "builtInEquipment"),
-      (e.EQUIPMENT_PLUS = "equipmentPlus"),
-      (e.EQUIPMENT_TROPHY_BASIC = "equipmentTrophyBasic"),
-      (e.EQUIPMENT_TROPHY_UPGRADED = "equipmentTrophyUpgraded"),
-      (e.EQUIPMENT_MODERNIZED_UPGRADED_1 = "equipmentModernized_1"),
-      (e.EQUIPMENT_MODERNIZED_UPGRADED_2 = "equipmentModernized_2"),
-      (e.EQUIPMENT_MODERNIZED_UPGRADED_3 = "equipmentModernized_3"),
-      (e.PROGRESSION_STYLE_UPGRADED_1 = "progressionStyleUpgraded_1"),
-      (e.PROGRESSION_STYLE_UPGRADED_2 = "progressionStyleUpgraded_2"),
-      (e.PROGRESSION_STYLE_UPGRADED_3 = "progressionStyleUpgraded_3"),
-      (e.PROGRESSION_STYLE_UPGRADED_4 = "progressionStyleUpgraded_4"),
-      (e.PROGRESSION_STYLE_UPGRADED_5 = "progressionStyleUpgraded_5"),
-      (e.PROGRESSION_STYLE_UPGRADED_6 = "progressionStyleUpgraded_6"),
-      e
-    );
-  })({}),
-  HighlightClasses = (function (e) {
-    return ((e.BATTLE_BOOSTER = "battleBooster"), e);
-  })({}),
-  OverlayClasses = (function (e) {
-    return (
-      (e.ATTACHMENT_RARE = "rare"),
-      (e.ATTACHMENT_EPIC = "epic"),
-      (e.ATTACHMENT_LEGENDARY = "legendary"),
-      (e.BATTLE_BOOSTER = "battleBooster"),
-      (e.BATTLE_BOOSTER_REPLACE = "battleBoosterReplace"),
-      (e.BUILT_IN_EQUIPMENT = "builtInEquipment"),
-      (e.EQUIPMENT_PLUS = "equipmentPlus"),
-      (e.EQUIPMENT_TROPHY_BASIC = "equipmentTrophyBasic"),
-      (e.EQUIPMENT_TROPHY_UPGRADED = "equipmentTrophyUpgraded"),
-      (e.EQUIPMENT_MODERNIZED_UPGRADED_1 = "equipmentModernized_1"),
-      (e.EQUIPMENT_MODERNIZED_UPGRADED_2 = "equipmentModernized_2"),
-      (e.EQUIPMENT_MODERNIZED_UPGRADED_3 = "equipmentModernized_3"),
-      (e.PROGRESSION_STYLE_UPGRADED_1 = "progressionStyleUpgraded_1"),
-      (e.PROGRESSION_STYLE_UPGRADED_2 = "progressionStyleUpgraded_2"),
-      (e.PROGRESSION_STYLE_UPGRADED_3 = "progressionStyleUpgraded_3"),
-      (e.PROGRESSION_STYLE_UPGRADED_4 = "progressionStyleUpgraded_4"),
-      (e.PROGRESSION_STYLE_UPGRADED_5 = "progressionStyleUpgraded_5"),
-      (e.PROGRESSION_STYLE_UPGRADED_6 = "progressionStyleUpgraded_6"),
-      e
-    );
-  })({}),
-  NORMALIZE_OVERLAYS_LIST = ["attachment"],
-  multiValueTypes = [
-    RewardType.Items,
-    RewardType.Equipment,
-    RewardType.Xp,
-    RewardType.XpFactor,
-    RewardType.Blueprints,
-    RewardType.BlueprintsAny,
-    RewardType.Goodies,
-    RewardType.Berths,
-    RewardType.Slots,
-    RewardType.Tokens,
-    RewardType.CrewSkins,
-    RewardType.CrewBooks,
-    RewardType.Customizations,
-    RewardType.CreditsFactor,
-    RewardType.TankmenXp,
-    RewardType.TankmenXpFactor,
-    RewardType.FreeXpFactor,
-    RewardType.BattleToken,
-    RewardType.LootBox,
-    RewardType.PremiumUniversal,
-    RewardType.NaturalCover,
-    RewardType.BpCoin,
-    RewardType.BattlePassSelectToken,
-    RewardType.BattlaPassFinalAchievement,
-    RewardType.BattleBadge,
-    RewardType.BattlePassTicket,
-    RewardType.BonusX5,
-    RewardType.CrewBonusX3,
-    RewardType.EpicSelectToken,
-    RewardType.Comp7TokenWeeklyReward,
-    RewardType.DeluxeGift,
-    RewardType.ModernizedDevicesT1Gift,
-    RewardType.ModernizedDevicesT2Gift,
-    RewardType.ModernizedDevicesT3Gift,
-    RewardType.BattleBoosterGift,
-    RewardType.OptionalDevice,
-    RewardType.Attachment,
-    RewardType.TmanToken,
-  ],
-  currencyValueTypes = [RewardType.Gold, RewardType.Credits, RewardType.Crystal, RewardType.FreeXp],
-  numberValueTypes = [RewardType.BattlePassPoints, RewardType.EquipCoin],
-  premiumValueTypes = [RewardType.PremiumPlus, RewardType.Premium],
-  getSizeFolder = (e) => {
-    switch (e) {
-      case ImageSize.S600x450:
-        return "c_600x450";
-      case ImageSize.S400x300:
-        return "c_400x300";
-      case ImageSize.S296x222:
-        return "c_296x222";
-      case ImageSize.S232x174:
-        return "c_232x174";
-      case ImageSize.Big:
-        return "c_80x80";
-      case ImageSize.Small:
-        return "c_48x48";
-      default:
-        return e;
-    }
-  },
-  getRewardValueType = (e) =>
-    multiValueTypes.includes(e)
-      ? ValueTypes.MULTI
-      : currencyValueTypes.includes(e)
-        ? ValueTypes.CURRENCY
-        : numberValueTypes.includes(e)
-          ? ValueTypes.NUMBER
-          : premiumValueTypes.includes(e)
-            ? ValueTypes.PREMIUM_PLUS
-            : ValueTypes.STRING,
-  DOG_TAG_FOLDER_NAMES = ["engravings", "backgrounds"],
-  DOG_TAG_DEFAULT_ICON_NAME = ["engraving", "background"],
-  getDogTypeImage = (e, t, n) => {
-    const r = DOG_TAG_FOLDER_NAMES[e];
-    if (r) {
-      const a = R.images.gui.maps.icons.dogtags.$dyn(t).$dyn(r),
-        o = a.$dyn(n);
-      return o ? `${o}` : `${a.$dyn(DOG_TAG_DEFAULT_ICON_NAME[e])}`;
-    }
-    return (
-      console.error(
-        "Unreachable branch: add dogTagType and icon folder for corresponding icon matching",
-      ),
-      ""
-    );
-  },
-  getRewardImage = (e, t = ImageSize.Small) => {
-    const { name: n, type: r, value: a, icon: o, item: i, dogTagType: s } = e,
-      l = getSizeFolder(t);
-    switch (n) {
-      case "basic":
-      case "plus":
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.${r}_${a}`;
-      case "premium":
-      case "premium_plus":
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.${n}_${a}`;
-      case "items":
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.${i}`;
-      case "blueprints":
-      case "blueprintsAny":
-      case "finalBlueprints":
-        return `R.images.gui.maps.icons.blueprints.fragment.${t}.${o}`;
-      case "tokens":
-      case "lootBox":
-      case "battleToken":
-        return "big" === t
-          ? e.iconBig.replace("..", "img://gui")
-          : e.iconSmall.replace("..", "img://gui");
-      case "customizations":
-      case "styleProgress":
-      case "crewSkins":
-      case "goodies":
-      case "groups":
-      case "tmanToken":
-      case "battlePassSelectToken":
-      case "pet":
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.${o}`;
-      case "crewBooks":
-        return `R.images.gui.maps.icons.crewBooks.books.${t}.${o}`;
-      case "dogTagComponents":
-        return getDogTypeImage(s, t, o);
-      case "dossier_badge":
-        return `R.images.gui.maps.icons.quests.bonuses.badges.${l}.${o}`;
-      case "dossier_achievement":
-        return `R.images.gui.maps.icons.achievement.${l}.${o}`;
-      case "xp":
-      case "xpFactor":
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.exp`;
-      case "creditsFactor":
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.credits`;
-      case "tankmenXPFactor":
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.tankmenXP`;
-      case "dailyXPFactor":
-      case "freeXPFactor":
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.freeXP`;
-      case "premiumTank":
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.vehicles`;
-      case "styleProgressToken":
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.style_3d`;
-      case "collectionItem":
-        return `R.images.gui.maps.icons.collectionItems.${l}.${o}`;
-      case "attachment":
-        return `R.images.gui.maps.vehicles.attachments.${t}.${o}`;
-      case "statTracker":
-        return `R.images.gui.maps.vehicles.statTrackers.${t}.${o}`;
-      default:
-        return `R.images.gui.maps.icons.quests.bonuses.${t}.${n}`;
-    }
-  },
-  getRewardTooltipConfig = (e, t, n) => {
-    const r = t && { contentId: t };
-    return {
-      args: e,
-      isEnabled: Boolean((e && e.tooltipId) || t),
-      ignoreMouseClick: !0,
-      ignoreShowDelay: !t,
-      ...r,
-      ...n,
-    };
-  },
-  SIZES_WITH_BOTTOM_HIGHLIGHT = [ImageSize.Small, ImageSize.Big],
-  getBottomHighlight = (e, t) => {
-    if (void 0 === t || !SIZES_WITH_BOTTOM_HIGHLIGHT.includes(e)) return null;
-    switch (t) {
-      case Specials.BATTLE_BOOSTER:
-      case Specials.BATTLE_BOOSTER_REPLACE:
-        return HighlightClasses.BATTLE_BOOSTER;
-    }
-  },
-  getOverlay = (e) => {
-    if (void 0 === e) return null;
-    switch (e) {
-      case Specials.BATTLE_BOOSTER:
-        return OverlayClasses.BATTLE_BOOSTER;
-      case Specials.BATTLE_BOOSTER_REPLACE:
-        return OverlayClasses.BATTLE_BOOSTER_REPLACE;
-      case Specials.BUILT_IN_EQUIPMENT:
-        return OverlayClasses.BUILT_IN_EQUIPMENT;
-      case Specials.EQUIPMENT_PLUS:
-        return OverlayClasses.EQUIPMENT_PLUS;
-      case Specials.EQUIPMENT_TROPHY_BASIC:
-        return OverlayClasses.EQUIPMENT_TROPHY_BASIC;
-      case Specials.EQUIPMENT_TROPHY_UPGRADED:
-        return OverlayClasses.EQUIPMENT_TROPHY_UPGRADED;
-      case Specials.EQUIPMENT_MODERNIZED_UPGRADED_1:
-        return OverlayClasses.EQUIPMENT_MODERNIZED_UPGRADED_1;
-      case Specials.EQUIPMENT_MODERNIZED_UPGRADED_2:
-        return OverlayClasses.EQUIPMENT_MODERNIZED_UPGRADED_2;
-      case Specials.EQUIPMENT_MODERNIZED_UPGRADED_3:
-        return OverlayClasses.EQUIPMENT_MODERNIZED_UPGRADED_3;
-      case Specials.PROGRESSION_STYLE_UPGRADED_1:
-        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_1;
-      case Specials.PROGRESSION_STYLE_UPGRADED_2:
-        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_2;
-      case Specials.PROGRESSION_STYLE_UPGRADED_3:
-        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_3;
-      case Specials.PROGRESSION_STYLE_UPGRADED_4:
-        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_4;
-      case Specials.PROGRESSION_STYLE_UPGRADED_5:
-        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_5;
-      case Specials.PROGRESSION_STYLE_UPGRADED_6:
-        return OverlayClasses.PROGRESSION_STYLE_UPGRADED_6;
-      case Specials.ATTACHMENT_RARE:
-        return OverlayClasses.ATTACHMENT_RARE;
-      case Specials.ATTACHMENT_EPIC:
-        return OverlayClasses.ATTACHMENT_EPIC;
-      case Specials.ATTACHMENT_LEGENDARY:
-        return OverlayClasses.ATTACHMENT_LEGENDARY;
-    }
-  },
-  getFormattedValue = (e, t) => {
-    if (void 0 === e) return null;
-    switch (t) {
-      case ValueTypes.MULTI: {
-        const t = Number(e);
-        return isFinite(t) && t > 1 ? `x${Math.floor(t)}` : null;
-      }
-      case ValueTypes.CURRENCY:
-      case ValueTypes.NUMBER:
-        return (0, import_jsx_runtime.jsx)(FormatNumber, { format: "integral", value: Number(e) });
-      case ValueTypes.PREMIUM_PLUS: {
-        const t = Number(e);
-        return isNaN(t) ? e : null;
-      }
-      default:
-        return e;
-    }
-  },
-  base$15 = "Reward_c5dc614c",
-  base__s48x48 = "Reward_base__s48x48_ab59d545",
-  base__small$2 = "Reward_base__small_69779e9c",
-  base__s80x80 = "Reward_base__s80x80_ab59d545",
-  base__big$1 = "Reward_base__big_4733a488",
-  base__s128x100 = "Reward_base__s128x100_fb15aafa",
-  base__s180x135 = "Reward_base__s180x135_16cc707b",
-  base__s232x174 = "Reward_base__s232x174_e32aac73",
-  base__s296x222 = "Reward_base__s296x222_c9fbf416",
-  base__s400x300 = "Reward_base__s400x300_76ba5081",
-  base__s600x450 = "Reward_base__s600x450_aba4634a",
-  tooltipWrapper = "Reward_tooltipWrapper_5c2caa5a",
-  icon$2 = "Reward_icon_ae345d69",
-  overlay = "Reward_overlay_ff0a7872",
-  base__normalize = "Reward_base__normalize_ab59d545",
-  highlight = "Reward_highlight_ac5e429a",
-  image = "Reward_image_d9c7ed84",
-  info = "Reward_info_29e76ef9",
-  info__multi = "Reward_info__multi_14b911c",
-  info__credits = "Reward_info__credits_a7e7bbe",
-  info__gold = "Reward_info__gold_c2d9d72c",
-  info__bptaler = "Reward_info__bptaler_ab59d545",
-  info__crystal = "Reward_info__crystal_ec55d024",
-  info__premiumTank = "Reward_info__premiumTank_67c21f6d",
-  title = "Reward_title_50579ad9",
-  timer = "Reward_timer_98cb5bca",
-  fadeIn$16 = "Reward_fadeIn_ab59d545",
-  fadeInThreeQuarters$16 = "Reward_fadeInThreeQuarters_ab59d545",
-  fadeInHalf$16 = "Reward_fadeInHalf_ab59d545",
-  fadeOut$16 = "Reward_fadeOut_ab59d545",
-  fadeInWithScale$16 = "Reward_fadeInWithScale_ab59d545",
-  slideUp$16 = "Reward_slideUp_ab59d545",
-  scale$16 = "Reward_scale_ab59d545",
-  raysAppearance$16 = "Reward_raysAppearance_ab59d545",
-  rotate$16 = "Reward_rotate_ab59d545",
-  glowAppearance$16 = "Reward_glowAppearance_ab59d545",
-  highlightAppearance$16 = "Reward_highlightAppearance_ab59d545",
-  blink$16 = "Reward_blink_ab59d545",
-  slideUpIn$16 = "Reward_slideUpIn_ab59d545",
-  Reward_module_default = {
-    base: base$15,
-    base__s48x48: base__s48x48,
-    base__small: base__small$2,
-    base__s80x80: base__s80x80,
-    base__big: base__big$1,
-    base__s128x100: base__s128x100,
-    base__s180x135: base__s180x135,
-    base__s232x174: base__s232x174,
-    base__s296x222: base__s296x222,
-    base__s400x300: base__s400x300,
-    base__s600x450: base__s600x450,
-    tooltipWrapper: tooltipWrapper,
-    icon: icon$2,
-    overlay: overlay,
-    base__normalize: base__normalize,
-    highlight: highlight,
-    image: image,
-    info: info,
-    info__multi: info__multi,
-    info__credits: info__credits,
-    info__gold: info__gold,
-    info__bptaler: info__bptaler,
-    info__crystal: info__crystal,
-    info__premiumTank: info__premiumTank,
-    title: title,
-    timer: timer,
-    fadeIn: fadeIn$16,
-    fadeInThreeQuarters: fadeInThreeQuarters$16,
-    fadeInHalf: fadeInHalf$16,
-    fadeOut: fadeOut$16,
-    fadeInWithScale: fadeInWithScale$16,
-    slideUp: slideUp$16,
-    scale: scale$16,
-    raysAppearance: raysAppearance$16,
-    rotate: rotate$16,
-    "reverse-rotate": "Reward_reverse-rotate_ab59d545",
-    glowAppearance: glowAppearance$16,
-    highlightAppearance: highlightAppearance$16,
-    blink: blink$16,
-    slideUpIn: slideUpIn$16,
-  },
-  Reward = ({
-    name: e,
-    image: t,
-    isPeriodic: n = !1,
-    size: r = ImageSize.Big,
-    special: a,
-    value: o,
-    valueType: i,
-    title: s,
-    style: l,
-    className: u,
-    classNames: c,
-    tooltipArgs: d,
-    periodicIconTooltipArgs: p,
-  }) => {
-    const f = getBottomHighlight(r, a),
-      _ = getOverlay(a),
-      m = getFormattedValue(o, i);
-    return (0, import_jsx_runtime.jsxs)("div", {
-      className: (0, import_classnames.default)(
-        Reward_module_default.base,
-        Reward_module_default[`base__${r}`],
-        NORMALIZE_OVERLAYS_LIST.includes(e) && Reward_module_default.base__normalize,
-        u,
-      ),
-      style: l,
-      children: [
-        (0, import_jsx_runtime.jsx)(DynamicTooltipWrapper, {
-          tooltipArgs: d,
-          className: Reward_module_default.tooltipWrapper,
-          children: (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, {
-            children: [
-              (0, import_jsx_runtime.jsxs)("div", {
-                className: (0, import_classnames.default)(Reward_module_default.image, c?.image),
-                children: [
-                  f &&
-                    (0, import_jsx_runtime.jsx)("div", {
-                      className: (0, import_classnames.default)(
-                        Reward_module_default.highlight,
-                        c?.highlight,
-                      ),
-                      style: {
-                        backgroundImage: `url(R.images.gui.maps.icons.quests.bonuses.${r}.${f}_highlight)`,
-                      },
-                    }),
-                  t &&
-                    (0, import_jsx_runtime.jsx)("div", {
-                      className: (0, import_classnames.default)(
-                        Reward_module_default.icon,
-                        c?.rewardIcon,
-                      ),
-                      style: { backgroundImage: `url(${t})` },
-                    }),
-                  _ &&
-                    (0, import_jsx_runtime.jsx)("div", {
-                      className: (0, import_classnames.default)(
-                        Reward_module_default.overlay,
-                        c?.overlay,
-                      ),
-                      style: {
-                        backgroundImage: `url(R.images.gui.maps.icons.quests.bonuses.${r}.${_}_overlay)`,
-                      },
-                    }),
-                ],
-              }),
-              m &&
-                (0, import_jsx_runtime.jsx)("div", {
-                  className: (0, import_classnames.default)(
-                    Reward_module_default.info,
-                    Reward_module_default[`info__${e}`],
-                    i === ValueTypes.MULTI && Reward_module_default.info__multi,
-                    c?.info,
-                  ),
-                  children: m,
-                }),
-              s &&
-                (0, import_jsx_runtime.jsx)("div", {
-                  className: (0, import_classnames.default)(Reward_module_default.title, c?.title),
-                  children: s,
-                }),
-            ],
-          }),
-        }),
-        n &&
-          (0, import_jsx_runtime.jsx)(DynamicTooltipWrapper, {
-            tooltipArgs: p,
-            children: (0, import_jsx_runtime.jsx)("div", {
-              className: (0, import_classnames.default)(
-                Reward_module_default.timer,
-                c?.periodicIcon,
-              ),
-            }),
-          }),
-      ],
-    });
-  },
   RewardComponent = ({ reward: e, size: t }) => {
     const n = e.RewardWrapper || null;
     return n
       ? (0, import_jsx_runtime.jsx)(n, {
           ...e.rewardWrapperProps,
-          children: (0, import_jsx_runtime.jsx)(Reward, { size: t, ...e }),
+          children: (0, import_jsx_runtime.jsx)(Reward$1, { size: t, ...e }),
         })
-      : (0, import_jsx_runtime.jsx)(Reward, { size: t, ...e });
+      : (0, import_jsx_runtime.jsx)(Reward$1, { size: t, ...e });
   },
-  base$14 = "Rewards_36f5662a",
+  base$10 = "Rewards_36f5662a",
   base__vertical = "Rewards_base__vertical_32f04b98",
   reward = "Rewards_reward_9abc0f4a",
   reward__vertical = "Rewards_reward__vertical_dd4a02c5",
-  fadeIn$15 = "Rewards_fadeIn_f0ade464",
-  fadeInThreeQuarters$15 = "Rewards_fadeInThreeQuarters_f0ade464",
-  fadeInHalf$15 = "Rewards_fadeInHalf_f0ade464",
-  fadeOut$15 = "Rewards_fadeOut_f0ade464",
-  fadeInWithScale$15 = "Rewards_fadeInWithScale_f0ade464",
-  slideUp$15 = "Rewards_slideUp_f0ade464",
-  scale$15 = "Rewards_scale_f0ade464",
-  raysAppearance$15 = "Rewards_raysAppearance_f0ade464",
-  rotate$15 = "Rewards_rotate_f0ade464",
-  glowAppearance$15 = "Rewards_glowAppearance_f0ade464",
-  highlightAppearance$15 = "Rewards_highlightAppearance_f0ade464",
-  blink$15 = "Rewards_blink_f0ade464",
-  slideUpIn$15 = "Rewards_slideUpIn_f0ade464",
+  fadeIn$11 = "Rewards_fadeIn_f0ade464",
+  fadeInThreeQuarters$11 = "Rewards_fadeInThreeQuarters_f0ade464",
+  fadeInHalf$11 = "Rewards_fadeInHalf_f0ade464",
+  fadeOut$11 = "Rewards_fadeOut_f0ade464",
+  fadeInWithScale$11 = "Rewards_fadeInWithScale_f0ade464",
+  slideUp$11 = "Rewards_slideUp_f0ade464",
+  scale$11 = "Rewards_scale_f0ade464",
+  raysAppearance$11 = "Rewards_raysAppearance_f0ade464",
+  rotate$11 = "Rewards_rotate_f0ade464",
+  glowAppearance$11 = "Rewards_glowAppearance_f0ade464",
+  highlightAppearance$11 = "Rewards_highlightAppearance_f0ade464",
+  blink$11 = "Rewards_blink_f0ade464",
+  slideUpIn$11 = "Rewards_slideUpIn_f0ade464",
   Rewards_module_default = {
-    base: base$14,
+    base: base$10,
     base__vertical: base__vertical,
     reward: reward,
     reward__vertical: reward__vertical,
-    fadeIn: fadeIn$15,
-    fadeInThreeQuarters: fadeInThreeQuarters$15,
-    fadeInHalf: fadeInHalf$15,
-    fadeOut: fadeOut$15,
-    fadeInWithScale: fadeInWithScale$15,
-    slideUp: slideUp$15,
-    scale: scale$15,
-    raysAppearance: raysAppearance$15,
-    rotate: rotate$15,
+    fadeIn: fadeIn$11,
+    fadeInThreeQuarters: fadeInThreeQuarters$11,
+    fadeInHalf: fadeInHalf$11,
+    fadeOut: fadeOut$11,
+    fadeInWithScale: fadeInWithScale$11,
+    slideUp: slideUp$11,
+    scale: scale$11,
+    raysAppearance: raysAppearance$11,
+    rotate: rotate$11,
     "reverse-rotate": "Rewards_reverse-rotate_f0ade464",
-    glowAppearance: glowAppearance$15,
-    highlightAppearance: highlightAppearance$15,
-    blink: blink$15,
-    slideUpIn: slideUpIn$15,
+    glowAppearance: glowAppearance$11,
+    highlightAppearance: highlightAppearance$11,
+    blink: blink$11,
+    slideUpIn: slideUpIn$11,
   },
   Rewards = ({
     data: e,
-    size: t = ImageSize.Big,
+    size: t = ImageSize$1.Big,
     isVertical: n = !1,
     count: r,
     classMix: a,
@@ -44297,7 +44594,7 @@ var getCssStyle = (e, t) => window.getComputedStyle(e, null).getPropertyValue(t)
         c &&
           (0, import_jsx_runtime.jsx)("div", {
             className: d,
-            children: (0, import_jsx_runtime.jsx)(Reward, {
+            children: (0, import_jsx_runtime.jsx)(Reward$1, {
               name: "more",
               image: `R.images.gui.maps.icons.quests.bonuses.${t}.default`,
               size: t,
@@ -44319,7 +44616,7 @@ var getCssStyle = (e, t) => window.getComputedStyle(e, null).getPropertyValue(t)
     (...n) => {
       if (e(...n)) return t(...n);
     },
-  base$13 = "Iconbutton_4670fff1",
+  base$9 = "Iconbutton_4670fff1",
   base__hovered = "Iconbutton_base__hovered_e242531a",
   base__disabled$1 = "Iconbutton_base__disabled_dc15052c",
   icon$1 = "Iconbutton_icon_a3c2367",
@@ -44332,21 +44629,21 @@ var getCssStyle = (e, t) => window.getComputedStyle(e, null).getPropertyValue(t)
   label__small = "Iconbutton_label__small_628c6c03",
   label__normal = "Iconbutton_label__normal_252cb7af",
   base__visibleLabel = "Iconbutton_base__visibleLabel_81e1e86b",
-  fadeIn$14 = "Iconbutton_fadeIn_81e1e86b",
-  fadeInThreeQuarters$14 = "Iconbutton_fadeInThreeQuarters_81e1e86b",
-  fadeInHalf$14 = "Iconbutton_fadeInHalf_81e1e86b",
-  fadeOut$14 = "Iconbutton_fadeOut_81e1e86b",
-  fadeInWithScale$14 = "Iconbutton_fadeInWithScale_81e1e86b",
-  slideUp$14 = "Iconbutton_slideUp_81e1e86b",
-  scale$14 = "Iconbutton_scale_81e1e86b",
-  raysAppearance$14 = "Iconbutton_raysAppearance_81e1e86b",
-  rotate$14 = "Iconbutton_rotate_81e1e86b",
-  glowAppearance$14 = "Iconbutton_glowAppearance_81e1e86b",
-  highlightAppearance$14 = "Iconbutton_highlightAppearance_81e1e86b",
-  blink$14 = "Iconbutton_blink_81e1e86b",
-  slideUpIn$14 = "Iconbutton_slideUpIn_81e1e86b",
+  fadeIn$10 = "Iconbutton_fadeIn_81e1e86b",
+  fadeInThreeQuarters$10 = "Iconbutton_fadeInThreeQuarters_81e1e86b",
+  fadeInHalf$10 = "Iconbutton_fadeInHalf_81e1e86b",
+  fadeOut$10 = "Iconbutton_fadeOut_81e1e86b",
+  fadeInWithScale$10 = "Iconbutton_fadeInWithScale_81e1e86b",
+  slideUp$10 = "Iconbutton_slideUp_81e1e86b",
+  scale$10 = "Iconbutton_scale_81e1e86b",
+  raysAppearance$10 = "Iconbutton_raysAppearance_81e1e86b",
+  rotate$10 = "Iconbutton_rotate_81e1e86b",
+  glowAppearance$10 = "Iconbutton_glowAppearance_81e1e86b",
+  highlightAppearance$10 = "Iconbutton_highlightAppearance_81e1e86b",
+  blink$10 = "Iconbutton_blink_81e1e86b",
+  slideUpIn$10 = "Iconbutton_slideUpIn_81e1e86b",
   IconButton_module_default = {
-    base: base$13,
+    base: base$9,
     base__hovered: base__hovered,
     base__disabled: base__disabled$1,
     icon: icon$1,
@@ -44359,20 +44656,20 @@ var getCssStyle = (e, t) => window.getComputedStyle(e, null).getPropertyValue(t)
     label__small: label__small,
     label__normal: label__normal,
     base__visibleLabel: base__visibleLabel,
-    fadeIn: fadeIn$14,
-    fadeInThreeQuarters: fadeInThreeQuarters$14,
-    fadeInHalf: fadeInHalf$14,
-    fadeOut: fadeOut$14,
-    fadeInWithScale: fadeInWithScale$14,
-    slideUp: slideUp$14,
-    scale: scale$14,
-    raysAppearance: raysAppearance$14,
-    rotate: rotate$14,
+    fadeIn: fadeIn$10,
+    fadeInThreeQuarters: fadeInThreeQuarters$10,
+    fadeInHalf: fadeInHalf$10,
+    fadeOut: fadeOut$10,
+    fadeInWithScale: fadeInWithScale$10,
+    slideUp: slideUp$10,
+    scale: scale$10,
+    raysAppearance: raysAppearance$10,
+    rotate: rotate$10,
     "reverse-rotate": "Iconbutton_reverse-rotate_81e1e86b",
-    glowAppearance: glowAppearance$14,
-    highlightAppearance: highlightAppearance$14,
-    blink: blink$14,
-    slideUpIn: slideUpIn$14,
+    glowAppearance: glowAppearance$10,
+    highlightAppearance: highlightAppearance$10,
+    blink: blink$10,
+    slideUpIn: slideUpIn$10,
   },
   IconButton = ({
     type: e,
@@ -44456,247 +44753,6 @@ var getCssStyle = (e, t) => window.getComputedStyle(e, null).getPropertyValue(t)
           }),
       ],
     });
-  },
-  base$12 = "Scenewrapper_3300715",
-  base__down = "Scenewrapper_base__down_c00dec83",
-  base__moveSpaceDisabled = "Scenewrapper_base__moveSpaceDisabled_99b7a953",
-  fadeIn$13 = "Scenewrapper_fadeIn_ed4302fd",
-  fadeInThreeQuarters$13 = "Scenewrapper_fadeInThreeQuarters_ed4302fd",
-  fadeInHalf$13 = "Scenewrapper_fadeInHalf_ed4302fd",
-  fadeOut$13 = "Scenewrapper_fadeOut_ed4302fd",
-  fadeInWithScale$13 = "Scenewrapper_fadeInWithScale_ed4302fd",
-  slideUp$13 = "Scenewrapper_slideUp_ed4302fd",
-  scale$13 = "Scenewrapper_scale_ed4302fd",
-  raysAppearance$13 = "Scenewrapper_raysAppearance_ed4302fd",
-  rotate$13 = "Scenewrapper_rotate_ed4302fd",
-  glowAppearance$13 = "Scenewrapper_glowAppearance_ed4302fd",
-  highlightAppearance$13 = "Scenewrapper_highlightAppearance_ed4302fd",
-  blink$13 = "Scenewrapper_blink_ed4302fd",
-  slideUpIn$13 = "Scenewrapper_slideUpIn_ed4302fd",
-  SceneWrapper_module_default = {
-    base: base$12,
-    base__down: base__down,
-    base__moveSpaceDisabled: base__moveSpaceDisabled,
-    fadeIn: fadeIn$13,
-    fadeInThreeQuarters: fadeInThreeQuarters$13,
-    fadeInHalf: fadeInHalf$13,
-    fadeOut: fadeOut$13,
-    fadeInWithScale: fadeInWithScale$13,
-    slideUp: slideUp$13,
-    scale: scale$13,
-    raysAppearance: raysAppearance$13,
-    rotate: rotate$13,
-    "reverse-rotate": "Scenewrapper_reverse-rotate_ed4302fd",
-    glowAppearance: glowAppearance$13,
-    highlightAppearance: highlightAppearance$13,
-    blink: blink$13,
-    slideUpIn: slideUpIn$13,
-  },
-  LEFT_MOUSE_BUTTON = 0,
-  DZ = 600,
-  SceneWrapper = ({
-    children: e,
-    moveSpace: t,
-    onMouseOver3dScene: n,
-    onDragStateChange: r,
-    isMoveSpaceEnabled: a = !0,
-  }) => {
-    const [o, i] = (0, import_react.useState)(!1),
-      [s, l] = (0, import_react.useState)({ x: 0, y: 0 }),
-      u = (0, import_react.createRef)(),
-      c = (0, import_react.useCallback)(() => {
-        (i(!1), r?.(!1));
-      }, [r]);
-    (0, import_react.useEffect)(
-      () => (window.addEventListener("mouseup", c), () => window.removeEventListener("mouseup", c)),
-      [c],
-    );
-    const d = (0, import_react.useCallback)(
-        (e) => {
-          if (!u.current) return;
-          const { width: t, height: n } = u.current.getBoundingClientRect();
-          return !(0 === e.clientX || 0 === e.clientY || e.clientX >= t - 1 || e.clientY >= n - 1);
-        },
-        [u],
-      ),
-      p = (0, import_react.useCallback)(
-        (e) => {
-          (e.preventDefault(),
-            e.button === LEFT_MOUSE_BUTTON &&
-              d(e) &&
-              a &&
-              (i(!0), r?.(!0), l({ x: e.clientX, y: e.clientY })));
-        },
-        [d, a, r],
-      ),
-      f = (0, import_react.useCallback)(
-        (e) => {
-          if ((e.preventDefault(), o)) {
-            if (!d(e)) return;
-            const n = e.clientX !== s.x ? e.clientX - s.x : 0,
-              r = e.clientY !== s.y ? e.clientY - s.y : 0;
-            (l({ x: e.clientX, y: e.clientY }), t({ dx: n, dy: r, dz: 0 }));
-          }
-        },
-        [d, o, s.x, s.y, t],
-      ),
-      _ = (0, import_react.useCallback)(
-        (e) => {
-          (e.preventDefault(), a && d(e) && t({ dx: 0, dy: 0, dz: e.deltaY < 0 ? -600 : DZ }));
-        },
-        [d, a, t],
-      ),
-      m = (0, import_react.useCallback)(() => {
-        (i(!1), r?.(!1));
-      }, [r]),
-      h = (0, import_react.useCallback)(() => {
-        n({ isOver3dScene: !0 });
-      }, [n]),
-      g = (0, import_react.useCallback)(() => {
-        n({ isOver3dScene: !1 });
-      }, [n]);
-    return (0, import_jsx_runtime.jsx)("div", {
-      ref: u,
-      className: (0, import_classnames.default)(
-        SceneWrapper_module_default.base,
-        o && SceneWrapper_module_default.base__down,
-        !a && SceneWrapper_module_default.base__moveSpaceDisabled,
-      ),
-      onMouseDown: p,
-      onMouseMove: f,
-      onMouseUp: m,
-      onWheel: _,
-      onMouseOver: h,
-      onMouseOut: g,
-      children: e,
-    });
-  },
-  sizes$5 = { small: "small", medium: "medium" },
-  types = { bubble: "bubble", discount: "discount", custom: "custom" },
-  imageSizes = { [sizes$5.small]: 48, [sizes$5.medium]: 60 };
-function getImagePath(e, t, n) {
-  return e === types.bubble || e === types.discount ? `library.notification.${e}_${t}x${t}` : n;
-}
-function Icon({ className: e, size: t = sizes$5.small, type: n, imagePath: r }) {
-  const a = imageSizes[t];
-  return (0, import_jsx_runtime.jsx)(Image$1, {
-    width: a,
-    height: a,
-    path: getImagePath(n, a, r),
-    className: e,
-  });
-}
-var base$11 = "Value_880359b5",
-  base__small$1 = "Value_base__small_533886b2",
-  base__text = "Value_base__text_3c091067",
-  base__medium$1 = "Value_base__medium_c1f8595d",
-  value$1 = "Value_29975a5b",
-  value__small = "Value_value__small_f3df7ae5",
-  value__medium = "Value_value__medium_62a482c",
-  fadeIn$12 = "Value_fadeIn_75b9f355",
-  fadeInThreeQuarters$12 = "Value_fadeInThreeQuarters_75b9f355",
-  fadeInHalf$12 = "Value_fadeInHalf_75b9f355",
-  fadeOut$12 = "Value_fadeOut_75b9f355",
-  fadeInWithScale$12 = "Value_fadeInWithScale_75b9f355",
-  slideUp$12 = "Value_slideUp_75b9f355",
-  scale$12 = "Value_scale_75b9f355",
-  raysAppearance$12 = "Value_raysAppearance_75b9f355",
-  rotate$12 = "Value_rotate_75b9f355",
-  glowAppearance$12 = "Value_glowAppearance_75b9f355",
-  highlightAppearance$12 = "Value_highlightAppearance_75b9f355",
-  blink$12 = "Value_blink_75b9f355",
-  slideUpIn$12 = "Value_slideUpIn_75b9f355",
-  value_module_default = {
-    base: base$11,
-    base__small: base__small$1,
-    base__text: base__text,
-    base__medium: base__medium$1,
-    value: value$1,
-    value__small: value__small,
-    value__medium: value__medium,
-    fadeIn: fadeIn$12,
-    fadeInThreeQuarters: fadeInThreeQuarters$12,
-    fadeInHalf: fadeInHalf$12,
-    fadeOut: fadeOut$12,
-    fadeInWithScale: fadeInWithScale$12,
-    slideUp: slideUp$12,
-    scale: scale$12,
-    raysAppearance: raysAppearance$12,
-    rotate: rotate$12,
-    "reverse-rotate": "Value_reverse-rotate_75b9f355",
-    glowAppearance: glowAppearance$12,
-    highlightAppearance: highlightAppearance$12,
-    blink: blink$12,
-    slideUpIn: slideUpIn$12,
-  },
-  intl = resources.resolve("intl"),
-  DEFAULT_MAX_VALUE = 99;
-function formatNumber(e, t) {
-  return e > t
-    ? (0, import_jsx_runtime.jsx)(FormatString, { path: "common.valuePlus", params: { value: t } })
-    : intl.formatNumber("integral", e);
-}
-function getValue(e, t) {
-  return "number" == typeof e ? formatNumber(e, t) : e;
-}
-function Value({
-  classNames: e,
-  size: t = sizes$5.small,
-  value: n,
-  maxValue: r = DEFAULT_MAX_VALUE,
-}) {
-  return (0, import_jsx_runtime.jsx)("div", {
-    className: clsx(
-      value_module_default.base,
-      value_module_default[`base__${t}`],
-      "string" == typeof n && value_module_default.base__text,
-      e?.valueContainer,
-    ),
-    children: (0, import_jsx_runtime.jsx)("div", {
-      className: clsx(value_module_default.value, value_module_default[`value__${t}`], e?.value),
-      children: getValue(n, r),
-    }),
-  });
-}
-var base$10 = "Bubble_df22310d",
-  base__hidden$1 = "Bubble_base__hidden_1700314d",
-  fadeIn$11 = "Bubble_fadeIn_fdf0621f",
-  fadeInThreeQuarters$11 = "Bubble_fadeInThreeQuarters_fdf0621f",
-  fadeInHalf$11 = "Bubble_fadeInHalf_fdf0621f",
-  fadeOut$11 = "Bubble_fadeOut_fdf0621f",
-  fadeInWithScale$11 = "Bubble_fadeInWithScale_fdf0621f",
-  slideUp$11 = "Bubble_slideUp_fdf0621f",
-  scale$11 = "Bubble_scale_fdf0621f",
-  raysAppearance$11 = "Bubble_raysAppearance_fdf0621f",
-  rotate$11 = "Bubble_rotate_fdf0621f",
-  glowAppearance$11 = "Bubble_glowAppearance_fdf0621f",
-  highlightAppearance$11 = "Bubble_highlightAppearance_fdf0621f",
-  blink$11 = "Bubble_blink_fdf0621f",
-  slideUpIn$11 = "Bubble_slideUpIn_fdf0621f",
-  bubble_module_default = {
-    base: base$10,
-    base__hidden: base__hidden$1,
-    fadeIn: fadeIn$11,
-    fadeInThreeQuarters: fadeInThreeQuarters$11,
-    fadeInHalf: fadeInHalf$11,
-    fadeOut: fadeOut$11,
-    fadeInWithScale: fadeInWithScale$11,
-    slideUp: slideUp$11,
-    scale: scale$11,
-    raysAppearance: raysAppearance$11,
-    rotate: rotate$11,
-    "reverse-rotate": "Bubble_reverse-rotate_fdf0621f",
-    glowAppearance: glowAppearance$11,
-    highlightAppearance: highlightAppearance$11,
-    blink: blink$11,
-    slideUpIn: slideUpIn$11,
-  },
-  Bubble = {
-    Root: defineStyledComponent("Bubble", bubble_module_default.base, {
-      variants: { hidden: { true: bubble_module_default.base__hidden } },
-    }),
-    Value: Value,
-    Icon: Icon,
   },
   awilix_browser_exports = __exportAll({
     AwilixError: () => AwilixError,
@@ -50246,53 +50302,7 @@ function isReactElementType(e) {
 function isReactComponent$1(e) {
   return ("function" == typeof e && !e.prototype?.isReactComponent) || isReactElementType(e);
 }
-var textOverlay = "GradientText_textOverlay_2d67fbb8",
-  base$9 = "GradientText_5009d812",
-  fadeIn$10 = "GradientText_fadeIn_f58bf640",
-  fadeInThreeQuarters$10 = "GradientText_fadeInThreeQuarters_f58bf640",
-  fadeInHalf$10 = "GradientText_fadeInHalf_f58bf640",
-  fadeOut$10 = "GradientText_fadeOut_f58bf640",
-  fadeInWithScale$10 = "GradientText_fadeInWithScale_f58bf640",
-  slideUp$10 = "GradientText_slideUp_f58bf640",
-  scale$10 = "GradientText_scale_f58bf640",
-  raysAppearance$10 = "GradientText_raysAppearance_f58bf640",
-  rotate$10 = "GradientText_rotate_f58bf640",
-  glowAppearance$10 = "GradientText_glowAppearance_f58bf640",
-  highlightAppearance$10 = "GradientText_highlightAppearance_f58bf640",
-  blink$10 = "GradientText_blink_f58bf640",
-  slideUpIn$10 = "GradientText_slideUpIn_f58bf640",
-  gradient_text_module_default = {
-    textOverlay: textOverlay,
-    base: base$9,
-    fadeIn: fadeIn$10,
-    fadeInThreeQuarters: fadeInThreeQuarters$10,
-    fadeInHalf: fadeInHalf$10,
-    fadeOut: fadeOut$10,
-    fadeInWithScale: fadeInWithScale$10,
-    slideUp: slideUp$10,
-    scale: scale$10,
-    raysAppearance: raysAppearance$10,
-    rotate: rotate$10,
-    "reverse-rotate": "GradientText_reverse-rotate_f58bf640",
-    glowAppearance: glowAppearance$10,
-    highlightAppearance: highlightAppearance$10,
-    blink: blink$10,
-    slideUpIn: slideUpIn$10,
-  },
-  GradientText = (0, import_react.forwardRef)(function ({ classNames: e, children: t }, n) {
-    return (0, import_jsx_runtime.jsxs)("div", {
-      ref: n,
-      className: clsx(gradient_text_module_default.base, e?.base),
-      children: [
-        (0, import_jsx_runtime.jsx)("div", { className: e?.text, children: t }),
-        (0, import_jsx_runtime.jsx)("div", {
-          className: clsx(gradient_text_module_default.textOverlay, e?.textOverlay),
-          children: t,
-        }),
-      ],
-    });
-  }),
-  measureTypes = { measuring: "measuring", noneRef: "none-ref", measured: "measured" },
+var measureTypes = { measuring: "measuring", noneRef: "none-ref", measured: "measured" },
   initialState = { type: "measuring" };
 function useMeasure() {
   const e = (0, import_react.useRef)(null),
@@ -54971,408 +54981,409 @@ var CanvasSequence = (0, import_react.memo)(function ({
     });
   };
 export {
-  Size as $,
+  ProgressBar$2 as $,
   remove$1 as $a,
   useLoop as $i,
-  Slot$1 as $n,
+  isTypeValidValue as $n,
   getSize$2 as $o,
-  number as $r,
-  discountTypes as $t,
-  getRewardTooltipConfig as A,
+  BackportTooltip$1 as $r,
+  VehicleType as $t,
+  sizes$5 as A,
   MediaWrapper as Aa,
   useBackdropTooltip as Ai,
-  Sprite as An,
+  defaultSettings as An,
   some as Ao,
-  BackportTooltip$1 as Ar,
-  perkStates as At,
-  sizes$6 as B,
+  FormatText as Ar,
+  ErrorHandler as At,
+  ProgressBar$1 as B,
   mouseButtons as Ba,
   useScaleState$1 as Bi,
-  useHorizontalDrag as Bn,
+  renderResolvedString as Bn,
   constFalse as Bo,
-  sizes$19 as Br,
-  Checkbox as Bt,
-  Bubble as C,
+  Image$1 as Br,
+  BackdropTooltip as Bt,
+  Rewards as C,
   getDependencyTree as Ca,
   useSpecialContextMenu as Ci,
-  Input as Cn,
+  dragDirections as Cn,
   map as Co,
-  sameTanksRemap as Cr,
-  require_react as Cs,
-  Waiting as Ct,
-  Rewards as D,
+  Video as Cr,
+  require_react_dom as Cs,
+  ScrollVelocityGuardContent as Ct,
+  VerticalTabs as D,
   useAdaptiveWidth as Da,
   createMultipleTargetOverrides as Di,
-  Switch$1 as Dn,
+  useScrollBounding as Dn,
   push as Do,
-  CountdownIcon as Dr,
-  ButtonType as Dt,
-  IconButton as E,
+  VehicleRole as Dr,
+  resources as Ds,
+  List as Dt,
+  PlayerNickname as E,
   runInAction as Ea,
   useSoundsOptional as Ei,
-  Route as En,
+  Bar$1 as En,
   mapNonNullable as Eo,
-  Countdown_default as Er,
-  resources as Es,
-  ButtonSize as Et,
-  Video as F,
+  FormatTextWithColorTags as Er,
+  DateTimeFormatsEnum as Es,
+  __vitePreload as Et,
+  Countdown_default as F,
   MediaSize as Fa,
   useWulfTooltip as Fi,
-  Bar as Fn,
+  Slot$1 as Fn,
   iter as Fo,
-  KEY_CODES as Fr,
-  __vitePreload as Ft,
-  SceneWrapper$1 as G,
+  currencyTypes as Fr,
+  CardSingle as Ft,
+  Size as G,
   calcPercent as Ga,
   animated$1 as Gi,
-  useScrollBounding as Gn,
+  getRoleByKey as Gn,
   addPreloadTexture$1 as Go,
-  boolean as Gr,
-  CardSingle as Gt,
-  sizes$7 as H,
+  HeadlessButton as Gr,
+  directions$1 as Gt,
+  BlueNoise as H,
   throttle_default$1 as Ha,
   useResizeLayoutReady as Hi,
-  useScrollByDragElements as Hn,
+  vehicleState as Hn,
   noop$5 as Ho,
-  UIProvider as Hr,
+  FormatText$1 as Hr,
   SimpleTooltip as Ht,
-  BackportContextMenu as I,
+  CountdownIcon as I,
   MediaWidth as Ia,
   usePreloadImagesState as Ii,
-  useApi as In,
+  Slottable as In,
   keyCodes as Io,
-  env as Ir,
-  List as It,
-  ProgressBar$1 as J,
+  discountTypes as Ir,
+  CardsWrapper as It,
+  Reward as J,
   NUMBERS_ALPHABET as Ja,
   useSpring$1 as Ji,
-  defaultSettings as Jn,
+  mediumTankRoles as Jn,
   remToPx$1 as Jo,
-  integer as Jr,
-  useCardsWrapperContext as Jt,
-  TextOverflow as K,
+  themes$1 as Jr,
+  useTransition$1 as Jt,
+  Tooltip as K,
   roundTo as Ka,
   config$1 as Ki,
-  useApi$1 as Kn,
+  heavyTankRoles as Kn,
   forceTriggerMouseMove$1 as Ko,
-  custom as Kr,
-  CardsWrapper as Kt,
-  PlayerNickname as L,
+  defineStyledComponent as Kr,
+  animated as Kt,
+  CountdownStyle as L,
   breakpoints as La,
   useTimeout as Li,
-  VerticalScrollProvider as Ln,
+  Popover as Ln,
   promiseWithResolvers as Lo,
-  formatPrintf$1 as Lr,
-  RentalCounter as Lt,
-  ImageSize as M,
+  imageSizes$2 as Lr,
+  Card as Lt,
+  sizes$6 as M,
   useMedia as Ma,
   useSimpleTooltip as Mi,
-  Area as Mn,
+  useHorizontalScroll as Mn,
   toArray$2 as Mo,
-  FormatText$1 as Mr,
-  ScrollVelocityGuardContent as Mt,
-  DynamicTooltipWrapper as N,
+  GradientText as Mr,
+  sizes$12 as Mt,
+  themes as N,
   require_jsx_runtime as Na,
   useSpecialTooltip as Ni,
-  MaskArea as Nn,
+  asMemoized as Nn,
   unsafeGet as No,
-  require_classnames as Nr,
-  Background as Nt,
-  Reward as O,
+  WithDiscount as Nr,
+  Discount as Nt,
+  DateTime_default as O,
   useAdaptive as Oa,
   createSoundPlay as Oi,
-  matchPath as On,
+  useApi$1 as On,
   reduce as Oo,
-  CountdownStyle as Or,
-  fromAccountModel as Ot,
-  MultilineOverflowWithTooltip as P,
+  Bubble as Or,
+  RentalCounter as Ot,
+  useTabsContext as P,
   MediaHeight as Pa,
   useTooltip as Pi,
-  DefaultScroll as Pn,
+  TruncatedText as Pn,
   isNonNullable as Po,
-  DateTime_default as Pr,
-  KeyButton as Pt,
-  AnimationType as Q,
+  Currency as Pr,
+  statusTypes as Pt,
+  ImageSize as Q,
   add as Qa,
   useTransition$3 as Qi,
-  TruncatedText as Qn,
+  isRentVehicle as Qn,
   play$1 as Qo,
-  minValue as Qr,
-  currencyTypes as Qt,
-  VerticalTabs as R,
+  SimpleTooltip$1 as Qr,
+  useLazyModel as Qt,
+  SceneWrapper as R,
   breakpointsByType as Ra,
   useThrottle as Ri,
-  useVerticalScroll as Rn,
+  usePopover as Rn,
   DisposeBuilder as Ro,
-  Button$1 as Rr,
-  VehicleImage as Rt,
-  loadPlugin as S,
+  sizes$18 as Rr,
+  useCardsWrapperContext as Rt,
+  IconButton as S,
   configure as Sa,
   useBackportContextMenu as Si,
-  toggleThemes as Sn,
+  useHorizontalDrag as Sn,
   lastElement as So,
-  normilizeVehicleType as Sr,
-  require_react_dom as Ss,
-  Switcher$1 as St,
-  SceneWrapper as T,
+  union as Sr,
+  clsx as Ss,
+  roles as St,
+  BackportContextMenu as T,
   observable$1 as Ta,
   useSounds as Ti,
-  placeholderVisibility as Tn,
+  Area$1 as Tn,
   mapFilter as To,
-  nationById as Tr,
-  DateTimeFormatsEnum as Ts,
-  CButton as Tt,
-  themes as U,
+  useRouter as Tr,
+  intl$4 as Ts,
+  KeyButton as Tt,
+  GrowAnimationState as U,
   isNumber as Ua,
   useRepeatCallback as Ui,
-  Area$1 as Un,
+  WITHOUT_ROLE as Un,
   clamp$3 as Uo,
-  createParser as Ur,
-  Discount as Ut,
-  Tabs as V,
+  formatPrintf$1 as Ur,
+  Tooltip$1 as Ut,
+  defaultAnimationSettings as V,
   comparer$1 as Va,
   useResize$1 as Vi,
-  dragDirections as Vn,
+  renderString as Vn,
   identity as Vo,
-  themes$1 as Vr,
-  sizes$13 as Vt,
-  useTabsContext as W,
+  Img as Vr,
+  BackportTooltip as Vt,
+  AnimationType as W,
   MAX_i32 as Wa,
   useMouseCoordinatesSprings as Wi,
-  Bar$1 as Wn,
+  atSpgRoles as Wn,
   getKeyNameFromScanCode as Wo,
-  array as Wr,
-  statusTypes as Wt,
-  BlueNoise as X,
+  Button$1 as Wr,
+  VehicleInfo as Wt,
+  getRewardImage as X,
   arabicToRoman as Xa,
   useSpringValue as Xi,
-  useHorizontalScroll as Xn,
+  fromModel$1 as Xn,
   get$2 as Xo,
-  literal as Xr,
-  WithDiscount as Xt,
-  defaultAnimationSettings as Y,
+  Reward$1 as Xr,
+  LazyModel as Xt,
+  formatPrintf as Y,
   createString as Ya,
   useSpringRef as Yi,
-  HorizontalScrollProvider as Yn,
+  roles$1 as Yn,
   setContentReady as Yo,
-  lazy$1 as Yr,
-  useCardContext as Yt,
-  GrowAnimationState as Z,
+  Video$1 as Yr,
+  Accordion as Yt,
+  getRewardValueType as Z,
   toRoman as Za,
   useSprings$1 as Zi,
-  asMemoized as Zn,
+  getVehicleImageKey as Zn,
   sendEvent$3 as Zo,
-  minLength as Zr,
-  Currency as Zt,
+  DynamicTooltipWrapper as Zr,
+  createOptionalDLProvider as Zt,
   measureTypes as _,
   usePrevious as _a,
   initializeModelWithContext as _i,
-  sizes$16 as _n,
+  Bar as _n,
   findIndexLast as _o,
-  roles$1 as _r,
-  now$1 as _s,
-  Slot as _t,
+  parse$1 as _r,
+  greaterThanOrEqual as _s,
+  ButtonSize as _t,
   createGridImgSourceGetter as a,
   useIsUnmounted as aa,
-  string as ai,
-  SimpleTooltip$1 as an,
+  KEY_CODES as ai,
+  Input as an,
   createMockControls as ao,
-  observer as ar,
+  array as ar,
   capitalize as as,
-  getRewardValueType$1 as at,
-  isReactComponent$1 as b,
+  ExtendedText as at,
+  injectGFPlugins as b,
   autorun as ba,
   useAdjustScreenWidth as bi,
-  Toggle as bn,
+  useVerticalScroll as bn,
   groupMapBy as bo,
-  isRentVehicle as br,
-  easings$2 as bs,
-  sizes$10 as bt,
+  string as br,
+  subtract as bs,
+  fromModel as bt,
   PlayerInfo as c,
   useMount$1 as ca,
-  defineStyledComponent as ci,
-  directions$1 as cn,
+  Spinner as ci,
+  Route as cn,
   action$1 as co,
-  FormatString as cr,
-  ONE_DAY$1 as cs,
-  Timer as ct,
+  enum_ as cr,
+  MS_IN_SECOND$1 as cs,
+  DragAndDrop as ct,
   useTableContext as d,
   useEmitter as da,
-  useRouter as di,
-  useTransition$1 as dn,
+  UIProvider as di,
+  useHoverState as dn,
   runInAction$1 as do,
-  WITHOUT_ROLE as dr,
-  getRealFormat as ds,
-  formats as dt,
+  literal as dr,
+  ONE_WEEK$1 as ds,
+  overlayTypes as dt,
   useLayoutReady as ea,
-  object as ei,
-  imageSizes$2 as en,
+  Tooltip$2 as ei,
+  sizes$14 as en,
   delay as eo,
-  Slottable as er,
+  normilizeVehicleType as er,
   graphicsQuality$1 as es,
-  Tooltip as et,
+  Timer as et,
   columnBehaviours as f,
   useDebounce as fa,
   runView as fi,
-  Accordion as fn,
+  Sprite as fn,
   every as fo,
-  atSpgRoles as fr,
-  format$2 as fs,
-  sizes$8 as ft,
+  minLength as fr,
+  getRealFormat as fs,
+  sizes$9 as ft,
   getFilteredRowModel as g,
   useEvent as ga,
   computedFn$1 as gi,
-  VehicleType as gn,
+  DefaultScroll as gn,
   findIndex$2 as go,
-  mediumTankRoles as gr,
-  greaterThanOrEqual as gs,
-  DragAndDrop as gt,
+  optional as gr,
+  fromMs as gs,
+  CButton as gt,
   createColumnHelper as h,
   useRefResizeObserver as ha,
   computeds as hi,
-  useLazyModel as hn,
+  MaskArea as hn,
   find as ho,
-  lightTankRoles as hr,
-  fromMs as hs,
-  isEmptyObject as ht,
+  object as hr,
+  days as hs,
+  Waiting as ht,
   addChunkIndexToEndPath as i,
   useHandleKeyup as ia,
-  safeParse as ii,
-  BackportTooltip as in,
+  FormatNumber as ii,
+  toggleThemes as in,
   createLayoutReadyInEffect$1 as io,
-  Img as ir,
+  createParser as ir,
   getRegionalDateTime$1 as is,
-  getRewardImage$1 as it,
-  getRewardValueType as j,
+  sizes$7 as it,
+  Tabs as j,
   MediaWrapperElement as ja,
   useParamTooltip as ji,
-  Base$31 as jn,
+  HorizontalScrollProvider as jn,
   sort as jo,
-  Tooltip$2 as jr,
-  roles as jt,
-  getRewardImage as k,
+  sizes$17 as jr,
+  Checkbox as jt,
+  Slider as k,
   useUpscale as ka,
   createTargetOverrides as ki,
-  useHoverState as kn,
+  Direction as kn,
   slice as ko,
-  FormatTextWithColorTags as kr,
-  fromModel as kt,
+  FormatString as kr,
+  VehicleImage as kt,
   Table as l,
   useUnmount$1 as la,
-  Video$1 as li,
-  animated as ln,
+  SceneWrapper$1 as li,
+  Switch$1 as ln,
   autorun$1 as lo,
-  FormatText as lr,
-  ONE_HOUR$1 as ls,
-  formatValue as lt,
+  integer as lr,
+  ONE_DAY$1 as ls,
+  Slot as lt,
   flexRender as m,
   throttle_default as ma,
   assignRefs as mi,
-  createOptionalDLProvider as mn,
+  Area as mn,
   filterMap as mo,
-  heavyTankRoles as mr,
-  days as ms,
-  MultilineOverflow$1 as mt,
+  number as mr,
+  compare as ms,
+  Switcher$1 as mt,
   Counter as n,
   useKeydownListener as na,
-  parse$2 as ni,
-  types$3 as nn,
+  getRewardTooltipConfig as ni,
+  Toggle as nn,
   assert$1 as no,
-  usePopover as nr,
+  types$3 as nr,
   mouse$1 as ns,
-  Reward$1 as nt,
+  FormattedValue as nt,
   isValidBreakpoint as o,
   useInsideEvent as oa,
-  transform as oi,
-  Tooltip$1 as on,
+  env as oi,
+  useInput as on,
   chunks as oo,
-  renderResolvedString as or,
+  boolean as or,
   normalizeResource as os,
-  ImageSize$1 as ot,
+  MultilineOverflow$1 as ot,
   tableParts as p,
   debounce_default as pa,
   JSXBuilder as pi,
-  LazyModel as pn,
+  Base$30 as pn,
   filter as po,
-  getRoleByKey as pr,
-  compare as ps,
-  ExtendedText as pt,
-  FormatNumber as q,
+  minValue as pr,
+  format$2 as ps,
+  useDragAndDrop as pt,
+  Rewards$1 as q,
   LOWER_ALPHABET as qa,
   useChain as qi,
-  Direction as qn,
+  lightTankRoles as qn,
   pxToRem$1 as qo,
-  enum_ as qr,
-  Card as qt,
+  sizes$19 as qr,
+  useSpring as qt,
   CanvasSequence as r,
   useHandleKeydown as ra,
-  pipe as ri,
-  BackdropTooltip as rn,
+  getRewardValueType$1 as ri,
+  toggleSizes as rn,
   createTimeoutInEffect$1 as ro,
-  Image$1 as rr,
+  nationById as rr,
   onRescale as rs,
-  formatPrintf as rt,
+  formats as rt,
   ProgressBar as s,
   useIsFirstRender as sa,
-  union as si,
-  VehicleInfo as sn,
+  ImageSize$1 as si,
+  placeholderVisibility as sn,
   makeActions as so,
-  renderString as sr,
-  MS_IN_SECOND$1 as ss,
-  ProgressBar$2 as st,
+  custom as sr,
+  snakeToCamelCase as ss,
+  isEmptyObject as st,
   TextButton as t,
   useCallbackOnEsc as ta,
-  optional as ti,
-  sizes$15 as tn,
+  getRewardImage$1 as ti,
+  VehicleLevel as tn,
   mapRange as to,
-  Popover as tr,
+  sameTanksRemap as tr,
   writeClipboard as ts,
-  Rewards$1 as tt,
+  formatValue as tt,
   TableProvider as u,
   useInterval as ua,
-  ModelRouterProvider as ui,
-  useSpring as un,
+  require_classnames as ui,
+  matchPath as un,
   observable$2 as uo,
-  vehicleState as ur,
-  ONE_WEEK$1 as us,
-  FormattedValue as ut,
+  lazy$1 as ur,
+  ONE_HOUR$1 as us,
+  LoadoutItem as ut,
   useMeasure as v,
   Reaction as va,
   createSimpleGetter as vi,
-  VehicleRole as vn,
+  useApi as vn,
   forEach as vo,
-  fromModel$1 as vr,
-  seconds as vs,
-  LoadoutItem as vt,
-  sizes$5 as w,
+  pipe as vr,
+  now$1 as vs,
+  ButtonType as vt,
+  MultilineOverflowWithTooltip as w,
   makeObservable as wa,
   SoundsProvider as wi,
-  useInput as wn,
+  useScrollByDragElements as wn,
   mapExists as wo,
-  types$5 as wr,
-  intl$4 as ws,
-  Spinner as wt,
-  injectGFPlugins as x,
+  ModelRouterProvider as wr,
+  require_react as ws,
+  Background as wt,
+  loadPlugin as x,
   comparer as xa,
   useClickOutside as xi,
-  toggleSizes as xn,
+  Base$31 as xn,
   includes as xo,
-  isTypeValidValue as xr,
-  clsx as xs,
-  useDragAndDrop as xt,
-  GradientText as y,
+  transform as xr,
+  easings$2 as xs,
+  perkStates as xt,
+  isReactComponent$1 as y,
   action as ya,
   useExternalPaddings as yi,
-  VehicleLevel as yn,
+  VerticalScrollProvider as yn,
   get$1 as yo,
-  getVehicleImageKey as yr,
-  subtract as ys,
-  overlayTypes as yt,
-  Slider as z,
+  safeParse as yr,
+  seconds as ys,
+  fromAccountModel as yt,
+  TextOverflow as z,
   readKey as za,
   useSkipFrame$1 as zi,
-  Base$32 as zn,
+  observer as zn,
   addEventListener$1 as zo,
-  HeadlessButton as zr,
-  ErrorHandler as zt,
+  types$5 as zr,
+  useCardContext as zt,
 };

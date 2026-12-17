@@ -1,23 +1,23 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
   Ai as a,
-  Bo as s,
-  Br as r,
-  Ea as t,
-  Gr as n,
-  Ii as i,
-  Kr as o,
+  Br as s,
+  Ea as r,
+  Gr as t,
+  Ii as n,
+  Kr as i,
+  T as o,
   Ta as l,
-  Zr as d,
-  aa as _,
-  cr as c,
+  Vo as d,
+  Zr as _,
+  aa as c,
   go as u,
   ji as m,
-  lr as h,
-  oa as b,
-  sa as g,
-  to as f,
-  uo as p,
+  oa as h,
+  sa as b,
+  to as g,
+  uo as f,
+  w as p,
   wr as w,
 } from "../chunks/lib.js";
 import "../chunks/globals.js";
@@ -26,23 +26,23 @@ import { t as x } from "../chunks/get_roman_levels.js";
 import { t as A } from "../chunks/use_server_time_polling.js";
 import { n as j, t as I } from "../chunks/schedule_model.js";
 import { t as N } from "../chunks/schedule_subheading.js";
-var B = (e) => (e >= g.Large ? r.sizes.medium : r.sizes.small),
-  y = e(s(), 1),
-  [k, D] = d()(
+var y = (e) => (e >= b.Large ? s.sizes.medium : s.sizes.small),
+  B = e(d(), 1),
+  [k, T] = _()(
     ({ observableModel: e }) => ({ root: e.object(), vehicleLevels: e.array("vehicleLevels") }),
     ({ externalModel: e }) => ({ close: e.createCallbackNoArgs("onClose") }),
   ),
-  T = e(v(), 1),
+  D = e(v(), 1),
   C = "CountDownSubheading_3410a94d",
   $ = "CountDownSubheading_highlight_4e42571e",
   L = "CountDownSubheading_timeLeftText_83a0f10d",
   z = "CountDownSubheading_countDownContainer_95936a62",
   M = "CountDownSubheading_countDownText_c438ad0f",
   E = "CountDownSubheading_timer_dfa1cd55",
-  O = e(b(), 1),
+  O = e(h(), 1),
   U = ({ timeLeft: e, className: a }) =>
     (0, O.jsx)("div", {
-      className: (0, T.default)(C, a),
+      className: (0, D.default)(C, a),
       children: (0, O.jsx)(w, {
         text: R.strings.comp7_light.countDown.text(),
         binding: {
@@ -51,7 +51,7 @@ var B = (e) => (e >= g.Large ? r.sizes.medium : r.sizes.small),
             children: [
               (0, O.jsx)("div", { className: $ }),
               (0, O.jsx)("div", { className: E }),
-              (0, O.jsx)(c, { duration: e, icon: h.None, classNames: { text: M } }),
+              (0, O.jsx)(p, { duration: e, icon: o.None, classNames: { text: M } }),
             ],
           }),
         },
@@ -131,9 +131,9 @@ function F({
   onMouseEnter: i,
   ...o
 }) {
-  const l = (0, T.default)(Q.layer, n?.layer);
+  const l = (0, D.default)(Q.layer, n?.layer);
   return (0, O.jsx)("div", {
-    className: (0, T.default)(Q.base, Q[`base__${a}`], Q[`base__${e}`], s && Q.base__disabled, t),
+    className: (0, D.default)(Q.base, Q[`base__${a}`], Q[`base__${e}`], s && Q.base__disabled, t),
     onMouseEnter: (e) => {
       (i?.(e), u.sound(r));
     },
@@ -144,7 +144,7 @@ function F({
         (0, O.jsx)(
           "div",
           {
-            className: (0, T.default)(l, Q[`layer__${a}`]),
+            className: (0, D.default)(l, Q[`layer__${a}`]),
             style: { backgroundImage: `url(R.images.comp7_light.gui.maps.icons.arrows.${a}_${e})` },
           },
           a,
@@ -154,20 +154,20 @@ function F({
   });
 }
 var K = "Slide_680b9fee",
-  Z = "Slide_title_442d6e94",
-  q = "Slide_icon_2921c32",
-  J = "Slide_description_a6104f8",
-  P = R.strings.comp7_light.intro,
-  V = S(({ id: e }) => {
-    const { model: a } = D(),
+  V = "Slide_title_442d6e94",
+  Z = "Slide_icon_2921c32",
+  q = "Slide_description_a6104f8",
+  J = R.strings.comp7_light.intro,
+  P = S(({ id: e }) => {
+    const { model: a } = T(),
       s = `url(${R.images.comp7_light.gui.maps.icons.metaIntro.$dyn(e)})`,
       r = x(a.vehicleLevels.get(), R.strings.comp7_light.listSeparator());
     return (0, O.jsxs)("div", {
       className: K,
       children: [
-        (0, O.jsx)(w, { text: `${P.title.$dyn(e)}`, classMix: Z }),
-        (0, O.jsx)("div", { className: q, style: { backgroundImage: s } }),
-        (0, O.jsx)(w, { text: `${P.description.$dyn(e)}`, binding: { levels: r }, classMix: J }),
+        (0, O.jsx)(w, { text: `${J.title.$dyn(e)}`, classMix: V }),
+        (0, O.jsx)("div", { className: Z, style: { backgroundImage: s } }),
+        (0, O.jsx)(w, { text: `${J.description.$dyn(e)}`, binding: { levels: r }, classMix: q }),
       ],
     });
   }),
@@ -188,13 +188,13 @@ var K = "Slide_680b9fee",
     e || (a(), u.click(), u.sound(R.sounds.bp_glide_01()));
   },
   ue = ({ className: e }) => {
-    const [a, s] = (0, y.useState)(0),
-      [r, n] = (0, y.useState)(!1),
+    const [a, s] = (0, B.useState)(0),
+      [t, i] = (0, B.useState)(!1),
       o = 0 === a,
       d = a === _e - 1;
-    (i(() => {
+    (n(() => {
       const e = () => {
-        n(!0);
+        i(!0);
       };
       return (
         window.addEventListener("resize", e),
@@ -203,36 +203,36 @@ var K = "Slide_680b9fee",
         }
       );
     }),
-      (0, y.useEffect)(
+      (0, B.useEffect)(
         () =>
-          t(() =>
+          r(() =>
             l(() => {
-              r && n(!1);
+              t && i(!1);
             }, 500),
           ),
-        [r],
+        [t],
       ));
     const _ = ce(o, () => s(a - 1)),
       c = ce(d, () => s(a + 1));
     return (
-      m(f.ARROW_LEFT, _),
-      m(f.ARROW_RIGHT, c),
+      m(g.ARROW_LEFT, _),
+      m(g.ARROW_RIGHT, c),
       (0, O.jsxs)("div", {
-        className: (0, T.default)(X, e),
+        className: (0, D.default)(X, e),
         style: { "--currentSlideIndex": a, "--transitionDuration": "500ms" },
         children: [
           (0, O.jsx)(F, {
             size: "medium",
             direction: "left",
             disabled: o,
-            className: (0, T.default)(te, ne),
+            className: (0, D.default)(te, ne),
             onClick: _,
           }),
           (0, O.jsx)(F, {
             size: "medium",
             direction: "right",
             disabled: d,
-            className: (0, T.default)(te, ie),
+            className: (0, D.default)(te, ie),
             onClick: c,
           }),
           (0, O.jsxs)("div", {
@@ -243,13 +243,13 @@ var K = "Slide_680b9fee",
                 children: [a + 1, (0, O.jsx)("div", { className: le, children: "/" }), _e],
               }),
               (0, O.jsx)("div", {
-                className: (0, T.default)(ee, r && ae),
+                className: (0, D.default)(ee, t && ae),
                 children: de.map((e, s) =>
                   (0, O.jsx)(
                     "div",
                     {
-                      className: (0, T.default)(se, s === a && re),
-                      children: (0, O.jsx)(V, { id: e }),
+                      className: (0, D.default)(se, s === a && re),
+                      children: (0, O.jsx)(P, { id: e }),
                     },
                     `slide-${s}`,
                   ),
@@ -267,8 +267,8 @@ var K = "Slide_680b9fee",
   ge = "App_buttonWrapper_bc918676",
   fe = "App_button_b6edc495",
   pe = S(function () {
-    const { controls: e } = D(),
-      { mediaSize: s } = _();
+    const { controls: e } = T(),
+      { mediaSize: r } = c();
     return (
       a(e.close),
       (0, O.jsxs)("div", {
@@ -278,9 +278,9 @@ var K = "Slide_680b9fee",
           (0, O.jsx)("div", { className: he, children: (0, O.jsx)(ue, { className: be }) }),
           (0, O.jsx)("div", {
             className: ge,
-            children: (0, O.jsx)(r, {
-              theme: r.themes.primary,
-              size: B(s),
+            children: (0, O.jsx)(s, {
+              theme: s.themes.primary,
+              size: y(r),
               className: fe,
               onClick: e.close,
               children: R.strings.comp7_light.intro.confirmButton(),
@@ -290,9 +290,9 @@ var K = "Slide_680b9fee",
       })
     );
   });
-(p("comp7_light/gui/maps/icons/backgrounds/intro_bg.dds"),
-  o(
-    (0, O.jsx)(n, {
+(f("comp7_light/gui/maps/icons/backgrounds/intro_bg.dds"),
+  i(
+    (0, O.jsx)(t, {
       children: (0, O.jsx)(k, {
         children: (0, O.jsx)(I, {
           options: { context: "model.scheduleInfo" },

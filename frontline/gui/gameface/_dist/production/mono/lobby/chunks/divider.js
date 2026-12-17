@@ -1,7 +1,7 @@
-import { uo as s, xi as a } from "./lib.js";
+import { do as s, xi as a } from "./lib.js";
 var e = "Divider_35efe770",
   i = "Divider_db17be24",
-  r = a(),
-  d = ({ className: a }) =>
-    (0, r.jsx)("div", { className: s(e, a), children: (0, r.jsx)("div", { className: i }) });
-export { d as t };
+  d = a(),
+  r = ({ className: a }) =>
+    (0, d.jsx)("div", { className: s(e, a), children: (0, d.jsx)("div", { className: i }) });
+export { r as t };

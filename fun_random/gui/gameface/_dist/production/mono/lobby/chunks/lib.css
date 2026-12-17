@@ -2781,10 +2781,6 @@ body {
 }
 .mediaMedium .ShortCounter_text_ecf2e742 {
   font-size: 18rem;
-}
-
-.ShortCounter_count_d7a74fd8 {
-  margin-right: -6rem;
 } /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
 .KeyButton_background_8a852f95,
@@ -5024,8 +5020,17 @@ body {
   right: 0;
 }
 
-.Thumb_94183346 .Thumb_content_efe659d0 {
+.Thumb_base__disabled_830942bb .Thumb_overlay_8ecbbee2 {
+  background-size: 8rem 8rem;
+  opacity: 0.16;
+  mix-blend-mode: normal;
+}
+
+.Thumb_94183346 .Thumb_content_db04f12 {
   padding: 0;
+}
+.Thumb_94183346.Thumb_base__disabled_830942bb .Thumb_content_db04f12 {
+  opacity: 0.6;
 } /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
 .Slider_hover_9553506b {

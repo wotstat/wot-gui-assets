@@ -1,83 +1,83 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
-  Ar as a,
-  Fa as r,
-  Fr as t,
-  J as s,
-  Ja as o,
-  Lr as i,
-  Pa as l,
-  fr as n,
-  go as c,
-  hi as d,
-  jt as m,
-  pr as u,
-  ti as p,
-  va as g,
-  vo as h,
+  Ft as a,
+  Pr as r,
+  Qa as t,
+  Ra as s,
+  Sa as o,
+  Vr as i,
+  Z as l,
+  _r as n,
+  ai as c,
+  gr as d,
+  xo as m,
+  yi as u,
+  yo as p,
+  za as g,
+  zr as h,
 } from "./lib.js";
 import { o as x, s as f } from "./vendor.js";
-var S = e(h()),
+var S = e(m()),
   y = (e, a) => {
     const r = e.width / e.height,
-      { width: t, height: s } = p();
+      { width: t, height: s } = c();
     return (0, S.useMemo)(
       () => (t >= s * r ? t / e.width : s >= t / r ? s / e.height : a),
       [e.height, e.width, a, s, r, t],
     );
   },
   $ = e(f()),
-  j = "VideoBackground_videoBackground_1a24cf5e",
-  b = "VideoBackground_video_102f3645",
-  N = d(),
-  v = { width: 1920, height: 1080 };
-function _({ className: e, src: a, paused: r, rotated: t = !1, onPlay: i }) {
-  const l = y(v, 1),
+  b = "VideoBackground_videoBackground_1a24cf5e",
+  j = "VideoBackground_video_102f3645",
+  N = u(),
+  _ = { width: 1920, height: 1080 };
+function k({ className: e, src: a, paused: r, rotated: s = !1, onPlay: o }) {
+  const i = y(_, 1),
     n = (0, S.useRef)(null),
     c = () => {
-      i && i();
+      o && o();
     };
   return (
     (0, S.useEffect)(() => {
       const e = n.current;
       if (e) return r ? e.pause() : e.play();
     }, [r, n]),
-    o.isLow()
+    t.isLow()
       ? null
       : (0, N.jsx)("div", {
-          className: (0, $.default)(j, e),
-          style: { transform: `scale(${l}) ${t ? "rotate(180deg)" : ""}` },
-          children: (0, N.jsx)(s, {
+          className: (0, $.default)(b, e),
+          style: { transform: `scale(${i}) ${s ? "rotate(180deg)" : ""}` },
+          children: (0, N.jsx)(l, {
             ref: n,
             onPlay: c,
             onTimeUpdate: c,
             src: a,
-            className: b,
+            className: j,
             loop: !0,
             autoplay: !0,
           }),
         })
   );
 }
-var [k, P] = u()(
+var [v, P] = n()(
     ({ observableModel: e }) => {
       const a = { root: e.object(), parallax: e.array("parallax") },
-        t = n(
+        r = d(
           () =>
             a.root.get().isParallaxEnabled
-              ? g(JSON.parse(a.parallax.get().parallaxStructure), r)
+              ? o(JSON.parse(a.parallax.get().parallaxStructure), g)
               : void 0,
-          { equals: l },
+          { equals: s },
         ),
-        s = n(() => JSON.parse(a.parallax.get().atlas), { equals: l });
-      return { ...a, computes: { parallaxStructureObj: t, atlasObj: s } };
+        t = d(() => JSON.parse(a.parallax.get().atlas), { equals: s });
+      return { ...a, computes: { parallaxStructureObj: r, atlasObj: t } };
     },
     ({ externalModel: e }) => ({
       onSlide: e.createCallback((e) => ({ slideIndex: e }), "onSlide"),
     }),
   ),
-  O = { width: 2560, height: 1440 },
-  z = "AssetItem_7cff1111",
+  z = { width: 2560, height: 1440 },
+  O = "AssetItem_7cff1111",
   w = "AssetItem_sprite_c476eaa9",
   C = "AssetItem_imgLoader_6b833910",
   L = (e, a, r, t) => {
@@ -117,11 +117,11 @@ var [k, P] = u()(
       source: { backgroundSource: `${t}${s}${r}` },
     };
   },
-  A = x(function ({ loadChecker: e, item: a }) {
+  I = x(function ({ loadChecker: e, item: a }) {
     const { model: r } = P(),
       { chunkFileExt: t, chunksAssetsPath: s } = r.parallax.get();
     return (0, N.jsxs)("div", {
-      className: z,
+      className: O,
       style: { width: `${a.width}`, height: `${a.height}`, transform: `${a.transform}` },
       children: [
         (0, N.jsx)("div", { className: w, style: L(a, r.computes.atlasObj(), t, s).style }),
@@ -134,7 +134,7 @@ var [k, P] = u()(
       ],
     });
   }),
-  I = "Assets_c481c379",
+  A = "Assets_c481c379",
   T = x(function ({ dioramaLoaded: e }) {
     const { model: a } = P(),
       r = a.computes.parallaxStructureObj(),
@@ -144,11 +144,11 @@ var [k, P] = u()(
         (s.current++, s.current >= t && (e && e(), (s.current = 0)));
       }, [e, t]);
     return (0, N.jsx)("div", {
-      className: I,
+      className: A,
       children:
         r &&
         r.map((e, a) =>
-          (0, N.jsx)(A, { item: e, loadChecker: o }, `${e.slideId}_${e.keyName}_${a}`),
+          (0, N.jsx)(I, { item: e, loadChecker: o }, `${e.slideId}_${e.keyName}_${a}`),
         ),
     });
   }),
@@ -178,17 +178,17 @@ var [k, P] = u()(
   }),
   X = "ParallaxContent_b21e1eda",
   Y = "ParallaxContent_asset_b21e1eda",
-  B = x(function ({ refParent: e, dioramaLoaded: r }) {
-    const { model: s } = P(),
-      { xTilt: o, xTiltRange: i, yTilt: l, yTiltRange: n, xSlide: c, ySlide: d } = s.parallax.get(),
-      [m] = a({ xTilt: o, xTiltRange: i, yTilt: l, yTiltRange: n }, e);
+  B = x(function ({ refParent: e, dioramaLoaded: a }) {
+    const { model: t } = P(),
+      { xTilt: s, xTiltRange: o, yTilt: i, yTiltRange: l, xSlide: n, ySlide: c } = t.parallax.get(),
+      [d] = r({ xTilt: s, xTiltRange: o, yTilt: i, yTiltRange: l }, e);
     return (0, N.jsx)(H, {
-      children: (0, N.jsx)(t.div, {
-        style: { x: m.x.to((e) => e * c), y: m.y.to((e) => e * d), rotateX: m.xR, rotateY: m.yR },
+      children: (0, N.jsx)(h.div, {
+        style: { x: d.x.to((e) => e * n), y: d.y.to((e) => e * c), rotateX: d.xR, rotateY: d.yR },
         className: X,
         children: (0, N.jsx)("div", {
           className: Y,
-          children: (0, N.jsx)(T, { dioramaLoaded: r }),
+          children: (0, N.jsx)(T, { dioramaLoaded: a }),
         }),
       }),
     });
@@ -197,62 +197,62 @@ var [k, P] = u()(
   E = "StaticBackground_preloader_ebcf28a3";
 function M({ className: e, backgroundPath: a, onLoaded: r }) {
   return (0, N.jsx)("div", {
-    className: c(W, e),
+    className: p(W, e),
     style: { backgroundImage: `url(${a})` },
     children: r && (0, N.jsx)("img", { className: E, onLoad: r, onError: r, src: a, alt: a }),
   });
 }
-var J = "ParallaxApp_a1dd5662",
-  F = "ParallaxApp_blackScreen_29b0a65d",
-  q = "ParallaxApp_contentScale_a9de6486",
-  V = "ParallaxApp_content_f4307e0d",
-  U = x(function ({ refParent: e, backgroundPath: a, slideIndex: r, onLoadCompleted: s }) {
-    const { model: o, controls: l } = P(),
-      n = y(O, 1),
-      [c, d] = i(() => ({ from: { opacity: 1 } })),
-      m = (0, S.useCallback)(() => {
-        d.start({
+var V = "ParallaxApp_a1dd5662",
+  q = "ParallaxApp_blackScreen_29b0a65d",
+  F = "ParallaxApp_contentScale_a9de6486",
+  J = "ParallaxApp_content_f4307e0d",
+  Q = x(function ({ refParent: e, backgroundPath: a, slideIndex: r, onLoadCompleted: t }) {
+    const { model: s, controls: o } = P(),
+      l = y(z, 1),
+      [n, c] = i(() => ({ from: { opacity: 1 } })),
+      d = (0, S.useCallback)(() => {
+        c.start({
           from: { opacity: 1 },
           to: { opacity: 0 },
           config: { duration: 100 },
-          onStart: s,
+          onStart: t,
         });
-      }, [d, s]);
+      }, [c, t]);
     return (
       (0, S.useEffect)(() => {
-        (l.onSlide(r),
-          d.set({ opacity: 1 }),
-          d.start({
+        (o.onSlide(r),
+          c.set({ opacity: 1 }),
+          c.start({
             from: { opacity: 1 },
             to: { opacity: 0 },
             delay: 1e3,
             config: { duration: 100 },
-            onRest: s,
+            onRest: t,
           }));
-      }, [d, l, s, r]),
+      }, [c, o, t, r]),
       (0, N.jsxs)("div", {
-        className: J,
+        className: V,
         children: [
           (0, N.jsx)("div", {
-            className: q,
-            style: { transform: `translate(-50%, -50%) scale(${n})` },
-            children: o.root.get().isParallaxEnabled
-              ? (0, N.jsx)(B, { dioramaLoaded: m, refParent: e })
-              : (0, N.jsx)(M, { className: V, backgroundPath: a, onLoaded: m }),
+            className: F,
+            style: { transform: `translate(-50%, -50%) scale(${l})` },
+            children: s.root.get().isParallaxEnabled
+              ? (0, N.jsx)(B, { dioramaLoaded: d, refParent: e })
+              : (0, N.jsx)(M, { className: J, backgroundPath: a, onLoaded: d }),
           }),
-          (0, N.jsx)(t.div, { className: F, style: c }),
+          (0, N.jsx)(h.div, { className: q, style: n }),
         ],
       })
     );
   }),
-  D = S.memo(function (e) {
-    const a = R.aliases.last_stand.shared.Parallax("resId");
-    return (0, N.jsx)(m, {
-      id: a,
-      children: (0, N.jsx)(k, {
-        options: (0, S.useMemo)(() => ({ rootId: a }), [a]),
-        children: (0, N.jsx)(U, { ...e }),
+  U = S.memo(function (e) {
+    const r = R.aliases.last_stand.shared.Parallax("resId");
+    return (0, N.jsx)(a, {
+      id: r,
+      children: (0, N.jsx)(v, {
+        options: (0, S.useMemo)(() => ({ rootId: r }), [r]),
+        children: (0, N.jsx)(Q, { ...e }),
       }),
     });
   });
-export { _ as n, D as t };
+export { k as n, U as t };

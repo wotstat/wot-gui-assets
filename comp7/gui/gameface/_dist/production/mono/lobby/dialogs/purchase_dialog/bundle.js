@@ -1,54 +1,54 @@
 import { r as e } from "../../chunks/rolldown-runtime.js";
 import {
   Bo as a,
-  C as s,
-  Cs as r,
-  Da as t,
-  Es as n,
-  F as c,
-  Fa as i,
-  Gi as o,
-  Ho as l,
-  Hr as d,
-  Ht as u,
-  Ji as _,
-  Ka as m,
-  M as h,
-  Ma as p,
-  Mi as x,
-  Mr as f,
-  Na as y,
-  Ni as b,
-  O as v,
-  Qi as g,
-  Qo as C,
-  Rr as j,
-  T as N,
-  Ti as I,
-  Zt as w,
+  Da as s,
+  Ds as r,
+  Er as t,
+  Fa as n,
+  Gi as c,
+  Ho as i,
+  Hr as o,
+  Ji as l,
+  Ka as d,
+  Ma as u,
+  Mi as _,
+  Mr as m,
+  Na as h,
+  Ni as p,
+  Or as x,
+  Pr as f,
+  Qi as y,
+  Qo as b,
+  Qr as v,
+  Rr as g,
+  Ss as C,
+  Ti as j,
+  Wr as N,
+  Xr as I,
+  Yr as w,
   _i as P,
-  cr as A,
-  fi as H,
-  gi as S,
-  hi as k,
-  ka as E,
-  kr as T,
-  nn as W,
-  q as M,
-  tn as V,
-  wt as O,
-  xs as z,
-  y as D,
-  yo as B,
+  ci as A,
+  di as H,
+  fi as S,
+  gi as k,
+  hi as E,
+  ii as W,
+  ka as T,
+  kr as M,
+  li as V,
+  si as O,
+  ws as z,
+  yo as D,
+  zr as B,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
 import { a as U, i as L } from "../../chunks/vendor.js";
-/* empty css                  */ import { t as $ } from "../../chunks/get_button_size.js";
-import { n as F, t as Q } from "../../chunks/vehicle_name.js";
+import { n as $, t as Q } from "../../chunks/close_button.js";
+import { r as F, t as G } from "../../chunks/quoted_locale.js";
 import { t as q } from "../../chunks/get_comp7_reward.js";
-import { r as G, t as K } from "../../chunks/quoted_locale.js";
-import { n as X, t as J } from "../../chunks/close_button.js";
-var Z = (function (e) {
+import { t as K } from "../../chunks/get_button_size.js";
+import { n as X, t as J } from "../../chunks/vehicle_name.js";
+/* empty css                  */ var Y = (function (e) {
     return (
       (e[(e.Confirmation = 0)] = "Confirmation"),
       (e[(e.FlyBy = 1)] = "FlyBy"),
@@ -57,25 +57,25 @@ var Z = (function (e) {
       e
     );
   })({}),
-  Y = e(r(), 1),
-  ee = [G.Vehicle, G.Style3d],
-  ae = [Z.Confirmation, Z.Congratulation],
+  Z = e(z(), 1),
+  ee = [F.Vehicle, F.Style3d],
+  ae = [Y.Confirmation, Y.Congratulation],
   [se, re] = P()(
     ({ observableModel: e }) => {
       const s = { root: e.object(), product: e.array("product") },
-        r = S(
+        r = k(
           () => {
-            const e = B(s.product.get(), 0);
+            const e = D(s.product.get(), 0);
             if (!e) throw new Error("product with index 0 is not found");
             return e;
           },
           { equals: a },
         ),
-        t = S(() => r().price.discountValue > 0),
-        n = S(() => ee.includes(r().type) && ae.includes(s.root.get().pageState)),
-        c = S(() => r().type === G.Reward && s.root.get().pageState !== Z.Error),
-        i = S(() =>
-          r().type === G.Reward && s.root.get().pageState === Z.Congratulation ? 1300 : 300,
+        t = k(() => r().price.discountValue > 0),
+        n = k(() => ee.includes(r().type) && ae.includes(s.root.get().pageState)),
+        c = k(() => r().type === F.Reward && s.root.get().pageState !== Y.Error),
+        i = k(() =>
+          r().type === F.Reward && s.root.get().pageState === Y.Congratulation ? 1300 : 300,
         );
       return {
         ...s,
@@ -101,17 +101,17 @@ var Z = (function (e) {
       ),
     }),
   ),
-  te = e(L(), 1),
+  te = e(U(), 1),
   ne = "Highlight_bae8c620",
   ce = "Highlight_rays_a61afd52",
   ie = "Highlight_4b27c1b2",
-  oe = e(y(), 1),
+  oe = e(h(), 1),
   le = ({ className: e }) =>
     (0, oe.jsxs)("div", {
       className: (0, te.default)(ne, e),
       children: [
         (0, oe.jsx)("div", { className: ce }),
-        (0, oe.jsx)(c, {
+        (0, oe.jsx)(w, {
           className: (0, te.default)(ie),
           src: String(R.videos.comp7.$dyn("godRaysNew_1600x1600")),
           autoplay: !0,
@@ -125,27 +125,27 @@ var Z = (function (e) {
   me = "AnimatedReward_reward_57bfc05b",
   he = "AnimatedReward_reward__success_7efcba6",
   pe = { from: { opacity: 0 }, to: { opacity: 1 }, delay: 300, config: { duration: 300 } },
-  xe = U(({ className: e }) => {
+  xe = L(({ className: e }) => {
     const { model: a } = re(),
       { pageState: s } = a.root.get(),
       r = a.computes.product();
-    if (r.type !== G.Reward) throw new Error("unexpected usage of AnimatedReward component");
-    const { mediaSize: t } = p(),
-      n = t >= i.Medium ? h.S600x450 : h.S400x300,
-      c = _(pe),
-      l = s === Z.Congratulation;
+    if (r.type !== F.Reward) throw new Error("unexpected usage of AnimatedReward component");
+    const { mediaSize: t } = u(),
+      i = t >= n.Medium ? O.S600x450 : O.S400x300,
+      o = l(pe),
+      d = s === Y.Congratulation;
     return (
-      (0, Y.useEffect)(() => {
-        s === Z.Congratulation && C.sound(R.sounds.comp_7_shop_purchase_module());
+      (0, Z.useEffect)(() => {
+        s === Y.Congratulation && b.sound(R.sounds.comp_7_shop_purchase_module());
       }, [s, r.type]),
-      (0, oe.jsxs)(o.div, {
-        style: c,
+      (0, oe.jsxs)(c.div, {
+        style: o,
         className: (0, te.default)(de, e),
         children: [
-          (0, oe.jsx)(le, { className: (0, te.default)(ue, l && _e) }),
-          (0, oe.jsx)(v, {
-            className: (0, te.default)(me, l && he),
-            ...q({ reward: r.reward, size: n }),
+          (0, oe.jsx)(le, { className: (0, te.default)(ue, d && _e) }),
+          (0, oe.jsx)(I, {
+            className: (0, te.default)(me, d && he),
+            ...q({ reward: r.reward, size: i }),
           }),
         ],
       })
@@ -156,7 +156,7 @@ var Z = (function (e) {
       const a = { currencies: e.dict("currencies") };
       return {
         ...a,
-        list: k.shallow((e) =>
+        list: E.shallow((e) =>
           Array.from(a.currencies.keys.values()).sort((a, s) => {
             const r = e.indexOf(a),
               t = e.indexOf(s),
@@ -182,49 +182,49 @@ var Z = (function (e) {
   Ae = "Hint_hintTitle_135a3ed",
   Re = "Hint_discountValue__withHint_e7bbe38f";
 function He({ classNames: e }) {
-  const a = n.resolve("strings");
+  const a = r.resolve("strings");
   return (0, oe.jsxs)("div", {
-    className: z(Ce, e?.onlyDiscount),
+    className: C(Ce, e?.onlyDiscount),
     children: [
-      (0, oe.jsx)("div", { className: z(ve, e?.discountBackground) }),
-      (0, oe.jsx)(s.Root, {
-        children: (0, oe.jsx)(s.Value, {
+      (0, oe.jsx)("div", { className: C(ve, e?.discountBackground) }),
+      (0, oe.jsx)(x.Root, {
+        children: (0, oe.jsx)(x.Value, {
           value: a.readOrEmpty("common.common.percent"),
-          classNames: { valueContainer: z(ge, e?.discount), value: z(Ie, e?.discountValue) },
+          classNames: { valueContainer: C(ge, e?.discount), value: C(Ie, e?.discountValue) },
         }),
       }),
     ],
   });
 }
 function Se({ type: e, classNames: a }) {
-  const s = n.resolve("intl"),
-    r = n.resolve("strings");
+  const s = r.resolve("intl"),
+    t = r.resolve("strings");
   return (0, oe.jsx)("div", {
-    className: z(Pe, Ne, a?.hintText, a?.onlyHintText),
-    children: (0, oe.jsx)(D, {
+    className: C(Pe, Ne, a?.hintText, a?.onlyHintText),
+    children: (0, oe.jsx)(m, {
       classNames: a?.textGradient,
       children: (0, oe.jsx)("div", {
-        className: z(Ae, a?.hintTitle),
-        children: s.toUpperCase(r.readOrEmpty(`menu.headerButtons.btnLabel.${e}`)),
+        className: C(Ae, a?.hintTitle),
+        children: s.toUpperCase(t.readOrEmpty(`menu.headerButtons.btnLabel.${e}`)),
       }),
     }),
   });
 }
 function ke({ classNames: e, type: a }) {
-  const r = n.resolve("intl"),
-    t = n.resolve("strings");
+  const s = r.resolve("intl"),
+    t = r.resolve("strings");
   return (0, oe.jsxs)("div", {
-    className: z(je, e?.discountWithHintText),
+    className: C(je, e?.discountWithHintText),
     children: [
-      (0, oe.jsx)("div", { className: z(ve, e?.discountBackground) }),
+      (0, oe.jsx)("div", { className: C(ve, e?.discountBackground) }),
       (0, oe.jsx)("div", {
-        className: z(we, e?.discountHintTitle),
-        children: r.toUpperCase(t.readOrEmpty(`menu.headerButtons.btnLabel.${a}`)),
+        className: C(we, e?.discountHintTitle),
+        children: s.toUpperCase(t.readOrEmpty(`menu.headerButtons.btnLabel.${a}`)),
       }),
-      (0, oe.jsx)(s.Root, {
-        children: (0, oe.jsx)(s.Value, {
+      (0, oe.jsx)(x.Root, {
+        children: (0, oe.jsx)(x.Value, {
           value: t.readOrEmpty("common.common.percent"),
-          classNames: { valueContainer: z(ge, e?.discount), value: z(Ie, Re, e?.discountValue) },
+          classNames: { valueContainer: C(ge, e?.discount), value: C(Ie, Re, e?.discountValue) },
         }),
       }),
     ],
@@ -232,7 +232,7 @@ function ke({ classNames: e, type: a }) {
 }
 function Ee({ classNames: e, type: a }) {
   return (0, oe.jsxs)("div", {
-    className: z(be, e?.base),
+    className: C(be, e?.base),
     children: [
       (0, oe.jsx)(He, {
         classNames: {
@@ -254,7 +254,7 @@ function Ee({ classNames: e, type: a }) {
     ],
   });
 }
-var Te = {
+var We = {
     base: "Currency_92022680",
     hintWrapper: "Currency_hintWrapper_530465b9",
     base__interactive: "Currency_base__interactive_52396ddd",
@@ -287,92 +287,92 @@ var Te = {
     blink: "Currency_blink_271064ec",
     slideUpIn: "Currency_slideUpIn_271064ec",
   },
-  We = 1e6,
+  Te = 1e6,
   Me = 1e5;
-function Ve({ wgMoneyAvailable: e, value: a, type: s, classNames: r }) {
-  const c = (0, Y.useRef)(null),
-    i = n.resolve("intl"),
-    o = n.resolve("strings"),
-    l = t(
+function Ve({ wgMoneyAvailable: e, value: a, type: t, classNames: n }) {
+  const c = (0, Z.useRef)(null),
+    i = r.resolve("intl"),
+    o = r.resolve("strings"),
+    l = s(
       {
         displayValue: () =>
-          a >= We
-            ? { abbreviated: !0, value: m(a, Me, "floor") / We }
+          a >= Te
+            ? { abbreviated: !0, value: d(a, Me, "floor") / Te }
             : { abbreviated: !1, value: a },
       },
       {
         medium: {
           displayValue: () =>
             a >= 1e7
-              ? { abbreviated: !0, value: m(a, Me, "floor") / We }
+              ? { abbreviated: !0, value: d(a, Me, "floor") / Te }
               : { abbreviated: !1, value: a },
         },
         large: {
           displayValue: () =>
             a >= 1e8
-              ? { abbreviated: !0, value: m(a, Me, "floor") / We }
+              ? { abbreviated: !0, value: d(a, Me, "floor") / Te }
               : { value: a, abbreviated: !1 },
         },
       },
     );
   if (!1 === e)
     return (0, oe.jsxs)("div", {
-      className: z(Te.value, Te.value__unavailable, r?.value),
+      className: C(We.value, We.value__unavailable, n?.value),
       children: [
         (0, oe.jsx)("div", {
-          className: Te.dash,
+          className: We.dash,
           children: o.readOrEmpty("common.common.semi_dash"),
         }),
         (0, oe.jsx)("div", {
-          className: Te.dash,
+          className: We.dash,
           children: o.readOrEmpty("common.common.semi_dash"),
         }),
       ],
     });
-  const d = l.displayValue();
+  const u = l.displayValue();
   return (0, oe.jsx)("div", {
     ref: c,
-    className: z(Te.value, r?.base),
-    children: d.abbreviated
-      ? (0, oe.jsx)(A, {
+    className: C(We.value, n?.base),
+    children: u.abbreviated
+      ? (0, oe.jsx)(M, {
           path: "menu.hangar_header.million",
-          params: { value: d.value },
+          params: { value: u.value },
           brackets: { start: "%(", end: ")s" },
-          className: z(Te.formattedValue, r?.formattedValue),
+          className: C(We.formattedValue, n?.formattedValue),
         })
-      : i.formatNumber(s === W.gold ? "gold" : "integral", d.value),
+      : i.formatNumber(t === B.gold ? "gold" : "integral", u.value),
   });
 }
-var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
+var Oe = L(function ({ currency: e, type: a, className: t, classNames: n }) {
     const { controls: c } = ye(),
-      i = I(),
+      i = j(),
       o = "AVAILABLE" === e.status,
-      l = (function (e, a, s, r) {
-        const t = n.resolve("strings"),
-          c = x({
-            header: t.readOrEmpty(`tooltips.header.buttons.${e}.header`),
-            body: t.readOrEmpty(`tooltips.header.buttons.${e}.body`),
+      l = (function (e, a, s, t) {
+        const n = r.resolve("strings"),
+          c = _({
+            header: n.readOrEmpty(`tooltips.header.buttons.${e}.header`),
+            body: n.readOrEmpty(`tooltips.header.buttons.${e}.body`),
           }),
-          i = (0, Y.useMemo)(() => ({ disabled: "string" != typeof s || "" === s }), [s]),
-          o = b(
+          i = (0, Z.useMemo)(() => ({ disabled: "string" != typeof s || "" === s }), [s]),
+          o = p(
             s,
-            (0, Y.useMemo)(() => [r], [r]),
+            (0, Z.useMemo)(() => [t], [t]),
             i,
           );
         return !1 === a ? c : o;
       })(a, o, e.tooltipType, e.value),
-      d = E(
-        t({ size: V.extraSmall }, { large: { size: V.small }, extraLarge: { size: V.medium } })
+      d = T(
+        s({ size: g.extraSmall }, { large: { size: g.small }, extraLarge: { size: g.medium } })
           .size,
-        V.small,
+        g.small,
       );
     return (0, oe.jsxs)("div", {
       ...l,
-      className: z(
-        Te.base,
-        o ? Te.base__interactive : Te.base__nonInteractive,
-        e.discount > 0 && Te.base__discount,
-        s,
+      className: C(
+        We.base,
+        o ? We.base__interactive : We.base__nonInteractive,
+        e.discount > 0 && We.base__discount,
+        t,
       ),
       onMouseEnter: function (e) {
         (i.play("mouse-enter", { target: "WalletCurrency", original: e }), l.onMouseEnter(e));
@@ -383,10 +383,10 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
       },
       children: [
         (0, oe.jsx)("div", {
-          className: z(Te.currencyWrapper, r?.currencyWrapper),
-          children: (0, oe.jsx)(w, {
+          className: C(We.currencyWrapper, n?.currencyWrapper),
+          children: (0, oe.jsx)(f, {
             reverse: !0,
-            classNames: { ...r?.currency, icon: z(Te.currencyIcon, r?.currency?.icon) },
+            classNames: { ...n?.currency, icon: C(We.currencyIcon, n?.currency?.icon) },
             type: a,
             size: d,
             "data-test-id": a,
@@ -394,56 +394,56 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
               wgMoneyAvailable: o,
               value: e.value,
               type: a,
-              classNames: r?.currencyValue,
+              classNames: n?.currencyValue,
             }),
           }),
         }),
         o &&
           (0, oe.jsx)("div", {
-            className: z(Te.hintWrapper, r?.hintWrapper),
+            className: C(We.hintWrapper, n?.hintWrapper),
             children: (0, oe.jsx)(Ee, {
               type: a,
               classNames: {
-                ...r?.hint,
-                discountWithHintText: z(Te.discountWithHintText, r?.hint?.discountWithHintText),
-                onlyDiscount: z(Te.onlyDiscount, r?.hint?.onlyDiscount),
-                onlyHintText: z(Te.onlyHintText, r?.hint?.onlyHintText),
-                base: z(Te.hint, r?.hint?.base),
-                textGradient: { text: Te.text, textOverlay: z(Te.text, Te.text__overlay) },
+                ...n?.hint,
+                discountWithHintText: C(We.discountWithHintText, n?.hint?.discountWithHintText),
+                onlyDiscount: C(We.onlyDiscount, n?.hint?.onlyDiscount),
+                onlyHintText: C(We.onlyHintText, n?.hint?.onlyHintText),
+                base: C(We.hint, n?.hint?.base),
+                textGradient: { text: We.text, textOverlay: C(We.text, We.text__overlay) },
               },
             }),
           }),
       ],
     });
   }),
-  ze = U(function (e) {
+  ze = L(function (e) {
     const a = ye().model.currencies.get(e.type);
     return a
       ? (0, oe.jsx)(Oe, { ...e, currency: a })
       : (console.error(`Currency with type ${e.type} is not defined`), null);
   }),
   De = "Wallet_fc600169",
-  Be = [W.crystal, W.gold, W.credits],
-  Ue = U(function ({ className: e, classNames: a, currenciesOrder: s = Be }) {
+  Be = [B.crystal, B.gold, B.credits],
+  Ue = L(function ({ className: e, classNames: a, currenciesOrder: s = Be }) {
     const { model: r } = ye(),
       t = r.list(s);
     return (0, oe.jsx)("div", {
       "data-name": "Wallet",
-      className: z(De, e),
+      className: C(De, e),
       children: t.map((e) => (0, oe.jsx)(ze, { type: e, classNames: a }, e)),
     });
   }),
-  Le = (0, Y.memo)(({ className: e, classNames: a, currenciesOrder: s, ...r }) =>
+  Le = (0, Z.memo)(({ className: e, classNames: a, currenciesOrder: s, ...r }) =>
     (0, oe.jsx)(fe, {
       ...r,
       children: (0, oe.jsx)(Ue, { className: e, classNames: a, currenciesOrder: s }),
     }),
   ),
   $e = "CurrentBalance_c7674c4d",
-  Fe = n.resolve("aliases"),
-  Qe = U(({ className: e }) => {
-    const a = (0, Y.useMemo)(
-      () => ({ rootId: Fe.read((e) => e.lobby_header.default.Wallet("resId")) }),
+  Qe = r.resolve("aliases"),
+  Fe = L(({ className: e }) => {
+    const a = (0, Z.useMemo)(
+      () => ({ rootId: Qe.read((e) => e.lobby_header.default.Wallet("resId")) }),
       [],
     );
     return (0, oe.jsx)("div", {
@@ -451,16 +451,16 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
       children: (0, oe.jsx)(Le, { options: a }),
     });
   }),
-  qe = "Content_subtitle_6f1a94",
-  Ge = "Content_wrapper_a688e273",
-  Ke = (e) => (e >= i.Large ? F.x64 : F.x48),
-  Xe = U(() => {
+  Ge = "Content_subtitle_6f1a94",
+  qe = "Content_wrapper_a688e273",
+  Ke = (e) => (e >= n.Large ? X.x64 : X.x48),
+  Xe = L(() => {
     const { model: e } = re(),
       a = e.computes.product(),
-      { mediaSize: s } = p();
+      { mediaSize: s } = u();
     switch (a.type) {
-      case G.Vehicle:
-        return (0, oe.jsx)(Q, {
+      case F.Vehicle:
+        return (0, oe.jsx)(J, {
           name: a.vehicleInfo.name,
           type: a.vehicleInfo.type,
           tier: a.vehicleInfo.tier,
@@ -469,48 +469,48 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
           role: a.vehicleInfo.roleKey,
           tooltipArgs: { tooltipId: "shopVehicle", vehicleCD: a.vehicleInfo.vehicleCD },
           size: Ke(s),
-          className: qe,
-        });
-      case G.Style3d:
-        return (0, oe.jsx)(f, {
-          text: R.strings.comp7_ext.purchase.success.style3d(),
-          binding: { name: (0, oe.jsx)(K, { name: a.name }), vehicleName: a.vehicleInfo.name },
-          classMix: qe,
-        });
-      case G.Reward:
-        return (0, oe.jsx)("div", {
           className: Ge,
-          children: (0, oe.jsx)("div", { className: qe, children: a.reward.label }),
+        });
+      case F.Style3d:
+        return (0, oe.jsx)(o, {
+          text: R.strings.comp7_ext.purchase.success.style3d(),
+          binding: { name: (0, oe.jsx)(G, { name: a.name }), vehicleName: a.vehicleInfo.name },
+          classMix: Ge,
+        });
+      case F.Reward:
+        return (0, oe.jsx)("div", {
+          className: qe,
+          children: (0, oe.jsx)("div", { className: Ge, children: a.reward.label }),
         });
       default:
         return (console.error(`Unreachable product type ${a.type}`), null);
     }
   }),
   Je = "Congratulation_d16d6f64",
-  Ze = "Congratulation_heading_94951bd9",
-  Ye = "Congratulation_footer_f519b4d4",
+  Ye = "Congratulation_heading_94951bd9",
+  Ze = "Congratulation_footer_f519b4d4",
   ea = "Congratulation_timer_85938cbe",
   aa = "Congratulation_description_e5fb3e08",
   sa = "Congratulation_balance_7e36c12f",
   ra = "Congratulation_separator_8e19ddae",
   ta = "Congratulation_buttonWrapper_5adec04e",
   na = "Congratulation_button_e12951cf",
-  ca = U(() => {
+  ca = L(() => {
     const { controls: e } = re(),
-      { mediaSize: a } = p();
+      { mediaSize: a } = u();
     return (0, oe.jsxs)("div", {
       className: Je,
       children: [
-        (0, oe.jsx)(Qe, { className: sa }),
+        (0, oe.jsx)(Fe, { className: sa }),
         (0, oe.jsx)("div", {
-          className: (0, te.default)(X.heading, Ze),
+          className: (0, te.default)($.heading, Ye),
           children: R.strings.comp7_ext.purchase.success.heading(),
         }),
         (0, oe.jsx)(Xe, {}),
         (0, oe.jsxs)("div", {
-          className: Ye,
+          className: Ze,
           children: [
-            (0, oe.jsx)(f, {
+            (0, oe.jsx)(o, {
               text: R.strings.comp7_ext.purchase.success.receiving(),
               binding: { icon: (0, oe.jsx)("div", { className: ea }) },
               classMix: aa,
@@ -518,11 +518,11 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
             (0, oe.jsx)("div", { className: ra }),
             (0, oe.jsx)("div", {
               className: ta,
-              children: (0, oe.jsx)(j, {
-                theme: j.themes.primary,
-                size: $(a),
+              children: (0, oe.jsx)(N, {
+                theme: N.themes.primary,
+                size: K(a),
                 onClick: () => {
-                  (C.sound(R.sounds.comp_7_shop_purchase_done()), e.close());
+                  (b.sound(R.sounds.comp_7_shop_purchase_done()), e.close());
                 },
                 className: na,
                 children: R.strings.comp7_ext.purchase.affirmative(),
@@ -540,25 +540,25 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
   ua = "Error_description_c7261d2",
   _a = "Error_separator_4410b8aa",
   ma = "Error_button_58182876",
-  ha = U(() => {
+  ha = L(() => {
     const { controls: e } = re(),
-      { mediaSize: a } = p();
+      { mediaSize: a } = u();
     return (0, oe.jsx)("div", {
       className: ia,
       children: (0, oe.jsxs)("div", {
         className: oa,
         children: [
           (0, oe.jsx)("div", { className: la }),
-          (0, oe.jsx)(f, { text: R.strings.comp7_ext.purchase.error.title(), classMix: da }),
-          (0, oe.jsx)(f, { text: R.strings.comp7_ext.purchase.error.description(), classMix: ua }),
+          (0, oe.jsx)(o, { text: R.strings.comp7_ext.purchase.error.title(), classMix: da }),
+          (0, oe.jsx)(o, { text: R.strings.comp7_ext.purchase.error.description(), classMix: ua }),
           (0, oe.jsx)("div", { className: _a }),
           (0, oe.jsx)("div", {
             className: ma,
-            children: (0, oe.jsx)(j, {
-              theme: j.themes.secondary,
-              size: $(a),
+            children: (0, oe.jsx)(N, {
+              theme: N.themes.secondary,
+              size: K(a),
               onClick: () => {
-                (C.sound(R.sounds.comp_7_shop_purchase_done()), e.close());
+                (b.sound(R.sounds.comp_7_shop_purchase_done()), e.close());
               },
               children: R.strings.comp7_ext.purchase.affirmative(),
             }),
@@ -572,17 +572,17 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
   fa = "Content_subtitle_8cf5417d",
   ya = "Content_style3dSubtitle_b8c34c03",
   ba = "Content_style3dVehicleName_2841a0a6",
-  va = U(() => {
+  va = L(() => {
     const { model: e } = re(),
       a = e.computes.product();
     switch (a.type) {
-      case G.Vehicle:
+      case F.Vehicle:
         return (0, oe.jsxs)(oe.Fragment, {
           children: [
-            (0, oe.jsx)(f, {
+            (0, oe.jsx)(o, {
               text: R.strings.comp7_ext.purchase.title.vehicle(),
               binding: {
-                name: (0, oe.jsx)(Q, {
+                name: (0, oe.jsx)(J, {
                   name: a.vehicleInfo.name,
                   type: a.vehicleInfo.type,
                   tier: a.vehicleInfo.tier,
@@ -590,40 +590,40 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
                   vehicleCD: a.vehicleInfo.vehicleCD,
                   tooltipArgs: { tooltipId: "shopVehicle", vehicleCD: a.vehicleInfo.vehicleCD },
                   isPremium: a.vehicleInfo.isPremium,
-                  size: F.x64,
+                  size: X.x64,
                   className: pa,
                 }),
               },
               classMix: pa,
             }),
-            a.description && (0, oe.jsx)(T, { text: a.description, classMix: fa }),
+            a.description && (0, oe.jsx)(t, { text: a.description, classMix: fa }),
           ],
         });
-      case G.Style3d:
+      case F.Style3d:
         return (0, oe.jsxs)(oe.Fragment, {
           children: [
-            (0, oe.jsx)(f, {
+            (0, oe.jsx)(o, {
               text: R.strings.comp7_ext.purchase.title.style3d(),
-              binding: { name: (0, oe.jsx)(K, { name: a.name }) },
+              binding: { name: (0, oe.jsx)(G, { name: a.name }) },
               classMix: pa,
             }),
-            (0, oe.jsx)(f, {
+            (0, oe.jsx)(o, {
               classMix: ya,
               text: R.strings.comp7_ext.forVehicle(),
               binding: {
-                vehicleName: (0, oe.jsx)(Q, {
+                vehicleName: (0, oe.jsx)(J, {
                   name: a.vehicleInfo.name,
                   type: a.vehicleInfo.type,
                   tier: a.vehicleInfo.tier,
                   isPremium: a.vehicleInfo.isPremium,
-                  size: F.x48,
+                  size: X.x48,
                   className: ba,
                 }),
               },
             }),
           ],
         });
-      case G.Reward:
+      case F.Reward:
         return (0, oe.jsx)("div", { className: (0, te.default)(pa, xa), children: a.reward.label });
       default:
         return (console.error(`Unreachable product type ${a.type}`), null);
@@ -666,25 +666,25 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
     blink: "PurchaseConfirm_blink_8bdc2658",
     slideUpIn: "PurchaseConfirm_slideUpIn_8bdc2658",
   },
-  Ca = U(() => {
+  Ca = L(() => {
     const { model: e, controls: a } = re(),
-      { mediaSize: s } = p(),
+      { mediaSize: s } = u(),
       { hasSuitableVehicle: r } = e.root.get(),
       t = e.computes.product(),
       n = e.computes.hasDiscount(),
-      c = $(s);
+      c = K(s);
     return (0, oe.jsxs)("div", {
-      className: (0, te.default)(ga.base, t.type === G.Reward && ga.base__reward),
+      className: (0, te.default)(ga.base, t.type === F.Reward && ga.base__reward),
       children: [
-        (0, oe.jsx)(Qe, { className: ga.balance }),
+        (0, oe.jsx)(Fe, { className: ga.balance }),
         (0, oe.jsxs)("div", {
           className: ga.content,
           children: [
             (0, oe.jsx)(va, {}),
             (0, oe.jsx)("div", { className: ga.separator }),
-            t.type === G.Style3d &&
+            t.type === F.Style3d &&
               !r &&
-              (0, oe.jsx)(f, {
+              (0, oe.jsx)(o, {
                 text: R.strings.comp7_ext.purchase.noSuitableVehicle(),
                 classMix: ga.alert,
                 binding: { alertIcon: (0, oe.jsx)("div", { className: ga.alertIcon }) },
@@ -700,14 +700,14 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
                   (0, oe.jsxs)("div", {
                     className: (0, te.default)(ga.discount, ga[`discount__${t.price.name}`]),
                     children: [
-                      (0, oe.jsx)(M, { value: t.price.value }),
+                      (0, oe.jsx)(W, { value: t.price.value }),
                       (0, oe.jsx)("div", { className: ga.discountLine }),
                     ],
                   }),
-                (0, oe.jsx)(w, {
+                (0, oe.jsx)(f, {
                   type: t.price.name,
                   enough: t.price.isEnough,
-                  size: w.sizes.small,
+                  size: f.sizes.small,
                   reverse: !0,
                   classNames: { base: ga.currency },
                   children: n ? t.price.discountValue : t.price.value,
@@ -717,19 +717,19 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
             (0, oe.jsxs)("div", {
               className: ga.buttons,
               children: [
-                (0, oe.jsx)(u, {
+                (0, oe.jsx)(v, {
                   isEnabled: !t.price.isEnough,
                   body: R.strings.comp7_ext.products.message.notEnough(),
                   children: (0, oe.jsx)("div", {
                     className: ga.buttonWrapper,
-                    children: (0, oe.jsx)(j, {
-                      theme: j.themes.primary,
+                    children: (0, oe.jsx)(N, {
+                      theme: N.themes.primary,
                       size: c,
                       onMouseEnter: () => {
-                        t.price.isEnough && C.highlight();
+                        t.price.isEnough && b.highlight();
                       },
                       onClick: () => {
-                        t.price.isEnough && (C.click(), a.confirm());
+                        t.price.isEnough && (b.click(), a.confirm());
                       },
                       silent: !0,
                       disabled: !t.price.isEnough,
@@ -740,8 +740,8 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
                 }),
                 (0, oe.jsx)("div", {
                   className: ga.buttonWrapper,
-                  children: (0, oe.jsx)(j, {
-                    theme: j.themes.secondary,
+                  children: (0, oe.jsx)(N, {
+                    theme: N.themes.secondary,
                     size: c,
                     onClick: a.close,
                     className: ga.button,
@@ -762,15 +762,15 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
   Pa = "App_close_3178228e",
   Aa = "App_waiting_a67312c1",
   Ra = {
-    [Z.Confirmation]: Ca,
-    [Z.FlyBy]: () => (0, oe.jsx)("div", {}),
-    [Z.Congratulation]: ca,
-    [Z.Error]: ha,
+    [Y.Confirmation]: Ca,
+    [Y.FlyBy]: () => (0, oe.jsx)("div", {}),
+    [Y.Congratulation]: ca,
+    [Y.Error]: ha,
   },
-  Ha = U(() => {
+  Ha = L(() => {
     const { model: e, controls: a } = re(),
       { pageState: s, isPurchaseProcessing: r } = e.root.get(),
-      t = g(s, {
+      t = y(s, {
         from: { opacity: 0 },
         enter: { opacity: 1, delay: e.computes.pageStateTransitionDelay() },
         leave: { opacity: 0 },
@@ -782,7 +782,7 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
         e.computes.isCameraRotationAvailable() &&
           (0, oe.jsx)("div", {
             className: Ia,
-            children: (0, oe.jsx)(N, {
+            children: (0, oe.jsx)(V, {
               moveSpace: a.moveSpace,
               onMouseOver3dScene: a.mouseOver3dScene,
             }),
@@ -791,16 +791,16 @@ var Oe = U(function ({ currency: e, type: a, className: s, classNames: r }) {
         t((e, a) => {
           const s = Ra[a];
           return s
-            ? (0, oe.jsx)(o.div, { style: e, className: wa, children: (0, oe.jsx)(s, {}) })
+            ? (0, oe.jsx)(c.div, { style: e, className: wa, children: (0, oe.jsx)(s, {}) })
             : (console.error("Unreachable code: PurchaseDialog/App.tsx"), null);
         }),
-        (0, oe.jsx)(J, { onClick: r ? l : a.close, className: Pa }),
+        (0, oe.jsx)(Q, { onClick: r ? i : a.close, className: Pa }),
         r &&
           (0, oe.jsx)("div", {
             className: Aa,
-            children: (0, oe.jsx)(O, { message: R.strings.waiting.wotShopProductPurchase() }),
+            children: (0, oe.jsx)(A, { message: R.strings.waiting.wotShopProductPurchase() }),
           }),
       ],
     });
   });
-H((0, oe.jsx)(d, { children: (0, oe.jsx)(se, { children: (0, oe.jsx)(Ha, {}) }) }));
+S((0, oe.jsx)(H, { children: (0, oe.jsx)(se, { children: (0, oe.jsx)(Ha, {}) }) }));

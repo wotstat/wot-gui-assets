@@ -3,7 +3,7 @@ import {
   En as a,
   Nn as r,
   Pi as s,
-  Ya as o,
+  Xa as o,
   Zn as t,
   _r as d,
   fr as l,

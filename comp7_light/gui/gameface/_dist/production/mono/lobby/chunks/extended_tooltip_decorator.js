@@ -1,10 +1,10 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Cr as r, G as s, Ro as i, gr as t, oa as a, wr as o } from "./lib.js";
+import { Cr as r, X as s, gr as i, oa as t, wr as a, zo as o } from "./lib.js";
 var d = "Divider_7a72bfaf",
   c = "Divider_1eaf72bd",
-  l = e(a(), 1),
+  l = e(t(), 1),
   n = ({ className: e }) =>
-    (0, l.jsx)("div", { className: i(d, e), children: (0, l.jsx)("div", { className: c }) }),
+    (0, l.jsx)("div", { className: o(d, e), children: (0, l.jsx)("div", { className: c }) }),
   x = "ExtendedTooltipDecorator_312a767e",
   m = "ExtendedTooltipDecorator_header_37374fa6",
   _ = "ExtendedTooltipDecorator_base__invertedColors_d4c2e366",
@@ -13,7 +13,7 @@ var d = "Divider_7a72bfaf",
   v = "ExtendedTooltipDecorator_divider_24cd0041";
 function f({
   header: e,
-  description: a,
+  description: t,
   descriptionParams: d,
   invertedColors: c,
   timerTimeLeft: f = 0,
@@ -24,17 +24,17 @@ function f({
   return (0, l.jsx)(r, {
     children: (0, l.jsx)(r.Decorator, {
       children: (0, l.jsxs)("div", {
-        className: i(x, c && _, b),
+        className: o(x, c && _, b),
         children: [
-          e && (0, l.jsx)(o, { text: e, classMix: m }),
-          (0, l.jsx)(s, { text: a, binding: d, classMix: j }),
+          e && (0, l.jsx)(a, { text: e, classMix: m }),
+          (0, l.jsx)(s, { text: t, binding: d, classMix: j }),
           h,
           f > 0 &&
             (0, l.jsxs)("div", {
               className: p,
               children: [
                 (0, l.jsx)(n, { className: v }),
-                (0, l.jsx)(o, { text: D, binding: { timeLeft: (0, l.jsx)(t, { start: f }) } }),
+                (0, l.jsx)(a, { text: D, binding: { timeLeft: (0, l.jsx)(i, { start: f }) } }),
               ],
             }),
         ],

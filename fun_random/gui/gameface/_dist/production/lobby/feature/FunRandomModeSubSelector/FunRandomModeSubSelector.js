@@ -3830,7 +3830,7 @@
                 Pu,
                 {
                   contentId:
-                    R.views.battle_modifiers.lobby.tooltips.ModifiersDomainTooltipView("resId"),
+                    R.views.battle_modifiers.mono.lobby.tooltips.modifiers_domain_tooltip("resId"),
                   args: r,
                 },
                 a().createElement("div", {

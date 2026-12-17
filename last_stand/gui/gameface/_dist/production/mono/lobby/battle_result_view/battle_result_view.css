@@ -1,6 +1,7 @@
 /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable scss/dollar-variable-pattern */
+/* This file was edited with the assistance of an AI */
 .BattleInfo_c571fef2 {
   display: flex;
   flex-wrap: nowrap;
@@ -70,6 +71,16 @@
 }
 .mediaExtraLarge .BattleInfo_secondLine_6c48744f {
   margin-top: 9rem;
+}
+
+.BattleInfo_dateText_49736e39 {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.BattleInfo_durationText_857a7144 {
+  flex: 0 0 auto;
+  white-space: nowrap;
 } /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable selector-no-qualifying-type */
 /* stylelint-disable scss/dollar-variable-pattern */
@@ -321,16 +332,15 @@
   bottom: 0;
 }
 
-.PlayerInfo_containerIconVehicle_32210bf {
-  width: 100rem;
+.PlayerInfo_containerIconVehicle_e8ded63 {
+  width: 130rem;
   height: 120rem;
-  margin-left: 10rem;
+  margin-left: 5rem;
   position: relative;
   right: 12rem;
 }
-.mediaSmall .PlayerInfo_containerIconVehicle_32210bf {
+.mediaMedium .PlayerInfo_containerIconVehicle_e8ded63 {
   width: 160rem;
-  margin-left: 5rem;
 }
 
 .PlayerInfo_iconVehicle_d5eedfaf {

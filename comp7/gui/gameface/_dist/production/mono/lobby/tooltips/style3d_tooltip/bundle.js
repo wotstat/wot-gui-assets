@@ -1,12 +1,12 @@
 import { r as s } from "../../chunks/rolldown-runtime.js";
-import { Cs as e, Ho as i, Mr as t, Na as o, _i as l, fi as a } from "../../chunks/lib.js";
+import { Ho as e, Hr as i, Na as t, _i as o, fi as l, ws as a } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
 import { a as c, i as r } from "../../chunks/vendor.js";
 /* empty css                  */ import { t as d } from "../../chunks/tooltip_decorator.js";
 import { t as p } from "../../chunks/tooltips.module.js";
-e();
-var n = s(r(), 1),
-  [m, _] = l()(({ observableModel: s }) => ({ root: s.object() }), i),
+a();
+var n = s(c(), 1),
+  [m, _] = o()(({ observableModel: s }) => ({ root: s.object() }), e),
   h = "App_5750b50d",
   j = "App_image_44f419b9",
   x = "App_section_33f04f1b",
@@ -19,16 +19,16 @@ var n = s(r(), 1),
   N = "App_subtitle_915d9cd5",
   y = "App_howToReceive_5cbf6889",
   k = "App_paragraph_5142910c",
-  T = s(o(), 1),
-  $ = c(() => {
+  T = s(t(), 1),
+  w = r(() => {
     const { model: s } = _(),
-      { styleId: e, vehicles: i } = s.root.get();
+      { styleId: e, vehicles: t } = s.root.get();
     return (0, T.jsxs)("div", {
       className: h,
       children: [
         (0, T.jsx)("div", {
           className: x,
-          children: (0, T.jsx)(t, {
+          children: (0, T.jsx)(i, {
             text: String(R.strings.comp7_ext.style3dTooltip.$num(e)),
             classMix: g,
           }),
@@ -64,10 +64,10 @@ var n = s(r(), 1),
               className: N,
               children: R.strings.comp7_ext.style3dTooltip.suitableVehicles(),
             }),
-            (0, T.jsx)("div", { className: A, children: i }),
+            (0, T.jsx)("div", { className: A, children: t }),
           ],
         }),
       ],
     });
   });
-a((0, T.jsx)(m, { children: (0, T.jsx)(d, { children: (0, T.jsx)($, {}) }) }));
+l((0, T.jsx)(m, { children: (0, T.jsx)(d, { children: (0, T.jsx)(w, {}) }) }));

@@ -1,7 +1,7 @@
 import { r as e } from "./rolldown-runtime.js";
-import { Ar as a, Cs as l, Na as s, Za as i, jr as _, os as c, vn as r } from "./lib.js";
-import { i as n } from "./vendor.js";
-l();
+import { $r as a, Dr as l, Na as s, Za as i, ei as _, os as c, ws as r } from "./lib.js";
+import { a as n } from "./vendor.js";
+r();
 var o = e(n()),
   t = {
     base: "VehicleRole_b05c9386",
@@ -29,19 +29,19 @@ var o = e(n()),
   b = (function (e) {
     return ((e.x16 = "16x16"), (e.x24 = "24x24"), (e.x32 = "32x32"), (e.x48 = "32x32"), e);
   })({});
-function d({ role: e, size: a = "24x24", roleIconFolderPath: l, className: s, classNames: i }) {
-  const _ = (function (e) {
+function d({ role: e, size: a = "24x24", roleIconFolderPath: s, className: i, classNames: _ }) {
+  const r = (function (e) {
     const a = e.split("_");
     return a[a.length - 1] || "";
   })(c(e));
   return (0, h.jsx)("div", {
-    className: (0, o.default)(t.base, t[`base__${a}`], s),
-    children: l
+    className: (0, o.default)(t.base, t[`base__${a}`], i),
+    children: s
       ? (0, h.jsx)("div", {
-          className: (0, o.default)(t.icon, i?.icon),
-          style: { backgroundImage: `url(${l?.$dyn(_)})` },
+          className: (0, o.default)(t.icon, _?.icon),
+          style: { backgroundImage: `url(${s?.$dyn(r)})` },
         })
-      : (0, h.jsx)(r, { roleKey: _, size: `x${a}`, classNames: { base: i?.base } }),
+      : (0, h.jsx)(l, { roleKey: r, size: `x${a}`, classNames: { base: _?.base } }),
   });
 }
 var m = {

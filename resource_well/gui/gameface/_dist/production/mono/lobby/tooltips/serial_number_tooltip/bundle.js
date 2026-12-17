@@ -1,6 +1,15 @@
-import { A as s, Y as e, n as a } from "../../chunks/lib.js";
+import { A as s, M as e, Y as t, j as r, n as i } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
-/* empty css                  */ var i = {
+import { n as o } from "../../chunks/enums.js";
+import { r as a } from "../../chunks/vendor.js";
+/* empty css                  */ var [n, c] = e("SerialNumberTooltip")(({ observableModel: s }) => {
+    const e = s.primitives(["productType"]);
+    return {
+      ...e,
+      computes: { isAttachment: r.primitive(() => e.productType.get() === o.ATTACHMENT) },
+    };
+  }),
+  p = {
     base: "App_5d8dfdbd",
     images: "App_images_5814a79f",
     content: "App_content_b4a44207",
@@ -12,37 +21,48 @@ import "../../chunks/_wg-global-styles.js";
     moreInfo: "App_moreInfo_f556e99b",
     infoIcon: "App_infoIcon_672ddbba",
   },
-  r = e(),
-  o = R.strings.resource_well.tooltips.uniq_style,
-  t = () =>
-    (0, r.jsxs)("div", {
-      className: i.base,
+  d = t(),
+  l = R.strings.resource_well.tooltips.uniq_style,
+  m = R.strings.resource_well.tooltips.uniq_attachment,
+  f = a(function () {
+    const { model: s } = c(),
+      e = s.computes.isAttachment();
+    return (0, d.jsxs)("div", {
+      className: p.base,
       children: [
-        (0, r.jsx)("div", { className: i.images }),
-        (0, r.jsxs)("div", {
-          className: i.content,
+        (0, d.jsx)("div", { className: p.images }),
+        (0, d.jsxs)("div", {
+          className: p.content,
           children: [
-            (0, r.jsx)("div", { className: i.title, children: o.title() }),
-            (0, r.jsxs)("div", {
-              className: i.description,
+            (0, d.jsx)("div", { className: p.title, children: l.title() }),
+            (0, d.jsxs)("div", {
+              className: p.description,
               children: [
-                (0, r.jsx)("div", { className: i.firstPart, children: o.description.firstPart() }),
-                (0, r.jsx)("div", {
-                  className: i.secondPart,
-                  children: o.description.secondPart(),
+                (0, d.jsx)("div", { className: p.firstPart, children: l.description.firstPart() }),
+                (0, d.jsx)("div", {
+                  className: p.secondPart,
+                  children: e ? m.description.secondPart() : l.description.secondPart(),
                 }),
               ],
             }),
-            (0, r.jsx)("div", { className: i.separator }),
-            (0, r.jsxs)("div", {
-              className: i.footer,
+            (0, d.jsx)("div", { className: p.separator }),
+            (0, d.jsxs)("div", {
+              className: p.footer,
               children: [
-                (0, r.jsx)("div", { className: i.infoIcon }),
-                (0, r.jsx)("div", { className: i.moreInfo, children: o.moreInfo() }),
+                (0, d.jsx)("div", { className: p.infoIcon }),
+                (0, d.jsx)("div", {
+                  className: p.moreInfo,
+                  children: e ? m.moreInfo() : l.moreInfo(),
+                }),
               ],
             }),
           ],
         }),
       ],
     });
-s((0, r.jsx)(a, { children: (0, r.jsx)(a.Decorator, { children: (0, r.jsx)(t, {}) }) }));
+  });
+s(
+  (0, d.jsx)(n, {
+    children: (0, d.jsx)(i, { children: (0, d.jsx)(i.Decorator, { children: (0, d.jsx)(f, {}) }) }),
+  }),
+);

@@ -2,17 +2,17 @@ import { n as e } from "./rolldown-runtime.js";
 import {
   D as s,
   J as t,
-  K as a,
-  Y as i,
-  _t as r,
+  St as a,
+  X as i,
+  Y as r,
   a as n,
   b as m,
   c as o,
-  et as c,
-  ht as u,
-  o as l,
-  q as g,
-  xt as d,
+  gt as c,
+  o as u,
+  q as l,
+  tt as g,
+  vt as d,
 } from "./lib.js";
 import { t as h } from "./base.js";
 var p = (function (e) {
@@ -148,6 +148,9 @@ var p = (function (e) {
       case x.freeXPFactor:
         return `R.images.gui.maps.icons.quests.bonuses.${s}.freeXP`;
       case x.tmanToken:
+        return h.has(`quests.bonuses.${s}.${i}`)
+          ? `R.images.gui.maps.icons.quests.bonuses.${s}.${i}`
+          : `R.images.gui.maps.icons.quests.bonuses.${s}.${i.startsWith("tankwoman") ? "tankwoman" : "tankman"}`;
       case x.battlePassSelectToken:
         return `R.images.gui.maps.icons.quests.bonuses.${s}.${i}`;
       case x.premiumTank:
@@ -162,7 +165,7 @@ var p = (function (e) {
         return `R.images.gui.maps.icons.quests.bonuses.${s}.${i}`;
     }
   };
-function _({ size: e, name: s, special: t }) {
+function $({ size: e, name: s, special: t }) {
   let a = e;
   return (
     "s360x270" === e && (a = "s400x300"),
@@ -171,7 +174,7 @@ function _({ size: e, name: s, special: t }) {
       : h.readOrEmpty(`quests.bonuses.${a}.${o(t)}_overlay`)
   );
 }
-var $ = ["gold", "credits", "freeXP", "crystal", "equipCoin", "bptaler"],
+var _ = ["gold", "credits", "freeXP", "crystal", "equipCoin", "bptaler"],
   z = (function (e) {
     return ((e.S = "s"), (e.M = "m"), (e.L = "l"), e);
   })({}),
@@ -301,14 +304,14 @@ var $ = ["gold", "credits", "freeXP", "crystal", "equipCoin", "bptaler"],
     },
   };
 function v(e) {
-  const { breakpoint: s } = a(),
-    r = s.width > t.Medium ? s.name : i.medium;
-  return y[`${e.charAt(0).toLowerCase()}`][`${r}`];
+  const { breakpoint: s } = l(),
+    t = s.width > r.Medium ? s.name : i.medium;
+  return y[`${e.charAt(0).toLowerCase()}`][`${t}`];
 }
-var N = e(r()),
-  f = "Highlight_e258b804",
-  k = g(),
-  w = d.resolve("images");
+var k = e(d()),
+  N = "Highlight_e258b804",
+  f = t(),
+  w = a.resolve("images");
 var B = {
   base: "Image_f3f63595",
   count: "Image_count_ab384088",
@@ -316,25 +319,25 @@ var B = {
   base__m: "Image_base__m_f239db79",
   base__l: "Image_base__l_f239db79",
 };
-var T = "LoupeButton_5495857f",
-  q = "LoupeButton_icon_e65c88cd",
+var q = "LoupeButton_5495857f",
+  T = "LoupeButton_icon_e65c88cd",
   P = (e) => e.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "),
   C = { base: "TankName_b9b19397", type: "TankName_type_564fa82d" },
   I = (e, s, t) => ({
     backgroundImage: `url(R.images.gui.maps.icons.vehicleTypes.${t ? "c_48x48" : "c_24x24"}.${`${e.replace("-", "_")}${s ? "_elite" : ""}`})`,
   }),
-  j = ({ reward: e, style: s, className: i = "" }) => {
-    const { breakpoint: r } = a(),
-      { level: n, type: m, isElite: o, vehicleShortName: l } = e;
-    return (0, k.jsxs)("div", {
-      className: u(C.base, i),
+  j = ({ reward: e, style: s, className: t = "" }) => {
+    const { breakpoint: a } = l(),
+      { level: i, type: n, isElite: m, vehicleShortName: o } = e;
+    return (0, f.jsxs)("div", {
+      className: c(C.base, t),
       style: { fontSize: s.nameHeight },
       children: [
-        void 0 !== n && (0, k.jsx)("div", { className: C.level, children: c(n) }),
-        void 0 !== m &&
-          void 0 !== o &&
-          (0, k.jsx)("div", { className: C.type, style: I(m, o, r.width >= t.Medium) }),
-        (0, k.jsx)("div", { children: l }),
+        void 0 !== i && (0, f.jsx)("div", { className: C.level, children: g(i) }),
+        void 0 !== n &&
+          void 0 !== m &&
+          (0, f.jsx)("div", { className: C.type, style: I(n, m, a.width >= r.Medium) }),
+        (0, f.jsx)("div", { children: o }),
       ],
     });
   },
@@ -360,29 +363,29 @@ var X = "Reward_bfa36689",
         return !1;
     }
   },
-  A = (0, N.forwardRef)(function (
+  A = (0, k.forwardRef)(function (
     { reward: e, template: t, tooltipDisabled: a = !1, className: i = "", ...r },
     n,
   ) {
-    const { width: m, height: o, padding: c } = v(t),
+    const { width: m, height: o, padding: u } = v(t),
       { tooltipContentId: l, tooltipId: g } = e;
-    return (0, k.jsx)("div", {
+    return (0, f.jsx)("div", {
       ref: n,
       ...s(
-        (0, N.useMemo)(
+        (0, k.useMemo)(
           () => ({ contentId: Number(l), args: { tooltipId: g }, disabled: a }),
           [a, l, g],
         ),
       ),
-      className: u(X, i),
-      style: { width: m, height: o, padding: c },
+      className: c(X, i),
+      style: { width: m, height: o, padding: u },
       children: r.children,
     });
   });
 ((A.Highlight = function ({ size: e, special: s, className: t }) {
-  const a = l(e, s);
-  return (0, k.jsx)("div", {
-    className: u(f, t),
+  const a = u(e, s);
+  return (0, f.jsx)("div", {
+    className: c(N, t),
     style: {
       backgroundImage: `url(${w.readOrEmpty(`quests.bonuses.${e}.${a}_highlight`, "silent")})`,
     },
@@ -397,15 +400,15 @@ var X = "Reward_bfa36689",
     className: r = "",
     ...n
   }) {
-    const { assetWidth: o, assetHeight: c } = v(e),
+    const { assetWidth: o, assetHeight: u } = v(e),
       l = e.charAt(0).toLowerCase();
-    return (0, k.jsx)("div", {
-      className: u(B.base, B[`base__${l}`], r),
-      style: { backgroundImage: `url(${a})`, width: o, height: c },
+    return (0, f.jsx)("div", {
+      className: c(B.base, B[`base__${l}`], r),
+      style: { backgroundImage: `url(${a})`, width: o, height: u },
       ...n,
       children:
         s &&
-        (0, k.jsx)(m, {
+        (0, f.jsx)(m, {
           style: { fontSize: i },
           text: R.strings.open_bundle_lobby_default.main.multi(),
           className: B.count,
@@ -422,13 +425,13 @@ var X = "Reward_bfa36689",
     className: r = "",
   }) {
     const { name: m, label: o } = e,
-      c = u(F.text, F[`text__${i}`], r);
-    return (0, k.jsx)(k.Fragment, {
+      u = c(F.text, F[`text__${i}`], r);
+    return (0, f.jsx)(f.Fragment, {
       children:
         m === x.vehicles
-          ? (0, k.jsx)(j, { reward: e, style: { nameHeight: t }, className: c })
-          : (0, k.jsx)(n, {
-              className: c,
+          ? (0, f.jsx)(j, { reward: e, style: { nameHeight: t }, className: u })
+          : (0, f.jsx)(n, {
+              className: u,
               classNames: { text: F.innerText },
               text: P(o),
               styleBase: { fontSize: a, maxHeight: s },
@@ -437,17 +440,17 @@ var X = "Reward_bfa36689",
     });
   }),
   (A.Overlay = function ({ size: e, name: s, special: t, className: a }) {
-    const i = _({ size: e, name: s, special: t });
-    return (0, k.jsx)("div", { className: u(H, a), style: { backgroundImage: `url(${i})` } });
+    const i = $({ size: e, name: s, special: t });
+    return (0, f.jsx)("div", { className: c(H, a), style: { backgroundImage: `url(${i})` } });
   }),
   (A.LoupeButton = ({ onClick: e, onMouseEnter: s, icon: t, className: a = "" }) =>
-    (0, k.jsx)("div", {
-      className: u(T, a),
+    (0, f.jsx)("div", {
+      className: c(q, a),
       onClick: e,
       onMouseEnter: s,
-      children: (0, k.jsx)("div", {
-        className: u(q, t.className),
+      children: (0, f.jsx)("div", {
+        className: c(T, t.className),
         style: { backgroundImage: `url(${t.img})` },
       }),
     })));
-export { $ as a, p as c, b as d, P as i, x as l, L as n, z as o, j as r, v as s, A as t, _ as u };
+export { _ as a, p as c, b as d, P as i, x as l, L as n, z as o, j as r, v as s, A as t, $ as u };

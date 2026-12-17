@@ -1,41 +1,41 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
-  Bt as t,
-  Ca as s,
-  En as n,
-  Ii as a,
-  Ka as i,
+  $a as t,
+  Bt as s,
+  Ca as n,
+  En as a,
+  Ii as i,
   Oa as o,
   Pi as r,
   Pr as d,
-  Qa as c,
-  Qi as _,
-  Rn as l,
-  Ur as g,
-  Vn as u,
-  Vr as m,
-  Wn as p,
+  Qi as c,
+  Rn as _,
+  Ur as l,
+  Vn as g,
+  Vr as u,
+  Wn as m,
+  Xa as p,
   Xi as f,
   Xr as b,
-  Ya as h,
-  _i as C,
-  _r as v,
-  ai as w,
-  cr as x,
-  di as I,
-  dr as P,
-  fr as N,
-  g as E,
-  ga as T,
-  gr as j,
-  hi as A,
-  ia as S,
-  ii as F,
-  ir as Q,
-  nr as L,
-  oi as y,
-  or as k,
-  pi as D,
+  _i as h,
+  _r as C,
+  ai as v,
+  cr as w,
+  di as x,
+  dr as I,
+  fr as P,
+  g as N,
+  ga as E,
+  gr as T,
+  hi as j,
+  ia as A,
+  ii as S,
+  ir as F,
+  nr as Q,
+  oi as L,
+  or as y,
+  pi as k,
+  qa as D,
   rr as O,
   ta as q,
   ui as M,
@@ -46,15 +46,15 @@ import {
   xi as H,
   ya as V,
   yi as W,
-  yr as Y,
-  zr as X,
+  yr as X,
+  zr as Y,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
 import { l as U, n as J, t as K, u as Z } from "../chunks/vendor.js";
 import { a as ee, n as te, r as se } from "../chunks/readResource.js";
 import { t as ne } from "../chunks/fun_random_progression_state.js";
 import { t as ae } from "../chunks/fun_random_quest_card_model.js";
-var ie = e(h(), 1),
+var ie = e(p(), 1),
   oe = e(U(), 1),
   re = (function (e) {
     return (
@@ -123,12 +123,12 @@ var ie = e(h(), 1),
     );
   })({}),
   ue = (e, t) =>
-    S(e, (e) => ({
+    A(e, (e) => ({
       name: e.name,
-      image: L(e, t),
+      image: Q(e, t),
       value: e.value,
-      special: x[e.overlayType],
-      valueType: Q(e.name),
+      special: w[e.overlayType],
+      valueType: F(e.name),
       tooltipArgs: O({ tooltipId: e.tooltipId }, Number(e.tooltipContentId)),
     })),
   me = {
@@ -154,27 +154,27 @@ var ie = e(h(), 1),
   be = (e, t, s) => Math.min(t, Math.max(s, e)),
   he = () => {
     const e = { rotation: M.box(0), changeTime: M.box(new Date()), filled: M.box(!1) },
-      t = F((t, s) => {
+      t = S((t, s) => {
         (e.rotation.set(t), e.changeTime.set(s), e.filled.set(!0));
       }),
-      s = F(() => {
+      s = S(() => {
         e.filled.set(!1);
       });
     return { ...e, setRotation: t, clear: s };
   },
   Ce = (e, t) => {
     const s = (e) =>
-        F((...s) => {
+        S((...s) => {
           if (t.userActionsAllowed.get()) return e(...s);
         }),
-      n = F((t) => {
+      n = S((t) => {
         e.state.set(t);
       }),
-      a = F(() => {
+      a = S(() => {
         (e.rotationStats.prev.clear(),
           e.rotationStats.last.setRotation(e.currentRotation.get(), new Date()));
       }),
-      i = F((t) => {
+      i = S((t) => {
         (e.rotationStats.prev.setRotation(
           e.rotationStats.last.rotation.get(),
           e.rotationStats.last.changeTime.get(),
@@ -182,10 +182,10 @@ var ie = e(h(), 1),
           e.rotationStats.last.setRotation(t, new Date()),
           e.currentRotation.set(t));
       }),
-      d = F((s) => {
+      d = S((s) => {
         e.targetRotation.set(be(s, t.minRotation.get(), t.maxRotation.get()));
       }),
-      c = F(() => {
+      c = S(() => {
         e.progress.finalCard.get() !== e.progress.currentCard.get()
           ? (n(_e.ShowProgress),
             i(
@@ -197,14 +197,14 @@ var ie = e(h(), 1),
             ))
           : (v[ge.RunCounter](), n(_e.Idle));
       }),
-      _ = F((s) => {
+      _ = S((s) => {
         const a = (-e.cardRotation.get() * (s - 1)) / 2,
           i = be(a, t.minRotation.get(), t.maxRotation.get());
         e.currentRotation.get() === i
           ? (g(!0), n(_e.Blocked), o.sound(ce.EvFepCongratulate))
           : (n(_e.FinalAnimation), d(a));
       }),
-      l = F((s, a, o, _, l, u) => {
+      l = S((s, a, o, _, l, u) => {
         if (
           (e.cardsCount.set(s),
           e.progress.currentCard.set(a),
@@ -239,7 +239,7 @@ var ie = e(h(), 1),
             a !== o ? c() : v[ge.RunCounter]());
         }
       }),
-      g = F((t) => {
+      g = S((t) => {
         e.assembled.set(t);
       }),
       u = s((s) => {
@@ -270,37 +270,37 @@ var ie = e(h(), 1),
           e.dragging.lastMousePosition.set(n),
           e.targetRotation.set(e.targetRotation.get() + e.dragging.speed.get()));
       }),
-      h = F((t, s) => {
+      h = S((t, s) => {
         t >= 0 && t < e.progress.state.cards.length && e.progress.state.cards[t]?.state.set(s);
       }),
-      C = F((t, s) => {
+      C = S((t, s) => {
         t >= 0 && t <= e.progress.state.cards.length && e.progress.state.cards[t]?.animation.set(s);
       }),
       v = {
-        [ge.RunCounter]: F(() => {
+        [ge.RunCounter]: S(() => {
           e.progress.state.runCounter.set(!0);
         }),
-        [ge.Detach]: F(() => {
+        [ge.Detach]: S(() => {
           (h(e.progress.currentCard.get(), re.DetachingActive),
             e.progress.animation.set(le.Detaching));
         }),
-        [ge.HideGlow]: F(() => {
+        [ge.HideGlow]: S(() => {
           C(e.progress.currentCard.get(), de.HidingGlow);
         }),
-        [ge.DeactivateCurrent]: F(() => {
+        [ge.DeactivateCurrent]: S(() => {
           h(e.progress.currentCard.get(), re.Deactivating);
         }),
-        [ge.ActivateNext]: F(() => {
+        [ge.ActivateNext]: S(() => {
           const t = e.progress.currentCard.get() + 1;
           (h(t, re.Activating), e.progress.currentCard.set(t));
         }),
-        [ge.ShowGlow]: F(() => {
+        [ge.ShowGlow]: S(() => {
           C(e.progress.currentCard.get(), de.ShowingGlow);
         }),
-        [ge.FinishActivating]: F(() => {
+        [ge.FinishActivating]: S(() => {
           h(e.progress.currentCard.get() - 1, re.Detached);
         }),
-        [ge.Scroll]: F(() => {
+        [ge.Scroll]: S(() => {
           (e.progress.animation.set(le.Scroll),
             d(
               be(
@@ -310,7 +310,7 @@ var ie = e(h(), 1),
               ),
             ));
         }),
-        [ge.Finish]: F(() => {
+        [ge.Finish]: S(() => {
           (e.progress.finalCard.get() < e.cardsCount.get() &&
             h(e.progress.finalCard.get(), re.Active),
             e.progress.animation.set(le.Finish),
@@ -351,14 +351,14 @@ var ie = e(h(), 1),
   ],
   Ee = {
     [_e.Idle]: {},
-    [_e.Scrolling]: { duration: 400, easing: i.linear },
-    [_e.Dragging]: { duration: 400, easing: i.easeOutQuint },
-    [_e.InertialMovement]: { duration: 800, easing: i.linear },
-    [_e.FirstAnimation]: { duration: 1e4, easing: i.easeInOutQuint },
-    [_e.Normalization]: { duration: 1e3, easing: i.easeOutQuint },
-    [_e.OverflowNormalization]: { duration: 300, easing: i.easeOutQuint },
-    [_e.ShowProgress]: { duration: 500, easing: i.easeOutQuint },
-    [_e.FinalAnimation]: { duration: 2e3, easing: i.easeInOutQuint },
+    [_e.Scrolling]: { duration: 400, easing: D.linear },
+    [_e.Dragging]: { duration: 400, easing: D.easeOutQuint },
+    [_e.InertialMovement]: { duration: 800, easing: D.linear },
+    [_e.FirstAnimation]: { duration: 1e4, easing: D.easeInOutQuint },
+    [_e.Normalization]: { duration: 1e3, easing: D.easeOutQuint },
+    [_e.OverflowNormalization]: { duration: 300, easing: D.easeOutQuint },
+    [_e.ShowProgress]: { duration: 500, easing: D.easeOutQuint },
+    [_e.FinalAnimation]: { duration: 2e3, easing: D.easeInOutQuint },
     [_e.Blocked]: { duration: 0 },
   },
   Te = (e) => {
@@ -390,7 +390,7 @@ var ie = e(h(), 1),
       legendary: "#9a6f10",
     },
   },
-  [Ae, Se] = v()(
+  [Ae, Se] = C()(
     ({ observableModel: e }) => {
       const t = {
           root: e.object(),
@@ -415,43 +415,43 @@ var ie = e(h(), 1),
           infiniteStage: e.object("infiniteStage"),
           stringifiedModeViewSettings: e.primitives(["modeViewSettings"]),
         },
-        s = j(
+        s = T(
           (e) => {
             const s = q(t.quests.get(), e);
             if (!s) throw new Error(`Unexpected quest index: ${e}`);
             return { ...s };
           },
-          { equals: T },
+          { equals: E },
         ),
-        n = j(
+        n = T(
           () => {
             const e = q(t.infiniteQuests.get(), 0);
             return e ? { ...e } : null;
           },
-          { equals: T },
+          { equals: E },
         ),
-        a = j(
+        a = T(
           (e, s, n = !1) => {
             const a = n ? t.infiniteStage.get() : q(t.stages.get(), e);
             if (!a) throw new Error(`Unexpected card index: ${e}`);
             const i = e + 1,
-              o = c.cardState(e);
+              o = _.cardState(e);
             return { ...a, rewards: ue(a.rewards, s), cardNumber: i, progressionState: o };
           },
-          { equals: T },
+          { equals: E },
         ),
-        i = j(() => {
+        i = T(() => {
           const e =
             t.condition.currentPoints.get() === t.condition.maximumPoints.get()
               ? t.stages.get().length
               : 0;
-          return _(t.stages.get(), (e) => !e.isCompleted) || e;
+          return c(t.stages.get(), (e) => !e.isCompleted) || e;
         }),
-        o = j(() => {
+        o = T(() => {
           const e = q(t.stages.get(), 0);
           if (e && e.requiredPoints > t.condition.prevPoints.get()) return 0;
           const s = t.stages.get().length - 1;
-          return _(t.stages.get(), (e) => e.requiredPoints > t.condition.prevPoints.get()) || s;
+          return c(t.stages.get(), (e) => e.requiredPoints > t.condition.prevPoints.get()) || s;
         }),
         d = (({ cardRotation: e, displayCardsCount: t }) => ({
           cardRotation: M.box(e),
@@ -470,19 +470,19 @@ var ie = e(h(), 1),
           },
           dragging: { lastMousePosition: M.box(0), speed: M.box(0) },
         }))({ cardRotation: 10, displayCardsCount: 14 }),
-        c = ((e) => {
-          const t = y(() => (e.cardsCount.get() >= 5 ? 2 : 1)),
-            s = y(() =>
+        _ = ((e) => {
+          const t = L(() => (e.cardsCount.get() >= 5 ? 2 : 1)),
+            s = L(() =>
               e.cardsCount.get() <= 3
                 ? e.cardsCount.get() - 2
                 : e.cardsCount.get() <= 5
                   ? e.cardsCount.get() - 3
                   : e.cardsCount.get() - 1,
             ),
-            n = y(() =>
+            n = L(() =>
               r(e.cardsCount.get(), (t) => ({ key: t, order: e.cardsCount.get() - t - 1 })),
             ),
-            a = y(() =>
+            a = L(() =>
               fe(
                 Math.round(
                   (Math.abs(e.currentRotation.get()) /
@@ -493,18 +493,18 @@ var ie = e(h(), 1),
                 s.get(),
               ),
             ),
-            i = y(
+            i = L(
               () =>
                 Math.max(0, fe(a.get(), t.get(), s.get())) -
                 Math.ceil(e.displayCardsCount.get() / 2),
             ),
-            o = y(
+            o = L(
               () =>
                 Math.min(e.cardsCount.get(), a.get()) + Math.ceil(e.displayCardsCount.get() / 2),
             ),
-            d = y(() => -e.cardRotation.get() * t.get()),
-            c = y(() => -e.cardRotation.get() * s.get()),
-            _ = y(() => {
+            d = L(() => -e.cardRotation.get() * t.get()),
+            c = L(() => -e.cardRotation.get() * s.get()),
+            _ = L(() => {
               const t = e.targetRotation.get() + e.dragging.speed.get(),
                 s = d.get(),
                 n = c.get(),
@@ -512,13 +512,13 @@ var ie = e(h(), 1),
                 i = t < n ? n - t : 0;
               return { left: a, right: i, overflow: a || i || 0 };
             }),
-            l = y(() =>
+            l = L(() =>
               e.state.get() === _e.FirstAnimation
                 ? { ...Ee[_e.FirstAnimation], duration: 150 * e.cardsCount.get() }
                 : Ee[e.state.get()],
             ),
-            g = y(() => !ve.includes(e.state.get())),
-            u = y(() => {
+            g = L(() => !ve.includes(e.state.get())),
+            u = L(() => {
               const s = [];
               s.push(...Ne);
               for (let n = e.progress.currentCard.get(); n < e.progress.finalCard.get(); n++) {
@@ -531,7 +531,7 @@ var ie = e(h(), 1),
                 s
               );
             }),
-            m = j((t) =>
+            m = T((t) =>
               e.progress.state.cards[t]
                 ? {
                     state: e.progress.state.cards[t].state.get(),
@@ -539,7 +539,7 @@ var ie = e(h(), 1),
                   }
                 : null,
             ),
-            p = y(() => {
+            p = L(() => {
               if (!e.rotationStats.last.filled.get() || !e.rotationStats.prev.filled.get()) return;
               const t = e.rotationStats.last.rotation.get() - e.rotationStats.prev.rotation.get(),
                 s =
@@ -547,8 +547,8 @@ var ie = e(h(), 1),
                   e.rotationStats.prev.changeTime.get().getTime();
               return 0 !== s ? V(-0.4, 0.4, t / s) / -0.4 : void 0;
             }),
-            f = y(() => e.state.get() !== _e.Blocked),
-            b = y(() => e.cardsCount.get() >= 6);
+            f = L(() => e.state.get() !== _e.Blocked),
+            b = L(() => e.cardsCount.get() >= 6);
           return {
             velocity: p,
             minLeftCard: t,
@@ -565,7 +565,7 @@ var ie = e(h(), 1),
             progressSchedule: u,
             cardState: m,
             soundEnabled: f,
-            cursor: y(() =>
+            cursor: L(() =>
               g.get() && b.get()
                 ? e.state.get() === _e.Dragging
                   ? "grabbing"
@@ -574,23 +574,23 @@ var ie = e(h(), 1),
             ),
           };
         })(d),
-        l = j(
+        l = T(
           () =>
             t.condition.prevPoints.get() < t.condition.currentPoints.get() &&
             t.condition.currentPoints.get() === t.condition.maximumPoints.get(),
         ),
-        g = j(() =>
+        g = T(() =>
           (!l() && t.condition.currentPoints.get() === t.condition.maximumPoints.get()) ||
           d.progress.animation.get() === le.Finish
             ? t.state.get().status
             : me[t.state.get().status],
         ),
-        u = j(() => {
+        u = T(() => {
           const e = l(),
             { isCompleted: t } = pe(g());
           return { completedWithAnimation: e && t, completedNoAnimation: !e && t };
         }),
-        m = j(() => {
+        m = T(() => {
           const e = t.stringifiedModeViewSettings.modeViewSettings.get(),
             s = JSON.parse(e);
           return (
@@ -611,7 +611,7 @@ var ie = e(h(), 1),
         });
       return {
         ...t,
-        cardsFan: { model: d, computes: c },
+        cardsFan: { model: d, computes: _ },
         computes: {
           quest: s,
           card: a,
@@ -651,7 +651,7 @@ var ie = e(h(), 1),
       r = s.infiniteCondition.get(),
       d = { statusTimer: s.condition.statusTimer.get() },
       { statusTimer: c } = n ? r : d,
-      _ = D(
+      _ = k(
         { onelineSize: $.x16x16, completedResettableSize: $.x24x24 },
         {
           medium: { onelineSize: $.x24x24, completedResettableSize: $.x32x32 },
@@ -680,10 +680,10 @@ var ie = e(h(), 1),
             ],
           }),
           e
-            ? (0, Ge.jsx)(p, {
+            ? (0, Ge.jsx)(m, {
                 className: Oe,
                 text: l,
-                params: { time: (0, Ge.jsx)(E, { start: c, className: $e, size: _.onelineSize }) },
+                params: { time: (0, Ge.jsx)(N, { start: c, className: $e, size: _.onelineSize }) },
               })
             : (0, Ge.jsxs)("div", {
                 className: qe,
@@ -692,7 +692,7 @@ var ie = e(h(), 1),
                   0 !== c &&
                     (0, Ge.jsx)("div", {
                       className: Me,
-                      children: (0, Ge.jsx)(E, {
+                      children: (0, Ge.jsx)(N, {
                         start: c,
                         className: $e,
                         size: _.completedResettableSize,
@@ -757,13 +757,13 @@ var ie = e(h(), 1),
         });
   }),
   We = "edge",
-  Ye = "base",
-  Xe = ({ imagesRoot: e, partName: t, rarity: s, size: n }) =>
+  Xe = "base",
+  Ye = ({ imagesRoot: e, partName: t, rarity: s, size: n }) =>
     `url(${e.$dyn(t).$dyn(`${s}_${n}_1`)})`;
-function Ue(e, t) {
-  const s = c.resolve("images"),
-    n = se(e);
-  return s.readOrEmpty(`${n}.progression.cards.common.${t}`, "silent");
+function Ue(e, s) {
+  const n = t.resolve("images"),
+    a = se(e);
+  return n.readOrEmpty(`${a}.progression.cards.common.${s}`, "silent");
 }
 var Je = {
     base: "CardEdge_bfb9e3",
@@ -808,7 +808,7 @@ var Je = {
       g = t || r?.state,
       u = r?.animation,
       m = te(o).progression.cards,
-      p = Xe({ imagesRoot: m, partName: We, rarity: d, size: s }),
+      p = Ye({ imagesRoot: m, partName: We, rarity: d, size: s }),
       f = Ue(o, "pattern");
     return (0, Ge.jsxs)("div", {
       className: (0, oe.default)(
@@ -816,7 +816,7 @@ var Je = {
         Je.base,
         Je[`base__${d}`],
         Je[`base__animation_${u}`],
-        s === k.Big && Je.base__big,
+        s === y.Big && Je.base__big,
         Je[`base__${g}`],
         a?.edge,
       ),
@@ -888,15 +888,15 @@ var Je = {
     second2firstRotate: "CardContent_second2firstRotate_d7ebe82e",
     third2second: "CardContent_third2second_d7ebe82e",
   },
-  et = Z(({ index: e = 0, state: t, rewardsSize: s, infinite: a, classMix: i }) => {
+  et = Z(({ index: e = 0, state: t, rewardsSize: s, infinite: n, classMix: i }) => {
     const { model: o } = Se(),
       { assetsPointer: d } = o.root.get(),
-      { progressionState: c, rarity: _, cardNumber: l, rewards: g } = o.computes.card(e, s, a),
+      { progressionState: c, rarity: _, cardNumber: l, rewards: g } = o.computes.card(e, s, n),
       { stagesFontColors: u } = o.computes.modeViewSettings(),
       { rewardCounterFontColor: m } = o.computes.modeViewSettings(),
       p = t || c?.state,
       f = te(d).progression.cards,
-      b = Xe({ imagesRoot: f, partName: Ye, rarity: _, size: s }),
+      b = Ye({ imagesRoot: f, partName: Xe, rarity: _, size: s }),
       h = String(f.infinity_sign.$dyn(_)),
       C = Ue(d, "reward_background"),
       v = Ue(d, "pattern");
@@ -906,7 +906,7 @@ var Je = {
         Ze[`base__${_}`],
         Ze[`base__${s}`],
         Ze[`base__${p}`],
-        a && Ze.base__infinite,
+        n && Ze.base__infinite,
         i?.content,
       ),
       children: [
@@ -914,7 +914,7 @@ var Je = {
           className: Ze.rewards,
           children: r(4, (e) => {
             const t = g.length > e,
-              a = t && g[e];
+              n = t && g[e];
             return (0, Ge.jsx)(
               "div",
               {
@@ -922,8 +922,8 @@ var Je = {
                 style: { "--reward-info-color": m, backgroundImage: C ? `url(${C})` : "none" },
                 children:
                   t &&
-                  a &&
-                  (0, Ge.jsx)(n, {
+                  n &&
+                  (0, Ge.jsx)(a, {
                     ...g[e],
                     size: s,
                     className: Ze.reward,
@@ -931,7 +931,7 @@ var Je = {
                       info: Ze.rewardInfo,
                       image: (0, oe.default)(
                         Ze.rewardImage,
-                        ["lootBox", "battleToken"].includes(a.name) && Ze.rewardImage__battleToken,
+                        ["lootBox", "battleToken"].includes(n.name) && Ze.rewardImage__battleToken,
                       ),
                     },
                   }),
@@ -943,7 +943,7 @@ var Je = {
         (0, Ge.jsx)("div", {
           className: Ze.cardNumber,
           style: { color: u[_] },
-          children: a
+          children: n
             ? (0, Ge.jsx)("div", {
                 className: Ze.infinity,
                 style: { backgroundImage: `url(${h})` },
@@ -1005,7 +1005,7 @@ var Je = {
       _ = t || d?.state,
       l = d?.animation,
       g = te(r).progression.cards,
-      u = Xe({ imagesRoot: g, partName: Ye, rarity: c, size: s });
+      u = Ye({ imagesRoot: g, partName: Xe, rarity: c, size: s });
     return (
       (0, ie.useEffect)(() => {
         (_ !== re.DetachingActive && _ !== re.Detaching) || o.sound(ce.EvFepTearOffCard);
@@ -1015,7 +1015,7 @@ var Je = {
           tt.base,
           tt[`base__${c}`],
           tt[`base__animation_${l}`],
-          s === k.Big && tt.base__big,
+          s === y.Big && tt.base__big,
           tt[`base__${_}`],
           n?.base,
         ),
@@ -1046,7 +1046,7 @@ var Je = {
     actions: c,
   }) => {
     const { run: _, clear: l } = d(),
-      { runSchedule: g, clearAll: u } = (() => {
+      { runSchedule: g, clearAll: m } = (() => {
         const e = (0, ie.useRef)([]);
         return (0, ie.useMemo)(
           () => ({
@@ -1067,7 +1067,7 @@ var Je = {
         );
       })(),
       p = (0, ie.useRef)(!0),
-      f = m(() => ({
+      f = u(() => ({
         rotate: i.currentRotation.get(),
         onStart: () => {
           (c.startRotation(), r.soundEnabled.get() && o.sound(ce.EvFepCardStartMove));
@@ -1083,7 +1083,7 @@ var Je = {
     const h = f[1];
     return (
       (0, ie.useEffect)(() => {
-        const d = I(
+        const d = x(
             () => r.velocity.get(),
             (e) => {
               var t, s;
@@ -1096,7 +1096,7 @@ var Je = {
                 }));
             },
           ),
-          m = I(
+          u = x(
             () => i.currentRotation.get(),
             () => {
               if (
@@ -1121,14 +1121,14 @@ var Je = {
               (e || t) && p.current && h.set({ rotate: i.currentRotation.get() });
             },
           ),
-          f = I(
+          f = x(
             () => i.targetRotation.get(),
             () => {
               i.state.get() !== _e.Idle &&
                 h.start({ rotate: i.targetRotation.get(), config: r.animationConfig.get() });
             },
           ),
-          b = I(
+          b = x(
             () => i.state.get(),
             () => {
               if (
@@ -1162,16 +1162,16 @@ var Je = {
                   ));
             },
           ),
-          C = w(() => {
+          C = v(() => {
             c.initCardsFan(e, t, s, n, !p.current, a);
           });
         return (
           (p.current = !1),
           () => {
-            (C(), m(), f(), b(), l(), u(), d());
+            (C(), u(), f(), b(), l(), m(), d());
           }
         );
-      }, [s, h, e, l, u, _, n, a, t, g]),
+      }, [s, h, e, l, m, _, n, a, t, g]),
       f
     );
   },
@@ -1188,10 +1188,10 @@ var Je = {
       transformRadius: t,
       cardHeight: s,
       defaultSelectedElement: n = 0,
-      containerRef: i,
+      containerRef: a,
       className: o,
     }) => {
-      const { mediaHeight: r, mediaWidth: d, screenWidthRem: c, screenHeightRem: _ } = C(),
+      const { mediaHeight: r, mediaWidth: d, screenWidthRem: c, screenHeightRem: _ } = h(),
         l = Se(),
         { model: g, computes: u } = l.model.cardsFan,
         m = l.controls.cardsFun,
@@ -1200,7 +1200,7 @@ var Je = {
           const n = gt({ mediaHeight: t, mediaWidth: s });
           return e ? (!n && t >= W.Medium ? 90 : n ? 60 : 50) : 0;
         })({ mediaHeight: r, mediaWidth: d, isAssembled: g.assembled.get() }),
-        { completedWithAnimation: h, completedNoAnimation: v } =
+        { completedWithAnimation: C, completedNoAnimation: v } =
           l.model.computes.finalAnimationStatus(),
         [{ rotate: w }, x] = it({
           cardsCount: l.model.stages.get().length,
@@ -1214,11 +1214,11 @@ var Je = {
         }),
         I = (0, ie.useCallback)(
           (e, t) => {
-            if (!i?.current) return;
-            const { width: s, height: n, x: a, y: o } = i.current.getBoundingClientRect();
-            return (e >= a && t >= o && e <= a + s && t <= o + n) || void 0;
+            if (!a?.current) return;
+            const { width: s, height: n, x: i, y: o } = a.current.getBoundingClientRect();
+            return (e >= i && t >= o && e <= i + s && t <= o + n) || void 0;
           },
-          [i],
+          [a],
         ),
         P = (0, ie.useCallback)(
           (e) => {
@@ -1231,14 +1231,14 @@ var Je = {
         N = (0, ie.useCallback)(
           (e) => {
             if (g.state.get() === _e.Dragging) {
-              if (!i?.current) return;
+              if (!a?.current) return;
               if (I(e.screenX, e.screenY)) {
                 const n = t + s - B(e.screenY);
                 m.drag(n, B(e.screenX));
               } else m.stopDragging();
             }
           },
-          [g.state, i, I, m, t, s],
+          [g.state, a, I, m, t, s],
         );
       return (
         (0, ie.useEffect)(
@@ -1252,7 +1252,7 @@ var Je = {
         ),
         (0, ie.useEffect)(
           () =>
-            a(() => {
+            i(() => {
               const e = () => {
                   m.stopDragging();
                 },
@@ -1278,8 +1278,8 @@ var Je = {
           [m, t, s, g.state, _, c, N],
         ),
         (0, Ge.jsx)("div", {
-          className: (0, oe.default)(ot, o, p && dt, h && _t),
-          children: (0, Ge.jsx)(X.div, {
+          className: (0, oe.default)(ot, o, p && dt, C && _t),
+          children: (0, Ge.jsx)(Y.div, {
             className: rt,
             style: { transformOrigin: `center ${t}rem`, rotate: w },
             children: f(
@@ -1311,9 +1311,9 @@ var Je = {
       a = s.stages.get().length,
       i = s.cardsFan.model.progress.currentCard.get(),
       o = s.computes.pageStatus(),
-      d = D(
-        { cardHeight: 261, transformRadius: 990, rewardsSize: k.Small },
-        { large: { cardHeight: 400, transformRadius: 1500, rewardsSize: k.Big } },
+      d = k(
+        { cardHeight: 261, transformRadius: 990, rewardsSize: y.Small },
+        { large: { cardHeight: 400, transformRadius: 1500, rewardsSize: y.Big } },
       );
     return (
       (0, ie.useEffect)(() => {
@@ -1402,12 +1402,12 @@ var Je = {
   $t = "CompletedProgression_timer_4f044f1e",
   Gt = "CompletedProgression_button_de4a031d",
   zt = Z(() => {
-    const { model: e, controls: s } = Se(),
+    const { model: e, controls: t } = Se(),
       { isCompleted: n, isResettable: a, isInfinite: i } = pe(e.computes.pageStatus()),
       { assetsPointer: o } = e.root.get(),
       { dynamicTexts: r } = ee("progression", { assetsPointer: o }),
       d = !e.computes.needChangePage(),
-      c = D({ size: u.medium }, { large: { size: u.large } });
+      c = k({ size: g.medium }, { large: { size: g.large } });
     return n || i
       ? (0, Ge.jsxs)("div", {
           className: (0, oe.default)(At, Ft, d && Qt, a && kt, i && Lt),
@@ -1428,7 +1428,7 @@ var Je = {
                         (0, Ge.jsxs)("div", {
                           className: qt,
                           children: [
-                            (0, Ge.jsx)(t, {
+                            (0, Ge.jsx)(s, {
                               path: "ui_kit.card.status_done",
                               width: 24,
                               height: 24,
@@ -1443,9 +1443,9 @@ var Je = {
               ],
             }),
             !i &&
-              (0, Ge.jsx)(l, {
+              (0, Ge.jsx)(_, {
                 className: Gt,
-                onClick: s.close,
+                onClick: t.close,
                 size: c.size,
                 children: R.strings.fun_random.progression.complete.affirmative(),
               }),
@@ -1469,8 +1469,8 @@ var Je = {
     singleQuest: a = !1,
     completed: i = !1,
   }) => {
-    const { upscale: o } = C();
-    return (0, Ge.jsx)(p, {
+    const { upscale: o } = h();
+    return (0, Ge.jsx)(m, {
       text: R.strings.fun_random.progression.questsList.quest.progressChangeLabel.template(),
       className: (0, oe.default)(
         Bt.base,
@@ -1482,7 +1482,7 @@ var Je = {
       params: {
         reason: (0, Ge.jsx)("span", { className: Bt.reason, children: e }),
         value: t
-          ? (0, Ge.jsx)(p, {
+          ? (0, Ge.jsx)(m, {
               text: t,
               className: Bt.score,
               params: { value: s },
@@ -1494,8 +1494,8 @@ var Je = {
   },
   Vt = R.strings.fun_random.progression.questsList.quest;
 var Wt = R.images.gui.maps.icons.quests.battleCondition.c_128_decor,
-  Yt = R.images.gui.maps.icons.quests.battleCondition.c_128;
-var Xt = {
+  Xt = R.images.gui.maps.icons.quests.battleCondition.c_128;
+var Yt = {
     base: "Quest_bc79f0ef",
     base__completed: "Quest_base__completed_fb9052a3",
     base__single_quest: "Quest_base__single_quest_a7e12a09",
@@ -1542,29 +1542,29 @@ var Xt = {
     const { model: t } = Se(),
       { assetsPointer: s } = t.root.get(),
       { dynamicTexts: n } = ee("progression", { assetsPointer: s }),
-      a = Y();
-    return (0, Ge.jsx)(p, {
+      a = X();
+    return (0, Ge.jsx)(m, {
       text: R.strings.fun_random.progression.questsList.quest.progressTitle(),
-      className: Xt.progress,
+      className: Yt.progress,
       params: {
         completed: (0, Ge.jsx)("div", {
-          className: Xt.progressCompleted,
+          className: Yt.progressCompleted,
           children: n.questsList.quest.infinityStageProgress(),
         }),
         currentPoints: (0, Ge.jsx)(K, {
-          className: Xt.progressCurrent,
+          className: Yt.progressCurrent,
           children: (0, Ge.jsx)(
             J,
             {
               nodeRef: a.getOrCreate(e),
               timeout: 3400,
               classNames: {
-                enter: Xt.progressCurrentItem__enter,
-                exit: Xt.progressCurrentItem__exit,
+                enter: Yt.progressCurrentItem__enter,
+                exit: Yt.progressCurrentItem__exit,
               },
               children: (0, Ge.jsx)("div", {
                 ref: a.getOrCreate(e),
-                className: Xt.progressCurrentItem,
+                className: Yt.progressCurrentItem,
                 children: e,
               }),
             },
@@ -1572,10 +1572,10 @@ var Xt = {
           ),
         }),
         delimeter: (0, Ge.jsx)("div", {
-          className: Xt.progressDelimeter,
+          className: Yt.progressDelimeter,
           children: R.strings.common.common.slash(),
         }),
-        totalPoints: (0, Ge.jsx)("div", { className: Xt.infinity }),
+        totalPoints: (0, Ge.jsx)("div", { className: Yt.infinity }),
       },
     });
   }),
@@ -1585,7 +1585,7 @@ var Xt = {
       o = a.computes.infiniteQuest(),
       r = s && o ? o : i,
       { cursor: d } = a.cardsFan.computes,
-      { sides: c, upscale: _ } = C(),
+      { sides: c, upscale: _ } = h(),
       l = 1 === a.quests.get().length || s,
       g = (function (e, t, s) {
         if (t === ae.Completed) {
@@ -1596,13 +1596,13 @@ var Xt = {
         }
         if (s >= H.Large) {
           const t = `icon_battle_condition_${e}_128x128`;
-          return { backgroundImage: `url(${Wt.$dyn(t) ?? Yt.$dyn(t)})` };
+          return { backgroundImage: `url(${Wt.$dyn(t) ?? Xt.$dyn(t)})` };
         }
         return {
           backgroundImage: `url(${R.images.gui.maps.icons.quests.battleCondition.c_90.$dyn(`icon_battle_condition_${e}_90x90`)})`,
         };
       })(r.questCondition, r.state, c.width),
-      [u, m] = (function ({ mainBonusCount: e, state: t, totalPoints: s, altBonusCount: n }) {
+      [u, p] = (function ({ mainBonusCount: e, state: t, totalPoints: s, altBonusCount: n }) {
         return t === ae.Completed
           ? [{ labelTemplate: Vt.progressChangeLabel.pointsEarned(), value: s }]
           : n
@@ -1628,71 +1628,71 @@ var Xt = {
       })(r);
     return (0, Ge.jsxs)("div", {
       className: (0, oe.default)(
-        Xt.base,
-        Xt[`base__${r.state}`],
-        Xt[`base__cursor_${d}`],
-        l && Xt.base__single_quest,
-        s && Xt.base__infinite,
-        _ && Xt.base__upscaled,
+        Yt.base,
+        Yt[`base__${r.state}`],
+        Yt[`base__cursor_${d}`],
+        l && Yt.base__single_quest,
+        s && Yt.base__infinite,
+        _ && Yt.base__upscaled,
         e,
       ),
       children: [
         (0, Ge.jsx)("div", {
-          className: Xt.conditionIcon,
-          children: (0, Ge.jsx)("div", { className: Xt.icon, style: g }),
+          className: Yt.conditionIcon,
+          children: (0, Ge.jsx)("div", { className: Yt.icon, style: g }),
         }),
         (0, Ge.jsxs)("div", {
-          className: Xt.content,
+          className: Yt.content,
           children: [
             s
               ? (0, Ge.jsx)(Ut, { progress: n })
               : 9999 === r.totalProgress
                 ? (0, Ge.jsx)("div", {
-                    className: (0, oe.default)(Xt.progress, Xt.progressCompleted),
+                    className: (0, oe.default)(Yt.progress, Yt.progressCompleted),
                     children: R.strings.fun_random.progression.questsList.quest.infinityProgress(),
                   })
-                : (0, Ge.jsx)(p, {
+                : (0, Ge.jsx)(m, {
                     text: R.strings.fun_random.progression.questsList.quest.progressTitle(),
-                    className: Xt.progress,
+                    className: Yt.progress,
                     params: {
                       completed: (0, Ge.jsx)("div", {
-                        className: Xt.progressCompleted,
+                        className: Yt.progressCompleted,
                         children: R.strings.fun_random.progression.questsList.quest.completed(),
                       }),
                       currentPoints: (0, Ge.jsx)("div", {
-                        className: Xt.progressCurrent,
+                        className: Yt.progressCurrent,
                         children: r.currentProgress,
                       }),
                       delimeter: (0, Ge.jsx)("div", {
-                        className: Xt.progressDelimeter,
+                        className: Yt.progressDelimeter,
                         children: R.strings.common.common.slash(),
                       }),
                       totalPoints: (0, Ge.jsx)("div", {
-                        className: Xt.progressTotal,
+                        className: Yt.progressTotal,
                         children: r.totalProgress,
                       }),
                     },
                   }),
-            (0, Ge.jsx)("div", { className: Xt.title, children: r.description }),
+            (0, Ge.jsx)("div", { className: Yt.title, children: r.description }),
             (0, Ge.jsxs)("div", {
-              className: Xt.points,
+              className: Yt.points,
               children: [
                 (0, Ge.jsx)(Ht, {
                   value: u.value,
                   valueTemplate: u.valueTemplate,
                   reason: u.labelTemplate,
                   singleQuest: l,
-                  twoPoints: Boolean(m) && !s,
+                  twoPoints: Boolean(p) && !s,
                   completed: r.state === ae.Completed,
                 }),
-                m &&
+                p &&
                   (0, Ge.jsxs)(Ge.Fragment, {
                     children: [
-                      (0, Ge.jsx)("div", { className: Xt.pointBreak }),
+                      (0, Ge.jsx)("div", { className: Yt.pointBreak }),
                       (0, Ge.jsx)(Ht, {
-                        value: m.value,
-                        valueTemplate: m.valueTemplate,
-                        reason: m.labelTemplate,
+                        value: p.value,
+                        valueTemplate: p.valueTemplate,
+                        reason: p.labelTemplate,
                         singleQuest: l,
                         twoPoints: !s,
                         completed: r.state === ae.Completed,
@@ -1786,7 +1786,7 @@ var Xt = {
                 infinite: !0,
                 classMix: { content: Kt.content, shadow: Kt.shadow, pattern: Kt.pattern },
                 state: u,
-                rewardsSize: k.Big,
+                rewardsSize: y.Big,
               }),
             }),
           },
@@ -1801,7 +1801,7 @@ var Xt = {
   rs = [ss, ts, es, Zt],
   ds = ({ startAllowed: e, progressLevelUps: t }) => {
     const s = d(),
-      { mediaHeight: n, mediaWidth: a } = C(),
+      { mediaHeight: n, mediaWidth: a } = h(),
       i = n >= W.Medium && a >= H.Medium,
       [r, c] = (0, ie.useState)(0),
       [_, l] = (0, ie.useState)(!1),
@@ -1878,7 +1878,7 @@ var Xt = {
   _s = Z(({ points: e, className: t, delay: s }) => {
     const { model: n } = Se(),
       { maximumPoints: a } = n.infiniteCondition.get(),
-      i = Y();
+      i = X();
     return (0, Ge.jsx)("div", {
       className: (0, oe.default)(cs.base, t),
       children: (0, Ge.jsxs)("div", {
@@ -1888,7 +1888,7 @@ var Xt = {
             className: cs.conditionsDescription,
             children: R.strings.fun_random.progression.infinite.pointsEarned(),
           }),
-          (0, Ge.jsx)(p, {
+          (0, Ge.jsx)(m, {
             text: R.strings.fun_random.progression.steps(),
             className: (0, oe.default)(cs.conditionsPointsItem, cs.conditionsPointsItem__divider),
             params: {
@@ -2053,8 +2053,8 @@ var Xt = {
       _ = t.quests.get().length,
       l = _ in Ps ? Ps[_] : Is;
     const g = _ > 0 ? t.computes.quest(0).state : ae.Active,
-      { upscale: u } = C(),
-      { dynamicTexts: m } = ee("progression", { assetsPointer: s });
+      { upscale: u } = h(),
+      { dynamicTexts: p } = ee("progression", { assetsPointer: s });
     return d
       ? null
       : (0, Ge.jsx)("div", {
@@ -2070,11 +2070,11 @@ var Xt = {
                 className: xs.currentProgress,
                 children:
                   _ > 1
-                    ? (0, Ge.jsx)(p, {
-                        text: m.questsList.totalPointsEarned(),
+                    ? (0, Ge.jsx)(m, {
+                        text: p.questsList.totalPointsEarned(),
                         className: xs.currentProgressTitle,
                         params: {
-                          progressionSteps: (0, Ge.jsx)(p, {
+                          progressionSteps: (0, Ge.jsx)(m, {
                             text: R.strings.fun_random.progression.steps(),
                             className: xs.currentProgressPoints,
                             params: {
@@ -2100,9 +2100,9 @@ var Xt = {
                         children: [
                           (0, Ge.jsx)("div", {
                             className: xs.currentProgressTitle,
-                            children: m.questsList.totalPointsEarnedStandAloneTitle(),
+                            children: p.questsList.totalPointsEarnedStandAloneTitle(),
                           }),
-                          (0, Ge.jsx)(p, {
+                          (0, Ge.jsx)(m, {
                             text: R.strings.fun_random.progression.steps(),
                             className: xs.currentProgressPoints,
                             params: {
@@ -2139,7 +2139,7 @@ var Xt = {
   Fs = (e, t) => te(e).progression.random_rewards.$dyn(`random_rewards_icon_${t}`),
   Qs = ({ assetsPointer: e, onClick: t, className: s }) => {
     const { dynamicTexts: n } = ee("progression", { assetsPointer: e }),
-      a = D({ size: js }, { medium: { size: As }, large: { size: Ss } });
+      a = k({ size: js }, { medium: { size: As }, large: { size: Ss } });
     return (0, Ge.jsxs)("div", {
       className: (0, oe.default)(Rs, s),
       onMouseEnter: () => o.highlight(),
@@ -2200,14 +2200,14 @@ var Xt = {
       { cursor: r } = e.cardsFan.computes,
       { assetsPointer: d } = e.root.get(),
       c = (0, ie.useRef)(null),
-      { isActive: _, isInfinite: l, isCompleted: u } = pe(a),
-      [p, f] = (0, ie.useState)(l && !i),
+      { isActive: _, isInfinite: g, isCompleted: m } = pe(a),
+      [p, f] = (0, ie.useState)(g && !i),
       [b, h] = (0, ie.useState)(!1);
-    (g(t.close),
+    (l(t.close),
       (0, ie.useEffect)(() => {
-        f(l && !i);
-      }, [l, i]));
-    const [C, v] = m(() => ({
+        f(g && !i);
+      }, [g, i]));
+    const [C, v] = u(() => ({
       from: { opacity: 1, transform: "translateY(0rem)" },
       config: { duration: 500 },
       onRest: () => f(!0),
@@ -2217,8 +2217,8 @@ var Xt = {
     }));
     return (
       (0, ie.useEffect)(() => {
-        l && i && v.start({ to: { opacity: 0, transform: "translateY(20rem)" }, delay: 800 });
-      }, [l, i, v, _]),
+        g && i && v.start({ to: { opacity: 0, transform: "translateY(20rem)" }, delay: 800 });
+      }, [g, i, v, _]),
       (0, ie.useEffect)(() => {
         b && (t.cardsFun.setState(_e.Blocked), t.cardsFun.setAssembled(!0));
       }, [t.cardsFun, b]),
@@ -2227,7 +2227,7 @@ var Xt = {
           Ls.base,
           Ls[`base__${a}`],
           Ls[`base__cursor_${r.get()}`],
-          u && Ls.base__completed,
+          m && Ls.base__completed,
           s && Ls.base__completedAnimated,
         ),
         children: [
@@ -2242,7 +2242,7 @@ var Xt = {
                 ? (0, Ge.jsx)(ps, {})
                 : (0, Ge.jsx)("div", {
                     className: Ls.progressionContainer,
-                    children: (0, Ge.jsxs)(X.div, {
+                    children: (0, Ge.jsxs)(Y.div, {
                       style: C,
                       className: Ls.ordinaryProgression,
                       children: [
@@ -2259,7 +2259,7 @@ var Xt = {
                       ],
                     }),
                   }),
-              u &&
+              m &&
                 (0, Ge.jsx)("div", {
                   className: Ls.completedProgression,
                   children: (0, Ge.jsx)(zt, {}),
@@ -2276,9 +2276,9 @@ var Xt = {
       })
     );
   });
-N(
+P(
   (0, Ge.jsx)(Ae, {
-    children: (0, Ge.jsx)(A, { children: (0, Ge.jsx)(P, { children: (0, Ge.jsx)(ys, {}) }) }),
+    children: (0, Ge.jsx)(j, { children: (0, Ge.jsx)(I, { children: (0, Ge.jsx)(ys, {}) }) }),
   }),
   { fullScreen: !0 },
-).then(() => s(document.getElementById("root")));
+).then(() => n(document.getElementById("root")));

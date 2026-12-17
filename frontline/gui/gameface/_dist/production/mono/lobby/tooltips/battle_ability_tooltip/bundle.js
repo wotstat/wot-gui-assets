@@ -1,22 +1,22 @@
 import { r as e } from "../../chunks/rolldown-runtime.js";
 import {
-  Cn as a,
-  Fi as s,
-  Ia as l,
-  a as t,
-  fo as i,
+  Fi as a,
+  Ia as s,
+  Qn as l,
+  Zn as t,
+  a as i,
   lr as r,
   or as c,
-  ur as o,
-  wn as n,
+  po as o,
+  ur as n,
   xi as d,
 } from "../../chunks/lib.js";
 import "../../chunks/_wg-global-styles.js";
 import { s as p } from "../../chunks/vendor.js";
 import { t as m } from "../../chunks/divider.js";
 import { t as _ } from "../../chunks/head_decorator.js";
-i();
-var [b, h] = o()(({ observableModel: e }) => {
+o();
+var [b, h] = n()(({ observableModel: e }) => {
     const a = e.arrayClone("levelsInfo"),
       s = e.arrayClone("characteristics"),
       l = r.model(() =>
@@ -37,7 +37,7 @@ var [b, h] = o()(({ observableModel: e }) => {
       levelsInfo: a,
       levelsLabels: l,
     };
-  }, l),
+  }, s),
   j = "Characteristics_9735e744",
   x = "Characteristics_title_75be3f17",
   v = "Characteristics_characteristicsWrapper_11e726e7",
@@ -46,37 +46,37 @@ var [b, h] = o()(({ observableModel: e }) => {
   g = d(),
   y = p(function () {
     const { model: e } = h(),
-      s = e.characteristics.get();
-    return s.length
+      a = e.characteristics.get();
+    return a.length
       ? (0, g.jsxs)(g.Fragment, {
           children: [
             (0, g.jsx)(m, {}),
             (0, g.jsxs)("div", {
               className: f,
               children: [
-                (0, g.jsx)(a, {
+                (0, g.jsx)(t, {
                   className: x,
                   path: "fl_tooltips.battleAbilityTooltip.characteristicsTitle",
                 }),
                 (0, g.jsx)("div", {
                   className: v,
-                  children: s.map((e, s) =>
+                  children: a.map((e, a) =>
                     (0, g.jsx)(
-                      a,
+                      t,
                       {
                         path: "fl_tooltips.battleAbilityTooltip.characteristicsList",
                         params: {
                           label: e.name,
                           valueClass: u,
                           value: (0, g.jsx)(
-                            n,
+                            l,
                             { text: e.valueTemplate, params: { value: e.value, sign: e.sign } },
-                            s,
+                            a,
                           ),
                         },
                         className: j,
                       },
-                      s,
+                      a,
                     ),
                   ),
                 }),
@@ -90,14 +90,14 @@ var [b, h] = o()(({ observableModel: e }) => {
   T = "Header_headerTextWrapper_b75997fd",
   A = "Header_name_4c46b58",
   I = "Header_categoryWrapper_f9c19163",
-  C = "Header_icon_35d94e17",
-  L = "Header_categoryIcon_d7b554e4",
-  B = "Header_category_8594ee8",
+  L = "Header_icon_35d94e17",
+  B = "Header_categoryIcon_d7b554e4",
+  C = "Header_category_8594ee8",
   H = "Header_warningWrapper_998aa05c",
   k = "Header_warningIcon_e020543a",
-  w = p(function () {
+  D = p(function () {
     const { model: e } = h(),
-      s = R.images.frontline.gui.maps.icons.loadout;
+      a = R.images.frontline.gui.maps.icons.loadout;
     return (0, g.jsx)(_, {
       children: (0, g.jsxs)("div", {
         className: N,
@@ -107,28 +107,28 @@ var [b, h] = o()(({ observableModel: e }) => {
               className: H,
               children: [
                 (0, g.jsx)("div", { className: k }),
-                (0, g.jsx)(a, { path: "fl_tooltips.battleAbilityTooltip.notPurchased" }),
+                (0, g.jsx)(t, { path: "fl_tooltips.battleAbilityTooltip.notPurchased" }),
               ],
             }),
           (0, g.jsx)("div", {
-            style: { backgroundImage: `url(${s.battleAbilities.c_80x80.$dyn(e.imageName.get())})` },
-            className: C,
+            style: { backgroundImage: `url(${a.battleAbilities.c_80x80.$dyn(e.imageName.get())})` },
+            className: L,
           }),
           (0, g.jsxs)("div", {
             className: T,
             children: [
-              (0, g.jsx)(n, { text: e.name.get(), className: A }),
+              (0, g.jsx)(l, { text: e.name.get(), className: A }),
               (0, g.jsxs)("div", {
                 className: I,
                 children: [
                   (0, g.jsx)("div", {
                     style: {
-                      backgroundImage: `url(${s.categories.c_16x16.$dyn(e.category.get())})`,
+                      backgroundImage: `url(${a.categories.c_16x16.$dyn(e.category.get())})`,
                     },
-                    className: L,
-                  }),
-                  (0, g.jsx)(a, {
                     className: B,
+                  }),
+                  (0, g.jsx)(t, {
+                    className: C,
                     path: `fl_tooltips.battleAbilityTooltip.category.${e.category.get()}`,
                   }),
                 ],
@@ -139,29 +139,29 @@ var [b, h] = o()(({ observableModel: e }) => {
       }),
     });
   }),
-  D = "LevelsInfo_label_d846a2d6",
-  W = "LevelsInfo_headCell_2e36cfd9",
+  W = "LevelsInfo_label_d846a2d6",
+  w = "LevelsInfo_headCell_2e36cfd9",
   $ = "LevelsInfo_cell_4befb142",
   P = "LevelsInfo_row_e46e492b",
   F = "LevelsInfo_bf577044",
   E = "LevelsInfo_arrow_d83c589a",
   M = p(function () {
     const { model: e } = h(),
-      a = e.levelsInfo.get(),
-      l = Object.entries(e.levelsLabels().labels);
+      s = e.levelsInfo.get(),
+      t = Object.entries(e.levelsLabels().labels);
     return (0, g.jsxs)("div", {
       className: F,
       children: [
         (0, g.jsx)("div", {
           className: P,
-          children: a.map((e, l) => {
-            const t = a.length - 1 !== l;
+          children: s.map((e, l) => {
+            const t = s.length - 1 !== l;
             return (0, g.jsxs)(
               "div",
               {
-                className: W,
+                className: w,
                 children: [
-                  (0, g.jsx)("div", { children: s(e.level) }),
+                  (0, g.jsx)("div", { children: a(e.level) }),
                   " ",
                   t && (0, g.jsx)("div", { className: E }),
                 ],
@@ -170,7 +170,7 @@ var [b, h] = o()(({ observableModel: e }) => {
             );
           }),
         }),
-        l.map(([a, s]) =>
+        t.map(([a, s]) =>
           (0, g.jsxs)(
             "div",
             {
@@ -180,7 +180,7 @@ var [b, h] = o()(({ observableModel: e }) => {
                   .levelsLabels()
                   .labelsData[a]?.map((e, a) =>
                     (0, g.jsx)(
-                      n,
+                      l,
                       {
                         text: e.valueTemplate,
                         params: { value: e.value, sign: e.sign },
@@ -189,7 +189,7 @@ var [b, h] = o()(({ observableModel: e }) => {
                       a,
                     ),
                   ),
-                (0, g.jsx)("div", { className: D, children: s }),
+                (0, g.jsx)("div", { className: W, children: s }),
               ],
             },
             a,
@@ -199,49 +199,49 @@ var [b, h] = o()(({ observableModel: e }) => {
     });
   }),
   O = "BattleAbilityTooltip_b3525077",
-  q = "BattleAbilityTooltip_title_f3f1f3b2",
-  z = "BattleAbilityTooltip_activationDepends_1375a1fa",
-  G = "BattleAbilityTooltip_additionalInfo_fe550d87",
-  J = "BattleAbilityTooltip_description_ae30df8d",
-  K = "BattleAbilityTooltip_contentWrapper_dd6c2adb",
-  Q = "BattleAbilityTooltip_footerWrapper_ca778cb1",
-  S = "BattleAbilityTooltip_altBtn_aa9e5a",
-  U = function () {
-    return (0, g.jsx)(t, {
-      children: (0, g.jsx)(t.Decorator, {
+  Q = "BattleAbilityTooltip_title_f3f1f3b2",
+  Z = "BattleAbilityTooltip_activationDepends_1375a1fa",
+  q = "BattleAbilityTooltip_additionalInfo_fe550d87",
+  z = "BattleAbilityTooltip_description_ae30df8d",
+  G = "BattleAbilityTooltip_contentWrapper_dd6c2adb",
+  J = "BattleAbilityTooltip_footerWrapper_ca778cb1",
+  K = "BattleAbilityTooltip_altBtn_aa9e5a",
+  S = function () {
+    return (0, g.jsx)(i, {
+      children: (0, g.jsx)(i.Decorator, {
         children: (0, g.jsxs)("div", {
           className: O,
           children: [
-            (0, g.jsx)(w, {}),
+            (0, g.jsx)(D, {}),
             (0, g.jsx)(y, {}),
             (0, g.jsx)(m, {}),
             (0, g.jsxs)("div", {
-              className: K,
+              className: G,
               children: [
-                (0, g.jsx)(a, {
-                  className: q,
+                (0, g.jsx)(t, {
+                  className: Q,
                   path: "fl_tooltips.battleAbilityTooltip.levelsTitle",
                 }),
                 (0, g.jsx)(M, {}),
               ],
             }),
             (0, g.jsx)(m, {}),
-            (0, g.jsx)(a, {
-              className: z,
+            (0, g.jsx)(t, {
+              className: Z,
               path: "fl_tooltips.battleAbilityTooltip.activation_depends",
             }),
             (0, g.jsx)(m, {}),
-            (0, g.jsx)(a, {
-              className: J,
+            (0, g.jsx)(t, {
+              className: z,
               split: !0,
               path: "fl_tooltips.battleAbilityTooltip.description",
             }),
             (0, g.jsx)(m, {}),
             (0, g.jsxs)("div", {
-              className: Q,
+              className: J,
               children: [
-                (0, g.jsx)("div", { className: S }),
-                (0, g.jsx)(a, { className: G, path: "fl_tooltips.battleAbilityTooltip.addInfo" }),
+                (0, g.jsx)("div", { className: K }),
+                (0, g.jsx)(t, { className: q, path: "fl_tooltips.battleAbilityTooltip.addInfo" }),
               ],
             }),
           ],
@@ -249,4 +249,4 @@ var [b, h] = o()(({ observableModel: e }) => {
       }),
     });
   };
-c((0, g.jsx)(b, { children: (0, g.jsx)(U, {}) }));
+c((0, g.jsx)(b, { children: (0, g.jsx)(S, {}) }));

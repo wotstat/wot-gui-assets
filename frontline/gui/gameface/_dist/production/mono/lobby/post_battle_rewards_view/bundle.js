@@ -1,72 +1,72 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
-  $t as s,
+  $n as s,
   Aa as a,
-  Cn as r,
-  D as t,
-  E as o,
-  Fr as n,
-  Gt as i,
-  H as l,
-  Ha as c,
-  Hr as d,
-  Ir as m,
-  Kr as u,
-  Rr as g,
-  T as p,
-  Va as f,
-  Wr as _,
-  b as h,
-  cr as v,
-  fo as x,
-  gi as w,
+  B as r,
+  Fr as t,
+  Ha as o,
+  Hr as n,
+  Ir as i,
+  Kr as l,
+  Rr as c,
+  T as d,
+  Va as m,
+  Wr as g,
+  Zn as u,
+  ar as p,
+  bo as f,
+  c as _,
+  cr as h,
+  do as x,
+  gi as v,
+  l as w,
   lr as b,
   or as y,
-  qr as j,
-  uo as S,
-  ur as P,
-  w as N,
-  xi as C,
-  y as k,
-  yo as A,
+  po as j,
+  qr as S,
+  rr as P,
+  s as N,
+  ur as C,
+  x as k,
+  xi as A,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
 import { s as z } from "../chunks/vendor.js";
 import { n as B, t as V } from "../chunks/level_badge.js";
 import { t as M } from "../chunks/custom_reward.js";
-var O = e(x(), 1),
-  E = { from: { y: c(-40), opacity: 0 }, config: { duration: 400, easing: _.easeOutSine } },
+var O = e(j(), 1),
+  E = { from: { y: o(-40), opacity: 0 }, config: { duration: 400, easing: g.easeOutSine } },
   F = { to: { y: 0, opacity: 1 }, delay: 1500 },
   I = {
     from: { opacity: 0, transform: "scale(0.8)" },
-    config: { duration: 400, easing: _.easeOutCubic },
+    config: { duration: 400, easing: g.easeOutCubic },
   },
   L = { to: { opacity: 1, transform: "scale(1)" }, delay: 1850, duration: 400 },
   $ = { to: { opacity: 0 } },
-  q = { from: { y: c(-10), opacity: 0 }, config: { duration: 350, easing: _.easeOutSine } },
-  H = { to: { y: 0, opacity: 1 }, delay: 100 },
-  T = { from: { opacity: 1 }, config: { duration: 300, easing: _.easeOutSine } },
+  q = { from: { y: o(-10), opacity: 0 }, config: { duration: 350, easing: g.easeOutSine } },
+  T = { to: { y: 0, opacity: 1 }, delay: 100 },
+  H = { from: { opacity: 1 }, config: { duration: 300, easing: g.easeOutSine } },
   W = { to: { opacity: 0 } },
   D = { to: { opacity: 1 } },
-  G = {
-    from: { opacity: 0, y: c(40) },
+  U = {
+    from: { opacity: 0, y: o(40) },
     to: { opacity: 1, y: 0 },
     delay: 1200,
-    config: { duration: 120, easing: _.easeOutCubic },
+    config: { duration: 120, easing: g.easeOutCubic },
   },
-  U = {
-    from: { y: f(60), transform: "translateX(50%)", opacity: 0 },
-    config: { duration: 400, easing: _.easeOutSine },
+  G = {
+    from: { y: m(60), transform: "translateX(50%)", opacity: 0 },
+    config: { duration: 400, easing: g.easeOutSine },
   },
   K = { to: { y: 0, opacity: 1 }, delay: 300 },
   Q = { from: { transform: "scale(0.4)", opacity: 0 } },
   X = {
     to: { transform: "scale(1)", opacity: 1 },
-    config: { duration: 280, easing: _.easeInOutSine },
+    config: { duration: 280, easing: g.easeInOutSine },
   },
-  J = { to: { transform: "scale(0.4)", opacity: 0 } },
-  Y = { from: { y: 0 }, config: { duration: 300, easing: _.easeInOutSine } },
-  Z = "initial",
+  Z = { to: { transform: "scale(0.4)", opacity: 0 } },
+  J = { from: { y: 0 }, config: { duration: 300, easing: g.easeInOutSine } },
+  Y = "initial",
   ee = "rank",
   se = "rewards",
   ae = (e, s = !1) => {
@@ -74,7 +74,7 @@ var O = e(x(), 1),
       r = e - a;
     return { level: a, levelProgress: r ? 100 * r : s ? 100 : 0 };
   },
-  [re, te] = P()(
+  [re, te] = C()(
     ({ observableModel: e }) => {
       const s = {
           ...e.primitives([
@@ -112,11 +112,11 @@ var O = e(x(), 1),
       progressBarAnimationComplete: e.createCallbackNoArgs("onProgressBarAnimationComplete"),
     }),
   ),
-  oe = C(),
+  oe = A(),
   ne = (0, O.createContext)(null),
   ie = z(function ({ children: e }) {
     const { model: s, controls: a } = te(),
-      r = w(
+      r = v(
         { progressionShift: 78 },
         {
           medium: { progressionShift: 50 },
@@ -124,27 +124,27 @@ var O = e(x(), 1),
           extraLarge: { progressionShift: 0 },
         },
       ),
-      [t, o] = (0, O.useState)(Z),
-      [n, i] = (0, O.useState)(0),
-      [l, d] = g(() => E),
-      [m, u] = g(() => q),
-      [p, f] = g(() => T),
-      [_, h] = g(() => I),
-      [v, x] = g(() => Y),
+      [t, n] = (0, O.useState)(Y),
+      [i, l] = (0, O.useState)(0),
+      [d, m] = c(() => E),
+      [g, u] = c(() => q),
+      [p, f] = c(() => H),
+      [_, h] = c(() => I),
+      [x, w] = c(() => J),
       b = s.prevProgress.get(),
       y = s.currProgress.get(),
-      j = n + 1 < s.computes.progressionSequence().length,
+      j = i + 1 < s.computes.progressionSequence().length,
       S = s.isMaxLevel.get(),
       P = ae(y, !0).level >= s.maxLevel.get(),
       N = (0, O.useCallback)(
         (e) => {
-          (j ? i((e) => e + 1) : u.start(H),
+          (j ? l((e) => e + 1) : u.start(T),
             e &&
               t === ee &&
               (f.start({
                 ...W,
                 onRest: () => {
-                  (a.ribbonStartsPlaying(), o(se));
+                  (a.ribbonStartsPlaying(), n(se));
                 },
               }),
               !P && h.start($)));
@@ -154,35 +154,35 @@ var O = e(x(), 1),
     return (
       (0, O.useEffect)(() => {
         switch (t) {
-          case Z:
-            (d.start({
+          case Y:
+            (m.start({
               ...F,
               onStart: () => {
                 a.introStartsPlaying();
               },
               onRest: () => {
-                o(ee);
+                n(ee);
               },
             }),
               h.start(L));
             break;
           case ee:
-            (y === b || S) && u.start(H);
+            (y === b || S) && u.start(T);
             break;
           case se:
-            (u.start(H), f.start(D), x.start(((e = r.progressionShift), { to: { y: c(e) } })));
+            (u.start(T), f.start(D), w.start(((e = r.progressionShift), { to: { y: o(e) } })));
         }
         var e;
-      }, [d, f, h, x, u, a, t, r.progressionShift, y, b, S]),
+      }, [m, f, h, w, u, a, t, r.progressionShift, y, b, S]),
       (0, oe.jsx)(ne.Provider, {
         value: {
           animationStep: t,
-          progressionStepIndex: n,
-          contentStyle: l,
-          footerStyle: m,
+          progressionStepIndex: i,
+          contentStyle: d,
+          footerStyle: g,
           switchContentStyle: p,
           glowStyle: _,
-          progressionStyle: v,
+          progressionStyle: x,
           progressAnimFinished: N,
         },
         children: e,
@@ -193,51 +193,51 @@ var O = e(x(), 1),
   ce = "Footer_claimButtonContainer_d2687e3",
   de = "Footer_button_94a6f5c1",
   me = "Footer_bubble_cae5f121",
-  ue = "Footer_valueContainer_4c15c602",
-  ge = A.resolve("strings"),
+  ge = "Footer_valueContainer_4c15c602",
+  ue = f.resolve("strings"),
   pe = z(function ({ animationStep: e, className: r }) {
-    const { model: t, controls: n } = te(),
-      i = t.amountRewardsToClaim.get(),
-      l = i > 0 && e === se;
+    const { model: t, controls: o } = te(),
+      n = t.amountRewardsToClaim.get(),
+      i = n > 0 && e === se;
     return (
-      j(
+      S(
         a.ENTER,
         () => {
-          l ? n.claimRewards() : e !== Z && n.continue();
+          i ? o.claimRewards() : e !== Y && o.continue();
         },
         !0,
       ),
       (0, oe.jsxs)("div", {
-        className: S(le, r),
+        className: x(le, r),
         children: [
-          l &&
+          i &&
             (0, oe.jsxs)("div", {
               className: ce,
               children: [
                 (0, oe.jsx)(s, {
                   size: s.sizes.medium,
                   className: de,
-                  onClick: n.claimRewards,
-                  children: ge.readOrEmpty("fl_post_battle_rewards.buttons.selectRewards"),
+                  onClick: o.claimRewards,
+                  children: ue.readOrEmpty("fl_post_battle_rewards.buttons.selectRewards"),
                 }),
                 (0, oe.jsx)("div", {
                   className: me,
-                  children: (0, oe.jsx)(p.Root, {
-                    children: (0, oe.jsx)(p.Value, {
-                      value: i,
-                      size: o.medium,
-                      classNames: { valueContainer: ue },
+                  children: (0, oe.jsx)(_.Root, {
+                    children: (0, oe.jsx)(_.Value, {
+                      value: n,
+                      size: w.medium,
+                      classNames: { valueContainer: ge },
                     }),
                   }),
                 }),
               ],
             }),
           (0, oe.jsx)(s, {
-            theme: l ? s.themes.secondary : s.themes.primary,
+            theme: i ? s.themes.secondary : s.themes.primary,
             size: s.sizes.medium,
             className: de,
-            onClick: n.continue,
-            children: ge.readOrEmpty("fl_post_battle_rewards.buttons.continue"),
+            onClick: o.continue,
+            children: ue.readOrEmpty("fl_post_battle_rewards.buttons.continue"),
           }),
         ],
       })
@@ -246,28 +246,28 @@ var O = e(x(), 1),
   fe = "Header_ee5a2d07",
   _e = "Header_title_b0bc13e7",
   he = "Header_subTitle_1eae830c",
-  ve = z(function ({ animationStep: e, className: s }) {
+  xe = z(function ({ animationStep: e, className: s }) {
     const { model: a } = te(),
-      t = ae(a.currProgress.get(), !0).level,
-      o = a.rank.get();
+      r = ae(a.currProgress.get(), !0).level,
+      t = a.rank.get();
     return (0, oe.jsx)("div", {
-      className: S(fe, s),
+      className: x(fe, s),
       children:
         e === se
-          ? (0, oe.jsx)(r, {
+          ? (0, oe.jsx)(u, {
               path: "fl_post_battle_rewards.header.tier",
-              params: { value: t },
+              params: { value: r },
               className: _e,
             })
           : (0, oe.jsxs)(oe.Fragment, {
               children: [
-                (0, oe.jsx)(r, { path: `fl_post_battle_rewards.ranks.rank${o}`, className: _e }),
-                (0, oe.jsx)(r, { path: "fl_post_battle_rewards.header.rank", className: he }),
+                (0, oe.jsx)(u, { path: `fl_post_battle_rewards.ranks.rank${t}`, className: _e }),
+                (0, oe.jsx)(u, { path: "fl_post_battle_rewards.header.rank", className: he }),
               ],
             }),
     });
   }),
-  xe = "CustomizedDelta_delta_fec405e0",
+  ve = "CustomizedDelta_delta_fec405e0",
   we = "CustomizedDelta_glow_2aa91c6e",
   be = (0, O.memo)(function ({
     initPrevValue: e,
@@ -278,21 +278,21 @@ var O = e(x(), 1),
   }) {
     const o = (0, O.useRef)(null),
       n = (0, O.useRef)(null),
-      i = e / a,
-      l = s / a;
+      l = e / a,
+      c = s / a;
     return (
       (0, O.useEffect)(() => {
         const e = o.current,
           s = n.current;
         if (!e || !s) return;
-        const a = l - i;
+        const a = c - l;
         if (
-          ((e.style.left = 100 * Math.max(0, l - Math.max(0, a)) + "%"),
+          ((e.style.left = 100 * Math.max(0, c - Math.max(0, a)) + "%"),
           (e.style.width = 100 * Math.abs(a) + "%"),
           (s.style.width = "0%"),
           0 != a)
         ) {
-          const e = new m({
+          const e = new i({
             ...r,
             from: { ...r?.from, width: 0 },
             to: { ...r?.to, width: 100 },
@@ -308,11 +308,11 @@ var O = e(x(), 1),
             }
           );
         }
-      }, [r, i, l]),
+      }, [r, l, c]),
       (0, oe.jsxs)("div", {
         ...t,
-        ref: v([o]),
-        className: S(t.className, xe),
+        ref: h([o]),
+        className: x(t.className, ve),
         children: [(0, oe.jsx)("div", { className: we, ref: n }), t.children],
       })
     );
@@ -333,39 +333,39 @@ var O = e(x(), 1),
     prevProgress: e,
     currentProgress: s,
     isProgressAllowed: a,
-    progressAnimFinished: t,
-    className: o,
+    progressAnimFinished: o,
+    className: n,
   }) {
-    const { model: i, controls: c } = te(),
+    const { model: i, controls: l } = te(),
       [d, m] = (0, O.useState)(!0),
-      [u, p] = g(() => Q),
-      f = (0, O.useMemo)(
+      [p, f] = c(() => Q),
+      _ = (0, O.useMemo)(
         () => ({
           delay: d ? 800 : 450,
-          config: { duration: 2e3, easing: _.easeOutQuad },
+          config: { duration: 2e3, easing: g.easeOutQuad },
           onStart: () => {
-            c.progressBarAnimationStart();
+            l.progressBarAnimationStart();
           },
           onRest: () => {
-            c.progressBarAnimationComplete();
+            l.progressBarAnimationComplete();
             const e = 100 === ae(s, !0).levelProgress;
-            (t(e),
+            (o(e),
               e &&
                 (m(!1),
-                p.start({
+                f.start({
                   ...X,
                   onRest: () => {
-                    p.start(J);
+                    f.start(Z);
                   },
                 })));
           },
         }),
-        [c, s, t, d, p],
+        [l, s, o, d, f],
       ),
       h = s === e ? ae(s).levelProgress : ae(s, !0).levelProgress,
       v = i.achievedPoints.get();
     return (0, oe.jsxs)("div", {
-      className: S(ye, o),
+      className: x(ye, n),
       children: [
         (0, oe.jsxs)("div", {
           className: je,
@@ -376,7 +376,7 @@ var O = e(x(), 1),
                 className: Ce,
                 children: [
                   (0, oe.jsx)("div", { className: ke }),
-                  (0, oe.jsx)(r, {
+                  (0, oe.jsx)(u, {
                     path: "fl_post_battle_rewards.progression.experience",
                     params: { exp: v },
                     className: Ne,
@@ -385,12 +385,12 @@ var O = e(x(), 1),
               }),
             (0, oe.jsx)("div", {
               className: Re,
-              children: (0, oe.jsx)(n.div, { style: u, className: Ae }),
+              children: (0, oe.jsx)(t.div, { style: p, className: Ae }),
             }),
             (0, oe.jsx)("div", { className: Pe, children: ae(e).level + 1 }),
           ],
         }),
-        (0, oe.jsx)(l, {
+        (0, oe.jsx)(r, {
           size: "full",
           value: ae(e).levelProgress,
           maxValue: 100,
@@ -402,7 +402,7 @@ var O = e(x(), 1),
               initPrevValue: ae(e).levelProgress,
               initValue: h,
               initMaxValue: 100,
-              animationProps: f,
+              animationProps: _,
               className: Ve,
             }),
         }),
@@ -415,7 +415,7 @@ function Ee({ rank: e, className: s }) {
     style: {
       backgroundImage: `url(${R.images.frontline.gui.maps.icons.ranks.c_256x256.$dyn(`rank_${e}`)})`,
     },
-    className: S(Oe, s),
+    className: x(Oe, s),
   });
 }
 var Fe = "Rewards_200712a6",
@@ -423,58 +423,58 @@ var Fe = "Rewards_200712a6",
   Le = "Rewards_base__maxLevel_405577a5",
   $e = "Rewards_rewardsContainer_f10b31ca",
   qe = "Rewards_reward_31975416",
-  He = A.resolve("views"),
-  Te = A.resolve("strings"),
-  We = A.resolve("images"),
+  Te = f.resolve("views"),
+  He = f.resolve("strings"),
+  We = f.resolve("images"),
   De = z(function ({ className: e }) {
     const { model: s } = te(),
-      a = w(
-        { rewardSize: N.Small, badgeSize: B.x190 },
-        { medium: { rewardSize: N.Big, badgeSize: B.x270 }, large: { badgeSize: B.x320 } },
+      a = v(
+        { rewardSize: d.Small, badgeSize: B.x190 },
+        { medium: { rewardSize: d.Big, badgeSize: B.x270 }, large: { badgeSize: B.x320 } },
       ),
       r = s.rewards.get(),
-      t = ae(s.currProgress.get(), !0).level,
-      o = t >= s.maxLevel.get(),
-      i = Math.min(r.length, 6),
-      l = `${We.readOrEmpty(`quests.bonuses.${a.rewardSize}.default`)}`,
-      c = h(Te.readOrEmpty("tooltips.quests.awards.additional.bottom"), {
+      o = ae(s.currProgress.get(), !0).level,
+      i = o >= s.maxLevel.get(),
+      l = Math.min(r.length, 6),
+      m = `${We.readOrEmpty(`quests.bonuses.${a.rewardSize}.default`)}`,
+      g = k(He.readOrEmpty("tooltips.quests.awards.additional.bottom"), {
         count: r.length - 6 + 1,
       }),
-      m = {
-        contentId: He.read((e) => e.lobby.tooltips.AdditionalRewardsTooltip("resId")),
+      u = {
+        contentId: Te.read((e) => e.lobby.tooltips.AdditionalRewardsTooltip("resId")),
         args: { showCount: 6 },
       },
-      u = d(i, G),
-      [p, f] = g(() => U);
+      p = n(l, U),
+      [f, _] = c(() => G);
     return (
       (0, O.useEffect)(() => {
-        f.start(K);
-      }, [f]),
+        _.start(K);
+      }, [_]),
       (0, oe.jsxs)("div", {
-        className: S(Fe, o && Le, e),
+        className: x(Fe, i && Le, e),
         children: [
-          (0, oe.jsx)(n.div, { style: p, className: Ie }),
-          (0, oe.jsx)(V, { level: t, size: a.badgeSize }),
+          (0, oe.jsx)(t.div, { style: f, className: Ie }),
+          (0, oe.jsx)(V, { level: o, size: a.badgeSize }),
           (0, oe.jsx)("div", {
             className: $e,
-            children: u.map((e, s) => {
-              const t = r[s];
+            children: p.map((e, s) => {
+              const o = r[s];
               return (0, oe.jsx)(
-                n.div,
+                t.div,
                 {
                   style: e,
                   children:
                     r.length > 6 && s + 1 === 6
-                      ? (0, oe.jsx)(k, {
+                      ? (0, oe.jsx)(N, {
                           name: "more",
-                          image: l,
+                          image: m,
                           size: a.rewardSize,
-                          value: c,
-                          tooltipArgs: m,
+                          value: g,
+                          tooltipArgs: u,
                           className: qe,
                         })
-                      : t
-                        ? (0, oe.jsx)(M, { ...t, rewardSize: a.rewardSize, className: qe })
+                      : o
+                        ? (0, oe.jsx)(M, { ...o, rewardSize: a.rewardSize, className: qe })
                         : null,
                 },
                 s,
@@ -485,24 +485,24 @@ var Fe = "Rewards_200712a6",
       })
     );
   }),
-  Ge = "PostBattleRewardsView_c4d87b9b",
-  Ue = "PostBattleRewardsView_closeButton_42e73958",
+  Ue = "PostBattleRewardsView_c4d87b9b",
+  Ge = "PostBattleRewardsView_closeButton_42e73958",
   Ke = "PostBattleRewardsView_contentWrapper_b7a55b07",
   Qe = "PostBattleRewardsView_header_777b59dd",
   Xe = "PostBattleRewardsView_content_76f17315",
-  Je = "PostBattleRewardsView_glowWrapper_a3000d0",
-  Ye = "PostBattleRewardsView_glow_86e60398",
-  Ze = "PostBattleRewardsView_rank_d4df69f6",
+  Ze = "PostBattleRewardsView_glowWrapper_a3000d0",
+  Je = "PostBattleRewardsView_glow_86e60398",
+  Ye = "PostBattleRewardsView_rank_d4df69f6",
   es = "PostBattleRewardsView_footer_2bb3ea6d",
   ss = z(function () {
     const { model: e, controls: s } = te();
-    u(s.close);
+    l(s.close);
     const {
         animationStep: a,
         progressionStepIndex: r,
         contentStyle: o,
-        footerStyle: i,
-        switchContentStyle: l,
+        footerStyle: n,
+        switchContentStyle: i,
         glowStyle: c,
         progressionStyle: d,
         progressAnimFinished: m,
@@ -512,48 +512,48 @@ var Fe = "Rewards_200712a6",
         return e;
       })(),
       g = e.computes.progressionSequence(),
-      p = e.isMaxLevel.get(),
-      f = e.maxLevel.get(),
-      _ = g[r];
+      u = e.isMaxLevel.get(),
+      p = e.maxLevel.get(),
+      f = g[r];
     return (0, oe.jsxs)("div", {
-      className: Ge,
+      className: Ue,
       children: [
-        (0, oe.jsx)(t, { onClose: s.close, className: Ue }),
-        (0, oe.jsxs)(n.div, {
+        (0, oe.jsx)(P, { onClose: s.close, className: Ge }),
+        (0, oe.jsxs)(t.div, {
           style: o,
           className: Ke,
           children: [
-            (0, oe.jsx)(ve, { animationStep: a, className: Qe }),
+            (0, oe.jsx)(xe, { animationStep: a, className: Qe }),
             (0, oe.jsxs)("div", {
               className: Xe,
               children: [
                 (0, oe.jsx)("div", {
-                  className: Je,
-                  children: (0, oe.jsx)(n.div, { style: c, className: Ye }),
+                  className: Ze,
+                  children: (0, oe.jsx)(t.div, { style: c, className: Je }),
                 }),
-                (0, oe.jsx)(n.div, {
-                  style: l,
+                (0, oe.jsx)(t.div, {
+                  style: i,
                   children:
                     a === se
                       ? (0, oe.jsx)(De, {})
-                      : (0, oe.jsx)(Ee, { rank: e.rank.get(), className: Ze }),
+                      : (0, oe.jsx)(Ee, { rank: e.rank.get(), className: Ye }),
                 }),
-                _ &&
-                  !p &&
-                  _.from < f &&
-                  (0, oe.jsx)(n.div, {
+                f &&
+                  !u &&
+                  f.from < p &&
+                  (0, oe.jsx)(t.div, {
                     style: d,
                     children: (0, oe.jsx)(Me, {
-                      prevProgress: _.from,
-                      currentProgress: _.to,
-                      isProgressAllowed: a !== Z,
+                      prevProgress: f.from,
+                      currentProgress: f.to,
+                      isProgressAllowed: a !== Y,
                       progressAnimFinished: m,
                     }),
                   }),
               ],
             }),
-            (0, oe.jsx)(n.div, {
-              style: i,
+            (0, oe.jsx)(t.div, {
+              style: n,
               children: (0, oe.jsx)(pe, { animationStep: a, className: es }),
             }),
           ],
@@ -562,7 +562,7 @@ var Fe = "Rewards_200712a6",
     });
   });
 y(
-  (0, oe.jsx)(i, {
+  (0, oe.jsx)(p, {
     children: (0, oe.jsx)(re, { children: (0, oe.jsx)(ie, { children: (0, oe.jsx)(ss, {}) }) }),
   }),
 );

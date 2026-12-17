@@ -1,63 +1,67 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
   $n as a,
-  $t as s,
-  Cn as t,
-  En as n,
-  Fa as l,
-  Fr as r,
-  Gn as i,
-  Hn as o,
-  In as d,
-  Jn as c,
-  Ka as _,
-  Kn as u,
-  Lr as b,
-  Mn as m,
-  Nn as f,
-  Or as y,
-  Pa as p,
-  Qa as h,
-  Qn as x,
-  Qt as g,
-  To as v,
-  Un as N,
-  Ur as I,
-  Vn as j,
-  Wn as w,
-  Za as C,
-  Zn as S,
-  _n as D,
-  ao as B,
-  ci as A,
-  cr as T,
-  fi as E,
-  fr as P,
-  go as k,
-  gr as L,
-  hi as q,
-  hn as H,
-  ii as $,
-  ka as W,
-  mn as M,
-  no as G,
-  pr as z,
-  qa as O,
-  qn as V,
-  sr as F,
-  ui as U,
-  va as K,
-  vo as Q,
-  xn as Y,
+  Co as s,
+  En as t,
+  Fn as n,
+  Gn as l,
+  In as r,
+  Jn as i,
+  Kn as o,
+  Mr as d,
+  Na as c,
+  On as _,
+  Oo as u,
+  Qn as m,
+  Ra as b,
+  Sa as f,
+  Sn as y,
+  Vr as p,
+  Wn as h,
+  Xa as x,
+  Xn as g,
+  Yn as v,
+  Za as N,
+  _r as I,
+  ao as j,
+  bn as w,
+  br as C,
+  ci as S,
+  co as D,
+  dr as B,
+  fi as A,
+  fr as T,
+  gi as P,
+  gr as E,
+  kn as k,
+  mi as L,
+  nn as q,
+  no as H,
+  nr as W,
+  qn as $,
+  qr as M,
+  rn as z,
+  rr as G,
+  to as O,
+  tr as V,
+  vn as F,
+  wo as U,
+  xo as K,
+  yi as Y,
+  yn as X,
+  yo as J,
+  za as Q,
+  zn as Z,
+  zr as ee,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
-import { o as Z, s as J } from "../chunks/vendor.js";
-import { n as X, t as ee } from "../chunks/spring_wrapper.js";
-import { d as ae, l as se, u as te } from "../chunks/sound.js";
-import { a as ne, c as le, n as re, o as ie, s as oe } from "../chunks/utils.js";
-var de = e(Q()),
-  ce = e(J(), 1),
-  [_e, ue] = z()(
+import { o as ae, s as se } from "../chunks/vendor.js";
+import { n as te, t as ne } from "../chunks/spring_wrapper.js";
+import { c as le, l as re, u as ie } from "../chunks/sound.js";
+import { a as oe, c as de, n as ce, o as _e, s as ue } from "../chunks/utils.js";
+var me = e(K()),
+  be = e(se(), 1),
+  [fe, ye] = I()(
     ({ observableModel: e }) => {
       const a = {
           root: e.object(),
@@ -67,13 +71,13 @@ var de = e(Q()),
           playerVehicle: e.object("playerInfo.vehicle"),
           rewards: e.array("rewards"),
         },
-        s = P(() => a.rewards.get().length),
-        t = P(() => a.root.get().currentPhase - 1);
+        s = E(() => a.rewards.get().length),
+        t = E(() => a.root.get().currentPhase - 1);
       return { ...a, computes: { getRewardsLength: s, completedPhase: t } };
     },
     ({ externalModel: e }) => ({ close: e.createCallbackNoArgs("onClose") }),
   ),
-  be = (function (e) {
+  pe = (function (e) {
     return (
       (e.BG = "bg"),
       (e.HEADER_ICON = "headerIcon"),
@@ -89,12 +93,12 @@ var de = e(Q()),
       e
     );
   })({}),
-  me = { y: 10, opacity: 0 },
-  fe = { y: 5, opacity: 0 },
-  ye = { y: 0, opacity: 1 },
-  pe = 600,
-  he = 1e3,
-  xe = {
+  he = { y: 10, opacity: 0 },
+  xe = { y: 5, opacity: 0 },
+  ge = { y: 0, opacity: 1 },
+  ve = 600,
+  Ne = 1e3,
+  Re = {
     win: {
       ...{
         bg: {
@@ -108,11 +112,11 @@ var de = e(Q()),
           to: { transform: "scale(1, 1)", opacity: 1 },
           delay: 900,
           config: { tension: 75, friction: 8 },
-          easingType: ee.EaseOutBack,
+          easingType: ne.EaseOutBack,
         },
         headerTitle: {
           from: { y: 15, opacity: 0 },
-          to: ye,
+          to: ge,
           delay: 600,
           config: { tension: 75, friction: 8 },
         },
@@ -124,7 +128,7 @@ var de = e(Q()),
         },
         headerSubtitle: {
           from: { y: -15, opacity: 0 },
-          to: ye,
+          to: ge,
           delay: 600,
           config: { tension: 75, friction: 8 },
         },
@@ -138,13 +142,13 @@ var de = e(Q()),
           from: { y: -10, filter: "brightness(3)", opacity: 0 },
           to: { y: 0, filter: "brightness(1)", opacity: 1 },
           delay: 1650,
-          duration: pe,
-          easingType: ee.EaseOutBack,
+          duration: ve,
+          easingType: ne.EaseOutBack,
         },
-        teamResults: { from: me, to: ye, delay: 1800, duration: pe },
-        battleInfo: { from: me, to: ye, delay: 2100, duration: pe },
-        playerInfo: { from: me, to: ye, delay: 2100, duration: pe },
-        button: { from: me, to: ye, delay: 2400, duration: 1200 },
+        teamResults: { from: he, to: ge, delay: 1800, duration: ve },
+        battleInfo: { from: he, to: ge, delay: 2100, duration: ve },
+        playerInfo: { from: he, to: ge, delay: 2100, duration: ve },
+        button: { from: he, to: ge, delay: 2400, duration: 1200 },
       },
     },
     lose: {
@@ -160,114 +164,123 @@ var de = e(Q()),
           to: { transform: "scale(1, 1)", opacity: 1 },
           delay: 1300,
           config: { tension: 45, friction: 6 },
-          easingType: ee.EaseOutBack,
+          easingType: ne.EaseOutBack,
         },
-        headerTitle: { from: fe, to: ye, delay: 1300, duration: he },
+        headerTitle: { from: xe, to: ge, delay: 1300, duration: Ne },
         headerGlow: { from: { opacity: 0 }, to: { opacity: 0 }, delay: 0, duration: 0 },
-        headerSubtitle: { from: fe, to: ye, delay: 1800, duration: he },
-        ribbon: { from: { y: 0, opacity: 0 }, to: ye, delay: 2300, duration: he },
+        headerSubtitle: { from: xe, to: ge, delay: 1800, duration: Ne },
+        ribbon: { from: { y: 0, opacity: 0 }, to: ge, delay: 2300, duration: Ne },
         reward: {
           from: { y: -10, filter: "brightness(3)", opacity: 0 },
           to: { y: 0, filter: "brightness(1)", opacity: 1 },
           delay: 2300,
-          duration: he,
+          duration: Ne,
         },
-        teamResults: { from: fe, to: ye, delay: 2800, duration: he },
-        battleInfo: { from: fe, to: ye, delay: 3300, duration: he },
-        playerInfo: { from: fe, to: ye, delay: 3300, duration: he },
-        button: { from: fe, to: ye, delay: 3800, duration: 2e3 },
+        teamResults: { from: xe, to: ge, delay: 2800, duration: Ne },
+        battleInfo: { from: xe, to: ge, delay: 3300, duration: Ne },
+        playerInfo: { from: xe, to: ge, delay: 3300, duration: Ne },
+        button: { from: xe, to: ge, delay: 3800, duration: 2e3 },
       },
     },
   },
-  ge = (e, a = !1) => (a ? xe.win[e] : xe.lose[e]),
-  ve = (function (e) {
+  Ie = (e, a = !1) => (a ? Re.win[e] : Re.lose[e]),
+  je = (function (e) {
     return ((e.MAIN_REWARD_WIN = "mainRewardWin"), (e.MAIN_REWARD_LOSE = "mainRewardLose"), e);
   })({}),
-  Ne = { mainRewardWin: { delay: 0, duration: 800 }, mainRewardLose: { delay: 0, duration: 1200 } },
-  Re = "BattleInfo_c571fef2",
-  Ie = "BattleInfo_containerText_99e1a870",
-  je = "BattleInfo_firstLine_b7c4be88",
-  we = "BattleInfo_secondLine_6c48744f",
-  Ce = q(),
-  Se = v.resolve("strings"),
-  De = Z(function ({ className: e }) {
-    const { model: a } = ue(),
-      { difficultyLevel: s } = a.root.get(),
-      { mapName: t, startDate: n, duration: l } = a.battleInfo.get();
-    return (0, Ce.jsx)("div", {
-      className: (0, ce.default)(Re, e),
-      children: (0, Ce.jsxs)("div", {
-        className: Ie,
+  we = { mainRewardWin: { delay: 0, duration: 800 }, mainRewardLose: { delay: 0, duration: 1200 } },
+  Ce = "BattleInfo_c571fef2",
+  Se = "BattleInfo_containerText_99e1a870",
+  De = "BattleInfo_firstLine_b7c4be88",
+  Be = "BattleInfo_secondLine_6c48744f",
+  Ae = "BattleInfo_dateText_49736e39",
+  Te = "BattleInfo_durationText_857a7144",
+  Pe = Y(),
+  Ee = u.resolve("strings"),
+  ke = ae(function ({ className: e }) {
+    const { model: t } = ye(),
+      { difficultyLevel: n } = t.root.get(),
+      { mapName: l, battleStartTime: r, duration: i } = t.battleInfo.get();
+    return (0, Pe.jsx)("div", {
+      className: (0, be.default)(Ce, e),
+      children: (0, Pe.jsxs)("div", {
+        className: Se,
         children: [
-          (0, Ce.jsx)(c, {
-            classMix: je,
+          (0, Pe.jsx)(a, {
+            className: De,
             text: R.strings.last_stand_battle_results.info.mapName(),
-            binding: {
-              difficulty: R.strings.last_stand_battle_results.info.difficult.$num(s),
-              mapName: Se.readOrEmpty(`R.strings.arenas.c_${t}.name`),
+            params: {
+              difficulty: R.strings.last_stand_battle_results.info.difficult.$num(n),
+              mapName: Ee.readOrEmpty(`R.strings.arenas.c_${l}.name`),
             },
-            isTruncationAvailable: !0,
-            isTooltipEnable: !0,
+            upgradeLegacy: !0,
           }),
-          (0, Ce.jsx)(c, {
-            classMix: we,
-            text: R.strings.last_stand_battle_results.info.dateAndDuration(),
-            isTruncationAvailable: !0,
-            isTooltipEnable: !0,
-            truncateIdentify: `... ${l}`,
-            binding: { date: n, duration: l },
+          (0, Pe.jsxs)("div", {
+            className: Be,
+            children: [
+              (0, Pe.jsx)(g, {
+                className: Ae,
+                text: m(R.strings.last_stand_battle_results.info.date(), {
+                  date: s.formatDateTime(U.ShortDateTime, r),
+                }),
+              }),
+              (0, Pe.jsx)(V, {
+                className: Te,
+                text: R.strings.last_stand_battle_results.info.duration(),
+                params: { duration: i },
+              }),
+            ],
           }),
         ],
       }),
     });
   }),
-  Be = (function (e) {
+  Le = (function (e) {
     return ((e.NotBanned = "notBanned"), (e.Warned = "warned"), (e.Banned = "banned"), e);
   })({}),
-  Ae = "DifficultyItem_difficultyItem_17a5fed3",
-  Te = "DifficultyItem_progress_cf46d2a0",
-  Ee = "DifficultyItem_progressIcon_8b0abd",
-  Pe = "DifficultyItem_progressIcon__completed_602c7ded",
-  ke = "DifficultyItem_difficultyItem__disabled_84d51887";
-function Le({ isDisabled: e, className: a, missionCount: s, completedMissions: t }) {
-  return (0, Ce.jsx)("div", {
-    className: (0, ce.default)(Ae, e && ke, a),
-    children: (0, Ce.jsx)("div", {
-      className: Te,
+  qe = "DifficultyItem_difficultyItem_17a5fed3",
+  He = "DifficultyItem_progress_cf46d2a0",
+  We = "DifficultyItem_progressIcon_8b0abd",
+  $e = "DifficultyItem_progressIcon__completed_602c7ded",
+  Me = "DifficultyItem_difficultyItem__disabled_84d51887";
+function ze({ isDisabled: e, className: a, missionCount: s, completedMissions: t }) {
+  return (0, Pe.jsx)("div", {
+    className: (0, be.default)(qe, e && Me, a),
+    children: (0, Pe.jsx)("div", {
+      className: He,
       children: Array.from({ length: s }, (e, a) =>
-        (0, Ce.jsx)(
+        (0, Pe.jsx)(
           "div",
-          { className: (0, ce.default)(Ee, t.indexOf(a.toString()) > -1 && Pe) },
+          { className: (0, be.default)(We, t.indexOf(a.toString()) > -1 && $e) },
           `icon_${a}`,
         ),
       ),
     }),
   });
 }
-var qe = "Header_3f691153",
-  He = "Header_label_4d493233",
-  $e = "Header_title_6cbfc85",
-  We = "Header_base__lose_65f475ba",
-  Me = "Header_base__win_65f475ba",
-  Ge = "Header_subTitle_968d7458",
-  ze = "Header_iconWarning_3db7a0bd",
-  Oe = "Header_record_deec923",
-  Ve = "Header_glow_1d360861",
-  Fe = "Header_containerGlow_72d9d90a",
-  Ue = "Header_topContainer_b30c86eb",
-  Ke = "Header_difficultyContainer_70aa1da5",
-  Qe = "Header_difficultyContainer__withoutSubtitle_9f5f3ed5",
-  Ye = "Header_difficultyContainer__withSubtitle_5cef8291",
-  Ze = "Header_difficulty_70aa1da5",
-  Je = (e) =>
+var Ge = "Header_3f691153",
+  Oe = "Header_label_4d493233",
+  Ve = "Header_title_6cbfc85",
+  Fe = "Header_base__lose_65f475ba",
+  Ue = "Header_base__win_65f475ba",
+  Ke = "Header_subTitle_968d7458",
+  Ye = "Header_iconWarning_3db7a0bd",
+  Xe = "Header_record_deec923",
+  Je = "Header_glow_1d360861",
+  Qe = "Header_containerGlow_72d9d90a",
+  Ze = "Header_topContainer_b30c86eb",
+  ea = "Header_difficultyContainer_70aa1da5",
+  aa = "Header_difficultyContainer__withoutSubtitle_9f5f3ed5",
+  sa = "Header_difficultyContainer__withSubtitle_5cef8291",
+  ta = "Header_difficulty_70aa1da5",
+  na = (e) =>
     e <= 0
       ? { text: R.strings.last_stand_battle_results.title.lose.noWaves(), params: void 0 }
       : {
           text: R.strings.last_stand_battle_results.title.lose.waves(e),
           params: { phaseNumber: e },
         },
-  Xe = Z(function ({ isAnimCanceled: e }) {
-    const { model: a } = ue(),
+  la = ae(function ({ isAnimCanceled: e }) {
+    const { model: a } = ye(),
       {
         isWin: s,
         newRecord: t,
@@ -277,83 +290,84 @@ var qe = "Header_3f691153",
       } = a.root.get(),
       i = a.computes.completedPhase(),
       { banType: o } = a.playerInfo.get(),
-      d = t && o === Be.NotBanned,
-      c = (s && !t) || !s;
-    return (0, Ce.jsxs)("div", {
-      className: (0, ce.default)(qe, s ? Me : We),
+      d = o !== Le.NotBanned,
+      c = t && !d,
+      _ = s && !t && !d,
+      u = _ || !s;
+    return (0, Pe.jsxs)("div", {
+      className: (0, be.default)(Ge, s ? Ue : Fe),
       children: [
-        (0, Ce.jsx)(X, {
-          ...ge(be.HEADER_ICON, s),
+        (0, Pe.jsx)(te, {
+          ...Ie(pe.HEADER_ICON, s),
           isCanceled: e,
-          className: Ue,
-          children: (0, Ce.jsx)("div", {
-            className: He,
+          className: Ze,
+          children: (0, Pe.jsx)("div", {
+            className: Oe,
             lang: R.strings.settings.LANGUAGE_CODE(),
             children: R.strings.last_stand_lobby.difficult.uppercase.$dyn(`level_${n}`),
           }),
         }),
         s
-          ? (0, Ce.jsxs)(Ce.Fragment, {
+          ? (0, Pe.jsxs)(Pe.Fragment, {
               children: [
-                (0, Ce.jsx)(X, {
-                  ...ge(be.HEADER_TITLE, s),
+                (0, Pe.jsx)(te, {
+                  ...Ie(pe.HEADER_TITLE, s),
                   isCanceled: e,
-                  className: Ue,
-                  children: (0, Ce.jsx)(S, {
+                  className: Ze,
+                  children: (0, Pe.jsx)(V, {
                     lang: R.strings.settings.LANGUAGE_CODE(),
-                    className: $e,
+                    className: Ve,
                     text: R.strings.last_stand_battle_results.title.win(),
                     upgradeLegacy: !0,
                     split: !0,
                   }),
                 }),
-                (0, Ce.jsx)(X, {
-                  ...ge(be.HEADER_GLOW, s),
+                (0, Pe.jsx)(te, {
+                  ...Ie(pe.HEADER_GLOW, s),
                   isCanceled: e,
-                  className: Fe,
-                  children: (0, Ce.jsx)("div", {
-                    className: Ve,
+                  className: Qe,
+                  children: (0, Pe.jsx)("div", {
+                    className: Je,
                     lang: R.strings.settings.LANGUAGE_CODE(),
                   }),
                 }),
               ],
             })
-          : (0, Ce.jsx)(X, {
-              ...ge(be.HEADER_TITLE, s),
+          : (0, Pe.jsx)(te, {
+              ...Ie(pe.HEADER_TITLE, s),
               isCanceled: e,
-              className: Ue,
-              children: (0, Ce.jsx)(S, {
+              className: Ze,
+              children: (0, Pe.jsx)(V, {
                 lang: R.strings.settings.LANGUAGE_CODE(),
-                className: $e,
-                ...Je(i),
+                className: Ve,
+                ...na(i),
                 upgradeLegacy: !0,
                 split: !0,
               }),
             }),
-        (0, Ce.jsxs)(X, {
-          ...ge(be.HEADER_SUBTITLE, s),
+        (0, Pe.jsxs)(te, {
+          ...Ie(pe.HEADER_SUBTITLE, s),
           isCanceled: e,
-          className: Ue,
+          className: Ze,
           children: [
             !s &&
-              (0, Ce.jsx)("div", {
-                className: Ge,
+              (0, Pe.jsx)("div", {
+                className: Ke,
                 lang: R.strings.settings.LANGUAGE_CODE(),
                 children: R.strings.last_stand_battle_results.subtitle.lose(),
               }),
-            s &&
-              !t &&
-              (0, Ce.jsx)("div", {
-                className: Ge,
+            _ &&
+              (0, Pe.jsx)("div", {
+                className: Ke,
                 lang: R.strings.settings.LANGUAGE_CODE(),
                 children: R.strings.last_stand_battle_results.subtitle.win(),
               }),
             t &&
-              (0, Ce.jsx)("div", {
-                className: Ue,
-                children: (0, Ce.jsx)(V, {
-                  ...((_ = !d),
-                  _
+              (0, Pe.jsx)("div", {
+                className: Ze,
+                children: (0, Pe.jsx)(v, {
+                  ...((m = !c),
+                  m
                     ? {
                         decoratorId:
                           R.views.common.tooltip_window.tooltip_window.TooltipWindow("resId"),
@@ -367,21 +381,21 @@ var qe = "Header_3f691153",
                         contentId:
                           R.views.last_stand.mono.lobby.tooltips.difficulty_tooltip("resId"),
                       }),
-                  children: (0, Ce.jsxs)("div", {
-                    className: (0, ce.default)(Ke, c ? Ye : Qe),
+                  children: (0, Pe.jsxs)("div", {
+                    className: (0, be.default)(ea, u ? sa : aa),
                     children: [
-                      (0, Ce.jsx)("div", {
-                        className: Ze,
-                        children: (0, Ce.jsx)(Le, {
+                      (0, Pe.jsx)("div", {
+                        className: ta,
+                        children: (0, Pe.jsx)(ze, {
                           isDisabled: !s,
                           completedMissions: r,
                           missionCount: l,
                         }),
                       }),
-                      o !== Be.NotBanned && (0, Ce.jsx)("div", { className: ze }),
-                      d &&
-                        (0, Ce.jsx)("div", {
-                          className: Oe,
+                      d && (0, Pe.jsx)("div", { className: Ye }),
+                      c &&
+                        (0, Pe.jsx)("div", {
+                          className: Xe,
                           children: R.strings.last_stand_battle_results.time.record(),
                         }),
                     ],
@@ -392,16 +406,16 @@ var qe = "Header_3f691153",
         }),
       ],
     });
-    var _;
+    var m;
   }),
-  ea = {
+  ra = {
     base: "VehicleType_7a98563c",
     base__c_24x24: "VehicleType_base__c_24x24_92335fef",
     base__c_38x38: "VehicleType_base__c_38x38_2a1f524c",
     base__c_48x48: "VehicleType_base__c_48x48_e19c5d21",
     base__c_83x74: "VehicleType_base__c_83x74_d3c76480",
   },
-  aa = (function (e) {
+  ia = (function (e) {
     return (
       (e.C24x24 = "c_24x24"),
       (e.C38x38 = "c_38x38"),
@@ -410,7 +424,7 @@ var qe = "Header_3f691153",
       e
     );
   })({}),
-  sa = (function (e) {
+  oa = (function (e) {
     return (
       (e.Silver = "silver"),
       (e.Gray = "gray"),
@@ -420,244 +434,237 @@ var qe = "Header_3f691153",
       e
     );
   })({}),
-  ta = (0, de.memo)(function ({ type: e, color: a, className: s, size: t = "c_24x24" }) {
-    return (0, Ce.jsx)("div", {
-      className: (0, ce.default)(ea.base, ea[`base__${t}`], s),
+  da = (0, me.memo)(function ({ type: e, color: a, className: s, size: t = "c_24x24" }) {
+    return (0, Pe.jsx)("div", {
+      className: (0, be.default)(ra.base, ra[`base__${t}`], s),
       style: {
-        backgroundImage: `url('R.images.last_stand.gui.maps.icons.vehicleTypes.flat.${a}.${t}.${G(e)}')`,
+        backgroundImage: `url('R.images.last_stand.gui.maps.icons.vehicleTypes.flat.${a}.${t}.${j(e)}')`,
       },
     });
   }),
-  na = (e, a) => e.split(",").includes(a),
-  la = "PlayerInfo_7c774221",
-  ra = "PlayerInfo_containerIconVehicle_32210bf",
-  ia = "PlayerInfo_iconVehicle_d5eedfaf",
-  oa = "PlayerInfo_containerText_65b61f27",
-  da = "PlayerInfo_firstLine_d4eac422",
-  ca = "PlayerInfo_vehType_cafded94",
-  _a = "PlayerInfo_userName_72b55ffd",
-  ua = "PlayerInfo_clanTag_423316c3",
-  ba = "PlayerInfo_clanTagBr_e0c489de",
-  ma = "PlayerInfo_secondLine_e311e1cb",
-  fa = "PlayerInfo_bullet_396e3a2a",
-  ya = "PlayerInfo_premiumIGR_27355802",
-  pa = Z(function ({ className: e }) {
-    const { model: a } = ue(),
+  ca = (e, a) => e.split(",").includes(a),
+  _a = "PlayerInfo_7c774221",
+  ua = "PlayerInfo_containerIconVehicle_e8ded63",
+  ma = "PlayerInfo_iconVehicle_d5eedfaf",
+  ba = "PlayerInfo_containerText_65b61f27",
+  fa = "PlayerInfo_firstLine_d4eac422",
+  ya = "PlayerInfo_vehType_cafded94",
+  pa = "PlayerInfo_userName_72b55ffd",
+  ha = "PlayerInfo_clanTag_423316c3",
+  xa = "PlayerInfo_clanTagBr_e0c489de",
+  ga = "PlayerInfo_secondLine_e311e1cb",
+  va = "PlayerInfo_bullet_396e3a2a",
+  Na = "PlayerInfo_premiumIGR_27355802",
+  Ra = ae(function ({ className: e }) {
+    const { model: a } = ye(),
       { respCount: s } = a.playerInfo.get(),
       { userName: t, clanAbbrev: n } = a.playerUser.get(),
       { vehicleShortName: l, vehicleType: r, vehicleIconName: i, tags: o } = a.playerVehicle.get();
-    return (0, Ce.jsxs)("div", {
-      className: (0, ce.default)(la, e),
+    return (0, Pe.jsxs)("div", {
+      className: (0, be.default)(_a, e),
       children: [
-        (0, Ce.jsxs)("div", {
-          className: oa,
+        (0, Pe.jsxs)("div", {
+          className: ba,
           children: [
-            (0, Ce.jsxs)("div", {
-              className: da,
+            (0, Pe.jsxs)("div", {
+              className: fa,
               children: [
-                (0, Ce.jsx)(c, {
-                  classMix: _a,
-                  text: t,
-                  isTruncationAvailable: !0,
-                  isTooltipEnable: !0,
-                  alignContent: j.FlexEnd,
-                  justifyContent: j.FlexEnd,
-                }),
+                (0, Pe.jsx)(g, { className: pa, text: t }),
                 n &&
-                  (0, Ce.jsxs)("span", {
-                    className: ua,
+                  (0, Pe.jsxs)("span", {
+                    className: ha,
                     children: [
-                      (0, Ce.jsx)("span", { className: ba, children: "[" }),
+                      (0, Pe.jsx)("span", { className: xa, children: "[" }),
                       n,
-                      (0, Ce.jsx)("span", { className: ba, children: "]" }),
+                      (0, Pe.jsx)("span", { className: xa, children: "]" }),
                     ],
                   }),
-                (0, Ce.jsx)("div", { className: fa }),
-                (0, Ce.jsx)(ta, {
-                  size: aa.C38x38,
-                  color: sa.WhiteSpanish,
+                (0, Pe.jsx)("div", { className: va }),
+                (0, Pe.jsx)(da, {
+                  size: ia.C38x38,
+                  color: oa.WhiteSpanish,
                   type: r,
-                  className: ca,
+                  className: ya,
                 }),
-                na(o, "premiumIGR") && (0, Ce.jsx)("div", { className: ya }),
+                ca(o, "premiumIGR") && (0, Pe.jsx)("div", { className: Na }),
                 l,
               ],
             }),
-            (0, Ce.jsx)("div", {
-              className: ma,
-              children: (0, Ce.jsx)(c, {
+            (0, Pe.jsx)("div", {
+              className: ga,
+              children: (0, Pe.jsx)(V, {
                 text: R.strings.last_stand_battle_results.info.respawnCount(),
-                binding: { count: s },
-                alignContent: j.FlexEnd,
-                justifyContent: j.FlexEnd,
+                params: { count: s },
+                style: { alignContent: "flex-end", justifyContent: "flex-end" },
+                upgradeLegacy: !0,
               }),
             }),
           ],
         }),
-        (0, Ce.jsx)("div", {
-          className: ra,
-          children: (0, Ce.jsx)("div", {
-            className: ia,
-            style: { backgroundImage: `url('${R.images.gui.maps.icons.vehicle.$dyn(`${G(i)}`)}')` },
+        (0, Pe.jsx)("div", {
+          className: ua,
+          children: (0, Pe.jsx)("div", {
+            className: ma,
+            style: { backgroundImage: `url('${R.images.gui.maps.icons.vehicle.$dyn(`${j(i)}`)}')` },
           }),
         }),
       ],
     });
   }),
-  ha = "NumberAnim_d10abffc",
-  xa = (e) => e,
-  ga = (e, a) => {
+  Ia = "NumberAnim_d10abffc",
+  ja = (e) => e,
+  wa = (e, a) => {
     const s = Math.floor(e);
-    return a ? B(s, 0) : s;
+    return a ? D(s, 0) : s;
   },
-  va = (0, de.memo)(function ({
-    renderText: e = (e) => (0, Ce.jsx)(r.div, { children: e }),
+  Ca = (0, me.memo)(function ({
+    renderText: e = (e) => (0, Pe.jsx)(ee.div, { children: e }),
     prefix: a = "",
     currentNumber: s,
     previousNumber: t = 0,
     delay: n,
     duration: l,
-    className: i,
-    isCanceled: o,
-    isFormatted: d = !1,
-    onStart: c,
-    onRest: _,
+    className: r,
+    isCanceled: i,
+    isFormatted: o = !1,
+    onStart: d,
+    onRest: c,
   }) {
-    const [u, m] = (0, de.useState)(o);
-    (0, de.useEffect)(() => {
-      m(o);
-    }, [o]);
-    const f = b({
+    const [_, u] = (0, me.useState)(i);
+    (0, me.useEffect)(() => {
+      u(i);
+    }, [i]);
+    const m = p({
       from: { val: t },
       to: { val: s },
       delay: n,
-      config: { duration: l, easing: xa },
-      cancel: u,
-      reverse: u,
-      onStart: c,
+      config: { duration: l, easing: ja },
+      cancel: _,
+      reverse: _,
+      onStart: d,
       onRest: () => {
-        (m(!0), _?.());
+        (u(!0), c?.());
       },
     });
-    return (0, Ce.jsxs)("div", {
-      className: (0, ce.default)(ha, i),
+    return (0, Pe.jsxs)("div", {
+      className: (0, be.default)(Ia, r),
       children: [
         a,
-        u ? e(ga(s, d)) : (0, Ce.jsx)(r.div, { children: e(f.val.to((e) => ga(e, d))) }),
+        _ ? e(wa(s, o)) : (0, Pe.jsx)(ee.div, { children: e(m.val.to((e) => wa(e, o))) }),
       ],
     });
   }),
-  Na = "RewardItem_e1b9de38",
-  Ra = "RewardItem_value_3c42cc57",
-  Ia = "RewardItem_value__bonds_241c688e",
-  ja = "RewardItem_value__gold_96ae8dd9",
-  wa = "RewardItem_value__credit_ada7aa49",
-  Ca = "RewardItem_reward_beeec68f",
-  Sa = "RewardItem_reward__single_ceef77e8",
-  Da = [f.BattlePassPoints, f.EquipCoin],
-  Ba = Z(function ({ index: e, reward: a, isAnimCanceled: s }) {
-    const { model: t } = ue(),
-      { isWin: l } = t.root.get(),
-      r = d.includes(a.name),
-      i = Da.includes(a.name),
-      o = a.name == f.Crystal,
-      c = a.name == f.Credits,
-      u = r || i || "ls_progress_point" == a.name,
-      b = r || (i && "ls_progress_point" !== a.name),
-      p = ge(be.REWARD, l).delay + 300 * e,
-      h = l ? { ...Ne[ve.MAIN_REWARD_WIN] }.duration : { ...Ne[ve.MAIN_REWARD_LOSE] }.duration,
-      x = U(
-        { currencySize: Y.large, rewardSize: m.Small },
+  Sa = "RewardItem_e1b9de38",
+  Da = "RewardItem_value_3c42cc57",
+  Ba = "RewardItem_value__bonds_241c688e",
+  Aa = "RewardItem_value__gold_96ae8dd9",
+  Ta = "RewardItem_value__credit_ada7aa49",
+  Pa = "RewardItem_reward_beeec68f",
+  Ea = "RewardItem_reward__single_ceef77e8",
+  ka = [r.BattlePassPoints, r.EquipCoin],
+  La = ae(function ({ index: e, reward: a, isAnimCanceled: s }) {
+    const { model: l } = ye(),
+      { isWin: i } = l.root.get(),
+      o = Z.includes(a.name),
+      c = ka.includes(a.name),
+      _ = a.name == r.Crystal,
+      u = a.name == r.Credits,
+      m = o || c || "ls_progress_point" == a.name,
+      b = o || (c && "ls_progress_point" !== a.name),
+      f = Ie(pe.REWARD, i).delay + 300 * e,
+      p = i ? { ...we[je.MAIN_REWARD_WIN] }.duration : { ...we[je.MAIN_REWARD_LOSE] }.duration,
+      h = L(
+        { currencySize: t.large, rewardSize: n.Small },
         {
-          medium: { currencySize: Y.large, rewardSize: m.Small },
-          large: { currencySize: Y.extraLarge, rewardSize: m.Big },
+          medium: { currencySize: t.large, rewardSize: n.Small },
+          large: { currencySize: t.extraLarge, rewardSize: n.Big },
         },
       ),
-      g = ie(a),
-      v = y({ contentId: g?.contentId ?? 0, args: g?.args, resId: g?.resId });
-    return (0, Ce.jsxs)("div", {
-      className: Na,
+      g = _e(a),
+      v = d({ contentId: g?.contentId ?? 0, args: g?.args, resId: g?.resId });
+    return (0, Pe.jsxs)("div", {
+      className: Sa,
       ...v,
       children: [
-        u &&
-          (0, Ce.jsx)("div", {
-            className: (0, ce.default)(Ra, o && Ia, c && wa, a.name == f.Gold && ja),
-            children: (0, Ce.jsx)(va, {
-              delay: p,
-              duration: h,
+        m &&
+          (0, Pe.jsx)("div", {
+            className: (0, be.default)(Da, _ && Ba, u && Ta, a.name == r.Gold && Aa),
+            children: (0, Pe.jsx)(Ca, {
+              delay: f,
+              duration: p,
               isCanceled: s,
               isFormatted: !0,
               currentNumber: parseInt(a.value),
-              onStart: () => _.sound("ev_last_stand_pbs_screen_points_start"),
-              onRest: () => _.sound("ev_last_stand_pbs_screen_points_end"),
+              onStart: () => x.sound("ev_last_stand_pbs_screen_points_start"),
+              onRest: () => x.sound("ev_last_stand_pbs_screen_points_end"),
             }),
           }),
         b
-          ? (0, Ce.jsx)(D, { size: x.currencySize, type: a.name })
-          : (0, Ce.jsx)(n, {
+          ? (0, Pe.jsx)(y, { size: h.currencySize, type: a.name })
+          : (0, Pe.jsx)(k, {
               name: a.name,
-              value: u ? void 0 : le(a),
+              value: m ? void 0 : de(a),
               special: a.overlayType,
-              image: ne(a, x.rewardSize),
-              valueType: oe(a.name),
-              size: x.rewardSize,
-              className: (0, ce.default)(Ca, !u && Sa),
+              image: oe(a, h.rewardSize),
+              valueType: ue(a.name),
+              size: h.rewardSize,
+              className: (0, be.default)(Pa, !m && Ea),
             }),
       ],
     });
   }),
-  Aa = "Rewards_f200efc9",
-  Ta = "Rewards_reward_1a8854f",
-  Ea = "Rewards_rewardsWrapper_f865bce0",
-  Pa = "Rewards_textWrapper_8ade3d92",
-  ka = "Rewards_text_7a613bb5",
-  La = "Rewards_text__banned_269e6c90",
-  qa = "Rewards_base__win_405577a5",
-  Ha = "Rewards_smoke_38b48210",
-  $a = "Rewards_container_1c98b40e",
-  Wa = R.strings.last_stand_battle_results.ribbon,
-  Ma = (e, a) => (e ? (a ? Wa.banRecord() : Wa.ban()) : Wa.noReward()),
-  Ga = Z(function ({ isAnimCanceled: e }) {
-    const { model: a } = ue(),
+  qa = "Rewards_f200efc9",
+  Ha = "Rewards_reward_1a8854f",
+  Wa = "Rewards_rewardsWrapper_f865bce0",
+  $a = "Rewards_textWrapper_8ade3d92",
+  Ma = "Rewards_text_7a613bb5",
+  za = "Rewards_text__banned_269e6c90",
+  Ga = "Rewards_base__win_405577a5",
+  Oa = "Rewards_smoke_38b48210",
+  Va = "Rewards_container_1c98b40e",
+  Fa = R.strings.last_stand_battle_results.ribbon,
+  Ua = (e, a) => (e ? (a ? Fa.banRecord() : Fa.ban()) : Fa.noReward()),
+  Ka = ae(function ({ isAnimCanceled: e }) {
+    const { model: a } = ye(),
       { isWin: s, newRecord: t } = a.root.get(),
       { banType: n } = a.playerInfo.get(),
       l = a.computes.getRewardsLength(),
-      r = n !== Be.NotBanned,
+      r = n !== Le.NotBanned,
       i = l > 0,
-      o = ge(be.REWARD, s).delay;
-    return (0, Ce.jsx)("div", {
-      className: (0, ce.default)(Aa, s && qa),
-      children: (0, Ce.jsx)("div", {
-        className: Ta,
+      o = Ie(pe.REWARD, s).delay;
+    return (0, Pe.jsx)("div", {
+      className: (0, be.default)(qa, s && Ga),
+      children: (0, Pe.jsx)("div", {
+        className: Ha,
         children: i
-          ? (0, Ce.jsx)("div", {
-              className: Ea,
-              children: K(a.rewards.get(), (a, t) =>
-                (0, de.createElement)(
-                  X,
+          ? (0, Pe.jsx)("div", {
+              className: Wa,
+              children: f(a.rewards.get(), (a, t) =>
+                (0, me.createElement)(
+                  te,
                   {
-                    ...ge(be.REWARD, s),
+                    ...Ie(pe.REWARD, s),
                     delay: o + 150 * t,
                     isCanceled: e,
                     key: `${a.name}_${t}`,
-                    className: $a,
-                    onStart: () => _.sound(te),
+                    className: Va,
+                    onStart: () => x.sound(re),
                   },
-                  (0, Ce.jsx)(Ba, { index: t, isAnimCanceled: e, reward: a }),
+                  (0, Pe.jsx)(La, { index: t, isAnimCanceled: e, reward: a }),
                 ),
               ),
             })
-          : (0, Ce.jsxs)("div", {
-              className: Pa,
+          : (0, Pe.jsxs)("div", {
+              className: $a,
               children: [
-                (0, Ce.jsx)("div", { className: Ha }),
-                (0, Ce.jsx)("div", { className: (0, ce.default)(ka, r && La), children: Ma(r, t) }),
+                (0, Pe.jsx)("div", { className: Oa }),
+                (0, Pe.jsx)("div", { className: (0, be.default)(Ma, r && za), children: Ua(r, t) }),
               ],
             }),
       }),
     });
   }),
-  za = (function (e) {
+  Ya = (function (e) {
     return (
       (e.Kills = "kills"),
       (e.Damage = "damage"),
@@ -668,7 +675,7 @@ var qe = "Header_3f691153",
       e
     );
   })({}),
-  Oa = {
+  Xa = {
     base: "SortHelper_9d778842",
     base__active: "SortHelper_base__active_dbd69244",
     base__selected: "SortHelper_base__selected_123b8b20",
@@ -676,9 +683,9 @@ var qe = "Header_3f691153",
     arrow: "SortHelper_arrow_920be1c0",
     base__desc: "SortHelper_base__desc_af12aed1",
   },
-  Va = "vehicle",
-  Fa = "damage";
-function Ua({
+  Ja = "vehicle",
+  Qa = "damage";
+function Za({
   onClick: e,
   className: a,
   isSelected: s,
@@ -687,61 +694,61 @@ function Ua({
   column: l,
   children: r,
 }) {
-  return (0, Ce.jsxs)("div", {
-    className: (0, ce.default)(
-      Oa.base,
-      t && Oa.base__active,
+  return (0, Pe.jsxs)("div", {
+    className: (0, be.default)(
+      Xa.base,
+      t && Xa.base__active,
       a,
-      s && Oa.base__selected,
-      Oa[`base__${Qa[n]}`],
+      s && Xa.base__selected,
+      Xa[`base__${as[n]}`],
     ),
     onClick: () => {
-      t && (e(l), _.click());
+      t && (e(l), x.click());
     },
     onMouseEnter: () => {
-      t && _.highlight();
+      t && x.highlight();
     },
     children: [
       r,
-      s && t && (0, Ce.jsx)("div", { className: Oa.arrow }),
-      s && (0, Ce.jsx)("div", { className: Oa.line }),
+      s && t && (0, Pe.jsx)("div", { className: Xa.arrow }),
+      s && (0, Pe.jsx)("div", { className: Xa.line }),
     ],
   });
 }
-var Ka = [N, i, w, "SPG", o],
-  Qa = (function (e) {
+var es = [l, $, o, "SPG", h],
+  as = (function (e) {
     return ((e[(e.desc = 1)] = "desc"), (e[(e.asc = -1)] = "asc"), e);
   })({}),
-  [Ya, Za] = z()(
+  [ss, ts] = I()(
     ({ observableModel: e }) => {
-      const a = A.box(za.Place),
+      const a = A.box(Ya.Place),
         s = A.box(1),
         t = {
           root: e.object(),
           team: e.array("team", []),
           visibleColumns: e.array("columnSettings.visibleColumns"),
         },
-        n = P(
+        n = E(
           () =>
-            K(t.team.get(), l)
+            f(t.team.get(), Q)
               .slice()
               .sort((e, t) => {
-                const n = String(a) === za.Place ? -1 * Number(s) : Number(s);
+                const n = String(a) === Ya.Place ? -1 * Number(s) : Number(s);
                 return "vehicle" === String(a)
                   ? e.vehicle.vehicleType === t.vehicle.vehicleType
                     ? n *
                       String(e.vehicle.vehicleShortName)
                         .toLocaleLowerCase()
                         .localeCompare(String(t.vehicle.vehicleShortName).toLocaleLowerCase())
-                    : n * (Ka.indexOf(e.vehicle.vehicleType) - Ka.indexOf(t.vehicle.vehicleType))
+                    : n * (es.indexOf(e.vehicle.vehicleType) - es.indexOf(t.vehicle.vehicleType))
                   : n * (t.stats[a] - e.stats[a]);
               }),
-          { equals: p },
+          { equals: b },
         );
       return { ...t, sortBy: a, sortDirection: s, computes: { getSortedTeam: n } };
     },
     ({ externalModel: e, model: a }) => ({
-      setSortBy: $((e) => {
+      setSortBy: S((e) => {
         (e === a.sortBy.get()
           ? a.sortDirection.set(-1 * a.sortDirection.get())
           : a.sortDirection.set(1),
@@ -761,11 +768,11 @@ var Ka = [N, i, w, "SPG", o],
       ),
     }),
   ),
-  Ja = (function (e) {
+  ns = (function (e) {
     return ((e.TabWindow = "tabWindow"), (e.LeaderBoard = "leaderBoard"), e);
   })({}),
-  Xa = (0, de.createContext)(Ja.TabWindow),
-  es = {
+  ls = (0, me.createContext)(ns.TabWindow),
+  rs = {
     children: "CellDecorator_children_baf4b143",
     base: "CellDecorator_8e41db2a",
     base__keys: "CellDecorator_base__keys_a3370dfb",
@@ -781,7 +788,7 @@ var Ka = [N, i, w, "SPG", o],
     base__statsLarge: "CellDecorator_base__statsLarge_b5c0999b",
     base__kills: "CellDecorator_base__kills_b5c0999b",
   },
-  as = (function (e) {
+  is = (function (e) {
     return (
       (e.Player = "player"),
       (e.Stats = "stats"),
@@ -794,26 +801,26 @@ var Ka = [N, i, w, "SPG", o],
       e
     );
   })({});
-function ss({ cellStyle: e, bordered: a = !1, isCurrentPlayer: s, children: t }) {
-  const n = (0, de.useContext)(Xa);
-  return (0, Ce.jsx)("div", {
-    className: (0, ce.default)(
-      es.base,
-      es[`base__${e}`],
-      es[`base__${n}`],
-      s && es.base__currentPlayer,
+function os({ cellStyle: e, bordered: a = !1, isCurrentPlayer: s, children: t }) {
+  const n = (0, me.useContext)(ls);
+  return (0, Pe.jsx)("div", {
+    className: (0, be.default)(
+      rs.base,
+      rs[`base__${e}`],
+      rs[`base__${n}`],
+      s && rs.base__currentPlayer,
     ),
     lang: R.strings.settings.LANGUAGE_CODE(),
-    children: (0, Ce.jsx)("div", { className: es.children, children: t }),
+    children: (0, Pe.jsx)("div", { className: rs.children, children: t }),
   });
 }
-var ts = "Divider_80a19f4b",
-  ns = (0, de.forwardRef)(function ({ classNames: e, className: a, ...s }, n) {
-    return (0, Ce.jsx)("div", {
+var ds = "Divider_80a19f4b",
+  cs = (0, me.forwardRef)(function ({ classNames: e, className: a, ...s }, t) {
+    return (0, Pe.jsx)("div", {
       ...s,
-      ref: n,
-      className: k(ts, e?.base, a),
-      children: (0, Ce.jsx)(t, {
+      ref: t,
+      className: J(ds, e?.base, a),
+      children: (0, Pe.jsx)(_, {
         className: e?.image,
         width: "100%",
         height: "100%",
@@ -822,7 +829,7 @@ var ts = "Divider_80a19f4b",
       }),
     });
   }),
-  ls = {
+  _s = {
     backgroundHelper: "RowDecorator_backgroundHelper_2e26df7b",
     base: "RowDecorator_9c2cbad3",
     base__header: "RowDecorator_base__header_abc85b28",
@@ -836,20 +843,20 @@ var ts = "Divider_80a19f4b",
     base__disable: "RowDecorator_base__disable_aac40ec7",
     base__goldBg: "RowDecorator_base__goldBg_aac40ec7",
   };
-function rs({ children: e }) {
-  return (0, Ce.jsxs)("div", {
-    className: (0, ce.default)(ls.base, ls.base__header),
+function us({ children: e }) {
+  return (0, Pe.jsxs)("div", {
+    className: (0, be.default)(_s.base, _s.base__header),
     children: [
-      (0, Ce.jsx)("div", { className: (0, ce.default)(ls.backgroundHelper) }),
-      (0, Ce.jsx)("div", { className: ls.childrenWrapper, children: e }),
-      (0, Ce.jsx)("div", {
-        className: ls.overlay,
-        children: (0, Ce.jsx)(ns, { className: ls.headerDivider }),
+      (0, Pe.jsx)("div", { className: (0, be.default)(_s.backgroundHelper) }),
+      (0, Pe.jsx)("div", { className: _s.childrenWrapper, children: e }),
+      (0, Pe.jsx)("div", {
+        className: _s.overlay,
+        children: (0, Pe.jsx)(cs, { className: _s.headerDivider }),
       }),
     ],
   });
 }
-var is = {
+var ms = {
     base: "HeaderIcon_d7f54b6b",
     base__hoverEnabled: "HeaderIcon_base__hoverEnabled_1ee11e98",
     base__highlighted: "HeaderIcon_base__highlighted_a21a50f4",
@@ -857,7 +864,7 @@ var is = {
     base__buffs: "HeaderIcon_base__buffs_f96ed88e",
     icon: "HeaderIcon_icon_35ac5787",
   },
-  os = (function (e) {
+  bs = (function (e) {
     return (
       (e.Assist = "assist"),
       (e.Blocked = "blocked"),
@@ -871,29 +878,29 @@ var is = {
       e
     );
   })({}),
-  ds = (0, de.memo)(function ({
+  fs = (0, me.memo)(function ({
     icon: e,
     className: a,
     isHighlighted: s = !1,
     isHoverEnabled: t = !1,
   }) {
-    return (0, Ce.jsx)("div", {
-      className: (0, ce.default)(
-        is.base,
-        s && is.base__highlighted,
-        t && is.base__hoverEnabled,
-        is[`base__${e}`],
+    return (0, Pe.jsx)("div", {
+      className: (0, be.default)(
+        ms.base,
+        s && ms.base__highlighted,
+        t && ms.base__hoverEnabled,
+        ms[`base__${e}`],
         a,
       ),
-      children: (0, Ce.jsx)("div", {
-        className: is.icon,
+      children: (0, Pe.jsx)("div", {
+        className: ms.icon,
         style: {
           backgroundImage: `url('${R.images.last_stand.gui.maps.icons.common.stats.c_32x32.$dyn(e)}')`,
         },
       }),
     });
   }),
-  cs = {
+  ys = {
     base: "HeaderRow_9af02515",
     text: "HeaderRow_text_f68ca11b",
     text__tabWindow: "HeaderRow_text__tabWindow_f2f594eb",
@@ -905,16 +912,16 @@ var is = {
     iconBorder: "HeaderRow_iconBorder_37a55ff9",
     actions: "HeaderRow_actions_a19b825a",
   },
-  _s = (e) => {
+  ps = (e) => {
     switch (e) {
-      case Va:
-        return as.VehicleIcon;
-      case Fa:
-        return as.Damage;
+      case Ja:
+        return is.VehicleIcon;
+      case Qa:
+        return is.Damage;
     }
-    return as.Stats;
+    return is.Stats;
   },
-  us = (e, a) => {
+  hs = (e, a) => {
     const s = R.strings.last_stand_tooltips.teamList.$dyn(e),
       t = {
         contentId:
@@ -923,85 +930,85 @@ var is = {
         args: { header: "", body: "" },
       };
     return (
-      a === Ja.LeaderBoard
+      a === ns.LeaderBoard
         ? ((t.args.header = s.$dyn("header")), (t.args.body = s.$dyn("body")))
         : (t.args.body = s.$dyn("header")),
       t
     );
   },
-  bs = (0, de.memo)(function ({
+  xs = (0, me.memo)(function ({
     visibleColumns: e,
-    sortBy: a = za.Place,
+    sortBy: a = Ya.Place,
     sortDirection: s,
     onSortChanged: t,
     tableType: n,
     sortEnabled: l,
   }) {
-    const r = (0, de.useContext)(Xa),
-      i = (0, de.useCallback)(
+    const r = (0, me.useContext)(ls),
+      i = (0, me.useCallback)(
         (e) => {
           t && t(e);
         },
         [t],
       ),
       o = e.map((e) => e);
-    o.unshift(Va);
-    const d = n === Ja.LeaderBoard;
-    return (0, Ce.jsxs)(rs, {
+    o.unshift(Ja);
+    const d = n === ns.LeaderBoard;
+    return (0, Pe.jsxs)(us, {
       children: [
-        (0, Ce.jsx)(ss, {
-          cellStyle: as.Player,
-          children: (0, Ce.jsxs)("div", {
-            className: cs.base,
+        (0, Pe.jsx)(os, {
+          cellStyle: is.Player,
+          children: (0, Pe.jsxs)("div", {
+            className: ys.base,
             children: [
-              (0, Ce.jsx)(H, {
+              (0, Pe.jsx)(w, {
                 body: R.strings.last_stand_tooltips.teamList.squad.header(),
-                children: (0, Ce.jsx)("div", {
-                  children: (0, Ce.jsx)(ds, { icon: os.SquadSmall, className: cs.squad }),
+                children: (0, Pe.jsx)("div", {
+                  children: (0, Pe.jsx)(fs, { icon: bs.SquadSmall, className: ys.squad }),
                 }),
               }),
-              (0, Ce.jsx)(H, {
+              (0, Pe.jsx)(w, {
                 body: R.strings.last_stand_tooltips.teamList.name.header(),
-                children: (0, Ce.jsx)("span", {
-                  className: (0, ce.default)(cs.text, cs[`text__${r}`]),
+                children: (0, Pe.jsx)("span", {
+                  className: (0, be.default)(ys.text, ys[`text__${r}`]),
                   children: R.strings.last_stand_battle_results.teamList.teammates(),
                 }),
               }),
             ],
           }),
         }),
-        (0, Ce.jsx)(ss, {
-          cellStyle: as.Actions,
-          children: (0, Ce.jsx)(H, {
+        (0, Pe.jsx)(os, {
+          cellStyle: is.Actions,
+          children: (0, Pe.jsx)(w, {
             header: R.strings.last_stand_tooltips.teamList.actions.header(),
             body: R.strings.last_stand_tooltips.teamList.actions.body(),
-            children: (0, Ce.jsx)("div", {
-              className: cs.actions,
+            children: (0, Pe.jsx)("div", {
+              className: ys.actions,
               children: R.strings.last_stand_battle_results.teamList.actions(),
             }),
           }),
         }),
         o.map((e) =>
-          (0, Ce.jsx)(
-            ss,
+          (0, Pe.jsx)(
+            os,
             {
-              cellStyle: _s(e),
+              cellStyle: ps(e),
               bordered: !0,
-              children: (0, Ce.jsx)(V, {
-                ...us(e, n),
-                children: (0, Ce.jsx)("div", {
-                  className: (0, ce.default)(cs.cell, cs[`cell__${n}`]),
-                  children: (0, Ce.jsx)(Ua, {
+              children: (0, Pe.jsx)(v, {
+                ...hs(e, n),
+                children: (0, Pe.jsx)("div", {
+                  className: (0, be.default)(ys.cell, ys[`cell__${n}`]),
+                  children: (0, Pe.jsx)(Za, {
                     isSelected: d && a === e,
                     sortDirection: s,
                     column: e,
                     onClick: i,
                     isEnabled: l,
-                    children: (0, Ce.jsx)(ds, {
+                    children: (0, Pe.jsx)(fs, {
                       icon: e,
                       isHighlighted: d && a === e,
                       isHoverEnabled: d && a !== e,
-                      className: cs[`${e}`],
+                      className: ys[`${e}`],
                     }),
                   }),
                 }),
@@ -1010,27 +1017,27 @@ var is = {
             e,
           ),
         ),
-        (0, Ce.jsx)("div", { className: cs.upperLine }),
+        (0, Pe.jsx)("div", { className: ys.upperLine }),
       ],
     });
   }),
-  ms = "InteractionControls_146f6573",
-  fs = "InteractionControls_control_2beca3f5",
-  ys = "InteractionControls_button_5ec72fb9",
-  ps = "InteractionControls_icon_cf51d582",
-  hs = "InteractionControls_icon__addFriend_382e2b7b",
-  xs = "InteractionControls_icon__friendSent_41931811",
-  gs = "InteractionControls_icon__friend_a14815f9",
-  vs = "InteractionControls_icon__platoonCanMade_a89f038a",
-  Ns = "InteractionControls_icon__platoonSent_af35adbd",
-  Rs = "InteractionControls_icon__platoonDone_684bbfd2",
-  Is = "InteractionControls_icon__platoonUnavailable_f10b79f3",
-  js = "InteractionControls_icon__menu_4472d150",
-  ws = "InteractionControls_iconWrapper_75bdbe8d",
-  Cs = (e) => {
+  gs = "InteractionControls_146f6573",
+  vs = "InteractionControls_control_2beca3f5",
+  Ns = "InteractionControls_button_5ec72fb9",
+  Rs = "InteractionControls_icon_cf51d582",
+  Is = "InteractionControls_icon__addFriend_382e2b7b",
+  js = "InteractionControls_icon__friendSent_41931811",
+  ws = "InteractionControls_icon__friend_a14815f9",
+  Cs = "InteractionControls_icon__platoonCanMade_a89f038a",
+  Ss = "InteractionControls_icon__platoonSent_af35adbd",
+  Ds = "InteractionControls_icon__platoonDone_684bbfd2",
+  Bs = "InteractionControls_icon__platoonUnavailable_f10b79f3",
+  As = "InteractionControls_icon__menu_4472d150",
+  Ts = "InteractionControls_iconWrapper_75bdbe8d",
+  Ps = (e) => {
     (e.stopPropagation(), e.preventDefault());
   },
-  Ss = {
+  Es = {
     blacklisted: {
       icon: "InteractionControls_icon__friendBlacklist_7a788b92",
       tooltipBody:
@@ -1039,162 +1046,162 @@ var is = {
       isDisabled: !1,
     },
     friend: {
-      icon: gs,
+      icon: ws,
       tooltipBody: R.strings.last_stand_tooltips.battleResult.interaction.friend.friend(),
       isButton: !0,
       isDisabled: !0,
     },
     requestSent: {
-      icon: xs,
+      icon: js,
       tooltipBody: R.strings.last_stand_tooltips.battleResult.interaction.friend.inviteSent(),
       isButton: !1,
       isDisabled: !1,
     },
     default: {
-      icon: hs,
+      icon: Is,
       tooltipBody: R.strings.last_stand_tooltips.battleResult.interaction.friend.sendInvite(),
       isButton: !0,
       isDisabled: !1,
     },
   },
-  Ds = {
+  ks = {
     platoonSent: {
-      icon: Ns,
+      icon: Ss,
       tooltipBody: R.strings.last_stand_tooltips.battleResult.interaction.platoon.platoonSent(),
       isButton: !1,
       isDisabled: !1,
     },
     platoonDone: {
-      icon: Rs,
+      icon: Ds,
       tooltipBody: R.strings.last_stand_tooltips.battleResult.interaction.platoon.platoonDone(),
       isButton: !0,
       isDisabled: !0,
     },
     platoonUnavailable: {
-      icon: Is,
+      icon: Bs,
       tooltipBody:
         R.strings.last_stand_tooltips.battleResult.interaction.platoon.platoonUnavailable(),
       isButton: !1,
       isDisabled: !1,
     },
     platoonCanMade: {
-      icon: vs,
+      icon: Cs,
       tooltipBody: R.strings.last_stand_tooltips.battleResult.interaction.platoon.platoonCanMade(),
       isButton: !0,
       isDisabled: !1,
     },
   },
-  Bs = Z(function ({
+  Ls = ae(function ({
     className: e,
-    isInFriendList: s,
-    playerId: t,
-    userName: n,
-    clanAbbrev: l,
-    vehicleCD: r,
-    clientArenaIdx: i,
-    isBlacklisted: o,
-    isFriendRequestSent: d,
-    isPlatoonRequestCanMade: c,
-    isPlatoonRequestInSquad: _,
-    isPlatoonRequestSent: u,
+    isInFriendList: a,
+    playerId: s,
+    userName: t,
+    clanAbbrev: n,
+    vehicleCD: l,
+    clientArenaIdx: r,
+    isBlacklisted: i,
+    isFriendRequestSent: o,
+    isPlatoonRequestCanMade: d,
+    isPlatoonRequestInSquad: c,
+    isPlatoonRequestSent: _,
   }) {
     const {
-        controls: { sendFriendRequest: b, removeFromBlacklist: m, sendPlatoonInvitation: f },
-      } = Za(),
-      y = ((e, a, s) => (e ? "blacklisted" : a ? "requestSent" : s ? "friend" : "default"))(
+        controls: { sendFriendRequest: u, removeFromBlacklist: m, sendPlatoonInvitation: b },
+      } = ts(),
+      f = ((e, a, s) => (e ? "blacklisted" : a ? "requestSent" : s ? "friend" : "default"))(
+        i,
         o,
-        d,
-        s,
+        a,
       ),
-      p = ((e, a, s) =>
+      y = ((e, a, s) =>
         s ? "platoonSent" : e && !a ? "platoonCanMade" : a ? "platoonDone" : "platoonUnavailable")(
+        d,
         c,
         _,
-        u,
       ),
-      h = (0, de.useCallback)(
+      p = (0, me.useCallback)(
         (e) => {
-          (Cs(e), "blacklisted" === y && m(t, n), "default" === y && b(t, n, l));
+          (Ps(e), "blacklisted" === f && m(s, t), "default" === f && u(s, t, n));
         },
-        [b, m, y, t, n, l],
+        [u, m, f, s, t, n],
       ),
-      x = (0, de.useCallback)(
+      h = (0, me.useCallback)(
         (e) => {
-          (Cs(e), "platoonCanMade" === p && f(t, n));
+          (Ps(e), "platoonCanMade" === y && b(s, t));
         },
-        [f, p, t, n],
+        [b, y, s, t],
       ),
-      g = (0, de.useMemo)(() => ({ body: Ds[p].tooltipBody }), [p]),
-      v = L(
-        (0, de.useMemo)(
+      x = (0, me.useMemo)(() => ({ body: ks[y].tooltipBody }), [y]),
+      g = C(
+        (0, me.useMemo)(
           () => ({
-            args: { playerId: t, userName: n, clanAbbrev: l, clientArenaIdx: i, vehicleCD: r },
+            args: { playerId: s, userName: t, clanAbbrev: n, clientArenaIdx: r, vehicleCD: l },
           }),
-          [t, n, l, i, r],
+          [s, t, n, r, l],
         ),
       ),
-      N = (0, de.useCallback)((e) => {
-        Cs(e);
+      v = (0, me.useCallback)((e) => {
+        Ps(e);
       }, []);
-    return (0, Ce.jsxs)("div", {
-      className: (0, ce.default)(ms, e),
+    return (0, Pe.jsxs)("div", {
+      className: (0, be.default)(gs, e),
       children: [
-        (0, Ce.jsx)(H, {
-          body: Ss[y].tooltipBody,
-          children: (0, Ce.jsx)("div", {
-            className: fs,
-            children: Ss[y].isButton
-              ? (0, Ce.jsx)(a, {
-                  size: a.sizes.small,
-                  theme: a.themes.secondary,
-                  className: ys,
-                  disabled: Ss[y].isDisabled,
+        (0, Pe.jsx)(w, {
+          body: Es[f].tooltipBody,
+          children: (0, Pe.jsx)("div", {
+            className: vs,
+            children: Es[f].isButton
+              ? (0, Pe.jsx)(G, {
+                  size: G.sizes.small,
+                  theme: G.themes.secondary,
+                  className: Ns,
+                  disabled: Es[f].isDisabled,
+                  onClick: p,
+                  autoAlignContent: !1,
+                  children: (0, Pe.jsx)("div", { className: (0, be.default)(Rs, Es[f].icon) }),
+                })
+              : (0, Pe.jsx)("div", {
+                  className: Ts,
+                  children: (0, Pe.jsx)("div", { className: (0, be.default)(Rs, Es[f].icon) }),
+                }),
+          }),
+        }),
+        (0, Pe.jsx)(w, {
+          ...x,
+          children: (0, Pe.jsx)("div", {
+            className: vs,
+            children: ks[y].isButton
+              ? (0, Pe.jsx)(G, {
+                  size: G.sizes.small,
+                  theme: G.themes.secondary,
+                  className: Ns,
+                  disabled: ks[y].isDisabled,
                   onClick: h,
                   autoAlignContent: !1,
-                  children: (0, Ce.jsx)("div", { className: (0, ce.default)(ps, Ss[y].icon) }),
+                  children: (0, Pe.jsx)("div", { className: (0, be.default)(Rs, ks[y].icon) }),
                 })
-              : (0, Ce.jsx)("div", {
-                  className: ws,
-                  children: (0, Ce.jsx)("div", { className: (0, ce.default)(ps, Ss[y].icon) }),
+              : (0, Pe.jsx)("div", {
+                  className: Ts,
+                  children: (0, Pe.jsx)("div", { className: (0, be.default)(Rs, ks[y].icon) }),
                 }),
           }),
         }),
-        (0, Ce.jsx)(H, {
-          ...g,
-          children: (0, Ce.jsx)("div", {
-            className: fs,
-            children: Ds[p].isButton
-              ? (0, Ce.jsx)(a, {
-                  size: a.sizes.small,
-                  theme: a.themes.secondary,
-                  className: ys,
-                  disabled: Ds[p].isDisabled,
-                  onClick: x,
-                  autoAlignContent: !1,
-                  children: (0, Ce.jsx)("div", { className: (0, ce.default)(ps, Ds[p].icon) }),
-                })
-              : (0, Ce.jsx)("div", {
-                  className: ws,
-                  children: (0, Ce.jsx)("div", { className: (0, ce.default)(ps, Ds[p].icon) }),
-                }),
-          }),
-        }),
-        (0, Ce.jsx)(H, {
+        (0, Pe.jsx)(w, {
           body: R.strings.last_stand_tooltips.battleResult.interaction.menu(),
-          children: (0, Ce.jsx)("div", {
-            children: (0, Ce.jsx)("div", {
-              className: fs,
-              ...v,
+          children: (0, Pe.jsx)("div", {
+            children: (0, Pe.jsx)("div", {
+              className: vs,
+              ...g,
               onMouseDown: (e) => {
-                0 === e.button && v.onMouseDown({ ...e, button: 2 });
+                0 === e.button && g.onMouseDown({ ...e, button: 2 });
               },
-              children: (0, Ce.jsx)(a, {
-                size: a.sizes.small,
-                theme: a.themes.secondary,
-                className: ys,
-                onClick: N,
+              children: (0, Pe.jsx)(G, {
+                size: G.sizes.small,
+                theme: G.themes.secondary,
+                className: Ns,
+                onClick: v,
                 autoAlignContent: !1,
-                children: (0, Ce.jsx)("div", { className: (0, ce.default)(ps, js) }),
+                children: (0, Pe.jsx)("div", { className: (0, be.default)(Rs, As) }),
               }),
             }),
           }),
@@ -1202,7 +1209,7 @@ var is = {
       ],
     });
   }),
-  As = (0, de.memo)(function ({
+  qs = (0, me.memo)(function ({
     bgColor: e,
     textColor: a,
     children: s,
@@ -1215,8 +1222,8 @@ var is = {
     isAlive: d,
     isReady: c,
   }) {
-    const _ = L(
-      (0, de.useMemo)(
+    const _ = C(
+      (0, me.useMemo)(
         () => ({
           args: { playerId: t, userName: n, clanAbbrev: i, clientArenaIdx: o, vehicleCD: l },
           disabled: r,
@@ -1224,23 +1231,23 @@ var is = {
         [t, n, i, o, l, r],
       ),
     );
-    return (0, Ce.jsxs)("div", {
-      className: (0, ce.default)(
-        ls.base,
-        e && ls[`base__${e}Bg`],
-        a && ls[`base__${a}Text`],
-        r && ls.base__currentPlayer,
-        (!c || !d) && ls.base__disable,
+    return (0, Pe.jsxs)("div", {
+      className: (0, be.default)(
+        _s.base,
+        e && _s[`base__${e}Bg`],
+        a && _s[`base__${a}Text`],
+        r && _s.base__currentPlayer,
+        (!c || !d) && _s.base__disable,
       ),
       ..._,
       children: [
-        (0, Ce.jsx)("div", { className: ls.backgroundHelper }),
-        (0, Ce.jsx)("div", { className: ls.childrenWrapper, children: s }),
-        (0, Ce.jsx)(ns, { className: ls.divider }),
+        (0, Pe.jsx)("div", { className: _s.backgroundHelper }),
+        (0, Pe.jsx)("div", { className: _s.childrenWrapper, children: s }),
+        (0, Pe.jsx)(cs, { className: _s.divider }),
       ],
     });
   }),
-  Ts = {
+  Hs = {
     base: "PlayerInfo_c13516d9",
     base__withBadge: "PlayerInfo_base__withBadge_d7f77396",
     nickName: "PlayerInfo_nickName_7b81bced",
@@ -1259,58 +1266,58 @@ var is = {
     banIcon__warned: "PlayerInfo_banIcon__warned_1c18ebaa",
     banIcon__banned: "PlayerInfo_banIcon__banned_732735b5",
   },
-  Es = { [Ja.TabWindow]: "default", [Ja.LeaderBoard]: "default" };
-function Ps({ user: e, squadNum: a, isOwnSquad: s = !1, banType: t, isCurrentPlayer: n }) {
-  const l = (0, de.useContext)(Xa),
-    r = Es[l],
+  Ws = { [ns.TabWindow]: "default", [ns.LeaderBoard]: "default" };
+function $s({ user: e, squadNum: a, isOwnSquad: s = !1, banType: t, isCurrentPlayer: n }) {
+  const l = (0, me.useContext)(ls),
+    r = Ws[l],
     i = R.images.last_stand.gui.maps.icons.common.teamList.squad.$dyn(r),
     o = a > 0;
-  return (0, Ce.jsxs)("div", {
-    className: (0, ce.default)(
-      Ts.base,
-      Ts[`base__${l}`],
-      n && Ts.base__currentPlayer,
-      e.badge.badgeID && Ts.base__withBadge,
+  return (0, Pe.jsxs)("div", {
+    className: (0, be.default)(
+      Hs.base,
+      Hs[`base__${l}`],
+      n && Hs.base__currentPlayer,
+      e.badge.badgeID && Hs.base__withBadge,
     ),
     children: [
       o &&
-        (0, Ce.jsx)("div", {
-          className: (0, ce.default)(
-            Ts.squad,
-            Ts[`squad__${r}`],
-            s && "default" === r && Ts.squad__defaultAlly,
+        (0, Pe.jsx)("div", {
+          className: (0, be.default)(
+            Hs.squad,
+            Hs[`squad__${r}`],
+            s && "default" === r && Hs.squad__defaultAlly,
           ),
           style: { backgroundImage: `url('${i.$dyn(s ? "ally" : "other")}')` },
-          children: (0, Ce.jsx)("div", { className: Ts.squadNum, children: a }),
+          children: (0, Pe.jsx)("div", { className: Hs.squadNum, children: a }),
         }),
-      (0, Ce.jsxs)("div", {
-        className: (0, ce.default)(Ts.nickName, o && Ts.nickName__withSquad),
+      (0, Pe.jsxs)("div", {
+        className: (0, be.default)(Hs.nickName, o && Hs.nickName__withSquad),
         children: [
-          t !== Be.NotBanned &&
-            (0, Ce.jsx)(H, {
+          t !== Le.NotBanned &&
+            (0, Pe.jsx)(w, {
               ...(() => {
-                if (t === Be.NotBanned) return { body: void 0, header: void 0 };
+                if (t === Le.NotBanned) return { body: void 0, header: void 0 };
                 const e = R.strings.last_stand_tooltips.teamList.$dyn(t);
                 return n
                   ? { body: e.$dyn("self").$dyn("body"), header: e.$dyn("header") }
                   : { body: e.$dyn("body"), header: e.$dyn("header") };
               })(),
-              children: (0, Ce.jsx)("div", {
-                className: (0, ce.default)(Ts.banIcon, Ts[`banIcon__${t}`]),
+              children: (0, Pe.jsx)("div", {
+                className: (0, be.default)(Hs.banIcon, Hs[`banIcon__${t}`]),
               }),
             }),
-          (0, Ce.jsx)("div", {
-            className: Ts.name,
-            children: (0, Ce.jsx)(M, {
+          (0, Pe.jsx)("div", {
+            className: Hs.name,
+            children: (0, Pe.jsx)(X, {
               ...e,
               igrType: e.igrType,
               badge: e.badge,
-              userNameClassName: (0, ce.default)(
-                Ts.userName,
-                e.badge.badgeID && Ts.userName__withBadge,
+              userNameClassName: (0, be.default)(
+                Hs.userName,
+                e.badge.badgeID && Hs.userName__withBadge,
               ),
               suffixBadge: e.suffixBadge,
-              clanTagClassName: Ts.clanTag,
+              clanTagClassName: Hs.clanTag,
             }),
           }),
         ],
@@ -1318,7 +1325,7 @@ function Ps({ user: e, squadNum: a, isOwnSquad: s = !1, banType: t, isCurrentPla
     ],
   });
 }
-var ks = {
+var Ms = {
     base: "StatValueDecorator_49276f9",
     base__max: "StatValueDecorator_base__max_9ad2cb6a",
     crown: "StatValueDecorator_crown_94f6c06b",
@@ -1328,8 +1335,8 @@ var ks = {
     crown__bronze: "StatValueDecorator_crown__bronze_60a3d8e7",
     amount: "StatValueDecorator_amount_5c9f9597",
   },
-  Ls = ["gold", "silver", "bronze"],
-  qs = (0, de.memo)(function ({
+  zs = ["gold", "silver", "bronze"],
+  Gs = (0, me.memo)(function ({
     current: e,
     isMax: a,
     column: s,
@@ -1337,36 +1344,36 @@ var ks = {
     isCrowned: n,
     isCurrentPlayer: l,
   }) {
-    const r = B(e, 1);
-    return (0, Ce.jsxs)("div", {
-      className: (0, ce.default)(ks.base, l && ks.base__currentPlayer, a && ks.base__max),
+    const r = D(e, 1);
+    return (0, Pe.jsxs)("div", {
+      className: (0, be.default)(Ms.base, l && Ms.base__currentPlayer, a && Ms.base__max),
       children: [
         n &&
-          (0, Ce.jsx)("div", {
-            className: (0, ce.default)(
-              ks.crown,
-              t === Ja.LeaderBoard && s === za.Place && ks[`crown__${Ls[e - 1]}`],
+          (0, Pe.jsx)("div", {
+            className: (0, be.default)(
+              Ms.crown,
+              t === ns.LeaderBoard && s === Ya.Place && Ms[`crown__${zs[e - 1]}`],
             ),
           }),
-        (0, Ce.jsx)("span", { className: ks.amount, children: r }),
+        (0, Pe.jsx)("span", { className: Ms.amount, children: r }),
       ],
     });
   }),
-  Hs = "VehicleInfo_30590fa0",
-  $s = "VehicleInfo_label_70315f59",
-  Ws = "VehicleInfo_premiumIGR_aca7dde6",
-  Ms = "VehicleInfo_vehType_af7fa755",
-  Gs = Z(function ({ vehicleShortName: e, vehicleType: a, tags: t }) {
-    return (0, Ce.jsxs)("div", {
-      className: Hs,
+  Os = "VehicleInfo_30590fa0",
+  Vs = "VehicleInfo_label_70315f59",
+  Fs = "VehicleInfo_premiumIGR_aca7dde6",
+  Us = "VehicleInfo_vehType_af7fa755",
+  Ks = ae(function ({ vehicleShortName: e, vehicleType: a, tags: s }) {
+    return (0, Pe.jsxs)("div", {
+      className: Os,
       children: [
-        (0, Ce.jsx)(g, { size: s.x48x48, type: a, className: Ms }),
-        na(t, "premiumIGR") && (0, Ce.jsx)("div", { className: Ws }),
-        (0, Ce.jsx)(c, { text: e, classMix: $s, isTruncationAvailable: !0, isTooltipEnable: !0 }),
+        (0, Pe.jsx)(q, { size: z.x48x48, type: a, className: Us }),
+        ca(s, "premiumIGR") && (0, Pe.jsx)("div", { className: Fs }),
+        (0, Pe.jsx)(F, { text: e, classMix: Vs, isTruncationAvailable: !0, isTooltipEnable: !0 }),
       ],
     });
   }),
-  zs = Z(function ({
+  Ys = ae(function ({
     playerId: e,
     rowStyle: a,
     isCurrentPlayer: s,
@@ -1380,27 +1387,27 @@ var ks = {
     visibleColumns: c,
     isReady: _,
     isPlatoonRequestSent: u,
-    isInFriendList: b,
-    isPlatoonRequestCanMade: m,
+    isInFriendList: m,
+    isPlatoonRequestCanMade: b,
     isPlatoonRequestInSquad: f,
     isFriendRequestSent: y,
     isBlacklisted: p,
     tableType: h,
     isAlive: x,
   }) {
-    const { model: g } = Za(),
+    const { model: g } = ts(),
       { clientArenaIdx: v, contextMenuPlayerId: N } = g.root.get(),
       R = (e) => {
         switch (e) {
-          case Va:
-            return as.VehicleIcon;
-          case Fa:
-            return as.Damage;
+          case Ja:
+            return is.VehicleIcon;
+          case Qa:
+            return is.Damage;
         }
-        return as.Stats;
+        return is.Stats;
       },
       I = 0 === e || !s;
-    return (0, Ce.jsxs)(As, {
+    return (0, Pe.jsxs)(qs, {
       ...a,
       playerId: e,
       userName: l.userName,
@@ -1410,12 +1417,12 @@ var ks = {
       isReady: _,
       clientArenaIdx: v,
       contextMenuPlayerId: N,
-      isAlive: h !== Ja.TabWindow || x,
+      isAlive: h !== ns.TabWindow || x,
       children: [
-        (0, Ce.jsx)(ss, {
-          cellStyle: as.Player,
+        (0, Pe.jsx)(os, {
+          cellStyle: is.Player,
           isCurrentPlayer: s,
-          children: (0, Ce.jsx)(Ps, {
+          children: (0, Pe.jsx)($s, {
             user: l,
             squadNum: n,
             isOwnSquad: t,
@@ -1423,12 +1430,12 @@ var ks = {
             isCurrentPlayer: s,
           }),
         }),
-        (0, Ce.jsx)(ss, {
-          cellStyle: as.Actions,
+        (0, Pe.jsx)(os, {
+          cellStyle: is.Actions,
           isCurrentPlayer: s,
           children:
             I &&
-            (0, Ce.jsx)(Bs, {
+            (0, Pe.jsx)(Ls, {
               clientArenaIdx: v,
               clanAbbrev: l.clanAbbrev,
               vehicleCD: r.vehicleCD,
@@ -1436,26 +1443,26 @@ var ks = {
               userName: l.userName,
               isBlacklisted: p,
               isFriendRequestSent: y,
-              isInFriendList: b,
-              isPlatoonRequestCanMade: m,
+              isInFriendList: m,
+              isPlatoonRequestCanMade: b,
               isPlatoonRequestInSquad: f,
               isPlatoonRequestSent: u,
             }),
         }),
-        (0, Ce.jsx)(ss, { cellStyle: as.Vehicle, children: (0, Ce.jsx)(Gs, { ...r }) }),
+        (0, Pe.jsx)(os, { cellStyle: is.Vehicle, children: (0, Pe.jsx)(Ks, { ...r }) }),
         c.map((e) => {
-          const a = e === za.Place ? 1 === o[e] : d[e] === o[e] && o[e] > 0,
-            t = !o[za.Damage];
-          return (0, Ce.jsx)(
-            ss,
+          const a = e === Ya.Place ? 1 === o[e] : d[e] === o[e] && o[e] > 0,
+            t = !o[Ya.Damage];
+          return (0, Pe.jsx)(
+            os,
             {
               cellStyle: R(e),
-              children: (0, Ce.jsx)(qs, {
+              children: (0, Pe.jsx)(Gs, {
                 tableType: h,
                 column: e,
                 current: o[e],
                 isMax: a,
-                isCrowned: !t && (e === za.Place ? o[e] < 4 : a),
+                isCrowned: !t && (e === Ya.Place ? o[e] < 4 : a),
                 isCurrentPlayer: s,
               }),
             },
@@ -1465,56 +1472,56 @@ var ks = {
       ],
     });
   }),
-  Os = (function (e) {
+  Xs = (function (e) {
     return ((e.Default = "default"), (e.Red = "red"), (e.Gold = "gold"), e);
   })({}),
-  Vs = (function (e) {
+  Js = (function (e) {
     return ((e.Default = "default"), (e.Gold = "gold"), e);
   })({}),
-  Fs = "TeamList_81df03aa",
-  Us = (e) => ({
-    bgColor: e.isCurrentPlayer ? Os.Gold : Os.Default,
-    textColor: e.isCurrentPlayer || e.isOwnSquad ? Vs.Gold : Vs.Default,
+  Qs = "TeamList_81df03aa",
+  Zs = (e) => ({
+    bgColor: e.isCurrentPlayer ? Xs.Gold : Xs.Default,
+    textColor: e.isCurrentPlayer || e.isOwnSquad ? Js.Gold : Js.Default,
   }),
-  Ks = Z(function ({ className: e, isSortable: a = !1, tableType: s = Ja.TabWindow }) {
-    const { model: t, controls: n } = Za(),
-      r = t.sortDirection.get(),
-      i = t.sortBy.get(),
-      o = t.computes.getSortedTeam(),
-      d = K(t.visibleColumns.get(), l),
-      c = (0, de.useCallback)(
+  et = ae(function ({ className: e, isSortable: a = !1, tableType: s = ns.TabWindow }) {
+    const { model: t, controls: n } = ts(),
+      l = t.sortDirection.get(),
+      r = t.sortBy.get(),
+      i = t.computes.getSortedTeam(),
+      o = f(t.visibleColumns.get(), Q),
+      d = (0, me.useCallback)(
         (e) => {
           n.setSortBy(e);
         },
         [n],
       ),
-      _ = {};
+      c = {};
     return (
-      d.forEach((e) => {
-        const a = K(t.team.get(), (a) => a.stats[e]);
-        _[e] = Math.max(...a);
+      o.forEach((e) => {
+        const a = f(t.team.get(), (a) => a.stats[e]);
+        c[e] = Math.max(...a);
       }),
-      (0, Ce.jsx)("div", {
-        className: (0, ce.default)(Fs, e),
-        children: (0, Ce.jsxs)(Xa.Provider, {
+      (0, Pe.jsx)("div", {
+        className: (0, be.default)(Qs, e),
+        children: (0, Pe.jsxs)(ls.Provider, {
           value: s,
           children: [
-            (0, Ce.jsx)(bs, {
-              visibleColumns: d,
+            (0, Pe.jsx)(xs, {
+              visibleColumns: o,
               sortEnabled: a,
-              onSortChanged: c,
-              sortBy: i,
-              sortDirection: r,
+              onSortChanged: d,
+              sortBy: r,
+              sortDirection: l,
               tableType: s,
             }),
-            o.map((e) =>
-              (0, de.createElement)(zs, {
+            i.map((e) =>
+              (0, me.createElement)(Ys, {
                 ...e,
-                rowStyle: Us(e),
-                columnsMaxValue: _,
+                rowStyle: Zs(e),
+                columnsMaxValue: c,
                 key: e.id,
-                visibleColumns: d,
-                isHoverEnabled: s === Ja.LeaderBoard,
+                visibleColumns: o,
+                isHoverEnabled: s === ns.LeaderBoard,
                 tableType: s,
               }),
             ),
@@ -1523,69 +1530,69 @@ var ks = {
       })
     );
   });
-function Qs(e) {
-  return (0, Ce.jsx)(Ks, { ...e });
+function at(e) {
+  return (0, Pe.jsx)(et, { ...e });
 }
-var Ys = (0, de.memo)(function (e) {
+var st = (0, me.memo)(function (e) {
     const { resId: a, ...s } = e;
-    return (0, Ce.jsx)(E, {
-      children: (0, Ce.jsx)(Ya, {
-        options: (0, de.useMemo)(() => ({ rootId: a }), [a]),
-        children: (0, Ce.jsx)(Qs, { ...s }),
+    return (0, Pe.jsx)(P, {
+      children: (0, Pe.jsx)(ss, {
+        options: (0, me.useMemo)(() => ({ rootId: a }), [a]),
+        children: (0, Pe.jsx)(at, { ...s }),
       }),
     });
   }),
-  Zs = "TeamResults_6c23d5d4",
-  Js = "TeamResults_table_8049bec6",
-  Xs = function () {
-    return (0, Ce.jsx)("div", {
-      className: Zs,
-      children: (0, Ce.jsx)("div", {
-        className: Js,
-        children: (0, Ce.jsx)(Ys, {
+  tt = "TeamResults_6c23d5d4",
+  nt = "TeamResults_table_8049bec6",
+  lt = function () {
+    return (0, Pe.jsx)("div", {
+      className: tt,
+      children: (0, Pe.jsx)("div", {
+        className: nt,
+        children: (0, Pe.jsx)(st, {
           resId: R.aliases.last_stand.shared.TeamStats("resId"),
-          tableType: Ja.LeaderBoard,
+          tableType: ns.LeaderBoard,
           isSortable: !0,
         }),
       }),
     });
   },
-  et = "BattleResultApp_bgWrapper_c41f5b7d",
-  at = "BattleResultApp_vignette_a2378442",
-  st = "BattleResultApp_e15a7f4d",
-  tt = "BattleResultApp_closeBtn_a294eb07",
-  nt = "BattleResultApp_bg_f4fbe486",
-  lt = "BattleResultApp_containerLeftSide_7c0c82fc",
-  rt = "BattleResultApp_block_58e1b143",
-  it = "BattleResultApp_block__isRight_b9410de0",
-  ot = "BattleResultApp_playerInfo_a042e518",
-  dt = "BattleResultApp_battleInfo_3797679c",
-  ct = "BattleResultApp_ribbon_fedbedec",
-  _t = "BattleResultApp_ribbon_win_7d093e61",
-  ut = "BattleResultApp_buttonWrapper_7593d24e",
-  bt = "BattleResultApp_button_364f0502",
-  mt = "BattleResultApp_backBlock_ee577774",
-  ft = "BattleResultApp_gradient_ea0586e1",
-  yt = "BattleResultApp_base__lose_c41f5b7d",
-  pt = "BattleResultApp_base__win_c41f5b7d",
-  ht = R.images.last_stand.gui.maps.icons.backgrounds.battle_result,
-  xt = Z(function () {
-    const { model: e, controls: s } = ue(),
-      { isWin: t, difficultyLevel: n } = e.root.get(),
-      l = e.computes.getRewardsLength() > 0;
-    (I(W.ESCAPE, s.close), I(W.ENTER, s.close));
-    const [r, i] = (0, de.useState)(!1),
-      [o, d] = (0, de.useState)(O("rem")),
-      [c, _] = (0, de.useState)(!1);
-    ((0, de.useEffect)(() => {
+  rt = "BattleResultApp_bgWrapper_c41f5b7d",
+  it = "BattleResultApp_vignette_a2378442",
+  ot = "BattleResultApp_e15a7f4d",
+  dt = "BattleResultApp_closeBtn_a294eb07",
+  ct = "BattleResultApp_bg_f4fbe486",
+  _t = "BattleResultApp_containerLeftSide_7c0c82fc",
+  ut = "BattleResultApp_block_58e1b143",
+  mt = "BattleResultApp_block__isRight_b9410de0",
+  bt = "BattleResultApp_playerInfo_a042e518",
+  ft = "BattleResultApp_battleInfo_3797679c",
+  yt = "BattleResultApp_ribbon_fedbedec",
+  pt = "BattleResultApp_ribbon_win_7d093e61",
+  ht = "BattleResultApp_buttonWrapper_7593d24e",
+  xt = "BattleResultApp_button_364f0502",
+  gt = "BattleResultApp_backBlock_ee577774",
+  vt = "BattleResultApp_gradient_ea0586e1",
+  Nt = "BattleResultApp_base__lose_c41f5b7d",
+  Rt = "BattleResultApp_base__win_c41f5b7d",
+  It = R.images.last_stand.gui.maps.icons.backgrounds.battle_result,
+  jt = ae(function () {
+    const { model: e, controls: a } = ye(),
+      { isWin: s, difficultyLevel: t } = e.root.get(),
+      n = e.computes.getRewardsLength() > 0;
+    (M(c.ESCAPE, a.close), M(c.ENTER, a.close));
+    const [l, r] = (0, me.useState)(!1),
+      [i, o] = (0, me.useState)(N("rem")),
+      [d, _] = (0, me.useState)(!1);
+    ((0, me.useEffect)(() => {
       const e = () => {
-        (2030 < o.width ? _(!0) : _(!1), d(O("rem")));
+        (2030 < i.width ? _(!0) : _(!1), o(N("rem")));
       };
-      (e(), C(e), h(e));
-    }, [o.width]),
-      (0, de.useEffect)(() => {
+      (e(), O(e), H(e));
+    }, [i.width]),
+      (0, me.useEffect)(() => {
         const e = () => {
-          i(!0);
+          r(!0);
         };
         return (
           window.addEventListener("keydown", e),
@@ -1594,83 +1601,83 @@ var Ys = (0, de.memo)(function (e) {
           }
         );
       }, []));
-    const u = U(
-      { size: a.sizes.extraSmall },
+    const u = L(
+      { size: G.sizes.extraSmall },
       {
-        medium: { size: a.sizes.small },
-        large: { size: a.sizes.medium },
-        extraLarge: { size: a.sizes.large },
+        medium: { size: G.sizes.small },
+        large: { size: G.sizes.medium },
+        extraLarge: { size: G.sizes.large },
       },
     );
-    return (0, Ce.jsxs)("div", {
-      className: (0, ce.default)(st, t ? pt : yt),
-      onClick: () => i(!0),
+    return (0, Pe.jsxs)("div", {
+      className: (0, be.default)(ot, s ? Rt : Nt),
+      onClick: () => r(!0),
       children: [
-        (0, Ce.jsx)("div", {
-          className: et,
-          children: (0, Ce.jsxs)(X, {
-            ...ge(be.BG, t),
-            isCanceled: r,
+        (0, Pe.jsx)("div", {
+          className: rt,
+          children: (0, Pe.jsxs)(te, {
+            ...Ie(pe.BG, s),
+            isCanceled: l,
             children: [
-              (0, Ce.jsx)("div", {
-                className: nt,
+              (0, Pe.jsx)("div", {
+                className: ct,
                 style: {
-                  backgroundImage: `url(${t ? ht.$dyn(`victory_${n}`) : ht.$dyn(`defeat_${n}`)})`,
+                  backgroundImage: `url(${s ? It.$dyn(`victory_${t}`) : It.$dyn(`defeat_${t}`)})`,
                 },
               }),
-              (0, Ce.jsx)("div", { className: at }),
+              (0, Pe.jsx)("div", { className: it }),
             ],
           }),
         }),
-        (0, Ce.jsx)("div", {
-          className: lt,
-          children: (0, Ce.jsxs)("div", {
-            className: (0, ce.default)(rt, c && it),
+        (0, Pe.jsx)("div", {
+          className: _t,
+          children: (0, Pe.jsxs)("div", {
+            className: (0, be.default)(ut, d && mt),
             children: [
-              (0, Ce.jsx)("div", { className: ft }),
-              (0, Ce.jsx)(Xe, { isAnimCanceled: r }),
-              (0, Ce.jsxs)(X, {
-                ...ge(be.RIBBON, t),
-                isCanceled: r,
+              (0, Pe.jsx)("div", { className: vt }),
+              (0, Pe.jsx)(la, { isAnimCanceled: l }),
+              (0, Pe.jsxs)(te, {
+                ...Ie(pe.RIBBON, s),
+                isCanceled: l,
                 children: [
-                  l && (0, Ce.jsx)("div", { className: (0, ce.default)(ct, t && _t) }),
-                  (0, Ce.jsx)("div", { className: mt }),
-                  (0, Ce.jsx)(Ga, { isAnimCanceled: r }),
+                  n && (0, Pe.jsx)("div", { className: (0, be.default)(yt, s && pt) }),
+                  (0, Pe.jsx)("div", { className: gt }),
+                  (0, Pe.jsx)(Ka, { isAnimCanceled: l }),
                 ],
               }),
-              (0, Ce.jsx)(X, {
-                ...ge(be.TEAM_RESULTS, t),
-                isCanceled: r,
-                children: (0, Ce.jsx)(Xs, {}),
+              (0, Pe.jsx)(te, {
+                ...Ie(pe.TEAM_RESULTS, s),
+                isCanceled: l,
+                children: (0, Pe.jsx)(lt, {}),
               }),
             ],
           }),
         }),
-        (0, Ce.jsx)(X, {
-          ...ge(be.BATTLE_INFO, t),
-          isCanceled: r,
-          className: dt,
-          children: (0, Ce.jsx)(De, {}),
+        (0, Pe.jsx)(te, {
+          ...Ie(pe.BATTLE_INFO, s),
+          isCanceled: l,
+          className: ft,
+          children: (0, Pe.jsx)(ke, {}),
         }),
-        (0, Ce.jsx)(X, {
-          ...ge(be.PLAYER_INFO, t),
-          isCanceled: r,
-          className: ot,
-          children: (0, Ce.jsx)(pa, {}),
+        (0, Pe.jsx)(te, {
+          ...Ie(pe.PLAYER_INFO, s),
+          isCanceled: l,
+          className: bt,
+          children: (0, Pe.jsx)(Ra, {}),
         }),
-        (0, Ce.jsx)(X, {
-          ...ge(be.BUTTON, t),
-          isCanceled: r,
-          className: ut,
-          children: (0, Ce.jsx)(a, {
-            className: bt,
-            onClick: s.close,
+        (0, Pe.jsx)(te, {
+          ...Ie(pe.BUTTON, s),
+          isCanceled: l,
+          className: ht,
+          children: (0, Pe.jsx)(G, {
+            className: xt,
+            onClick: a.close,
             size: u.size,
             children: R.strings.last_stand_lobby.common.yes(),
           }),
         }),
-        (0, Ce.jsx)(x, { className: tt, onClose: s.close }),
+        (0, Pe.jsx)(W, { className: dt, onClose: a.close }),
       ],
     });
   });
-T((0, Ce.jsx)(F, { children: (0, Ce.jsx)(_e, { children: (0, Ce.jsx)(xt, {}) }) }));
+T((0, Pe.jsx)(B, { children: (0, Pe.jsx)(fe, { children: (0, Pe.jsx)(jt, {}) }) }));

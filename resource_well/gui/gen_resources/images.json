@@ -2,6 +2,8 @@
     {"type": "Image", "id": "R.images.resource_well.gui.maps.icons.icon_info", "path": "img://resource_well/gui/maps/icons/icon_info.png"},
     {"type": "Image", "id": "R.images.resource_well.gui.maps.icons.shadow_vehicle_info", "path": "img://resource_well/gui/maps/icons/shadow_vehicle_info.png"},
     {"type": "Image", "id": "R.images.resource_well.gui.maps.icons.vignette", "path": "img://resource_well/gui/maps/icons/vignette.png"},
+    {"type": "Image", "id": "R.images.resource_well.gui.maps.icons.award.attachment_number_m", "path": "img://resource_well/gui/maps/icons/award/attachment_number_m.png"},
+    {"type": "Image", "id": "R.images.resource_well.gui.maps.icons.award.attachment_number_s", "path": "img://resource_well/gui/maps/icons/award/attachment_number_s.png"},
     {"type": "Image", "id": "R.images.resource_well.gui.maps.icons.award.awardBG", "path": "img://resource_well/gui/maps/icons/award/awardBG.png"},
     {"type": "Image", "id": "R.images.resource_well.gui.maps.icons.award.awardBgBlur", "path": "img://resource_well/gui/maps/icons/award/awardBgBlur.png"},
     {"type": "Image", "id": "R.images.resource_well.gui.maps.icons.award.awardTank", "path": "img://resource_well/gui/maps/icons/award/awardTank.png"},

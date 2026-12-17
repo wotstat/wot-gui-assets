@@ -1,5 +1,5 @@
 import { r as e, t } from "./rolldown-runtime.js";
-import { Bo as n, Ki as r, Xi as s, Yi as i, Zi as o, zo as a } from "./lib.js";
+import { Bo as n, Ki as r, Vo as s, Xi as i, Yi as o, Zi as a } from "./lib.js";
 var u = t((e, t) => {
     !(function () {
       var e = {}.hasOwnProperty;
@@ -35,15 +35,15 @@ var u = t((e, t) => {
           : (window.classNames = n);
     })();
   }),
-  c = e(n());
+  c = e(s());
 if (!c.useState) throw new Error("mobx-react-lite requires React with Hooks support");
-if (!o) throw new Error("mobx-react-lite@3 requires mobx at least version 6 to be available");
-var l = e(a());
+if (!a) throw new Error("mobx-react-lite@3 requires mobx at least version 6 to be available");
+var l = e(n());
 function d(e) {
   e();
 }
 function h(e) {
-  return s(e);
+  return i(e);
 }
 var p,
   f,
@@ -123,14 +123,14 @@ var p,
     (null === (t = e.reaction) || void 0 === t || t.dispose(), (e.reaction = null));
   }),
   y = t((e) => {
-    var t = n();
-    var r =
+    var t = s();
+    var n =
         "function" == typeof Object.is
           ? Object.is
           : function (e, t) {
               return (e === t && (0 !== e || 1 / e == 1 / t)) || (e != e && t != t);
             },
-      s = t.useState,
+      r = t.useState,
       i = t.useEffect,
       o = t.useLayoutEffect,
       a = t.useDebugValue;
@@ -138,8 +138,8 @@ var p,
       var t = e.getSnapshot;
       e = e.value;
       try {
-        var n = t();
-        return !r(e, n);
+        var r = t();
+        return !n(e, r);
       } catch (s) {
         return !0;
       }
@@ -153,9 +153,9 @@ var p,
           }
         : function (e, t) {
             var n = t(),
-              r = s({ inst: { value: n, getSnapshot: t } }),
-              c = r[0].inst,
-              l = r[1];
+              s = r({ inst: { value: n, getSnapshot: t } }),
+              c = s[0].inst,
+              l = s[1];
             return (
               o(
                 function () {
@@ -292,7 +292,7 @@ function P(e, t) {
 var O,
   M,
   I = { $$typeof: !0, render: !0, compare: !0, type: !0, displayName: !0 };
-((M = l.unstable_batchedUpdates) || (M = d), i({ reactionScheduler: M }));
+((M = l.unstable_batchedUpdates) || (M = d), o({ reactionScheduler: M }));
 O = g.finalizeAllImmediately;
 var A = L(),
   j = (e) => Q(e, A),

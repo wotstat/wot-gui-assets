@@ -1,79 +1,156 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
-  Bo as a,
-  F as s,
+  Ar as a,
+  Br as s,
   Fa as n,
-  Gi as t,
-  Hr as i,
-  Ii as r,
-  Ji as _,
-  Ma as c,
-  Na as d,
-  Pn as o,
-  Rr as l,
-  _i as p,
-  es as m,
-  fi as h,
-  gi as g,
-  jn as f,
-  lr as x,
-  rr as u,
-  ta as b,
-  to as w,
-  wt as N,
-  xs as v,
-  yo as j,
+  Gi as i,
+  Ii as c,
+  Ji as t,
+  Ma as r,
+  Na as _,
+  Oa as l,
+  Ss as d,
+  Wr as o,
+  Yr as p,
+  _i as m,
+  ci as h,
+  di as g,
+  es as f,
+  fi as u,
+  gn as x,
+  hi as v,
+  pn as b,
+  ta as N,
+  to as j,
+  ws as w,
+  yo as M,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
-import { a as M, i as I } from "../chunks/vendor.js";
-/* empty css               */ import { n as C, t as V } from "../chunks/schedule_model.js";
+import { a as V, i as I } from "../chunks/vendor.js";
+import { t as y } from "../chunks/close_button.js";
+import { i as C } from "../chunks/enums.js";
 import { t as T } from "../chunks/get_button_size.js";
-import { t as y } from "../chunks/schedule_subheading.js";
-import { i as k } from "../chunks/enums.js";
-import { n as A } from "../chunks/consts.js";
-import { n as U, t as S } from "../chunks/vehicle_name.js";
-import { t as B } from "../chunks/close_button.js";
-var [$, W] = p()(
-    ({ observableModel: e }) => {
-      const s = { rentalVehicles: e.array("rentalVehicles") },
-        n = g(
-          (e) => {
-            const a = j(s.rentalVehicles.get(), e);
-            if (!a) throw new Error(`rentalVehicle with index ${e} is not found`);
-            return { ...a };
-          },
-          { equals: a },
-        );
-      return { ...s, computes: { rentalVehicle: n } };
-    },
+import { n as k, t as A } from "../chunks/vehicle_name.js";
+/* empty css               */ import { n as U, t as S } from "../chunks/schedule_model.js";
+import { n as $ } from "../chunks/consts.js";
+import { t as B } from "../chunks/schedule_subheading.js";
+var [z, O] = m()(
+    ({ observableModel: e }) => ({
+      ...{
+        rentalVehicles: e.array("rentalVehicles"),
+        newAvailableVehicles: e.array("newAvailableVehicles"),
+      },
+      computes: {
+        vehicle: v.model((e, a) => {
+          const s = M(e.get(), a);
+          return s ? { ...s } : (console.warn(`vehicle with index ${a} is not found`), null);
+        }),
+      },
+    }),
     ({ externalModel: e }) => ({
       close: e.createCallbackNoArgs("onClose"),
       openVideo: e.createCallbackNoArgs("onVideoOpen"),
     }),
   ),
-  H = e(I(), 1),
-  z = e(d(), 1),
-  O = ({ className: e, onClose: a }) => (
-    b(a),
-    (0, z.jsx)("div", { className: (0, H.default)(e), children: (0, z.jsx)(N, {}) })
+  W = e(V(), 1),
+  H = e(_(), 1),
+  D = ({ className: e, onClose: a }) => (
+    N(a),
+    (0, H.jsx)("div", { className: (0, W.default)(e), children: (0, H.jsx)(h, {}) })
   ),
-  P = "BackgroundVideo_3146bd30",
-  Q = "BackgroundVideo_video_be61ad9f",
-  L = "BackgroundVideo_video__bg_277575c1",
-  D = (e) => !!m.isHigh() && e,
-  G = ({ className: e, classNames: a, animated: n = !0 }) =>
-    (0, z.jsx)("div", {
-      className: (0, H.default)(P, e),
-      children: D(n)
-        ? (0, z.jsx)(s, {
-            className: (0, H.default)(Q, a?.video),
+  Q = "BackgroundVideo_3146bd30",
+  G = "BackgroundVideo_video_be61ad9f",
+  P = "BackgroundVideo_video__bg_277575c1",
+  F = (e) => !!f.isHigh() && e,
+  K = ({ className: e, classNames: a, animated: s = !0 }) =>
+    (0, H.jsx)("div", {
+      className: (0, W.default)(Q, e),
+      children: F(s)
+        ? (0, H.jsx)(p, {
+            className: (0, W.default)(G, a?.video),
             src: String(R.videos.comp7.yearly_styles()),
             autoplay: !0,
             loop: !0,
           })
-        : (0, z.jsx)("div", { className: (0, H.default)(Q, L, a?.video) }),
+        : (0, H.jsx)("div", { className: (0, W.default)(G, P, a?.video) }),
     }),
-  F = {
+  J = "WatchVideo_content_ae20f033",
+  L = "WatchVideo_videoButton_6b01e609",
+  Y = "WatchVideo_text_6df0b12";
+function q(e) {
+  return e >= n.Large ? o.sizes.large : o.sizes.medium;
+}
+var E = I(function () {
+    const { controls: e } = O(),
+      { mediaSize: a } = r();
+    return (0, H.jsx)(o, {
+      theme: o.themes.secondary,
+      size: q(a),
+      onClick: e.openVideo,
+      children: (0, H.jsxs)("div", {
+        className: J,
+        children: [
+          (0, H.jsx)("div", { className: L }),
+          (0, H.jsx)("div", {
+            className: Y,
+            children: R.strings.comp7_ext.whatsNewView.watchVideo(),
+          }),
+        ],
+      }),
+    });
+  }),
+  X = "Banner_e71d81e7",
+  Z = "Banner_h3_26797561",
+  ee = "Banner_date_1c1a4743",
+  ae = "Banner_headingContainer_cb4c7c84",
+  se = "Typography_h1_da89a0d0",
+  ne = "Typography_h2_13f4d2f5",
+  ie = "Typography_h3_13f4d2f5",
+  ce = "Typography_paragraphText_5f2b094e",
+  te = I(function () {
+    const { model: e } = U(),
+      a = e.season.name.get();
+    return (0, H.jsxs)("div", {
+      className: X,
+      children: [
+        (0, H.jsx)("div", {
+          className: d(ie, Z),
+          children: R.strings.comp7_ext.whatsNewView.banner.title.small(),
+        }),
+        (0, H.jsx)("div", {
+          className: se,
+          children: R.strings.comp7_ext.whatsNewView.banner.title.large(),
+        }),
+        (0, H.jsx)(B, { hasSeasonName: !1, className: ee }),
+        a === C.Third &&
+          (0, H.jsxs)("div", {
+            className: ae,
+            children: [
+              (0, H.jsx)("div", {
+                className: d(ie, Z),
+                children: R.strings.comp7_ext.whatsNewView.banner.heading(),
+              }),
+              (0, H.jsx)("div", {
+                className: ce,
+                children: R.strings.comp7_ext.whatsNewView.banner.description(),
+              }),
+            ],
+          }),
+        (0, H.jsx)(E, {}),
+      ],
+    });
+  }),
+  re = [
+    { name: "112_eiffel_tower_ctf", tag: "new" },
+    { name: "101_dday", tag: "new" },
+    { name: "05_prohorovka_comp7_nb", tag: "new" },
+    { name: "127_japort", tag: "revamped" },
+    { name: "115_sweden_comp7_nb", tag: "revamped" },
+    { name: "121_lost_paradise_v", stamp: "removed" },
+    { name: "31_airfield", stamp: "removed" },
+    { name: "128_last_frontier_v_comp7_nb", stamp: "removed" },
+  ],
+  _e = {
     base: "Tag_ebca89ec",
     base__new: "Tag_base__new_bca663c2",
     base__changed: "Tag_base__changed_9320deb9",
@@ -97,110 +174,12 @@ var [$, W] = p()(
     blink: "Tag_blink_0",
     slideUpIn: "Tag_slideUpIn_0",
   },
-  q = ({ type: e, className: a }) =>
-    (0, z.jsx)("div", {
-      className: (0, H.default)(F.base, F[`base__${e}`], a),
+  le = ({ type: e, className: a }) =>
+    (0, H.jsx)("div", {
+      className: (0, W.default)(_e.base, _e[`base__${e}`], a),
       children: `${R.strings.comp7_ext.whatsNewView.tag.$dyn(e)}`,
     }),
-  E = "WatchVideo_content_ae20f033",
-  J = "WatchVideo_videoButton_6b01e609",
-  K = "WatchVideo_text_6df0b12";
-function X(e) {
-  return e >= n.Large ? l.sizes.large : l.sizes.medium;
-}
-var Y = M(function () {
-    const { controls: e } = W(),
-      { mediaSize: a } = c();
-    return (0, z.jsx)(l, {
-      theme: l.themes.secondary,
-      size: X(a),
-      onClick: e.openVideo,
-      children: (0, z.jsxs)("div", {
-        className: E,
-        children: [
-          (0, z.jsx)("div", { className: J }),
-          (0, z.jsx)("div", {
-            className: K,
-            children: R.strings.comp7_ext.whatsNewView.watchVideo(),
-          }),
-        ],
-      }),
-    });
-  }),
-  Z = "Banner_807baf62",
-  ee = "Banner_h3_26797561",
-  ae = "Banner_heading_233e13d2",
-  se = "Banner_description_dfea0790",
-  ne = "Banner_date_1c1a4743",
-  te = "Banner_introDescription_1e9ef322",
-  ie = "Banner_headingContainer_cb4c7c84",
-  re = "Banner_introContainer_fbde58b8",
-  _e = "Banner_tag_b884e5f0",
-  ce = "Typography_h1_da89a0d0",
-  de = "Typography_h2_13f4d2f5",
-  oe = "Typography_h3_13f4d2f5",
-  le = "Typography_paragraphText_5f2b094e",
-  pe = M(function () {
-    const { model: e } = C(),
-      a = e.season.name.get();
-    return (0, z.jsxs)("div", {
-      className: Z,
-      children: [
-        (0, z.jsx)("div", {
-          className: v(oe, ee),
-          children: R.strings.comp7_ext.whatsNewView.banner.title.small(),
-        }),
-        (0, z.jsx)("div", {
-          className: ce,
-          children: R.strings.comp7_ext.whatsNewView.banner.title.large(),
-        }),
-        (0, z.jsx)(y, { hasSeasonName: !1, className: ne }),
-        a === k.Third &&
-          (0, z.jsxs)("div", {
-            className: ie,
-            children: [
-              (0, z.jsx)("div", {
-                className: v(oe, ee),
-                children: R.strings.comp7_ext.whatsNewView.banner.heading(),
-              }),
-              (0, z.jsx)("div", {
-                className: le,
-                children: R.strings.comp7_ext.whatsNewView.banner.description(),
-              }),
-            ],
-          }),
-        (0, z.jsx)(Y, {}),
-        (0, z.jsx)("div", {
-          className: re,
-          children: (0, z.jsxs)("div", {
-            className: te,
-            children: [
-              (0, z.jsx)(x, {
-                text: R.strings.comp7_ext.whatsNewView.nightMaps.heading(),
-                params: { tag: (0, z.jsx)(q, { type: "new", className: _e }) },
-                className: ae,
-              }),
-              (0, z.jsx)(x, {
-                text: R.strings.comp7_ext.whatsNewView.nightMaps.description(),
-                className: v(le, se),
-              }),
-            ],
-          }),
-        }),
-      ],
-    });
-  }),
-  me = [
-    { name: "28_desert_comp7_nb", tag: "new" },
-    { name: "35_steppes_comp7_nb", tag: "new" },
-    { name: "115_sweden_comp7_nb", tag: "new" },
-    { name: "128_last_frontier_v_comp7_nb", tag: "new" },
-    { name: "28_desert", stamp: "removed" },
-    { name: "35_steppes", stamp: "removed" },
-    { name: "115_sweden", stamp: "removed" },
-    { name: "128_last_frontier_v", stamp: "removed" },
-  ],
-  he = {
+  de = {
     base: "Map_66920b8d",
     background: "Map_background_0",
     gradient: "Map_gradient_aa55b2e6",
@@ -225,38 +204,38 @@ var Y = M(function () {
     blink: "Map_blink_0",
     slideUpIn: "Map_slideUpIn_0",
   };
-function ge({ name: e, tag: a, stamp: s }) {
-  const n = R.strings.arenas.$dyn(`c_${e}`);
-  return (0, z.jsxs)("div", {
-    className: he.base,
+function oe({ name: e, tag: a, stamp: n }) {
+  const i = R.strings.arenas.$dyn(`c_${e}`);
+  return (0, H.jsxs)("div", {
+    className: de.base,
     children: [
-      (0, z.jsx)(u, {
+      (0, H.jsx)(s, {
         path: `R.images.comp7.gui.maps.icons.whatsNewView.arenas.c_${e}`,
-        className: he.background,
+        className: de.background,
       }),
-      (0, z.jsx)("div", { className: he.gradient }),
-      s &&
-        (0, z.jsx)("div", {
-          className: v(he.stamp, he[`stamp__${s}`]),
-          children: `${R.strings.comp7_ext.whatsNewView.stamp.$dyn(s)}`,
+      (0, H.jsx)("div", { className: de.gradient }),
+      n &&
+        (0, H.jsx)("div", {
+          className: d(de.stamp, de[`stamp__${n}`]),
+          children: `${R.strings.comp7_ext.whatsNewView.stamp.$dyn(n)}`,
         }),
-      (0, z.jsxs)("div", {
-        className: he.content,
+      (0, H.jsxs)("div", {
+        className: de.content,
         children: [
-          a && (0, z.jsx)(q, { type: a, className: he.tag }),
-          (0, z.jsx)("div", {
-            className: he.nameContainer,
-            children: (0, z.jsx)("div", { className: he.name, children: `${n.$dyn("name")}` }),
+          a && (0, H.jsx)(le, { type: a, className: de.tag }),
+          (0, H.jsx)("div", {
+            className: de.nameContainer,
+            children: (0, H.jsx)("div", { className: de.name, children: `${i.$dyn("name")}` }),
           }),
         ],
       }),
     ],
   });
 }
-var fe = "Grid_header_9a3828c4",
-  xe = "Grid_row_fad44a4a",
-  ue = "Grid_cell_95a78ad9",
-  be = {
+var pe = "Grid_header_9a3828c4",
+  me = "Grid_row_fad44a4a",
+  he = "Grid_cell_95a78ad9",
+  ge = {
     header: "MapChanges_header_31ada2d",
     legend: "MapChanges_legend_92b285b6",
     fadeIn: "MapChanges_fadeIn_194c07e7",
@@ -274,26 +253,26 @@ var fe = "Grid_header_9a3828c4",
     blink: "MapChanges_blink_194c07e7",
     slideUpIn: "MapChanges_slideUpIn_194c07e7",
   };
-function we() {
-  return (0, z.jsxs)("div", {
-    className: be.base,
+function fe() {
+  return (0, H.jsxs)("div", {
+    className: ge.base,
     children: [
-      (0, z.jsxs)("div", {
-        className: v(fe, be.header),
+      (0, H.jsxs)("div", {
+        className: d(pe, ge.header),
         children: [
-          (0, z.jsx)("div", {
-            className: de,
+          (0, H.jsx)("div", {
+            className: ne,
             children: R.strings.comp7_ext.whatsNewView.mapChanges.heading(),
           }),
-          (0, z.jsx)(q, { type: "seasonUpdate" }),
+          (0, H.jsx)(le, { type: "seasonUpdate" }),
         ],
       }),
-      (0, z.jsx)("div", {
-        className: xe,
-        children: me.map(({ name: e, tag: a, stamp: s }) =>
-          (0, z.jsx)(
+      (0, H.jsx)("div", {
+        className: me,
+        children: re.map(({ name: e, tag: a, stamp: s }) =>
+          (0, H.jsx)(
             "div",
-            { className: ue, children: (0, z.jsx)(ge, { name: e, tag: a, stamp: s }) },
+            { className: he, children: (0, H.jsx)(oe, { name: e, tag: a, stamp: s }) },
             e,
           ),
         ),
@@ -301,95 +280,161 @@ function we() {
     ],
   });
 }
-var Ne = "Vehicle_b4f7ade7",
-  ve = "Vehicle_gradient_66189772",
-  je = "Vehicle_details_1190e9b6",
-  Me = "Vehicle_vehicleName_3c00f9a6",
-  Ie = M(function ({ index: e }) {
-    const { model: a } = W(),
-      { mediaSize: s } = c(),
-      {
-        name: t,
-        tier: i,
-        type: r,
-        isPremium: _,
-        vehicleCD: d,
-        roleKey: o,
-      } = a.computes.rentalVehicle(e),
-      l = `url(${R.images.comp7.gui.maps.icons.whatsNewView.rental_vehicles.$num(d)})`;
-    return (0, z.jsxs)("div", {
-      className: Ne,
-      style: { backgroundImage: l },
+var ue = e(w(), 1),
+  xe = "Vehicle_58f55adc",
+  ve = "Vehicle_background_ccb47d1f",
+  be = "Vehicle_vehicleName_575a2f72",
+  Ne = I(function ({ index: e }) {
+    const { model: a } = O(),
+      n = a.computes.vehicle(a.newAvailableVehicles, e),
+      i = l({ size: k.x24 }, { large: { size: k.x48 } });
+    if (!n) return null;
+    const { name: c, tier: t, type: r, isPremium: _, vehicleCD: d, roleKey: o } = n;
+    return (0, H.jsxs)("div", {
+      className: xe,
       children: [
-        (0, z.jsx)("div", { className: ve }),
-        (0, z.jsx)("div", {
-          className: je,
-          children: (0, z.jsx)(S, {
-            name: t,
-            tier: i,
-            type: r,
-            isPremium: _,
-            tooltipArgs: { vehicleCD: d, tooltipId: "shopVehicle" },
-            vehicleCD: d,
-            role: o,
-            size: s >= n.Large ? U.x48 : U.x24,
-            className: Me,
-          }),
+        (0, H.jsx)(s, {
+          path: `R.images.comp7.gui.maps.icons.whatsNewView.new_vehicles.c_${d}`,
+          className: ve,
+        }),
+        (0, H.jsx)(A, {
+          name: c,
+          tier: t,
+          type: r,
+          isPremium: _,
+          tooltipArgs: { vehicleCD: d, tooltipId: "shopVehicle" },
+          vehicleCD: d,
+          role: o,
+          size: i.size,
+          className: be,
         }),
       ],
     });
   }),
-  Ce = "RentalVehicles_header_4faf333a",
-  Ve = M(function () {
-    const { model: e } = W();
-    return (0, z.jsxs)("div", {
+  je = "NewVehicles_d5d0356b",
+  we = "NewVehicles_header_89183fb7",
+  Me = "NewVehicles_separator_779c64f4",
+  Ve = I(function () {
+    const { model: e } = O(),
+      a = e.newAvailableVehicles.get().length;
+    return (0, H.jsxs)("div", {
+      className: je,
       children: [
-        (0, z.jsxs)("div", {
-          className: v(fe, Ce),
+        (0, H.jsxs)("div", {
+          className: d(pe, we),
           children: [
-            (0, z.jsx)("div", {
-              className: de,
-              children: R.strings.comp7_ext.whatsNewView.rentalVehicles.heading(),
+            (0, H.jsx)("div", {
+              className: ne,
+              children: R.strings.comp7_ext.whatsNewView.newVehicles.heading(),
             }),
-            (0, z.jsx)(q, { type: "seasonUpdate" }),
+            (0, H.jsx)(le, { type: "new" }),
           ],
         }),
-        (0, z.jsx)("div", {
-          className: xe,
-          children: w(e.rentalVehicles.get().length, (e) =>
-            (0, z.jsx)("div", { className: ue, children: (0, z.jsx)(Ie, { index: e }) }, e),
+        (0, H.jsx)("div", {
+          className: me,
+          children: j(a, (e) =>
+            (0, H.jsxs)(
+              ue.Fragment,
+              {
+                children: [
+                  (0, H.jsx)("div", { className: he, children: (0, H.jsx)(Ne, { index: e }) }),
+                  e !== a - 1 && (0, H.jsx)("div", { className: Me }),
+                ],
+              },
+              e,
+            ),
           ),
         }),
       ],
     });
   }),
-  Te = "SeasonalUpdate_250e2e65",
-  ye = "SeasonalUpdate_image_1bf5b78",
-  ke = "SeasonalUpdate_container_cc8124a9",
-  Re = "SeasonalUpdate_title_250e2e65",
-  Ae = "SeasonalUpdate_description_77846fe8",
-  Ue = "SeasonalUpdate_tag_fe951f3d";
-function Se({ title: e, description: a, classNames: s, tagType: n = "seasonUpdate" }) {
-  return (0, z.jsxs)("div", {
-    className: v(Te, s?.base),
-    children: [
-      (0, z.jsx)("div", { className: v(ye, s?.image) }),
-      (0, z.jsxs)("div", {
-        className: v(ke, s?.container),
-        children: [
-          (0, z.jsx)(x, {
-            text: e,
-            params: { tag: (0, z.jsx)(q, { type: n, className: Ue }) },
-            className: v(de, Re, s?.title),
+  Ie = "Vehicle_ec2b73ed",
+  ye = "Vehicle_background_c03ad304",
+  Ce = "Vehicle_gradient_82cf80f3",
+  Te = "Vehicle_details_1190e9b6",
+  ke = "Vehicle_vehicleName_3c00f9a6",
+  Ae = I(function ({ index: e }) {
+    const { model: a } = O(),
+      n = a.computes.vehicle(a.rentalVehicles, e),
+      i = l({ size: k.x24 }, { large: { size: k.x48 } });
+    if (!n) return null;
+    const { name: c, tier: t, type: r, isPremium: _, vehicleCD: d, roleKey: o } = n;
+    return (0, H.jsxs)("div", {
+      className: Ie,
+      children: [
+        (0, H.jsx)(s, {
+          path: `R.images.comp7.gui.maps.icons.whatsNewView.rental_vehicles.c_${d}`,
+          className: ye,
+        }),
+        (0, H.jsx)("div", { className: Ce }),
+        (0, H.jsx)("div", {
+          className: Te,
+          children: (0, H.jsx)(A, {
+            name: c,
+            tier: t,
+            type: r,
+            isPremium: _,
+            tooltipArgs: { vehicleCD: d, tooltipId: "shopVehicle" },
+            vehicleCD: d,
+            role: o,
+            size: i.size,
+            className: ke,
           }),
-          (0, z.jsx)(x, { text: a, className: v(le, Ae, s?.description) }),
-          (0, z.jsx)("div", { className: v(Ae, s?.description) }),
+        }),
+      ],
+    });
+  }),
+  Ue = "RentalVehicles_header_4faf333a",
+  Re = I(function () {
+    const { model: e } = O();
+    return (0, H.jsxs)("div", {
+      children: [
+        (0, H.jsxs)("div", {
+          className: d(pe, Ue),
+          children: [
+            (0, H.jsx)("div", {
+              className: ne,
+              children: R.strings.comp7_ext.whatsNewView.rentalVehicles.heading(),
+            }),
+            (0, H.jsx)(le, { type: "seasonUpdate" }),
+          ],
+        }),
+        (0, H.jsx)("div", {
+          className: me,
+          children: j(e.rentalVehicles.get().length, (e) =>
+            (0, H.jsx)("div", { className: he, children: (0, H.jsx)(Ae, { index: e }) }, e),
+          ),
+        }),
+      ],
+    });
+  }),
+  Se = "SeasonalUpdate_250e2e65",
+  $e = "SeasonalUpdate_image_1bf5b78",
+  Be = "SeasonalUpdate_container_cc8124a9",
+  ze = "SeasonalUpdate_title_250e2e65",
+  Oe = "SeasonalUpdate_description_77846fe8",
+  We = "SeasonalUpdate_tag_fe951f3d";
+function He({ title: e, description: s, classNames: n, tagType: i = "seasonUpdate" }) {
+  return (0, H.jsxs)("div", {
+    className: d(Se, n?.base),
+    children: [
+      (0, H.jsx)("div", { className: d($e, n?.image) }),
+      (0, H.jsxs)("div", {
+        className: d(Be, n?.container),
+        children: [
+          (0, H.jsx)(a, {
+            text: e,
+            params: { tag: (0, H.jsx)(le, { type: i, className: We }) },
+            className: d(ne, ze, n?.title),
+          }),
+          (0, H.jsx)(a, { text: s, className: d(ce, Oe, n?.description) }),
+          (0, H.jsx)("div", { className: d(Oe, n?.description) }),
         ],
       }),
     ],
   });
 }
-var Be = {
+var De = {
     base: "Main_c6b88ada",
     areaBaseWrapper: "Main_areaBaseWrapper_afa6e4d5",
     videoContainer: "Main_videoContainer_742b9b37",
@@ -410,10 +455,8 @@ var Be = {
     container__5: "Main_container__5_f30d5c83",
     container__6: "Main_container__6_d560cd2f",
     container__7: "Main_container__7_cbb333ac",
-    newLTRolesImage: "Main_newLTRolesImage_e6b4aa81",
     balanceChangesImage: "Main_balanceChangesImage_ac0c24a0",
-    drawConditionsImage: "Main_drawConditionsImage_dfa009e8",
-    noSuperPlatoonsImage: "Main_noSuperPlatoonsImage_526967b1",
+    turnOverImage: "Main_turnOverImage_20e1d1b9",
     fadeIn: "Main_fadeIn_84c5dae7",
     fadeInThreeQuarters: "Main_fadeInThreeQuarters_84c5dae7",
     fadeInHalf: "Main_fadeInHalf_84c5dae7",
@@ -428,70 +471,55 @@ var Be = {
     highlightAppearance: "Main_highlightAppearance_84c5dae7",
     blink: "Main_blink_84c5dae7",
   },
-  $e = { base: Be.scrollBar },
-  We = [
-    { value: (0, z.jsx)(pe, {}) },
-    { value: (0, z.jsx)(we, {}) },
+  Qe = { base: De.scrollBar },
+  Ge = [
+    { value: (0, H.jsx)(te, {}) },
+    { value: (0, H.jsx)(fe, {}) },
+    { value: (0, H.jsx)(Re, {}) },
+    { value: (0, H.jsx)(Ve, {}) },
     {
-      value: (0, z.jsx)(Se, {
-        title: R.strings.comp7_ext.whatsNewView.newLTRoles.heading(),
-        description: R.strings.comp7_ext.whatsNewView.newLTRoles.description(),
-        classNames: { image: Be.newLTRolesImage },
-        tagType: "new",
-      }),
-    },
-    { value: (0, z.jsx)(Ve, {}) },
-    {
-      value: (0, z.jsx)(Se, {
+      value: (0, H.jsx)(He, {
         title: R.strings.comp7_ext.whatsNewView.seasonalBalanceChanges.heading(),
         description: R.strings.comp7_ext.whatsNewView.seasonalBalanceChanges.description(),
-        classNames: { image: Be.balanceChangesImage },
+        classNames: { image: De.balanceChangesImage },
         tagType: "seasonUpdate",
       }),
     },
     {
-      value: (0, z.jsx)(Se, {
-        title: R.strings.comp7_ext.whatsNewView.drawConditions.heading(),
-        description: R.strings.comp7_ext.whatsNewView.drawConditions.description(),
-        classNames: { image: Be.drawConditionsImage },
-        tagType: "experimental",
-      }),
-    },
-    {
-      value: (0, z.jsx)(Se, {
-        title: R.strings.comp7_ext.whatsNewView.noSuperPlatoons.heading(),
-        description: R.strings.comp7_ext.whatsNewView.noSuperPlatoons.description(),
-        classNames: { image: Be.noSuperPlatoonsImage },
-        tagType: "experimental",
+      value: (0, H.jsx)(He, {
+        title: R.strings.comp7_ext.whatsNewView.turnOver.heading(),
+        description: R.strings.comp7_ext.whatsNewView.turnOver.description(),
+        classNames: { image: De.turnOverImage },
+        tagType: "seasonUpdate",
       }),
     },
   ],
-  He = M(function () {
-    const { controls: e } = W(),
-      { model: a } = C(),
-      { mediaSize: s } = c(),
+  Pe = I(function () {
+    const { controls: e } = O(),
+      { model: a } = U(),
+      { mediaSize: s } = r(),
       n = a.season.name.get();
-    return (0, z.jsx)(f, {
-      children: (0, z.jsxs)(o, {
-        className: Be.base,
-        barClassNames: $e,
-        scrollClassName: Be.areaBaseWrapper,
+    return (0, H.jsx)(b, {
+      children: (0, H.jsxs)(x, {
+        className: De.base,
+        barClassNames: Qe,
+        scrollClassName: De.areaBaseWrapper,
         children: [
-          n === k.Third && (0, z.jsx)(G, { className: Be.videoContainer }),
-          (0, z.jsxs)("div", {
-            className: v(Be.content, Be[`content__${n}`]),
+          n === C.Third && (0, H.jsx)(K, { className: De.videoContainer }),
+          (0, H.jsxs)("div", {
+            className: d(De.content, De[`content__${n}`]),
             children: [
-              We.map((e, a) =>
-                (0, z.jsx)(
+              Ge.map((e, a) =>
+                (0, H.jsx)(
                   "div",
-                  { className: v(Be.container, Be[`container__${a + 1}`]), children: e.value },
+                  { className: d(De.container, De[`container__${a + 1}`]), children: e.value },
                   a,
                 ),
               ),
-              (0, z.jsx)(l, {
-                theme: l.themes.primary,
+              (0, H.jsx)(o, {
+                theme: o.themes.primary,
                 size: T(s),
-                className: Be.button,
+                className: De.button,
                 onClick: e.close,
                 children: R.strings.comp7_ext.whatsNewView.button.ok(),
               }),
@@ -501,38 +529,38 @@ var Be = {
       }),
     });
   }),
-  ze = "App_f9ac9f39",
-  Oe = "App_container_9abce13f",
-  Pe = "App_waiting_93ca532a",
-  Qe = M(() => {
-    const { controls: e } = W(),
-      { model: a } = C(),
+  Fe = "App_f9ac9f39",
+  Ke = "App_container_9abce13f",
+  Je = "App_waiting_93ca532a",
+  Le = I(() => {
+    const { controls: e } = O(),
+      { model: a } = U(),
       s = a.season.name.get(),
-      n = _(A),
-      i = r(
+      n = t($),
+      r = c(
         ((e) => [
           R.images.comp7.gui.maps.icons.whatsNewView.backdrop(),
           String(R.images.comp7.gui.maps.icons.whatsNewView.$dyn(`bg_${e}`)),
         ])(s),
       );
-    return (0, z.jsx)("div", {
-      className: ze,
+    return (0, H.jsx)("div", {
+      className: Fe,
       children:
-        "success" === i
-          ? (0, z.jsxs)(t.div, {
-              className: Oe,
+        "success" === r
+          ? (0, H.jsxs)(i.div, {
+              className: Ke,
               style: n,
-              children: [(0, z.jsx)(He, {}), (0, z.jsx)(B, { onClick: e.close })],
+              children: [(0, H.jsx)(Pe, {}), (0, H.jsx)(y, { onClick: e.close })],
             })
-          : (0, z.jsx)(O, { onClose: e.close, className: Pe }),
+          : (0, H.jsx)(D, { onClose: e.close, className: Je }),
     });
   });
-h(
-  (0, z.jsx)(i, {
-    children: (0, z.jsx)($, {
-      children: (0, z.jsx)(V, {
+u(
+  (0, H.jsx)(g, {
+    children: (0, H.jsx)(z, {
+      children: (0, H.jsx)(S, {
         options: { context: "model.scheduleInfo" },
-        children: (0, z.jsx)(Qe, {}),
+        children: (0, H.jsx)(Le, {}),
       }),
     }),
   }),

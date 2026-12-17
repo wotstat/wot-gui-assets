@@ -1,67 +1,67 @@
 import { r as e } from "../chunks/rolldown-runtime.js";
 import {
-  $n as s,
-  $t as a,
-  Ba as t,
-  Ia as l,
-  Or as i,
-  Ra as r,
-  V as c,
-  Vr as n,
-  cr as o,
-  f as m,
-  hi as u,
-  pr as d,
-  rn as p,
-  sr as v,
-  tt as b,
-  ui as x,
-  un as h,
-  vo as _,
+  Ba as s,
+  Gr as a,
+  Ha as t,
+  Mr as l,
+  U as i,
+  Wa as r,
+  _r as c,
+  dr as n,
+  f as o,
+  fr as m,
+  it as d,
+  mi as u,
+  mn as p,
+  rn as v,
+  rr as b,
+  sn as x,
+  xo as h,
+  yi as _,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
 import { o as j } from "../chunks/vendor.js";
 import { n as f, t as N } from "../chunks/common.js";
 import { r as y, t as g } from "../chunks/date-time-utils.js";
-var A = u(),
+var A = _(),
   P = j(function ({
     className: e,
     classNames: s,
-    iconSize: t = a.x48x48,
-    vehicleId: l,
-    vehicleType: i,
+    iconSize: a = v.x48x48,
+    vehicleId: t,
+    vehicleType: l,
     isPremium: r,
-    isElite: n,
-    vehicleName: o,
-    vehicleLvl: m,
-    roleKey: u,
-    emblem: d,
+    isElite: c,
+    vehicleName: n,
+    vehicleLvl: o,
+    roleKey: m,
+    emblem: u,
   }) {
-    const v = N(l);
-    return (0, A.jsxs)(c, {
+    const b = N(t);
+    return (0, A.jsxs)(i, {
       className: e,
       children: [
-        Boolean(d.level) &&
-          (0, A.jsx)(c.Prestige, {
-            level: d.level,
-            grade: d.grade,
-            type: d.type,
-            direction: c.Prestige.direction.left,
+        Boolean(u.level) &&
+          (0, A.jsx)(i.Prestige, {
+            level: u.level,
+            grade: u.grade,
+            type: u.type,
+            direction: i.Prestige.direction.left,
           }),
-        (0, A.jsx)(c.Level, { className: s?.level, value: m, numberType: b.numberTypes.roman }),
-        h(i) && (0, A.jsx)(c.Type, { className: s?.type, type: i, premium: r || n, size: t }),
-        (0, A.jsx)(c.Name, { className: s?.name, children: o }),
-        u &&
-          (0, A.jsx)(c.Role, {
-            ...v,
+        (0, A.jsx)(i.Level, { className: s?.level, value: o, numberType: d.numberTypes.roman }),
+        p(l) && (0, A.jsx)(i.Type, { className: s?.type, type: l, premium: r || c, size: a }),
+        (0, A.jsx)(i.Name, { className: s?.name, children: n }),
+        m &&
+          (0, A.jsx)(i.Role, {
+            ...b,
             classNames: { base: s?.role },
-            roleKey: p(u),
-            size: c.Role.sizes.x16x16,
+            roleKey: x(m),
+            size: i.Role.sizes.x16x16,
           }),
       ],
     });
   }),
-  [S, Q] = d()(
+  [S, Q] = c()(
     ({ observableModel: e }) => ({
       ...e.primitives(["isExitButtonAvailable", "timerStartTime"]),
       selectedVehicle: e.object("selectedVehicle"),
@@ -74,8 +74,8 @@ var A = u(),
       openMenu: e.createCallbackNoArgs("onEscape"),
     }),
   ),
-  k = e(_(), 1);
-function z({ className: e, timerStartTime: s }) {
+  k = e(h(), 1);
+function M({ className: e, timerStartTime: s }) {
   const a = s ?? Date.now(),
     [t, l] = (0, k.useState)(Math.max(0, Math.floor((Date.now() - a) / g)));
   (0, k.useEffect)(() => {
@@ -87,72 +87,72 @@ function z({ className: e, timerStartTime: s }) {
   const { minutes: i, seconds: r } = y(t);
   return (0, A.jsx)("div", { className: e, children: `${i}:${String(r).padStart(2, "0")}` });
 }
-var M = "PrebattleQueueApp_sceneWrapper_de517c82",
+var z = "PrebattleQueueApp_sceneWrapper_de517c82",
   B = "PrebattleQueueApp_vignette_7c7f8ce2",
   E = "PrebattleQueueApp_container_26435402",
   T = "PrebattleQueueApp_dad90a27",
-  I = "PrebattleQueueApp_topShadow_6589c225",
-  w = "PrebattleQueueApp_difficulty_caaef6b0",
-  D = "PrebattleQueueApp_timer_744d2724",
+  w = "PrebattleQueueApp_topShadow_6589c225",
+  D = "PrebattleQueueApp_difficulty_caaef6b0",
+  I = "PrebattleQueueApp_timer_744d2724",
   C = "PrebattleQueueApp_vehicle_aa053dfb",
   L = "PrebattleQueueApp_vehicleInfo_16038df5",
   O = "PrebattleQueueApp_vehicleName_dee87a9c",
   V = "PrebattleQueueApp_vehicleLevel_dee87a9c",
-  $ = "PrebattleQueueApp_vehicleType_1c7b81b3",
-  K = "PrebattleQueueApp_vehicleRole_24a367fe",
-  W = "PrebattleQueueApp_leaveBtn_701eb3a6",
-  q = "PrebattleQueueApp_tip_34008381",
-  F = j(function () {
+  K = "PrebattleQueueApp_vehicleType_1c7b81b3",
+  W = "PrebattleQueueApp_vehicleRole_24a367fe",
+  $ = "PrebattleQueueApp_leaveBtn_701eb3a6",
+  G = "PrebattleQueueApp_tip_34008381",
+  H = j(function () {
     const { model: e, controls: t } = Q();
-    n(t.openMenu);
-    const r = x({ value: s.sizes.small }, { medium: { value: s.sizes.large } }),
-      c = x({ size: a.x24x24 }, { medium: { size: a.x48x48 }, extraLarge: { size: a.x64x64 } }),
-      o = e.selectedDifficulty.get(),
-      u = e.selectedVehicle.get(),
-      d = i({
+    a(t.openMenu);
+    const i = u({ value: b.sizes.small }, { medium: { value: b.sizes.large } }),
+      r = u({ size: v.x24x24 }, { medium: { size: v.x48x48 }, extraLarge: { size: v.x64x64 } }),
+      c = e.selectedDifficulty.get(),
+      n = e.selectedVehicle.get(),
+      m = l({
         contentId: R.views.last_stand.mono.lobby.tooltips.difficulty_tooltip("resId"),
-        args: { level: o.level, state: o.state, isLocked: o.isLocked },
+        args: { level: c.level, state: c.state, isLocked: c.isLocked },
         disabled: !1,
       });
     return (0, A.jsxs)("div", {
       className: T,
       children: [
         (0, A.jsx)("div", { className: B }),
-        (0, A.jsx)("div", { className: I }),
+        (0, A.jsx)("div", { className: w }),
         (0, A.jsx)("div", {
-          className: M,
-          children: (0, A.jsx)(m, { moveSpace: t.moveSpace, onMouseOver3dScene: l }),
+          className: z,
+          children: (0, A.jsx)(o, { moveSpace: t.moveSpace, onMouseOver3dScene: s }),
         }),
         (0, A.jsxs)("div", {
           className: E,
           children: [
             (0, A.jsx)("div", {
-              ...d,
+              ...m,
               onMouseEnter: (e) => {
-                (e.stopPropagation(), d.onMouseEnter(e));
+                (e.stopPropagation(), m.onMouseEnter(e));
               },
-              children: (0, A.jsx)(f, { className: w, ...o, isDisabled: !1, onClick: l }),
+              children: (0, A.jsx)(f, { className: D, ...c, isDisabled: !1, onClick: s }),
             }),
-            (0, A.jsx)(z, { className: D, timerStartTime: e.timerStartTime.get() }),
+            (0, A.jsx)(M, { className: I, timerStartTime: e.timerStartTime.get() }),
             (0, A.jsx)("div", {
               className: C,
               children: (0, A.jsx)(P, {
                 className: L,
-                classNames: { name: O, level: V, type: $, role: K },
-                iconSize: c.size,
-                ...u,
+                classNames: { name: O, level: V, type: K, role: W },
+                iconSize: r.size,
+                ...n,
               }),
             }),
             (0, A.jsx)("div", {
-              className: q,
+              className: G,
               children: R.strings.last_stand_lobby.preBattle.tip(),
             }),
             e.isExitButtonAvailable.get() &&
               (0, A.jsx)("div", {
-                className: W,
-                children: (0, A.jsx)(s, {
-                  theme: s.themes.secondary,
-                  size: r.value,
+                className: $,
+                children: (0, A.jsx)(b, {
+                  theme: b.themes.secondary,
+                  size: i.value,
                   onClick: t.exitBattle,
                   children: R.strings.last_stand_lobby.preBattle.leave(),
                 }),
@@ -162,6 +162,6 @@ var M = "PrebattleQueueApp_sceneWrapper_de517c82",
       ],
     });
   });
-o((0, A.jsx)(S, { children: (0, A.jsx)(v, { children: (0, A.jsx)(F, {}) }) }))
-  .then(() => t(document.getElementById("root")))
-  .then(() => r());
+m((0, A.jsx)(S, { children: (0, A.jsx)(n, { children: (0, A.jsx)(H, {}) }) }))
+  .then(() => r(document.getElementById("root")))
+  .then(() => t());

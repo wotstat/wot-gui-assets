@@ -1,52 +1,52 @@
 import { r as s } from "../chunks/rolldown-runtime.js";
 import {
+  Cr as e,
+  Kr as o,
   Na as i,
-  _i as e,
-  ci as o,
-  di as a,
-  fi as r,
-  hi as n,
-  li as t,
-  pi as c,
-  ui as m,
-  xs as p,
+  Ss as a,
+  Tr as r,
+  _i as n,
+  fi as t,
+  hi as c,
+  pi as m,
+  wr as p,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
-import { s as l, v as d } from "../chunks/common.js";
-import { a as u } from "../chunks/vendor.js";
-/* empty css               */ var [v, _] = e()(({ observableModel: s }) => {
-    const i = {
+import { i as l } from "../chunks/vendor.js";
+/* empty css               */ import { s as d, v as u } from "../chunks/common.js";
+var [v, _] = n()(({ observableModel: s }) => {
+    const e = {
         ...s.primitives(["winStatus", "isLeave"]),
         achievements: s.arrayClone("achievements"),
       },
-      e = n.primitive(() => "win" === i.winStatus.get() && !i.isLeave.get());
-    return { ...i, computes: { isWin: e } };
+      o = c.primitive(() => "win" === e.winStatus.get() && !e.isLeave.get());
+    return { ...e, computes: { isWin: o } };
   }),
   b = "App_cb654453",
   h = "App_flag_4ed23b16",
   f = "App_flag__hidden_8afb9008",
   g = s(i(), 1),
   j = o("Flag", b);
-var w = u(function () {
-  const s = a(),
-    { model: i } = _();
+var w = l(function () {
+  const s = r(),
+    { model: o } = _();
   return (0, g.jsx)(j, {
     className: b,
-    children: (0, g.jsx)(t, {
+    children: (0, g.jsx)(e, {
       loop: !0,
       autoplay: !0,
-      className: p(h, s.location !== l[d.overview] && f),
+      className: a(h, s.location !== d[u.overview] && f),
       src: String(
-        i.computes.isWin()
+        o.computes.isWin()
           ? R.videos.comp7.no_epic_victory_ribbon()
           : R.videos.comp7.no_epic_defeat_draw_ribbon(),
       ),
     }),
   });
 });
-r(
-  new c()
-    .addWithProps(m, { context: "model.router" })
+t(
+  new m()
+    .addWithProps(p, { context: "model.router" })
     .add(v)
     .render((0, g.jsx)(w, {})),
 );

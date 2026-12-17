@@ -1,22 +1,22 @@
 import { r as e } from "./rolldown-runtime.js";
 import {
-  Co as t,
-  J as o,
-  Ka as s,
-  Or as n,
+  Do as t,
+  Eo as o,
+  Mr as s,
+  Oo as n,
+  Q as r,
   So as a,
-  To as r,
-  Y as i,
-  Zn as c,
-  _i as l,
-  ar as d,
-  go as u,
-  hi as m,
-  mi as p,
-  pr as g,
-  ra as h,
-  vo as b,
-  wo as f,
+  To as i,
+  Xa as c,
+  Z as l,
+  _r as d,
+  lr as u,
+  sa as m,
+  tr as p,
+  vi as g,
+  xi as h,
+  xo as b,
+  yi as f,
   yo as x,
 } from "./lib.js";
 import { n as y, o as v, t as _ } from "./vendor.js";
@@ -24,14 +24,14 @@ var N = e(b()),
   w = (function (e) {
     return ((e.Common = "common"), (e.Rare = "rare"), (e.Epic = "epic"), e);
   })({});
-var E = class extends x {
+var E = class extends a {
     root;
     prefix;
     constructor(e, t) {
       (super(), (this.root = e), (this.prefix = t));
     }
-    readOr(e, o, s = "silent") {
-      const n = f(this.prefix, e),
+    readOr(e, s, n = "silent") {
+      const r = t(this.prefix, e),
         a = (function (e, t) {
           const o = t.split(".");
           if (window.R && window.R.sounds) {
@@ -44,8 +44,8 @@ var E = class extends x {
             return "function" == typeof s[t] ? s[t]() : void 0;
           }
           throw new Error("R class with images field is not defined");
-        })(this.root, n);
-      return void 0 === a ? ("silent" !== s && t(`Resource not found: ${n}`, s), o()) : a;
+        })(this.root, r);
+      return void 0 === a ? ("silent" !== n && o(`Resource not found: ${r}`, n), s()) : a;
     }
     readOrEmpty(e, t = "warn") {
       return this.readOr(e, () => "", t);
@@ -53,12 +53,12 @@ var E = class extends x {
   },
   I = "lootbox_images",
   O = "lootbox_sounds";
-(r.register(I, _(() => new a(window.R.images)).singleton()),
-  r.register(O, _(() => new E(window.R.sounds)).singleton()));
-var j = r.resolve(I),
-  $ = r.resolve("videos"),
-  C = r.resolve(O),
-  P = r.resolve("strings"),
+(n.register(I, _(() => new i(window.R.images)).singleton()),
+  n.register(O, _(() => new E(window.R.sounds)).singleton()));
+var j = n.resolve(I),
+  $ = n.resolve("videos"),
+  P = n.resolve(O),
+  C = n.resolve("strings"),
   M = (e, t) => {
     switch (e) {
       case R.images:
@@ -66,9 +66,9 @@ var j = r.resolve(I),
       case R.videos:
         return $.readOrEmpty(t, "silent");
       case R.sounds:
-        return C.readOrEmpty(t, "silent");
-      case R.strings:
         return P.readOrEmpty(t, "silent");
+      case R.strings:
+        return C.readOrEmpty(t, "silent");
       default:
         return "";
     }
@@ -162,14 +162,14 @@ var j = r.resolve(I),
     return o(e, t);
   };
 function L(e, t) {
-  const o = B[d(e)],
+  const o = B[u(e)],
     s = o?.COMMON ? S(A.COMMON, o.COMMON) : A.COMMON;
   if (!t) return s;
   const n = o ? S(A[t], o[t]) : A[t],
-    a = Object.keys(n).filter((e) => e in s);
-  if (a.length > 0)
+    r = Object.keys(n).filter((e) => e in s);
+  if (r.length > 0)
     throw new Error(
-      `[getConfig] Name conflict in "${e}.${String(t)}": keys [${a.join(", ")}] exist in both componentConfig and commonConfig.`,
+      `[getConfig] Name conflict in "${e}.${String(t)}": keys [${r.join(", ")}] exist in both componentConfig and commonConfig.`,
     );
   return { ...n, ...s };
 }
@@ -183,11 +183,11 @@ var V = (e, t) => {
     }
     return o;
   },
-  G = ({ type: e, filePath: t, eventName: o }, s = !1) => {
+  D = ({ type: e, filePath: t, eventName: o }, s = !1) => {
     const {
       parent: n,
-      path: a,
-      defaultPath: r,
+      path: r,
+      defaultPath: a,
     } = ((e, t, o) => {
       const s = "gui.maps.icons.lootBoxSystem.customizable",
         n = "lootbox.customizable";
@@ -215,15 +215,15 @@ var V = (e, t) => {
       }
     })(e, t, o);
     return n
-      ? { eventResource: s ? V(n, a) : M(n, a), defaultResource: s ? V(n, r) : M(n, r) }
+      ? { eventResource: s ? V(n, r) : M(n, r), defaultResource: s ? V(n, a) : M(n, a) }
       : null;
   },
-  D = ({ type: e, filePath: t, eventName: o }) => {
-    const s = G({ type: e, filePath: t, eventName: o });
+  G = ({ type: e, filePath: t, eventName: o }) => {
+    const s = D({ type: e, filePath: t, eventName: o });
     if (!s || (!s.eventResource && !s.defaultResource))
       return (console.info(`Unreachable code: unknown resource (${e} ${o} ${t})`), "");
-    const { eventResource: n, defaultResource: a } = s;
-    return n || a;
+    const { eventResource: n, defaultResource: r } = s;
+    return n || r;
   },
   z = (e, t) =>
     Object.keys(e).reduce((o, s) => {
@@ -231,8 +231,8 @@ var V = (e, t) => {
       return n
         ? ((o[s] = ((e, t, o) =>
             Object.keys(e).reduce((s, n) => {
-              const a = e[n];
-              return (void 0 !== a && (s[n] = D({ type: t, filePath: a, eventName: o })), s);
+              const r = e[n];
+              return (void 0 !== r && (s[n] = G({ type: t, filePath: r, eventName: o })), s);
             }, {}))(n, s, t)),
           o)
         : o;
@@ -251,13 +251,13 @@ var V = (e, t) => {
     },
     sounds: { entryHover: "gui_lb_icon_hover" },
   },
-  Y = (function (e) {
+  W = (function (e) {
     return ((e.Boxes = "boxes"), (e.Empty = "empty"), e);
   })({}),
-  [W, F] = g()(
+  [Y, F] = d()(
     ({ observableModel: e }) => {
       const t = e.object().get().eventName,
-        o = { root: e.object(), style: h.box(L(t, T.EntryPoint)), resources: h.box(z(H, t)) },
+        o = { root: e.object(), style: m.box(L(t, T.EntryPoint)), resources: m.box(z(H, t)) },
         s = y(() => {
           const { boxesCount: e } = o.root.get();
           return e ? "boxes" : "empty";
@@ -271,37 +271,37 @@ var V = (e, t) => {
     return ((o = e), U((s = t)) ? s : U(o) ? o : s || o);
     var o, s;
   },
-  J = "video",
-  K = (w.Common, w.Common, w.Rare, w.Rare, "Glow_2571a3a9"),
+  Q = "video",
+  X = "Glow_2571a3a9",
   q = "Glow_base__hover_bba0fce1",
-  Q = "Glow_video_2d774833",
-  X = "Glow_img_90334d0",
-  ee = m(),
+  J = "Glow_video_2d774833",
+  K = "Glow_img_90334d0",
+  ee = f(),
   te = v(function ({ hover: e = !1, className: t }) {
-    const { model: s } = F(),
-      { images: n, videos: a } = s.resources.get(),
-      r = s.style.get(),
-      i = ((e, t) => {
+    const { model: o } = F(),
+      { images: s, videos: n } = o.resources.get(),
+      r = o.style.get(),
+      a = ((e, t) => {
         const o = Z(e, t);
         return { src: o, type: o.split(":")[0] };
-      })(n.shine, a.glow);
+      })(s.shine, n.glow);
     return (0, ee.jsx)("div", {
-      className: u(K, e && q, t),
+      className: x(X, e && q, t),
       style: {
         "--opacity-initial": r.shine.opacity.initial,
         "--opacity-hover": r.shine.opacity.hover,
       },
       children:
-        i.type === J
-          ? (0, ee.jsx)(o, { loop: !0, autoplay: !0, className: Q, src: i.src })
-          : (0, ee.jsx)("div", { className: X, style: { backgroundImage: `url(${i.src})` } }),
+        a.type === Q
+          ? (0, ee.jsx)(l, { loop: !0, autoplay: !0, className: J, src: a.src })
+          : (0, ee.jsx)("div", { className: K, style: { backgroundImage: `url(${a.src})` } }),
     });
   }),
   oe = "Icon_4b931f4c";
 function se({ image: e, brightness: t, disabled: o, className: s, ...n }) {
   return (0, ee.jsx)("div", {
     ...n,
-    className: u(oe, s),
+    className: x(oe, s),
     style: {
       backgroundImage: `url(${e})`,
       filter: o ? "brightness(.8) saturate(.5)" : `brightness(${t})`,
@@ -309,13 +309,13 @@ function se({ image: e, brightness: t, disabled: o, className: s, ...n }) {
   });
 }
 var ne = "Counter_e7ec423c";
-function ae({ count: e, text: t, maxText: o, className: s }) {
+function re({ count: e, text: t, maxText: o, className: s }) {
   return (0, ee.jsx)("div", {
-    className: u(ne, s),
-    children: e < 1e3 ? (0, ee.jsx)(c, { text: t, params: { count: e }, upgradeLegacy: !0 }) : o,
+    className: x(ne, s),
+    children: e < 1e3 ? (0, ee.jsx)(p, { text: t, params: { count: e }, upgradeLegacy: !0 }) : o,
   });
 }
-var re = {
+var ae = {
     base: "Info_7c1194ee",
     additional: "Info_additional_da3079c4",
     additional__center: "Info_additional__center_5fc14bcf",
@@ -325,31 +325,31 @@ var re = {
   },
   ie = v(function ({ className: e }) {
     const { model: t } = F(),
-      { breakpoint: o } = p(),
+      { breakpoint: o } = g(),
       { texts: s } = t.resources.get(),
       { boxesCount: n, eventExpireTime: a } = t.root.get(),
-      r = t.computes.getState(),
-      c = o.weight > l.small.weight ? i.size.x32x32 : i.size.x24x24,
-      d = 259200 >= a,
-      m = d || r === Y.Empty;
+      i = t.computes.getState(),
+      c = o.weight > h.small.weight ? r.size.x32x32 : r.size.x24x24,
+      l = 259200 >= a,
+      d = l || i === W.Empty;
     return (0, ee.jsxs)("div", {
-      className: u(re.base, e),
+      className: x(ae.base, e),
       children: [
-        m &&
+        d &&
           (0, ee.jsx)("div", {
-            className: u(re.additional, r !== Y.Boxes && re.additional__center),
-            children: d
-              ? (0, ee.jsx)(i, {
-                  className: re.timer,
-                  classNames: { label: re.timerLabel },
+            className: x(ae.additional, i !== W.Boxes && ae.additional__center),
+            children: l
+              ? (0, ee.jsx)(r, {
+                  className: ae.timer,
+                  classNames: { label: ae.timerLabel },
                   start: a,
                   size: c,
                 })
-              : (0, ee.jsx)("div", { className: re.text, children: s.boxes }),
+              : (0, ee.jsx)("div", { className: ae.text, children: s.boxes }),
           }),
-        r === Y.Boxes &&
-          (0, ee.jsx)(ae, {
-            className: re.counter,
+        i === W.Boxes &&
+          (0, ee.jsx)(re, {
+            className: ae.counter,
             maxText: s.maxBoxesCount,
             count: n,
             text: s.boxesCount,
@@ -365,47 +365,47 @@ var re = {
   pe = "App_info_be3fbaea",
   ge = "App_icon_879c8615";
 var he = v(function () {
-  const e = r.resolve("sounds"),
-    t = r.resolve("aliases"),
-    o = r.resolve("views"),
-    a = n({
+  const e = n.resolve("sounds"),
+    t = n.resolve("aliases"),
+    o = n.resolve("views"),
+    r = s({
       resId: t.read((e) => e.hangar.shared.LootboxEntryPoint("resId")),
       contentId: o.read((e) => e.mono.lootbox.tooltips.entry_point("resId")),
     }),
-    [i, c] = (0, N.useState)(!1),
+    [a, i] = (0, N.useState)(!1),
     { model: l, controls: d } = F(),
-    { isEnabled: m } = l.root.get(),
-    p = l.computes.getState(),
-    { images: g, videos: h, sounds: b } = l.resources.get(),
-    f = l.style.get(),
-    x = i ? 1 + f.icon[`${p}IconBrightness`] : 1,
-    y = p === Y.Empty ? g.iconEmpty : g.iconGold;
+    { isEnabled: u } = l.root.get(),
+    m = l.computes.getState(),
+    { images: p, videos: g, sounds: h } = l.resources.get(),
+    b = l.style.get(),
+    f = a ? 1 + b.icon[`${m}IconBrightness`] : 1,
+    y = m === W.Empty ? p.iconEmpty : p.iconGold;
   return (0, ee.jsx)("div", {
-    className: u(ce, !m && de),
+    className: x(ce, !u && de),
     children: (0, ee.jsx)("div", {
       className: le,
-      ...a,
+      ...r,
       children: (0, ee.jsxs)("div", {
         className: me,
         onClick: function () {
           (e.play("yes1"), d.showLanding());
         },
         onMouseEnter: function () {
-          (s.sound(b.entryHover), c(!0));
+          (c.sound(h.entryHover), i(!0));
         },
-        onMouseLeave: () => c(!1),
+        onMouseLeave: () => i(!1),
         children: [
           (0, ee.jsx)(ie, { className: pe }),
-          p === Y.Boxes && m && (0, ee.jsx)(te, { className: ue, hover: i }),
-          (0, ee.jsx)(se, { disabled: !m, image: y, brightness: x, className: ge }),
+          m === W.Boxes && u && (0, ee.jsx)(te, { className: ue, hover: a }),
+          (0, ee.jsx)(se, { disabled: !u, image: y, brightness: f, className: ge }),
         ],
       }),
     }),
   });
 });
 function be() {
-  const e = r.resolve("aliases").read((e) => e.hangar.shared.LootboxEntryPoint("resId"));
-  return (0, ee.jsx)(W, {
+  const e = n.resolve("aliases").read((e) => e.hangar.shared.LootboxEntryPoint("resId"));
+  return (0, ee.jsx)(Y, {
     options: (0, N.useMemo)(() => ({ rootId: e }), [e]),
     children: (0, ee.jsx)(he, {}),
   });

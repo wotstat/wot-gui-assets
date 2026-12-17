@@ -1,0 +1,4 @@
+[
+    {"type": "Layout", "id": "R.aliases.hot_n_cold.battle.hot_n_cold_state", "path": "/hot_n_cold/battle/hot_n_cold_state", "parameters": {"entrance": "hot_n_cold_state", "impl": "virtual"}},
+    {"type": "Layout", "id": "R.aliases.hot_n_cold.battle", "path": "/hot_n_cold/battle", "parameters": {"entrance": "battle", "impl": "virtual"}}
+]
