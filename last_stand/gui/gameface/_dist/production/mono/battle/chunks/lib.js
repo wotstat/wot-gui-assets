@@ -20920,23 +20920,7 @@ function Provider$1(e) {
 function useCallbackOnEsc(e) {
   return useHandleKeydown(keyStringCodes.ESCAPE, e);
 }
-var useLayoutReady = (e, t) => {
-    (0, import_react.useEffect)(() => {
-      let t,
-        n = null;
-      return (
-        (n = requestAnimationFrame(() => {
-          n = requestAnimationFrame(() => {
-            ((n = null), (t = e()));
-          });
-        })),
-        () => {
-          ("function" == typeof t && t(), null !== n && cancelAnimationFrame(n));
-        }
-      );
-    }, t);
-  },
-  updateQueue = makeQueue(),
+var updateQueue = makeQueue(),
   raf = (e) => schedule(e, updateQueue),
   writeQueue = makeQueue();
 raf.write = (e) => schedule(e, writeQueue);
@@ -23455,20 +23439,6 @@ function useResize(e, t) {
     () => (window.addEventListener("resize", e), () => window.removeEventListener("resize", e)),
     t,
   );
-}
-function useResizeLayoutReady(e, t) {
-  (0, import_react.useEffect)(() => {
-    let t = () => {};
-    const n = () => {
-      (t(), (t = createLayoutReadyInEffect$1(e)));
-    };
-    return (
-      window.addEventListener("resize", n),
-      () => {
-        (t(), window.removeEventListener("resize", n));
-      }
-    );
-  }, t);
 }
 var useScaleState = () => {
     const [e, t] = (0, import_react.useState)(getScale$2());
@@ -27756,31 +27726,29 @@ RentalCounter.ShortCounter = ShortCounter;
 var base$17 = "TruncateText_dcb41d92",
   truncate_text_module_default = { base: base$17 },
   TruncatedText = (0, import_react.forwardRef)(function (
-    { text: e, tooltipParams: t, className: n, ...r },
-    a,
+    { text: e, tooltipParams: t, className: n, onMouseEnter: r, onMouseLeave: a, onClick: o, ...i },
+    s,
   ) {
-    const o = useSimpleTooltip({ header: t?.header, body: t?.body || e }),
-      i = (0, import_react.useRef)(null),
-      [s, u] = (0, import_react.useState)(!1),
-      l = (0, import_react.useCallback)(() => {
-        i.current &&
-          u(i.current.scrollWidth - Math.ceil(i.current.getBoundingClientRect().width) > 0);
-      }, []);
-    return (
-      (0, import_react.useEffect)(() => {
-        s || o.onMouseLeave();
-      }, [s, o]),
-      useLayoutReady(l, [l]),
-      useResizeLayoutReady(l, [l]),
-      useRefResizeObserver(i, l),
-      (0, import_jsx_runtime.jsx)("div", {
-        ...r,
-        ref: assignRefs([a, i]),
-        className: clsx(truncate_text_module_default.base, n),
-        ...(s ? o : {}),
-        children: e,
-      })
-    );
+    const u = useSimpleTooltip({ header: t?.header, body: t?.body || e }),
+      l = (0, import_react.useRef)(null);
+    return (0, import_jsx_runtime.jsx)("div", {
+      ...i,
+      ref: assignRefs([s, l]),
+      className: clsx(truncate_text_module_default.base, n),
+      onMouseEnter: function (e) {
+        (r?.(e),
+          l.current &&
+            l.current.scrollWidth - Math.ceil(l.current.getBoundingClientRect().width) > 0 &&
+            u.onMouseEnter(e));
+      },
+      onMouseLeave: function (e) {
+        (a?.(e), u.onMouseLeave());
+      },
+      onClick: function (e) {
+        (o?.(e), u.onClick());
+      },
+      children: e,
+    });
   }),
   base$16 = "VehicleLevel_3c938122",
   vehicle_level_module_default = { base: base$16 },

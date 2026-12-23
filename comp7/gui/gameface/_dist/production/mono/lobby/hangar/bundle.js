@@ -16,8 +16,8 @@ import {
   Ar as d,
   At as u,
   Ba as m,
-  Bi as _,
-  Bn as p,
+  Bi as p,
+  Bn as _,
   Br as h,
   Bt as f,
   Ci as g,
@@ -69,8 +69,8 @@ import {
   Ko as de,
   Kr as ue,
   Kt as me,
-  La as _e,
-  Li as pe,
+  La as pe,
+  Li as _e,
   Ln as he,
   Lo as fe,
   Lr as ge,
@@ -123,8 +123,8 @@ import {
   Un as dt,
   Uo as ut,
   Ur as mt,
-  Ut as _t,
-  V as pt,
+  Ut as pt,
+  V as _t,
   Va as ht,
   Vi as ft,
   Vn as gt,
@@ -177,8 +177,8 @@ import {
   en as da,
   eo as ua,
   er as ma,
-  et as _a,
-  fa as pa,
+  et as pa,
+  fa as _a,
   fi as ha,
   fn as fa,
   fo as ga,
@@ -231,8 +231,8 @@ import {
   or as ds,
   os as us,
   ot as ms,
-  pa as _s,
-  pi as ps,
+  pa as ps,
+  pi as _s,
   pn as hs,
   po as fs,
   pr as gs,
@@ -284,8 +284,8 @@ import {
   zi as dn,
   zn as un,
   zo as mn,
-  zr as _n,
-  zt as pn,
+  zr as pn,
+  zt as _n,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
 import { a as hn, i as fn } from "../chunks/vendor.js";
@@ -549,12 +549,12 @@ var [lr, cr] = Ht("FilterVehiclesProvider")(
     (e, t, a) => ((e[t] = a), e),
     {},
   ),
-  [mr, _r] = Ht("VehicleStatisticsProvider")(({ observableModel: e }) => {
+  [mr, pr] = Ht("VehicleStatisticsProvider")(({ observableModel: e }) => {
     const t = e.dict("statistics"),
       a = ja.structural((e) => t.get(e));
     return { ids: ja.primitive(() => t.keys), get: a };
   }),
-  [pr, hr] = Ht("VehiclesProvider")(
+  [_r, hr] = Ht("VehiclesProvider")(
     ({ observableModel: e }) => {
       const t = { vehicles: e.dictRef("vehicles") };
       return {
@@ -588,7 +588,7 @@ var [lr, cr] = Ht("FilterVehiclesProvider")(
       };
     },
     Q,
-    { useRequires: () => ({ statistics: _r() }) },
+    { useRequires: () => ({ statistics: pr() }) },
   ),
   [fr, gr] = Ht("MyVehiclesProvider")(
     (e) => {
@@ -607,13 +607,13 @@ var [lr, cr] = Ht("FilterVehiclesProvider")(
       return { get: a, getAll: s, amount: ja.primitive(() => s().length), ids: t };
     },
     Q,
-    { useRequires: () => ({ vehicles: hr(), statistic: _r() }) },
+    { useRequires: () => ({ vehicles: hr(), statistic: pr() }) },
   ),
   br = k.resolve("strings");
 var vr = Et(xs + ae),
   xr = () => `${Date.now().toString(16)}_${vr(3)}`;
 function yr(e, t, a = 1) {
-  const s = p(t, { count: a });
+  const s = _(t, { count: a });
   return e.has(s) ? yr(e, t, a + 1) : s;
 }
 function Cr(e = "", t = []) {
@@ -713,11 +713,11 @@ var Nr = "delete",
               .sort((e, t) => e.title.localeCompare(t.title))
               .map((e) => e.id),
           ),
-          _ = ja.primitive(() => {
+          p = ja.primitive(() => {
             const e = o();
             if (e) return u(e);
           }),
-          p = ja.shallow(() => {
+          _ = ja.shallow(() => {
             const t = e.filters.model.computes.nationToIndex();
             return Ra(e.myVehicles.model.getAll(), (e, a) => or(t, ur, e, a));
           }),
@@ -736,17 +736,17 @@ var Nr = "delete",
           ),
           g = ja.shallow(() => {
             const t = r.filters.get(),
-              a = p(),
+              a = _(),
               s = r.searchName.get();
             return a.filter((a) => !!nr(s, a) && sr(t, a, e.statistic.model.get(a.id)));
           }),
           b = ja.primitive((t) => Boolean(e.statistic.model.get(t)?.elite)),
           v = ja.shallow((t) => e.vehicles.model.get(t)?.imageKey),
           x = ja.primitive(() => g().length),
-          y = ja.shallow(() => _()?.list.map(r.vehicles.get));
+          y = ja.shallow(() => p()?.list.map(r.vehicles.get));
         return {
           ...r,
-          current: _,
+          current: p,
           titles: c,
           currentId: o,
           byIdUnsafe: d,
@@ -813,7 +813,7 @@ var Nr = "delete",
           ),
         };
       },
-      { useRequires: () => ({ vehicles: hr(), myVehicles: gr(), filters: cr(), statistic: _r() }) },
+      { useRequires: () => ({ vehicles: hr(), myVehicles: gr(), filters: cr(), statistic: pr() }) },
     )),
   Dr = () => (0, dr.useContext)(Lr),
   Br = "pending",
@@ -925,7 +925,7 @@ var Nr = "delete",
       useRequires: () => ({
         myVehicles: gr(),
         vehicles: hr(),
-        statistic: _r(),
+        statistic: pr(),
         filters: cr(),
         playlists: Dr(),
       }),
@@ -1302,7 +1302,7 @@ var Zr = (e) =>
   Xr = k.resolve("strings"),
   Yr = function (e) {
     const [t, a] = (0, dr.useState)("copy"),
-      s = pe(),
+      s = _e(),
       n = ye({
         header: Xr.readOrEmpty("playlists.share.copy_button.title"),
         body: Xr.readOrEmpty("playlists.share.copy_button.body"),
@@ -1496,8 +1496,8 @@ var ri = "Item_background_5cb932c1",
   di = "Item_content_db9841ac",
   ui = "Item_title_3edba705",
   mi = "Item_actions_63add2d",
-  _i = Se({ container: "Item_alert_31c28fa6", icon: "Item_alertIcon_f872f769" }),
-  pi = un(function (e) {
+  pi = Se({ container: "Item_alert_31c28fa6", icon: "Item_alertIcon_f872f769" }),
+  _i = un(function (e) {
     const { playlist: t } = e,
       a = Tr(),
       s = Ke();
@@ -1517,7 +1517,7 @@ var ri = "Item_background_5cb932c1",
               children: [
                 (0, Wr.jsx)(Ur, { value: "checked", className: ci }),
                 (0, Wr.jsx)(Oe, { text: t.title, className: ui }),
-                (0, Wr.jsx)(Fr, { id: e.id, classNames: _i }),
+                (0, Wr.jsx)(Fr, { id: e.id, classNames: pi }),
               ],
             }),
             (0, Wr.jsxs)("span", {
@@ -1579,7 +1579,7 @@ var ri = "Item_background_5cb932c1",
   hi = un(function (e) {
     const t = Tr().model.byId(e.id);
     return "ok" === t.type && void 0 !== t.value
-      ? (0, Wr.jsx)(pi, { playlist: t.value, id: e.id })
+      ? (0, Wr.jsx)(_i, { playlist: t.value, id: e.id })
       : null;
   }),
   fi = un(function () {
@@ -2034,7 +2034,7 @@ function mo() {
     null
   );
 }
-function _o({ fieldClassName: e, value: t, ...a }) {
+function po({ fieldClassName: e, value: t, ...a }) {
   const s = k.resolve("strings");
   return (0, Wr.jsxs)(Ut.Provider, {
     value: t,
@@ -2063,7 +2063,7 @@ function _o({ fieldClassName: e, value: t, ...a }) {
     ],
   });
 }
-function po({ current: e, total: t, className: a }) {
+function _o({ current: e, total: t, className: a }) {
   const s = k.resolve("intl"),
     n = k.resolve("strings");
   return (0, Wr.jsxs)(he.Header, {
@@ -2162,7 +2162,7 @@ var ho = (0, dr.memo)(function (e) {
         d = za("hangar.filter.filter_button", "hangar.filter.filter_button_upscale"),
         u = za("ui_kit.close_button.icon_small", "ui_kit.close_button.icon_medium"),
         m = i.hasFilter(),
-        _ = st();
+        p = st();
       return (0, Wr.jsx)(as, {
         ...n,
         ref: r,
@@ -2194,13 +2194,13 @@ var ho = (0, dr.memo)(function (e) {
                     path: u,
                     className: to.resetIcon,
                     onClick: (e) => {
-                      (_.play("close", { target: go, original: e }),
+                      (p.play("close", { target: go, original: e }),
                         e.stopPropagation(),
                         i.reset(),
                         s?.());
                     },
                     onMouseEnter: (e) => {
-                      _.play("mouse-enter", { target: go, original: e });
+                      p.play("mouse-enter", { target: go, original: e });
                     },
                   }),
                 ],
@@ -2214,7 +2214,7 @@ var ho = (0, dr.memo)(function (e) {
     function t(e) {
       e.keyCode !== Y.ESCAPE && e.stopPropagation();
     }
-    return (0, Wr.jsx)(_o, {
+    return (0, Wr.jsx)(po, {
       value: e.model.searchName.get(),
       onChange: (t) => e.controls.search(t.target.value),
       onKeyDown: t,
@@ -2225,7 +2225,7 @@ var ho = (0, dr.memo)(function (e) {
     const e = Hr(),
       t = e.model.vehicles.amount(),
       a = e.model.current.amount();
-    return (0, Wr.jsx)(po, { current: a, total: t });
+    return (0, Wr.jsx)(_o, { current: a, total: t });
   }),
   Co = un(function ({ classNames: e }) {
     const t = k.resolve("strings"),
@@ -2621,9 +2621,9 @@ function ul({ params: e, rootId: t, extraParams: a, highlightType: s, className:
 function ml(e, t) {
   if (0 === t.length)
     return e.map((e, t) => ({
-      currentIndicator: _l({ percent: e?.currentPercent, delay: 100 * t }),
-      boostIndicator: _l(),
-      reduceIndicator: _l({ percent: e?.modifiedPercent, delay: 100 * t }),
+      currentIndicator: pl({ percent: e?.currentPercent, delay: 100 * t }),
+      boostIndicator: pl(),
+      reduceIndicator: pl({ percent: e?.modifiedPercent, delay: 100 * t }),
     }));
   const a = Ia(e, (e) => e.modifiedPercent > 0) ?? 0,
     s = (() => {
@@ -2640,14 +2640,14 @@ function ml(e, t) {
         return t > a ? (e > a ? 100 * (e - a) : 0) : t < a && e < a ? 100 * (a - e) : 0;
       })(n, a, s);
     return {
-      currentIndicator: _l({ percent: r, delay: o }),
-      boostIndicator: _l({ delay: o }),
-      reduceIndicator: _l({ percent: i, delay: o }),
+      currentIndicator: pl({ percent: r, delay: o }),
+      boostIndicator: pl({ delay: o }),
+      reduceIndicator: pl({ percent: i, delay: o }),
     };
   });
 }
-var _l = (e = {}) => ({ percent: e.percent ?? 0, delay: e.delay ?? 0 });
-function pl(e, t, a) {
+var pl = (e = {}) => ({ percent: e.percent ?? 0, delay: e.delay ?? 0 });
+function _l(e, t, a) {
   return a === Bo
     ? (function (e, t) {
         const a = $t(e, (e) => e.currentPercent > 0) ?? 0,
@@ -2671,9 +2671,9 @@ function pl(e, t, a) {
                     : 0;
             })(i, n, r, a, s);
           return {
-            currentIndicator: _l({ percent: o, delay: c }),
-            boostIndicator: _l({ percent: l, delay: c }),
-            reduceIndicator: _l({ delay: c }),
+            currentIndicator: pl({ percent: o, delay: c }),
+            boostIndicator: pl({ percent: l, delay: c }),
+            reduceIndicator: pl({ delay: c }),
           };
         });
       })(t, e)
@@ -2704,9 +2704,9 @@ function pl(e, t, a) {
                       : 0;
               })(t, a, n, r);
             return {
-              currentIndicator: _l({ percent: i, delay: o }),
-              boostIndicator: _l({ delay: l }),
-              reduceIndicator: _l({ delay: l }),
+              currentIndicator: pl({ percent: i, delay: o }),
+              boostIndicator: pl({ delay: l }),
+              reduceIndicator: pl({ delay: l }),
             };
           });
         })(t, e);
@@ -2781,7 +2781,7 @@ function Nl({ className: e, currentIndicator: t, reduceIndicator: a, boostIndica
 var kl = "IndicatorContainer_f7506048",
   Sl = "IndicatorContainer_indicator_b72c4e50";
 function Pl({ indicatorList: e, status: t }) {
-  const a = pl(Vt(e) ?? [], e, t);
+  const a = _l(Vt(e) ?? [], e, t);
   return (0, Wr.jsx)("div", {
     className: kl,
     children: a.map((e, t) =>
@@ -2950,11 +2950,11 @@ var Hl = "Section_5872c61",
     ...d
   }) {
     const [u, m] = dr.useState(s),
-      _ = dr.useRef(0),
-      { api: p } = Zt(),
+      p = dr.useRef(0),
+      { api: _ } = Zt(),
       h = st(),
       { controls: f, rootId: g } = qo();
-    Ua(() => clearTimeout(_.current));
+    Ua(() => clearTimeout(p.current));
     const b = dr.useMemo(() => ({ tooltipId: c, paramId: a, extendedTooltip: !0 }), [a, c]),
       v = l({
         resId: 0 !== g ? g : Fl.read((e) => e.hangar.shared.VehicleParams("resId")),
@@ -2969,7 +2969,7 @@ var Hl = "Section_5872c61",
             onClick: function (e) {
               (m(!u),
                 h.play("click", { target: "vehicle-ttc-section:accordion-summary", original: e }),
-                clearTimeout(_.current),
+                clearTimeout(p.current),
                 s || f.selectGroup(a));
             },
             onMouseEnter: function (e) {
@@ -2999,9 +2999,9 @@ var Hl = "Section_5872c61",
             opened: i.length + o.length > 0 && u,
             animationSettings: {
               onRest: function () {
-                (clearTimeout(_.current),
-                  (_.current = window.setTimeout(() => {
-                    (p.recalculateContent(), !u && s && f.selectGroup(a));
+                (clearTimeout(p.current),
+                  (p.current = window.setTimeout(() => {
+                    (_.recalculateContent(), !u && s && f.selectGroup(a));
                   }, 50)));
               },
             },
@@ -3209,8 +3209,8 @@ var Hl = "Section_5872c61",
   dc = "PopularLoadouts_row_empty_79f784c5",
   uc = "PopularLoadouts_noDataLegendary_8871a45c",
   mc = "PopularLoadouts_noData_44c73d25",
-  _c = "PopularLoadouts_vehicleNotAvailable_6aaecb23",
-  pc = "PopularLoadouts_noData_text_44c73d25",
+  pc = "PopularLoadouts_vehicleNotAvailable_6aaecb23",
+  _c = "PopularLoadouts_noData_text_44c73d25",
   hc = "PopularLoadouts_vehicleNotAvailable_text_f6a0ffe8",
   fc = "PopularLoadouts_scrollWrapper_f6e40aea",
   gc = "PopularLoadouts_scroll_5547fb14",
@@ -3291,8 +3291,8 @@ var Qc = k.resolve("aliases"),
       [l, c] = (0, dr.useState)(!1),
       { model: d, controls: u } = sc(),
       m = d.computes.modeType() === ec.Comp7,
-      _ = l && !a,
-      p = d.computes.sourceVehicleCompDescrForPreset(n),
+      p = l && !a,
+      _ = d.computes.sourceVehicleCompDescrForPreset(n),
       h = d.computes.sortedCommonItems(),
       f = d.computes.sortedLegendaryItems(),
       g = n === tc.Common ? h : f,
@@ -3303,7 +3303,7 @@ var Qc = k.resolve("aliases"),
       v = Be({
         resId: Qc.read((e) => e.hangar.shared.OptionalDevicesAssistant("resId")),
         contentId: Zc.read((e) => e.lobby.tanksetup.tooltips.PopularLoadoutsTooltip("resId")),
-        args: { sourceVehicleCompDescr: p, optionalDevicesResultType: r },
+        args: { sourceVehicleCompDescr: _, optionalDevicesResultType: r },
       }),
       x =
         n === tc.Common
@@ -3315,7 +3315,7 @@ var Qc = k.resolve("aliases"),
     }
     if (e)
       return (0, Wr.jsx)("div", {
-        className: _c,
+        className: pc,
         children: (0, Wr.jsx)("div", {
           className: hc,
           children: Gc.readOrEmpty("tank_setup.popularLoadouts.vehicleNotAvailable"),
@@ -3325,7 +3325,7 @@ var Qc = k.resolve("aliases"),
       return (0, Wr.jsx)("div", {
         className: mc,
         children: (0, Wr.jsx)("div", {
-          className: pc,
+          className: _c,
           children: Gc.readOrEmpty("tank_setup.popularLoadouts.noData"),
         }),
       });
@@ -3368,7 +3368,7 @@ var Qc = k.resolve("aliases"),
                   children: b.map((e, t) =>
                     (0, Wr.jsx)(
                       Fc,
-                      { popularity: e.popularity, optionalDevice: e.items, isHovered: _ },
+                      { popularity: e.popularity, optionalDevice: e.items, isHovered: p },
                       t,
                     ),
                   ),
@@ -3499,19 +3499,19 @@ function md({ className: e }) {
     children: (0, Wr.jsx)(Jc, { className: tt(nd, e) }),
   });
 }
-var _d = fn(function ({ className: e }) {
+var pd = fn(function ({ className: e }) {
     return (0, Wr.jsx)(ud, {
       className: e,
       children: it().location.startsWith("/hangar/loadout/equipment") && (0, Wr.jsx)(md, {}),
     });
   }),
-  pd = "ScreenWrapper_39a2fe74",
+  _d = "ScreenWrapper_39a2fe74",
   hd = "ScreenWrapper_inner_f586f6da",
   fd = "ScreenWrapper_content_42e9ccec",
   gd = "ScreenWrapper_info_b6387d23",
   bd = "ScreenWrapper_flag_bc3e1d2e",
   vd = k.resolve("aliases"),
-  xd = ue("LoadoutScreenWrapper", pd),
+  xd = ue("LoadoutScreenWrapper", _d),
   yd = ue("ScreenWrapperInfo", gd),
   Cd = ue("ScreenWrapperContent", fd);
 var Id = (0, dr.createContext)({ ttcEnabled: !1 });
@@ -3542,7 +3542,7 @@ var jd = fn(function ({ classNames: e, children: t }) {
           (0, Wr.jsx)(Cd, { className: e?.content, children: t }),
           (0, Wr.jsx)(yd, {
             className: e?.info,
-            children: a && (0, Wr.jsx)(_d, { className: e?.tankInfo }),
+            children: a && (0, Wr.jsx)(pd, { className: e?.tankInfo }),
           }),
         ],
       }),
@@ -3763,7 +3763,7 @@ var tu = { base: Fd, icon: qd },
     return (0, Wr.jsx)(Ve, {
       ...e,
       reverse: !0,
-      type: _n.custom,
+      type: pn.custom,
       size: s.size,
       imagePath: s.iconPath,
       classNames: tu,
@@ -3863,7 +3863,7 @@ var ou = "Prices_16b27450",
       ],
     });
   }),
-  _u = (function (e) {
+  pu = (function (e) {
     return (
       (e.NONE = "none"),
       (e.DEMOUNT_NOT_POSSIBLE = "demountNotPossible"),
@@ -3871,7 +3871,7 @@ var ou = "Prices_16b27450",
       e
     );
   })({}),
-  pu = (e, t) => (e - 1 + t) % t,
+  _u = (e, t) => (e - 1 + t) % t,
   hu = (e, t) => (e + 1) % t;
 function fu(e, t = !1, a) {
   switch (!0) {
@@ -4071,7 +4071,7 @@ var Uu = function ({
         s = ja.primitive(() => {
           const e = Ya(
             t.presets.get(),
-            (e) => e.disableReason === _u.NONE,
+            (e) => e.disableReason === pu.NONE,
             ({ recruitsCount: e, tankmen: t }) => (e > 0 ? t.length + 1 : t.length),
           );
           return Math.max(Math.max(...e), 0);
@@ -4253,10 +4253,10 @@ var cm = {
   mm = (function (e) {
     return ((e.Major = "major"), (e.Bonus = "bonus"), e);
   })({}),
-  _m = (function (e) {
+  pm = (function (e) {
     return ((e.Learned = "learned"), (e.Learning = "learning"), e);
   })({}),
-  pm = { c_24x24: om.c22x22, c_44x44: om.c52x52 };
+  _m = { c_24x24: om.c22x22, c_44x44: om.c52x52 };
 function hm({
   size: e,
   isIrrelevant: t,
@@ -4304,7 +4304,7 @@ function hm({
             : void 0,
       }),
       m && "learned" === i && (0, Wr.jsx)("div", { className: cm.newSkillHighLight }),
-      (0, Wr.jsx)(lm, { iconName: n, size: pm[e], className: cm.icon }),
+      (0, Wr.jsx)(lm, { iconName: n, size: _m[e], className: cm.icon }),
       u && (0, Wr.jsx)("div", { className: cm.disabledOverlay }),
     ],
   });
@@ -4322,7 +4322,7 @@ function vm({ skills: e, skillsEfficiency: t, skillType: a, className: s }) {
         size: um.c24x24,
         type: a,
         efficiencyState: bm(t),
-        skillState: _m.Learned,
+        skillState: pm.Learned,
         className: gm,
       }),
     ),
@@ -4498,20 +4498,20 @@ var Km = {
   Ym = "CrewPreset_bunksAlert_718fb0b9",
   Jm = un(function ({ index: e }) {
     const { model: t } = Fu();
-    return t.computes.preset(e).disableReason === _u.NOT_ENOUGH_BUNKS
+    return t.computes.preset(e).disableReason === pu.NOT_ENOUGH_BUNKS
       ? (0, Wr.jsx)(Xu, { className: Ym })
       : (0, Wr.jsx)(Xm, { presetIndex: e });
   }),
-  e_ = "162rem",
-  t_ = "0rem",
-  a_ = "CrewProposal_c88830fa",
-  s_ = "CrewProposal_content_491895b2",
-  n_ = "CrewProposal_wrapper_132b2331",
-  r_ = "CrewProposal_presetWrapper_b3e93734",
-  i_ = "CrewProposal_switchPanel_d512a380",
-  o_ = k.resolve("strings"),
-  l_ = parseInt(e_ ?? "", 10) + 2 * parseInt(t_ ?? "", 10),
-  c_ = un(function () {
+  ep = "162rem",
+  tp = "0rem",
+  ap = "CrewProposal_c88830fa",
+  sp = "CrewProposal_content_491895b2",
+  np = "CrewProposal_wrapper_132b2331",
+  rp = "CrewProposal_presetWrapper_b3e93734",
+  ip = "CrewProposal_switchPanel_d512a380",
+  op = k.resolve("strings"),
+  lp = parseInt(ep ?? "", 10) + 2 * parseInt(tp ?? "", 10),
+  cp = un(function () {
     const e = (0, dr.useRef)(null),
       t = (0, dr.useRef)(null),
       { model: a, controls: s } = Fu(),
@@ -4521,15 +4521,15 @@ var Km = {
       l = a.computes.preset(i),
       c = a.computes.maxTankmenCount(),
       d = a.presets.get().length,
-      u = l.disableReason !== _u.NONE,
+      u = l.disableReason !== pu.NONE,
       m = !(1 === d && u),
-      _ = Math.max(Math.ceil(c / (n.weight <= Ze.small.weight ? 4 : 6)), 1);
+      p = Math.max(Math.ceil(c / (n.weight <= Ze.small.weight ? 4 : 6)), 1);
     return (
       (0, dr.useEffect)(() => {
         function a() {
           if (!e.current || !t.current) return;
-          const a = _ * l_;
-          ((t.current.style.height = _ > 1 ? "457rem" : (4 === n.weight ? 410 : 297) + "rem"),
+          const a = p * lp;
+          ((t.current.style.height = p > 1 ? "457rem" : (4 === n.weight ? 410 : 297) + "rem"),
             (e.current.style.height = `${a}rem`));
         }
         return (
@@ -4538,26 +4538,26 @@ var Km = {
           }),
           mn(window, "resize", a)
         );
-      }, [n, c, _, r]),
+      }, [n, c, p, r]),
       (0, Wr.jsxs)(Mu, {
         ref: t,
-        title: o_.readOrEmpty("tank_setup.easyTankEquipView.crew.title"),
+        title: op.readOrEmpty("tank_setup.easyTankEquipView.crew.title"),
         disableMouse: u || l.installed,
         status: fu(0, u, l.installed),
         active: !l.installed && o,
         selected: o || l.installed,
-        className: tt(a_),
-        classNames: { content: s_ },
+        className: tt(ap),
+        classNames: { content: sp },
         installed: l.installed,
         onClick: () => {
           u || l.installed || (Ue.yes1(), s.select());
         },
         children: [
           (0, Wr.jsx)("div", {
-            className: n_,
+            className: np,
             children: (0, Wr.jsx)("div", {
               ref: e,
-              className: r_,
+              className: rp,
               children: (0, Wr.jsx)(vu, {
                 configName: "crew",
                 presetIndex: i,
@@ -4570,12 +4570,12 @@ var Km = {
           }),
           m &&
             (0, Wr.jsx)(Uu, {
-              name: o_.readOrEmpty(`tank_setup.easyTankEquipView.crew.presetNames.${l.type}`),
+              name: op.readOrEmpty(`tank_setup.easyTankEquipView.crew.presetNames.${l.type}`),
               currentIndex: i,
               count: d,
-              className: i_,
+              className: ip,
               onPrevClick: function (e) {
-                (e.stopPropagation(), s.setDirection("prev"), s.switchPreset(pu(i, d)));
+                (e.stopPropagation(), s.setDirection("prev"), s.switchPreset(_u(i, d)));
               },
               onNextClick: function (e) {
                 (e.stopPropagation(), s.setDirection("next"), s.switchPreset(hu(i, d)));
@@ -4585,7 +4585,7 @@ var Km = {
       })
     );
   });
-function d_(e) {
+function dp(e) {
   const t = ja.model((t) => {
       const a = rn(e.get(), t);
       if (!a) throw new Error(`There is no preset with index ${t}`);
@@ -4646,13 +4646,13 @@ function d_(e) {
     presetPriceInfoDefPrice: n,
   };
 }
-function u_(e) {
+function up(e) {
   return "dragging" === e || "dropping" === e;
 }
-function m_(e) {
+function mp(e) {
   return "dragging" === e || "grabbed" === e;
 }
-var [__, p_] = Ht()(
+var [pp, _p] = Ht()(
     ({ observableModel: e }) => {
       const t = {
         optDevices: {
@@ -4675,9 +4675,9 @@ var [__, p_] = Ht()(
         },
       };
       return {
-        [Ad.OPT_DEVICES]: { ...t.optDevices, computes: d_(t.optDevices.presets) },
-        [Ad.SHELLS]: { ...t.shells, computes: d_(t.shells.presets) },
-        [Ad.CONSUMABLES]: { ...t.consumables, computes: d_(t.consumables.presets) },
+        [Ad.OPT_DEVICES]: { ...t.optDevices, computes: dp(t.optDevices.presets) },
+        [Ad.SHELLS]: { ...t.shells, computes: dp(t.shells.presets) },
+        [Ad.CONSUMABLES]: { ...t.consumables, computes: dp(t.consumables.presets) },
       };
     },
     ({ externalModel: e, model: t }) => ({
@@ -4737,13 +4737,13 @@ var [__, p_] = Ht()(
       },
     }),
   ),
-  h_ = "DemountKit_5f0be803",
-  f_ = "DemountKit_value_1ca1079a";
-function g_({ value: e, className: t }) {
+  hp = "DemountKit_5f0be803",
+  fp = "DemountKit_value_1ca1079a";
+function gp({ value: e, className: t }) {
   return (0, Wr.jsxs)("div", {
-    className: tt(h_, t),
+    className: tt(hp, t),
     children: [
-      (0, Wr.jsx)("div", { className: f_, children: e }),
+      (0, Wr.jsx)("div", { className: fp, children: e }),
       (0, Wr.jsx)(h, {
         width: 24,
         height: 24,
@@ -4755,15 +4755,15 @@ function g_({ value: e, className: t }) {
     ],
   });
 }
-var b_ = "Price_610602ed",
-  v_ = "Price_currency_f19b8403",
-  x_ = "Price_discount_c5bab8aa",
-  y_ = { icon: "Price_discountIcon_21be927e" },
-  C_ = { icon: "Price_currencyIcon_c5b27c98" };
-function I_({ price: e, discount: t, className: a }) {
+var bp = "Price_610602ed",
+  vp = "Price_currency_f19b8403",
+  xp = "Price_discount_c5bab8aa",
+  yp = { icon: "Price_discountIcon_21be927e" },
+  Cp = { icon: "Price_currencyIcon_c5b27c98" };
+function Ip({ price: e, discount: t, className: a }) {
   const s = Me({ size: "small" }, { extraLarge: { size: "medium" } });
   return (0, Wr.jsx)("div", {
-    className: tt(b_, a),
+    className: tt(bp, a),
     children: v(e, (e) => {
       const a = c(t, (t) => t.name === e.name);
       return (
@@ -4771,14 +4771,14 @@ function I_({ price: e, discount: t, className: a }) {
         (0, Wr.jsx)(
           Ee,
           {
-            className: x_,
-            classNames: y_,
+            className: xp,
+            classNames: yp,
             enabled: a,
             size: s.size,
             type: "currency",
             children: (0, Wr.jsx)(Ve, {
-              className: v_,
-              classNames: C_,
+              className: vp,
+              classNames: Cp,
               type: e.name,
               size: s.size,
               enough: e.isEnough,
@@ -4791,14 +4791,14 @@ function I_({ price: e, discount: t, className: a }) {
     }),
   });
 }
-var w_ = "CostSummary_c931d3b",
-  j_ = "CostSummary_alertIcon_81cad90a",
-  N_ = "CostSummary_location_65f20965",
-  k_ = "CostSummary_demountKits_b90c6901",
-  S_ = "CostSummary_price_e01ee2f8",
-  P_ = k.resolve("strings"),
-  E_ = un(function (e) {
-    const t = p_(),
+var wp = "CostSummary_c931d3b",
+  jp = "CostSummary_alertIcon_81cad90a",
+  Np = "CostSummary_location_65f20965",
+  kp = "CostSummary_demountKits_b90c6901",
+  Sp = "CostSummary_price_e01ee2f8",
+  Pp = k.resolve("strings"),
+  Ep = un(function (e) {
+    const t = _p(),
       a = t.model[e.type],
       { presetIndex: s } = a.root.get(),
       { storedItemsCount: n, installedItemsCount: r, disableReason: i } = a.computes.preset(s),
@@ -4807,46 +4807,46 @@ var w_ = "CostSummary_c931d3b",
       d = a.computes.presetPriceInfoDefPrice(s),
       u = e.type === Ad.OPT_DEVICES && t.model.optDevices.computes.preset(s).demountKitsCount,
       m = ye({
-        header: P_.readOrEmpty("tank_setup.easyTankEquipView.alert.unableToMount"),
-        body: i !== _u.NONE ? P_.readOrEmpty(`tank_setup.easyTankEquipView.alert.${i}`) : void 0,
+        header: Pp.readOrEmpty("tank_setup.easyTankEquipView.alert.unableToMount"),
+        body: i !== pu.NONE ? Pp.readOrEmpty(`tank_setup.easyTankEquipView.alert.${i}`) : void 0,
       });
     return (0, Wr.jsxs)("div", {
-      className: tt(w_, e.className),
+      className: tt(wp, e.className),
       children: [
-        n > 0 && (0, Wr.jsx)(tm, { location: "storage", size: "medium", count: n, className: N_ }),
-        r > 0 && (0, Wr.jsx)(tm, { location: "tank", size: "medium", count: r, className: N_ }),
-        !1 !== u && u > 0 && (0, Wr.jsx)(g_, { value: u, className: k_ }),
+        n > 0 && (0, Wr.jsx)(tm, { location: "storage", size: "medium", count: n, className: Np }),
+        r > 0 && (0, Wr.jsx)(tm, { location: "tank", size: "medium", count: r, className: Np }),
+        !1 !== u && u > 0 && (0, Wr.jsx)(gp, { value: u, className: kp }),
         c(o, (e) => e.value > 0) &&
-          (0, Wr.jsx)(I_, { price: o, defPrice: d, discount: l, className: S_ }),
-        i !== _u.NONE && (0, Wr.jsx)("div", { className: j_, ...m }),
+          (0, Wr.jsx)(Ip, { price: o, defPrice: d, discount: l, className: Sp }),
+        i !== pu.NONE && (0, Wr.jsx)("div", { className: jp, ...m }),
       ],
     });
   }),
-  A_ = (0, dr.createContext)(null);
-function M_() {
-  const e = (0, dr.useContext)(A_);
+  Ap = (0, dr.createContext)(null);
+function Mp() {
+  const e = (0, dr.useContext)(Ap);
   if (!e) throw new Error("No drag and drop context.");
   return e;
 }
-function T_(e) {
+function Tp(e) {
   return {
     x: e.getBoundingClientRect().x + e.offsetWidth / 2,
     y: e.getBoundingClientRect().y + e.offsetHeight / 2,
   };
 }
-function L_(e, t) {
+function Lp(e, t) {
   return e.x > t.left && e.x < t.right && e.y > t.top && e.y < t.bottom;
 }
-var D_ = {
+var Dp = {
   disabled: !1,
   getDropVector(e, t) {
-    const a = T_(e),
-      s = T_(t);
+    const a = Tp(e),
+      s = Tp(t);
     return { x: s.x - a.x, y: s.y - a.y };
   },
 };
-function B_(e) {
-  const t = (0, dr.useMemo)(() => ({ ...D_, ...e }), [e]),
+function Bp(e) {
+  const t = (0, dr.useMemo)(() => ({ ...Dp, ...e }), [e]),
     a = (0, dr.useRef)(null),
     s = (0, dr.useRef)({}),
     n = (0, dr.useRef)({}),
@@ -4858,10 +4858,10 @@ function B_(e) {
     [o, l] = (0, dr.useState)("idle"),
     [c, d] = (0, dr.useState)(null),
     [u, m] = (0, dr.useState)(null),
-    _ = (0, dr.useCallback)((e, t) => {
+    p = (0, dr.useCallback)((e, t) => {
       s.current[e] = t;
     }, []),
-    p = (0, dr.useCallback)((e) => {
+    _ = (0, dr.useCallback)((e) => {
       delete s.current[e];
     }, []),
     h = (0, dr.useCallback)((e, t) => {
@@ -4876,11 +4876,11 @@ function B_(e) {
     x = (0, dr.useCallback)(
       (e) => {
         const t = g(e),
-          a = t && T_(t.ref),
+          a = t && Tp(t.ref),
           s =
             Object.keys(n.current).find((e) => {
               const t = b(e);
-              return t && a && L_(a, t.ref.getBoundingClientRect());
+              return t && a && Lp(a, t.ref.getBoundingClientRect());
             }) ?? null;
         return (m(s), s);
       },
@@ -4957,8 +4957,8 @@ function B_(e) {
         grabbedElementId: c,
         emitter: i,
         boundingContainerRef: a,
-        addDraggableElement: _,
-        removeDraggableElement: p,
+        addDraggableElement: p,
+        removeDraggableElement: _,
         addDropZone: h,
         removeDropZone: f,
         getElement: g,
@@ -4969,15 +4969,15 @@ function B_(e) {
         move: y,
         disabled: t.disabled,
       }),
-      [C, o, c, i, _, p, h, f, g, b, v, u, I, y, t.disabled],
+      [C, o, c, i, p, _, h, f, g, b, v, u, I, y, t.disabled],
     )
   );
 }
-function O_({ children: e, className: t }) {
-  return (0, Wr.jsx)("div", { className: t, ref: M_().boundingContainerRef, children: e });
+function Op({ children: e, className: t }) {
+  return (0, Wr.jsx)("div", { className: t, ref: Mp().boundingContainerRef, children: e });
 }
-function R_({ id: e, children: t, className: a }) {
-  const s = M_();
+function Rp({ id: e, children: t, className: a }) {
+  const s = Mp();
   return (0, Wr.jsx)("div", {
     className: a,
     ref: (t) => {
@@ -4986,8 +4986,8 @@ function R_({ id: e, children: t, className: a }) {
     children: t,
   });
 }
-function V_(e) {
-  const t = M_(),
+function Vp(e) {
+  const t = Mp(),
     [a, s] = ws(() => ({ x: 0, y: 0 }));
   return (
     (0, dr.useLayoutEffect)(() => {
@@ -5013,15 +5013,15 @@ function V_(e) {
     })
   );
 }
-var H_ = "equipmentTrophy",
-  z_ = "equipmentTrophyBasic",
-  $_ = "equipmentTrophyUpgraded",
-  W_ = "battleBoosterReplace",
-  U_ = "battleBooster",
-  q_ = "equipmentPlus",
-  F_ = "builtInEquipment",
-  Q_ = "equipmentModernized",
-  Z_ = {
+var Hp = "equipmentTrophy",
+  zp = "equipmentTrophyBasic",
+  $p = "equipmentTrophyUpgraded",
+  Wp = "battleBoosterReplace",
+  Up = "battleBooster",
+  qp = "equipmentPlus",
+  Fp = "builtInEquipment",
+  Qp = "equipmentModernized",
+  Zp = {
     base: "Item_d5e68501",
     overlay: "Item_overlay_cb32bcd6",
     overlay__equipmentPlus: "Item_overlay__equipmentPlus_cf6a537a",
@@ -5041,67 +5041,67 @@ var H_ = "equipmentTrophy",
     blink: "Item_blink_5f6fcc69",
     slideUpIn: "Item_slideUpIn_5f6fcc69",
   };
-function G_({ imageUrl: e, name: t, overlayType: a, width: s, height: n, level: r, className: i }) {
+function Gp({ imageUrl: e, name: t, overlayType: a, width: s, height: n, level: r, className: i }) {
   const { breakpoint: o } = xe(),
     l = o.weight < Ze.extraLarge.weight,
     c = `${a}_${"equipmentModernized" === a ? `${r}_overlay` : "overlay"}`;
   return (0, Wr.jsx)(h, {
-    className: tt(Z_.base, i),
+    className: tt(Zp.base, i),
     width: s,
     height: n,
     path: e ?? `quests.bonuses.${l ? "big" : "s180x135"}.${t}`,
     children:
       a &&
       (0, Wr.jsx)(h, {
-        className: tt(Z_.overlay, Z_[`overlay__${a}`]),
+        className: tt(Zp.overlay, Zp[`overlay__${a}`]),
         path: `quests.bonuses.${l ? "big" : "s180x135"}.${c}`,
       }),
   });
 }
-var K_ = un(function (e) {
-    const { model: t } = p_(),
+var Kp = un(function (e) {
+    const { model: t } = _p(),
       a = t.consumables.computes.slot(e.presetIndex, e.index);
-    return (0, Wr.jsx)(G_, {
+    return (0, Wr.jsx)(Gp, {
       name: a.iconName,
       overlayType: a.overlayType,
       className: e.className,
     });
   }),
-  X_ = "Count_d3fa84a0",
-  Y_ = un(function (e) {
-    const { model: t } = p_(),
+  Xp = "Count_d3fa84a0",
+  Yp = un(function (e) {
+    const { model: t } = _p(),
       a = t.shells.computes.slot(e.presetIndex, e.slotIndex);
-    return (0, Wr.jsx)("div", { className: tt(X_, e.className), children: a.count });
+    return (0, Wr.jsx)("div", { className: tt(Xp, e.className), children: a.count });
   }),
-  J_ = "select",
-  ep = "undo",
-  tp = "cancel",
-  ap = "swap",
-  sp = "add_one",
-  np = "drag_drop";
-function rp(e) {
+  Jp = "select",
+  e_ = "undo",
+  t_ = "cancel",
+  a_ = "swap",
+  s_ = "add_one",
+  n_ = "drag_drop";
+function r_(e) {
   return { currency: e.name, value: e.value, enough: e.isEnough };
 }
-function ip(e) {
-  return v(e, rp);
+function i_(e) {
+  return v(e, r_);
 }
-function op(e) {
+function o_(e) {
   return {
     priceID: e.priceID,
-    price: ip(e.price),
-    previousPrice: ip(e.defPrice),
-    discount: ip(e.discount),
+    price: i_(e.price),
+    previousPrice: i_(e.defPrice),
+    discount: i_(e.discount),
   };
 }
-var lp = (e) => ({
+var l_ = (e) => ({
     canConfirm: e.canAccept,
     canCancel: e.canCancel,
     autoRenewalEnabled: e.isAutoRenewalEnabled,
     disabled: e.isDisabled,
     totalItemsInStorage: e.totalItemsInStorage,
-    prices: Gs(e.price, (e) => rp(e)),
+    prices: Gs(e.price, (e) => r_(e)),
   }),
-  cp = (function (e) {
+  c_ = (function (e) {
     return (
       (e.UNKNOWN = "unknown"),
       (e.MAGAZINE_GUN = "magazineGun"),
@@ -5154,25 +5154,25 @@ var lp = (e) => ({
       e
     );
   })({}),
-  dp = (function (e) {
+  d_ = (function (e) {
     return ((e.UNDEFINED = "undefined"), (e.SILVER = "silver"), (e.GOLD = "gold"), e);
   })({});
-function up(e) {
+function u_(e) {
   const t = rn(e, 0);
-  if (t) return { name: t.name, special: t.rank === dp.GOLD };
+  if (t) return { name: t.name, special: t.rank === d_.GOLD };
 }
-var mp = "notMounted",
-  _p = "mounted",
-  pp = "mountedMoreThanOne";
-function hp(e) {
-  return e.isMounted ? (e.isMountedMoreThanOne ? pp : _p) : mp;
+var m_ = "notMounted",
+  p_ = "mounted",
+  __ = "mountedMoreThanOne";
+function h_(e) {
+  return e.isMounted ? (e.isMountedMoreThanOne ? __ : p_) : m_;
 }
-function fp(e, t) {
+function f_(e, t) {
   let a = [];
   const s = rn(e, 0);
   return (
     s &&
-      (a = fs(s.values, (e) => !!e.mechanic && e.mechanic !== cp.UNKNOWN).map(
+      (a = fs(s.values, (e) => !!e.mechanic && e.mechanic !== c_.UNKNOWN).map(
         ({ mechanic: e, state: a }) => {
           const s = ka(t, (t) => t.mechanic === e),
             n = s ? s.columnConfigs : void 0,
@@ -5203,7 +5203,7 @@ function fp(e, t) {
     }
   );
 }
-function gp(e) {
+function g_(e) {
   return {
     intCD: e.intCD,
     inDepotCount: e.inDepotCount,
@@ -5215,17 +5215,17 @@ function gp(e) {
     kind: e.kind,
     boughtCount: e.buyCount,
     itemInstalledSetupIndex: e.itemInstalledSetupIdx,
-    mountedState: hp(e),
-    properties: fp(e.propertiesList, e.mechanicsSubtypes),
-    itemPrice: rp(e.itemPrice),
-    price: op(e.price),
-    totalPrice: op(e.totalPrice),
-    mainMechanic: up(e.mechanics),
+    mountedState: h_(e),
+    properties: f_(e.propertiesList, e.mechanicsSubtypes),
+    itemPrice: r_(e.itemPrice),
+    price: o_(e.price),
+    totalPrice: o_(e.totalPrice),
+    mainMechanic: u_(e.mechanics),
   };
 }
-var bp = ["shellCalibration", "replaceableStacks"],
-  vp = ["shellCalibration", "lowChargeShot", "replaceableStacks", "menacingGaze"],
-  [xp, yp] = Ht("ShellsProvider")(
+var b_ = ["shellCalibration", "replaceableStacks"],
+  v_ = ["shellCalibration", "lowChargeShot", "replaceableStacks", "menacingGaze"],
+  [x_, y_] = Ht("ShellsProvider")(
     ({ observableModel: e }) => {
       const t = {
           ...e.primitives({
@@ -5235,9 +5235,9 @@ var bp = ["shellCalibration", "replaceableStacks"],
             hasChanges: "modified",
             autoloadEnabled: "autoloadEnabled",
           }),
-          shells: e.transform((e) => v(e, gp), "shells"),
-          dealData: e.transform((e) => lp(e), "dealPanel"),
-          prices: e.transform((e) => v(e, rp), "dealPanel.price"),
+          shells: e.transform((e) => v(e, g_), "shells"),
+          dealData: e.transform((e) => l_(e), "dealPanel"),
+          prices: e.transform((e) => v(e, r_), "dealPanel.price"),
         },
         a = ja.structural(() => {
           const e = t.dealData.get(),
@@ -5257,7 +5257,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
           c(
             t.shells.get(),
             ({ properties: e }) =>
-              e.columnDefs.length > 0 && e.columnDefs.every((e) => !bp.includes(e.mechanic)),
+              e.columnDefs.length > 0 && e.columnDefs.every((e) => !b_.includes(e.mechanic)),
           ),
         ),
         l = ja.primitive(() =>
@@ -5276,7 +5276,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
       };
     },
     ({ model: e, externalModel: t }) => ({
-      swapSlots: t.createCallback((e) => ({ ...e, actionType: ap }), "onSlotAction"),
+      swapSlots: t.createCallback((e) => ({ ...e, actionType: a_ }), "onSlotAction"),
       updateShellCount: t.createCallback((e, t) => ({ intCD: e, newCount: t }), "onShellUpdate"),
       confirm: t.createCallbackNoArgs("dealPanel.onDealConfirmed"),
       cancel: t.createCallbackNoArgs("dealPanel.onDealCancelled"),
@@ -5286,52 +5286,52 @@ var bp = ["shellCalibration", "replaceableStacks"],
       ),
     }),
   ),
-  Cp = "MechanicOverlay_b29c6f88",
-  Ip = "x20x20",
-  wp = "x40x40",
-  jp = "x40x40",
-  Np = un(function (e) {
-    const { model: t } = p_(),
+  C_ = "MechanicOverlay_b29c6f88",
+  I_ = "x20x20",
+  w_ = "x40x40",
+  j_ = "x40x40",
+  N_ = un(function (e) {
+    const { model: t } = _p(),
       a = t.shells.computes.mainMechanic(e.presetIndex, e.slotIndex),
-      s = void 0 !== a && vp.includes(a.name),
-      n = za(Me({ size: Ip }, { extraLarge: { size: wp } }).size, jp);
+      s = void 0 !== a && v_.includes(a.name),
+      n = za(Me({ size: I_ }, { extraLarge: { size: w_ } }).size, j_);
     if (a && !s)
       return (0, Wr.jsx)(h, {
-        className: tt(Cp, e.className),
+        className: tt(C_, e.className),
         path: `loadout.shell_mechanics.${a.name}.${n}.loadout_panel_icon`,
       });
   }),
-  kp = un(function (e) {
-    const { model: t } = p_(),
+  k_ = un(function (e) {
+    const { model: t } = _p(),
       a = t.optDevices.computes.slot(e.presetIndex, e.index);
-    return (0, Wr.jsx)(G_, {
+    return (0, Wr.jsx)(Gp, {
       name: a.iconName,
       overlayType: a.overlayType,
       level: a.level,
       className: e.className,
     });
   }),
-  Sp = un(function (e) {
-    const { model: t } = p_(),
+  S_ = un(function (e) {
+    const { model: t } = _p(),
       { breakpoint: a } = xe(),
       s = a.weight < Ze.extraLarge.weight,
       n = t.shells.computes.slot(e.presetIndex, e.index);
-    return (0, Wr.jsx)(G_, {
+    return (0, Wr.jsx)(Gp, {
       name: n.iconName,
       imageUrl: `shell.${s ? "medium" : "big"}.${n.iconName}`,
       overlayType: n.overlayType,
       className: e.className,
     });
   }),
-  Pp = "SlotItem_2f84f6be",
-  Ep = "SlotItem_shellsCount_e4b24746",
-  Ap = "SlotItem_mechanicOverlay_7a6da927",
-  Mp = k.resolve("aliases"),
-  Tp = un(({ type: e, slotIndex: t, presetIndex: a, id: s, intCD: n }) => {
-    const r = p_().model[e];
+  P_ = "SlotItem_2f84f6be",
+  E_ = "SlotItem_shellsCount_e4b24746",
+  A_ = "SlotItem_mechanicOverlay_7a6da927",
+  M_ = k.resolve("aliases"),
+  T_ = un(({ type: e, slotIndex: t, presetIndex: a, id: s, intCD: n }) => {
+    const r = _p().model[e];
     return (0, Wr.jsx)(f, {
       params: {
-        resId: Mp.read((e) => e.hangar.shared.EasyTankEquip("resId")),
+        resId: M_.read((e) => e.hangar.shared.EasyTankEquip("resId")),
         args: {
           tooltipId: "shells" === e ? "techMainShell" : "hangarModule",
           targetId: n,
@@ -5340,21 +5340,21 @@ var bp = ["shellCalibration", "replaceableStacks"],
       },
       disabled: r.switching.get(),
       children: (0, Wr.jsx)("div", {
-        className: Pp,
+        className: P_,
         children: (() => {
           switch (e) {
             case Ad.OPT_DEVICES:
-              return (0, Wr.jsx)(kp, { index: t, presetIndex: a });
+              return (0, Wr.jsx)(k_, { index: t, presetIndex: a });
             case Ad.SHELLS:
               return (0, Wr.jsxs)(Wr.Fragment, {
                 children: [
-                  (0, Wr.jsx)(Sp, { index: t, presetIndex: a }),
-                  (0, Wr.jsx)(Np, { slotIndex: t, presetIndex: a, className: Ap }),
-                  (0, Wr.jsx)(Y_, { presetIndex: a, slotIndex: t, className: Ep }),
+                  (0, Wr.jsx)(S_, { index: t, presetIndex: a }),
+                  (0, Wr.jsx)(N_, { slotIndex: t, presetIndex: a, className: A_ }),
+                  (0, Wr.jsx)(Yp, { presetIndex: a, slotIndex: t, className: E_ }),
                 ],
               });
             case Ad.CONSUMABLES:
-              return (0, Wr.jsx)(K_, { index: t, presetIndex: a });
+              return (0, Wr.jsx)(Kp, { index: t, presetIndex: a });
             default:
               return null;
           }
@@ -5362,7 +5362,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
       }),
     });
   }),
-  Lp = {
+  L_ = {
     base: "Items_9ffc0ce2",
     staticContainer__grabCursor: "Items_staticContainer__grabCursor_1f5346b0",
     draggableElement: "Items_draggableElement_e3e3b3a1",
@@ -5383,12 +5383,12 @@ var bp = ["shellCalibration", "replaceableStacks"],
     blink: "Items_blink_f7c5449c",
     slideUpIn: "Items_slideUpIn_f7c5449c",
   },
-  Dp = un(function (e) {
-    const t = p_(),
+  D_ = un(function (e) {
+    const t = _p(),
       a = t.model[e.type],
       s = t.controls[e.type],
       n = a.computes.preset(e.presetIndex).items,
-      r = M_(),
+      r = Mp(),
       i = dn(),
       o = (0, dr.useRef)(!0);
     return (
@@ -5430,7 +5430,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
         );
       }, [s, r, i]),
       (0, Wr.jsx)("div", {
-        className: tt(Lp.base, e.className),
+        className: tt(L_.base, e.className),
         onClick: (t) => !e.interactive && t.stopPropagation(),
         children: v(n, (t, a) =>
           (0, Wr.jsx)(
@@ -5440,18 +5440,18 @@ var bp = ["shellCalibration", "replaceableStacks"],
               onMouseLeave: e.onItemMouseLeave,
               onClick: (e) => e.stopPropagation(),
               className: tt(
-                Lp.staticContainer,
-                !r.disabled && !m_(r.state) && Lp.staticContainer__grabCursor,
+                L_.staticContainer,
+                !r.disabled && !mp(r.state) && L_.staticContainer__grabCursor,
               ),
-              children: (0, Wr.jsx)(V_, {
+              children: (0, Wr.jsx)(Vp, {
                 id: String(t.intCD),
                 zoneId: String(a),
                 className: tt(
-                  Lp.draggableElement,
-                  !e.interactive && Lp.draggableElement__noEvents,
-                  r.grabbedElementId === String(t.intCD) && Lp.draggableElement__grabbed,
+                  L_.draggableElement,
+                  !e.interactive && L_.draggableElement__noEvents,
+                  r.grabbedElementId === String(t.intCD) && L_.draggableElement__grabbed,
                 ),
-                children: (0, Wr.jsx)(Tp, {
+                children: (0, Wr.jsx)(T_, {
                   intCD: t.intCD,
                   id: t.id,
                   type: e.type,
@@ -5466,43 +5466,43 @@ var bp = ["shellCalibration", "replaceableStacks"],
       })
     );
   }),
-  Bp = "Info_c9e27c76",
-  Op = "Info_currency_16b04b93",
-  Rp = "Info_location_e7e9d261",
-  Vp = un(function (e) {
-    const t = p_().model[e.type],
+  B_ = "Info_c9e27c76",
+  O_ = "Info_currency_16b04b93",
+  R_ = "Info_location_e7e9d261",
+  V_ = un(function (e) {
+    const t = _p().model[e.type],
       { presetIndex: a } = t.root.get(),
       s = t.computes.slot(a, e.index),
       n = rn(s.info.price, 0),
       r = Me({ size: "small" }, { extraLarge: { size: "medium" } });
     return (0, Wr.jsx)("div", {
-      className: tt(Bp, e.className),
+      className: tt(B_, e.className),
       children:
         n && n.value > 0
           ? (0, Wr.jsx)(Ve, {
               size: r.size,
               type: n.name,
               enough: n.isEnough,
-              className: Op,
+              className: O_,
               children: n.value,
             })
           : s.info.isInStorage
-            ? (0, Wr.jsx)(tm, { location: "storage", className: Rp })
+            ? (0, Wr.jsx)(tm, { location: "storage", className: R_ })
             : s.info.isOnVehicle
-              ? (0, Wr.jsx)(tm, { location: "tank", className: Rp })
+              ? (0, Wr.jsx)(tm, { location: "tank", className: R_ })
               : null,
     });
   }),
-  Hp = "SpecializationType_9d3d37d7",
-  zp = "SpecializationType_icon_91ea8b3b",
-  $p = "SpecializationType_icon__visible_ca41ac0a",
-  Wp = "SpecializationType_icon__active_f79ff1ce",
-  Up = "stealth",
-  qp = "survivability",
-  Fp = "firepower",
-  Qp = "mobility",
-  Zp = {
-    [`${Qp}On`]: (e) =>
+  H_ = "SpecializationType_9d3d37d7",
+  z_ = "SpecializationType_icon_91ea8b3b",
+  $_ = "SpecializationType_icon__visible_ca41ac0a",
+  W_ = "SpecializationType_icon__active_f79ff1ce",
+  U_ = "stealth",
+  q_ = "survivability",
+  F_ = "firepower",
+  Q_ = "mobility",
+  Z_ = {
+    [`${Q_}On`]: (e) =>
       (0, Wr.jsxs)("svg", {
         width: 48,
         height: 48,
@@ -5531,7 +5531,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
           }),
         ],
       }),
-    [`${Qp}Off`]: (e) =>
+    [`${Q_}Off`]: (e) =>
       (0, Wr.jsx)("svg", {
         width: 48,
         height: 48,
@@ -5546,7 +5546,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
           fillOpacity: 0.9,
         }),
       }),
-    [`${Fp}On`]: (e) =>
+    [`${F_}On`]: (e) =>
       (0, Wr.jsxs)("svg", {
         width: 48,
         height: 48,
@@ -5575,7 +5575,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
           }),
         ],
       }),
-    [`${Fp}Off`]: (e) =>
+    [`${F_}Off`]: (e) =>
       (0, Wr.jsx)("svg", {
         width: 48,
         height: 48,
@@ -5592,7 +5592,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
           }),
         }),
       }),
-    [`${Up}On`]: (e) =>
+    [`${U_}On`]: (e) =>
       (0, Wr.jsxs)("svg", {
         width: 50,
         height: 48,
@@ -5621,7 +5621,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
           }),
         ],
       }),
-    [`${Up}Off`]: (e) =>
+    [`${U_}Off`]: (e) =>
       (0, Wr.jsx)("svg", {
         width: 48,
         height: 48,
@@ -5636,7 +5636,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
           fillOpacity: 0.9,
         }),
       }),
-    [`${qp}On`]: (e) =>
+    [`${q_}On`]: (e) =>
       (0, Wr.jsxs)("svg", {
         width: 48,
         height: 50,
@@ -5674,7 +5674,7 @@ var bp = ["shellCalibration", "replaceableStacks"],
           }),
         ],
       }),
-    [`${qp}Off`]: (e) =>
+    [`${q_}Off`]: (e) =>
       (0, Wr.jsx)("svg", {
         width: 48,
         height: 48,
@@ -5703,28 +5703,28 @@ var bp = ["shellCalibration", "replaceableStacks"],
         }),
       }),
   };
-function Gp({ specialization: e, active: t, classNames: a }) {
-  const s = Zp[`${e}On`],
-    n = Zp[`${e}Off`];
+function G_({ specialization: e, active: t, classNames: a }) {
+  const s = Z_[`${e}On`],
+    n = Z_[`${e}Off`];
   if (s && n)
     return (0, Wr.jsxs)("div", {
-      className: tt(Hp, a?.base),
+      className: tt(H_, a?.base),
       children: [
-        (0, Wr.jsx)(s, { className: tt(zp, Wp, t && $p, a?.activeIcon) }),
-        (0, Wr.jsx)(n, { className: tt(zp, !t && $p, a?.inactiveIcon) }),
+        (0, Wr.jsx)(s, { className: tt(z_, W_, t && $_, a?.activeIcon) }),
+        (0, Wr.jsx)(n, { className: tt(z_, !t && $_, a?.inactiveIcon) }),
       ],
     });
   console.error(`Unknown specialization type ${e}`);
 }
-var Kp = "Specialization_a212088f",
-  Xp = "Specialization_base__correct_2df74c11",
-  Yp = "Specialization_glow_61e3b7d8",
-  Jp = "Specialization_specializationWrapper_12d00a3f",
+var K_ = "Specialization_a212088f",
+  X_ = "Specialization_base__correct_2df74c11",
+  Y_ = "Specialization_glow_61e3b7d8",
+  J_ = "Specialization_specializationWrapper_12d00a3f",
   eh = "Specialization_specializationButton_ad5da609";
 function th({ clickable: e, onClick: t, children: a }) {
   return e
     ? (0, Wr.jsx)(It, { size: "small", theme: "secondary", className: eh, onClick: t, children: a })
-    : (0, Wr.jsx)("div", { className: Jp, onClick: t, children: a });
+    : (0, Wr.jsx)("div", { className: J_, onClick: t, children: a });
 }
 var ah = { base: "Specialization_specializationType_a4669029" };
 function sh({
@@ -5748,10 +5748,10 @@ function sh({
     children: (0, Wr.jsxs)(
       "div",
       {
-        className: tt(`specialization-${e}`, Kp, t && Xp),
+        className: tt(`specialization-${e}`, K_, t && X_),
         children: [
-          (0, Wr.jsx)("div", { className: Yp }),
-          (0, Wr.jsx)(Gp, { classNames: ah, specialization: e, active: t }, e),
+          (0, Wr.jsx)("div", { className: Y_ }),
+          (0, Wr.jsx)(G_, { classNames: ah, specialization: e, active: t }, e),
         ],
       },
       e,
@@ -5775,7 +5775,7 @@ function rh({ specializations: e, isDynamic: t, activeSpecsMask: a }) {
 }
 var ih = "Specialization_background_9b5300e8",
   oh = un(function (e) {
-    const { model: t } = p_(),
+    const { model: t } = _p(),
       { presetIndex: a } = t.optDevices.root.get(),
       s = t.optDevices.computes.slot(a, e.slotIndex);
     return s.specializations.specializations.length
@@ -5797,14 +5797,14 @@ var ih = "Specialization_background_9b5300e8",
   dh = "Slot_fad8c41c",
   uh = "Slot_base__hover_d7265f58",
   mh = "Slot_base__pointed_64c9bef7",
-  _h = "Slot_price_52cf215c",
-  ph = "Slot_price__hidden_5c2b2d00",
+  ph = "Slot_price_52cf215c",
+  _h = "Slot_price__hidden_5c2b2d00",
   hh = "Slot_price__noTransition_25c1d45c",
   fh = "Slot_specialization_5eee5de8";
 function gh(e) {
   const t = Au(),
-    a = M_(),
-    s = t.hover && t.clickable && !e.slotsSwapping && !u_(a.state);
+    a = Mp(),
+    s = t.hover && t.clickable && !e.slotsSwapping && !up(a.state);
   return (
     (0, dr.useEffect)(() => {
       e.hover && Ue.highlight();
@@ -5814,10 +5814,10 @@ function gh(e) {
       children: [
         (0, Wr.jsx)("div", { className: lh }),
         (0, Wr.jsx)("div", { className: ch }),
-        (0, Wr.jsx)(Vp, {
+        (0, Wr.jsx)(V_, {
           type: e.type,
           index: e.index,
-          className: tt(_h, !t.clickable && hh, !s && ph),
+          className: tt(ph, !t.clickable && hh, !s && _h),
         }),
         e.type === Ad.OPT_DEVICES && (0, Wr.jsx)(oh, { slotIndex: e.index, className: fh }),
       ],
@@ -5846,43 +5846,43 @@ var bh = {
     slideUpIn: "LoadoutPreset_slideUpIn_8c6f3025",
   },
   vh = un(function (e) {
-    const t = p_(),
+    const t = _p(),
       a = t.model[e.type],
       s = t.controls[e.type],
       [n, r] = (0, dr.useState)(null),
       [i, o] = (0, dr.useState)(!1),
       [l, c] = (0, dr.useState)(!1),
       d = Au(),
-      u = M_(),
+      u = Mp(),
       { presetIndex: m } = a.root.get(),
-      _ = a.computes.presetItems(m),
-      p = a.switching.get();
-    const f = "idle" === u.state && !p && !l,
-      g = i && d.clickable && !l && !u_(u.state);
-    return (0, Wr.jsx)(O_, {
+      p = a.computes.presetItems(m),
+      _ = a.switching.get();
+    const f = "idle" === u.state && !_ && !l,
+      g = i && d.clickable && !l && !up(u.state);
+    return (0, Wr.jsx)(Op, {
       className: e.className,
       children: (0, Wr.jsxs)("div", {
-        className: tt(bh.base, _.length < 3 && bh.base__small),
+        className: tt(bh.base, p.length < 3 && bh.base__small),
         onMouseOver: () => o(!0),
         onMouseLeave: () => o(!1),
         children: [
-          Bs(_.length, (t) =>
+          Bs(p.length, (t) =>
             (0, Wr.jsxs)(
               dr.Fragment,
               {
                 children: [
-                  (0, Wr.jsx)(R_, {
+                  (0, Wr.jsx)(Rp, {
                     id: String(t),
                     className: bh.slot,
                     children: (0, Wr.jsx)(gh, {
                       index: t,
                       hover: t === n && d.clickable && f,
-                      pointed: u.potentialZoneId === String(t) && m_(u.state),
+                      pointed: u.potentialZoneId === String(t) && mp(u.state),
                       type: e.type,
                       slotsSwapping: l,
                     }),
                   }),
-                  t !== _.length - 1 &&
+                  t !== p.length - 1 &&
                     (0, Wr.jsx)("div", {
                       className: bh.spacer,
                       children: (0, Wr.jsx)(It, {
@@ -5922,7 +5922,7 @@ var bh = {
             onStart: () => s.setSwitching(!0),
             onRest: () => s.setSwitching(!1),
             children: (t) =>
-              (0, Wr.jsx)(Dp, {
+              (0, Wr.jsx)(D_, {
                 presetIndex: t,
                 type: e.type,
                 interactive: f,
@@ -5944,29 +5944,29 @@ var bh = {
   kh = un(function (e) {
     const t = dr.useRef(null),
       a = (0, dr.useRef)(!1),
-      s = p_(),
+      s = _p(),
       n = s.model[e.type],
       r = s.controls[e.type],
       { presetIndex: i, selected: o } = n.root.get(),
       l = n.computes.preset(i),
       c = n.switching.get(),
       d = n.presets.get().length,
-      u = l.disableReason !== _u.NONE,
+      u = l.disableReason !== pu.NONE,
       m = u || l.installed,
-      _ = B_((0, dr.useMemo)(() => ({ disabled: m }), [m]));
+      p = Bp((0, dr.useMemo)(() => ({ disabled: m }), [m]));
     return (
       (0, dr.useEffect)(() => {
         const e = (e, s, [n]) => {
-          if (!t.current || !_.boundingContainerRef.current) return;
+          if (!t.current || !p.boundingContainerRef.current) return;
           const r = { x: n.screenX, y: n.screenY },
             i = t.current.getBoundingClientRect(),
-            o = _.boundingContainerRef.current.getBoundingClientRect();
-          L_(r, i) && !L_(r, o) && (a.current = !0);
+            o = p.boundingContainerRef.current.getBoundingClientRect();
+          Lp(r, i) && !Lp(r, o) && (a.current = !0);
         };
-        return (_.emitter.on("drop", e), () => _.emitter.off("drop", e));
-      }, [_.boundingContainerRef, _.emitter]),
-      (0, Wr.jsx)(A_.Provider, {
-        value: _,
+        return (p.emitter.on("drop", e), () => p.emitter.off("drop", e));
+      }, [p.boundingContainerRef, p.emitter]),
+      (0, Wr.jsx)(Ap.Provider, {
+        value: p,
         children: (0, Wr.jsxs)(Mu, {
           title: jh.readOrEmpty(`tank_setup.easyTankEquipView.${e.type}.title`),
           disableMouse: u || l?.installed,
@@ -5985,7 +5985,7 @@ var bh = {
           },
           children: [
             (0, Wr.jsxs)("div", {
-              className: tt(xh, m_(_.state) && yh),
+              className: tt(xh, mp(p.state) && yh),
               ref: t,
               children: [
                 (0, Wr.jsx)(vh, { type: e.type }),
@@ -5994,10 +5994,10 @@ var bh = {
                     `tank_setup.easyTankEquipView.${e.type}.presetNames.${l.type}`,
                   ),
                   currentIndex: i,
-                  interactive: !m_(_.state),
+                  interactive: !mp(p.state),
                   count: d,
                   onPrevClick: function (e) {
-                    (e.stopPropagation(), c || (r.setDirection("prev"), r.switchPreset(pu(i, d))));
+                    (e.stopPropagation(), c || (r.setDirection("prev"), r.switchPreset(_u(i, d))));
                   },
                   onNextClick: function (e) {
                     (e.stopPropagation(), c || (r.setDirection("next"), r.switchPreset(hu(i, d))));
@@ -6006,7 +6006,7 @@ var bh = {
                 }),
               ],
             }),
-            (0, Wr.jsx)("div", { className: wh, children: (0, Wr.jsx)(E_, { type: e.type }) }),
+            (0, Wr.jsx)("div", { className: wh, children: (0, Wr.jsx)(Ep, { type: e.type }) }),
           ],
         }),
       })
@@ -6072,7 +6072,7 @@ function Bh(e) {
   });
 }
 var Oh = un(function (e) {
-    return p_().model[e.type].root.get().disableReason === Ed.NOT_FORMED
+    return _p().model[e.type].root.get().disableReason === Ed.NOT_FORMED
       ? (0, Wr.jsx)(Bh, { ...e })
       : (0, Wr.jsx)(kh, { ...e });
   }),
@@ -6148,7 +6148,7 @@ var Uh = "CostSummary_9b98b297",
           case r > 0:
             return (0, Wr.jsx)(d, {
               text: Fh.readOrEmpty("tank_setup.easyTankEquipView.styles.rent"),
-              params: { battlesCount: r, price: (0, Wr.jsx)(I_, { ...i }) },
+              params: { battlesCount: r, price: (0, Wr.jsx)(Ip, { ...i }) },
               className: qh,
             });
           default:
@@ -6199,7 +6199,7 @@ var Uh = "CostSummary_9b98b297",
       i = t.presets.get().length,
       o = t.computes.preset(s),
       l = i > 1,
-      c = o?.disableReason !== _u.NONE,
+      c = o?.disableReason !== pu.NONE,
       d = o.installedItemsCount > 0 || o.storedItemsCount > 0 || o.rentDuration > 0;
     return (0, Wr.jsxs)(Mu, {
       title: Yh.readOrEmpty("tank_setup.easyTankEquipView.styles.title"),
@@ -6238,7 +6238,7 @@ var Uh = "CostSummary_9b98b297",
                   count: i,
                   className: Xh.switchPanel,
                   onPrevClick: function (e) {
-                    (e.stopPropagation(), a.setDirection("prev"), a.switchPreset(pu(s, i)));
+                    (e.stopPropagation(), a.setDirection("prev"), a.switchPreset(_u(s, i)));
                   },
                   onNextClick: function (e) {
                     (e.stopPropagation(), a.setDirection("next"), a.switchPreset(hu(s, i)));
@@ -6326,11 +6326,11 @@ var cf = un(function () {
             children: [
               (0, Wr.jsx)(qu, {
                 options: { rootId: e.model.rootId },
-                children: (0, Wr.jsx)(c_, {}),
+                children: (0, Wr.jsx)(cp, {}),
               }),
               (0, Wr.jsx)("div", {
                 className: tf.row,
-                children: (0, Wr.jsxs)(__, {
+                children: (0, Wr.jsxs)(pp, {
                   options: { rootId: e.model.rootId },
                   children: [
                     (0, Wr.jsx)(Oh, { type: Ad.OPT_DEVICES, className: tf.loadoutCard }),
@@ -6417,7 +6417,7 @@ var cf = un(function () {
       })
     );
   }),
-  _f = (0, dr.memo)(function () {
+  pf = (0, dr.memo)(function () {
     const e = k.resolve("aliases").read((e) => e.hangar.shared.EasyTankEquip("resId")),
       t = { rootId: e };
     return (0, Wr.jsx)(St, {
@@ -6425,7 +6425,7 @@ var cf = un(function () {
       children: (0, Wr.jsx)(Sd, { options: t, initial: t, children: (0, Wr.jsx)(mf, {}) }),
     });
   }),
-  [pf, hf, { Context: ff }] = Ht("ManageableVehiclePlaylistsModel")(
+  [_f, hf, { Context: ff }] = Ht("ManageableVehiclePlaylistsModel")(
     (e) => {
       const t = {
           ...e.observableModel.primitives({ intCD: "vehicleId" }),
@@ -6503,7 +6503,7 @@ var cf = un(function () {
         e.model.changesInPlaylistSelection.clear();
       }),
     }),
-    { useRequires: () => ({ vehicles: hr(), playlists: Tr(), vehicleStatistics: _r() }) },
+    { useRequires: () => ({ vehicles: hr(), playlists: Tr(), vehicleStatistics: pr() }) },
   ),
   gf = () => (0, dr.useContext)(ff),
   bf = (e) =>
@@ -6728,17 +6728,17 @@ var Gf = (0, dr.memo)(function ({ vehicleId: e, tipSize: t, className: a, childr
   Kf = un(({ children: e }) => {
     const t = Ke(),
       a = Es(),
-      s = pe(),
+      s = _e(),
       n = dn(),
       { model: r, controls: i } = hf(),
       o = r.vehicleId.get(),
       l = r.displayedVehicleId.get(),
       [c, d] = (0, dr.useState)(!1),
       [u, m] = (0, dr.useState)(!1),
-      _ = ya(() => {
+      p = ya(() => {
         (m(!0), t.open(), s.run(() => m(!1), 250));
       }),
-      p = ya(() => {
+      _ = ya(() => {
         (m(!0),
           t.close(),
           s.run(() => {
@@ -6753,14 +6753,14 @@ var Gf = (0, dr.memo)(function ({ vehicleId: e, tipSize: t, className: a, childr
         (d(!0), i.setDisplayedVehicleId(o), n.run(() => d(!1)));
       });
     (0, dr.useEffect)(() => {
-      a || r.computeds.empty() || t.opened || (i.reset(), p());
+      a || r.computeds.empty() || t.opened || (i.reset(), _());
     }, [t.opened]);
     const f = ya(() => {
       n.isRunning ||
         (t.opened || s.isRunning || o === l
           ? t.opened || -1 === o || -1 === l
-            ? t.opened && -1 === o && -1 !== l && p()
-            : s.isRunning || _()
+            ? t.opened && -1 === o && -1 !== l && _()
+            : s.isRunning || p()
           : h());
     });
     return (
@@ -6843,11 +6843,11 @@ var eg = t(y(), 1),
   dg = "Content_disabledOverlay_a8908196",
   ug = "Content_base__disabled_da09528a",
   mg = "Content_base__selected_da09528a",
-  _g = "Content_base__empty_da09528a";
-function pg({ children: e, selected: t, disabled: a, empty: s }) {
+  pg = "Content_base__empty_da09528a";
+function _g({ children: e, selected: t, disabled: a, empty: s }) {
   return (0, Wr.jsxs)("div", {
     "data-name": "Content",
-    className: tt(cg, s && _g, t && mg, a && ug),
+    className: tt(cg, s && pg, t && mg, a && ug),
     children: [e, a && (0, Wr.jsx)("div", { className: dg })],
   });
 }
@@ -6876,7 +6876,7 @@ var hg = "Slot_977dd8f1",
       children: (0, Wr.jsxs)("div", {
         className: vg,
         children: [
-          (0, Wr.jsx)(pg, { selected: t, disabled: a, empty: i, children: e }),
+          (0, Wr.jsx)(_g, { selected: t, disabled: a, empty: i, children: e }),
           t && (0, Wr.jsx)("div", { className: tt(Cg, Ig) }),
           (0, Wr.jsx)("div", { className: Cg }),
         ],
@@ -6968,19 +6968,19 @@ function Hg({ type: e, width: t, height: a, doubleRow: s, className: n }) {
       header: d.readOrEmpty(`tooltips.tanks_carousel.${Ng[e]}.header`),
       body: d.readOrEmpty(`tooltips.tanks_carousel.${Ng[e]}.body`),
     }),
-    _ = ke(
+    p = ke(
       "actionSlotPrice",
       (0, dr.useMemo)(() => [[o], [l]], [o, l]),
       (0, dr.useMemo)(() => ({ disabled: !c }), [c]),
     ),
-    p = c && Ng[e] === Ng.buySlot ? _ : m;
+    _ = c && Ng[e] === Ng.buySlot ? p : m;
   return (0, Wr.jsx)(wg, {
-    ...p,
+    ..._,
     className: n,
     style: { width: void 0 !== t ? `${t}px` : void 0, height: void 0 !== a ? `${a}px` : void 0 },
     "data-test-id": e,
     onClick: function (t) {
-      (p.onClick(), i.play("click", { target: "vehicle:action-cards", original: t }));
+      (_.onClick(), i.play("click", { target: "vehicle:action-cards", original: t }));
       const a = {
         [jg.buySlot]: r.controls.buySlot,
         [jg.buyTank]: r.controls.goBuyVehicle,
@@ -6992,7 +6992,7 @@ function Hg({ type: e, width: t, height: a, doubleRow: s, className: n }) {
       a();
     },
     onMouseEnter: function (e) {
-      (p.onMouseEnter(e), i.play("mouse-enter", { target: "vehicle:action-cards", original: e }));
+      (_.onMouseEnter(e), i.play("mouse-enter", { target: "vehicle:action-cards", original: e }));
     },
     children: (0, Wr.jsxs)("div", {
       className: tt(Pg, s && Ag),
@@ -7108,8 +7108,8 @@ function ub({ className: e, doubleRow: t, state: a = "inactive", isCornerHidden:
       });
 }
 var mb = "Background_1089bc1c",
-  _b = "Background_wotPlus_3cf6035a",
-  pb = "Background_crystal_6112fa42",
+  pb = "Background_wotPlus_3cf6035a",
+  _b = "Background_crystal_6112fa42",
   hb = "Background_freeXP_6b1a03f6",
   fb = "Background_bpBonus_cf76872",
   gb = "Background_multiplier_284cda6c",
@@ -7140,15 +7140,15 @@ var kb = un(function ({ vehicle: e, statistic: t, validBP: a, doubleRow: s, clas
     d = i && e.crystalEarning && !c,
     u = Vt(l),
     m = (r?.isDailyMultipliedXpEnabled.get() ?? !0) && lb(Number(t?.bonusMultiplier)),
-    _ = (0, dr.useMemo)(
+    p = (0, dr.useMemo)(
       () => (l ? (!1 === u ? "activating" : "active") : u ? "deactivating" : "inactive"),
       [l, u],
     );
   return (0, Wr.jsxs)(Wr.Fragment, {
     children: [
-      c && (0, Wr.jsx)("div", { className: tt(_b, n?.wotPlus) }),
-      (0, Wr.jsx)(ub, { state: _, className: n?.proBoostIcon, doubleRow: s, isCornerHidden: d }),
-      d && (0, Wr.jsx)("div", { className: tt(pb, o && Ib, n?.crystal) }),
+      c && (0, Wr.jsx)("div", { className: tt(pb, n?.wotPlus) }),
+      (0, Wr.jsx)(ub, { state: p, className: n?.proBoostIcon, doubleRow: s, isCornerHidden: d }),
+      d && (0, Wr.jsx)("div", { className: tt(_b, o && Ib, n?.crystal) }),
       t?.bpSpecial && a && (0, Wr.jsx)("div", { className: tt(fb, n?.bpBonus) }),
       m && (0, Wr.jsx)("div", { className: gb }),
     ],
@@ -7481,18 +7481,18 @@ var Xb = "Card_e79008fd",
   }) {
     const i = Hr(),
       o = hr().model.get(e),
-      l = _r().model.get(e),
+      l = pr().model.get(e),
       c = st(),
       d = i.model.current.inventoryId.get(),
       u = i.model.prebattleModeActive(),
       m = i.model.bpState.active.get(),
-      _ = i.model.bpState.status.get(),
-      p = u && !t;
+      p = i.model.bpState.status.get(),
+      _ = u && !t;
     if (!o || !l) return (0, Wr.jsx)(wg, { ...r });
     const h = n ? nv : Sb;
     return (0, Wr.jsxs)(wg, {
       ...r,
-      className: tt(!p && "vehicle-card", r.className),
+      className: tt(!_ && "vehicle-card", r.className),
       selected: t,
       "data-test-id": `vehicleCard-${e}`,
       onMouseEnter: function (e) {
@@ -7501,7 +7501,7 @@ var Xb = "Card_e79008fd",
       onMouseLeave: function (e) {
         r.onMouseLeave?.(e);
       },
-      onClick: p
+      onClick: _
         ? void 0
         : function (e) {
             u ||
@@ -7513,7 +7513,7 @@ var Xb = "Card_e79008fd",
       children: [
         (0, Wr.jsx)(h, {
           vehicle: o,
-          validBP: ob(m, _, l),
+          validBP: ob(m, p, l),
           dimmed: u,
           statistic: l,
           selected: t,
@@ -7525,7 +7525,7 @@ var Xb = "Card_e79008fd",
           vehicle: o,
           selected: t,
           disableContextMenu: u,
-          locked: p,
+          locked: _,
           doubleRow: a,
         }),
       ],
@@ -7659,14 +7659,14 @@ function uv(e, t, a, s, n, r) {
         d = l,
         u = l + o,
         m = c * Math.floor(t / s),
-        _ = m + c,
-        p = m - (Math.floor(o / c) / 2) * c;
-      if (m > d && _ < u)
+        p = m + c,
+        _ = m - (Math.floor(o / c) / 2) * c;
+      if (m > d && p < u)
         return (
-          i.current && n && i.current - n !== 0 && e.applyScroll(p, { immediate: !0 }),
+          i.current && n && i.current - n !== 0 && e.applyScroll(_, { immediate: !0 }),
           void (i.current = n)
         );
-      ((i.current = n), e.applyScroll(p, { immediate: !0 }));
+      ((i.current = n), e.applyScroll(_, { immediate: !0 }));
     }
     return (
       o(),
@@ -7699,7 +7699,7 @@ var mv = {
   blink: "ArrowButton_blink_5327085d",
   slideUpIn: "ArrowButton_slideUpIn_5327085d",
 };
-function _v({ direction: e, className: t, ...a }) {
+function pv({ direction: e, className: t, ...a }) {
   return (0, Wr.jsx)(It, {
     ...a,
     classNames: {
@@ -7716,8 +7716,8 @@ function _v({ direction: e, className: t, ...a }) {
     children: (0, Wr.jsx)(h, { path: "hangar.carousel.buttonArrow", className: mv.icon }),
   });
 }
-_v.direction = { right: "right", left: "left" };
-var pv = {
+pv.direction = { right: "right", left: "left" };
+var _v = {
   navButtonWrapper: "CarouselNavButtons_navButtonWrapper_a13c2a68",
   navButton: "CarouselNavButtons_navButton_adcc2e9b",
   navButton__left: "CarouselNavButtons_navButton__left_5f6dc3a0",
@@ -7754,38 +7754,38 @@ function fv({ itemWidth: e, api: t, children: a }) {
     [c, d] = j(t),
     u = c || l,
     m = d || l;
-  function _(t) {
+  function p(t) {
     function a() {
       i(o.scrollPosition.get() + t * e);
     }
     n || (a(), (s.current = window.setInterval(a, 100)), r(!0));
   }
-  function p() {
+  function _() {
     (null !== s.current && (clearInterval(s.current), (s.current = null)), r(!1));
   }
   return (0, Wr.jsxs)("div", {
-    className: pv.navButtonWrapper,
+    className: _v.navButtonWrapper,
     children: [
-      (0, Wr.jsx)(_v, {
-        direction: _v.direction.left,
-        onMouseDown: hv(() => _(-1)),
-        onMouseUp: p,
-        onMouseLeave: p,
-        className: tt(pv.navButton, pv.navButton__left, u && pv.navButton__hidden),
+      (0, Wr.jsx)(pv, {
+        direction: pv.direction.left,
+        onMouseDown: hv(() => p(-1)),
+        onMouseUp: _,
+        onMouseLeave: _,
+        className: tt(_v.navButton, _v.navButton__left, u && _v.navButton__hidden),
       }),
       (0, Wr.jsx)("div", {
         className: tt(
-          pv.mask,
-          pv[`mask__${((h = c), (f = d), h || f ? (h ? (f ? rg : sg) : ag) : ng)}`],
+          _v.mask,
+          _v[`mask__${((h = c), (f = d), h || f ? (h ? (f ? rg : sg) : ag) : ng)}`],
         ),
         children: a,
       }),
-      (0, Wr.jsx)(_v, {
-        direction: _v.direction.right,
-        onMouseDown: hv(() => _(1)),
-        onMouseUp: p,
-        onMouseLeave: p,
-        className: tt(pv.navButton, pv.navButton__right, m && pv.navButton__hidden),
+      (0, Wr.jsx)(pv, {
+        direction: pv.direction.right,
+        onMouseDown: hv(() => p(1)),
+        onMouseUp: _,
+        onMouseLeave: _,
+        className: tt(_v.navButton, _v.navButton__right, m && _v.navButton__hidden),
       }),
     ],
   });
@@ -7926,8 +7926,8 @@ var kv = "Carousel_draggingOverlay_2ac699b0",
       c = n.model.current.list(),
       d = n.model.selectedVehicle()?.id,
       { currentIndex: m } = dv(l, d),
-      _ = Vt(d),
-      p = n.model.slots.recover.get(),
+      p = Vt(d),
+      _ = n.model.slots.recover.get(),
       { carouselRows: h, cardWidth: f, visibleSlots: g } = Nv({ api: s, carouselRows: r }),
       { activeSlotsAmount: b, activeSlotsIds: v } = (function (e, t, a, s) {
         return (0, dr.useMemo)(() => {
@@ -7940,7 +7940,7 @@ var kv = "Carousel_draggingOverlay_2ac699b0",
             activeSlotsIds: [...n.left, ...e, ...n.right, ...Array(i).fill(tg)],
           };
         }, [a, e, t, s]);
-      })(l, g, p, o),
+      })(l, g, _, o),
       x = (function (e) {
         return (0, dr.useMemo)(() => {
           const t = [];
@@ -8010,8 +8010,8 @@ var kv = "Carousel_draggingOverlay_2ac699b0",
     })(s, l.length);
     return (
       (0, dr.useEffect)(() => {
-        e && e.model.computeds.enabled() && d !== _ && e.controls.reset();
-      }, [d, _, e]),
+        e && e.model.computeds.enabled() && d !== p && e.controls.reset();
+      }, [d, p, e]),
       (0, Wr.jsxs)(Wr.Fragment, {
         children: [
           (0, Wr.jsx)(jv, {
@@ -8208,9 +8208,9 @@ var Zv = un(function (e) {
       d = t.model.current.list(),
       u = c && 0 === d.length,
       m = s?.model.computed.ttcEnabled(),
-      _ = l > Ze.extraLarge.height && !o;
+      p = l > Ze.extraLarge.height && !o;
     return (0, Wr.jsxs)("div", {
-      className: tt(Fv.scroll, _ && Fv.scroll__noUpscaleExtraLarge, Fv[`scroll__${Yo(r, i)}`]),
+      className: tt(Fv.scroll, p && Fv.scroll__noUpscaleExtraLarge, Fv[`scroll__${Yo(r, i)}`]),
       children: [
         (0, Wr.jsx)(Xa, {
           ...e,
@@ -8239,10 +8239,10 @@ var Zv = un(function (e) {
       d = t.model.current.ids(),
       u = t.model.current.list(),
       m = t.model.selectedVehicle(),
-      _ = t.model.telecomRentStatus.get(),
-      p = m?.id,
-      h = Vt(p),
-      { currentIndex: f } = dv(d, p),
+      p = t.model.telecomRentStatus.get(),
+      _ = m?.id,
+      h = Vt(_),
+      { currentIndex: f } = dv(d, _),
       g = (function (e, t, a) {
         const [s, n] = (0, dr.useState)(0);
         return (
@@ -8260,7 +8260,7 @@ var Zv = un(function (e) {
           s
         );
       })(n, c, l),
-      b = kg(t.model.slots.recover.get(), _),
+      b = kg(t.model.slots.recover.get(), p),
       v = r ? [] : b.right,
       { activeSlotsAmount: x, activeSlotsIds: y } =
         ((C = d),
@@ -8306,8 +8306,8 @@ var Zv = un(function (e) {
         n.setDisabled(g >= x);
       }, [n, g, x]),
       (0, dr.useEffect)(() => {
-        s && s.model.computeds.enabled() && p !== h && s.controls.reset();
-      }, [p, h, s]),
+        s && s.model.computeds.enabled() && _ !== h && s.controls.reset();
+      }, [_, h, s]),
       (0, Wr.jsxs)(Wr.Fragment, {
         children: [
           (0, Wr.jsx)(S, {
@@ -8535,8 +8535,8 @@ var lx = {
   dx = "Profile_roles_2d239199",
   ux = "Profile_role_b3df2c53",
   mx = "Profile_name_5c9b6f18",
-  _x = "Profile_name__maxLevel_85270e75",
-  px = k.resolve("strings"),
+  px = "Profile_name__maxLevel_85270e75",
+  _x = k.resolve("strings"),
   hx = k.resolve("aliases");
 function fx({ role: e = "", className: t }) {
   const a = lx[e];
@@ -8558,12 +8558,12 @@ function gx({ roles: e, name: t, perksAmount: a, progress: s }) {
         children: v(e, (e, t) => (0, Wr.jsx)(fx, { role: e, className: ux }, t)),
       }),
       t
-        ? (0, Wr.jsx)(Oe, { className: tt(mx, 6 === a && 100 === s && _x), text: t })
+        ? (0, Wr.jsx)(Oe, { className: tt(mx, 6 === a && 100 === s && px), text: t })
         : (0, Wr.jsx)($a, {
             upgradeLegacy: !0,
             className: mx,
             path: "crew_widget.emptySlot.chooseTankman",
-            params: { role: px.readOrEmpty(`item_types.tankman.roles.objectiveCase.${e && e[0]}`) },
+            params: { role: _x.readOrEmpty(`item_types.tankman.roles.objectiveCase.${e && e[0]}`) },
           }),
     ],
   });
@@ -8896,7 +8896,7 @@ function iy({
           className: o,
           children: e,
         })
-      : (0, Wr.jsx)(_t, {
+      : (0, Wr.jsx)(pt, {
           params: {
             contentId: ny.read((e) => e.lobby.crew.tooltips.EmptySkillTooltip("resId")),
             resId: sy.read((e) => e.hangar.shared.Crew("resId")),
@@ -8960,7 +8960,7 @@ function ly(e) {
       className: u,
     } = e,
     m = t === Ax,
-    _ = Gx({
+    p = Gx({
       withInstruction: t === d,
       state: a,
       vehEfficacy: s,
@@ -8969,7 +8969,7 @@ function ly(e) {
       newPerk: m,
     });
   return (0, Wr.jsxs)(iy, {
-    className: tt(u, oy.base, c && oy.base__bonus, oy[`base__${_}`]),
+    className: tt(u, oy.base, c && oy.base__bonus, oy[`base__${p}`]),
     newPerk: m,
     bonus: c,
     name: t.includes("brotherhood") ? "brotherhood" : t,
@@ -8979,11 +8979,11 @@ function ly(e) {
     children: [
       (0, Wr.jsx)("div", { className: oy.background }),
       (0, Wr.jsx)("div", { className: oy.border }),
-      Ux.includes(_) && (0, Wr.jsx)("div", { className: oy.newPerkBackground }),
+      Ux.includes(p) && (0, Wr.jsx)("div", { className: oy.newPerkBackground }),
       m
         ? (0, Wr.jsx)("div", { className: oy.icon })
         : (0, Wr.jsx)(h, { className: oy.icon, path: `tankmen.skills.big.${t}` }),
-      Wx.includes(_) && (0, Wr.jsx)("div", { className: oy.disabledOverlay }),
+      Wx.includes(p) && (0, Wr.jsx)("div", { className: oy.disabledOverlay }),
     ],
   });
 }
@@ -8991,8 +8991,8 @@ var cy = "Row_94492f2a",
   dy = "Row_training_87a055fa",
   uy = "Row_trainingIcon_478b64c1",
   my = "Row_container_6520803b",
-  _y = "Row_container__compression_f3e2cd48",
-  py = "Row_currentProgress_4c0ce954",
+  py = "Row_container__compression_f3e2cd48",
+  _y = "Row_currentProgress_4c0ce954",
   hy = k.resolve("strings");
 function fy({
   perks: e,
@@ -9009,7 +9009,7 @@ function fy({
         (0, Wr.jsx)(
           "div",
           {
-            className: tt(my, e.length > 6 && 8 !== s && _y),
+            className: tt(my, e.length > 6 && 8 !== s && py),
             children: (0, Wr.jsx)(ly, { ...a, index: s, bonusPerk: t }),
           },
           s,
@@ -9018,7 +9018,7 @@ function fy({
       s < 100 &&
         r !== Sx &&
         (0, Wr.jsx)("div", {
-          className: py,
+          className: _y,
           children: (0, Wr.jsx)($a, {
             path: "common.percentValue",
             params: { value: s },
@@ -9116,8 +9116,8 @@ var vy = "Slot_tooltipArea_cfc61e36",
       d = o.vehicleType.get(),
       u = o.vehicleName.get(),
       m = -1 !== e,
-      _ = m ? o.computes.tankmanById(e) : void 0,
-      p = _ && _?.newPerksCount + _?.perks.length,
+      p = m ? o.computes.tankmanById(e) : void 0,
+      _ = p && p?.newPerksCount + p?.perks.length,
       h = (function (e) {
         if (e)
           return e.currentVehicleSkillsEfficiency < 1
@@ -9125,7 +9125,7 @@ var vy = "Slot_tooltipArea_cfc61e36",
               ? Sx
               : Px
             : Ex;
-      })(_),
+      })(p),
       f = h === Px,
       b = g(
         "crewMember",
@@ -9155,22 +9155,22 @@ var vy = "Slot_tooltipArea_cfc61e36",
           (0, Wr.jsx)("div", { className: tt(Py, My, n && Ey) }),
           (0, Wr.jsx)("div", { className: tt(Py, Ty, f && Ey) }),
           (0, Wr.jsx)(wx, {
-            customizedSkin: _?.customizedSkin ?? !1,
-            skinId: _?.crewSkinId.replace("tankman_", ""),
+            customizedSkin: p?.customizedSkin ?? !1,
+            skinId: p?.crewSkinId.replace("tankman_", ""),
             bonusPerk: t.length > 1,
             animation: s,
           }),
           (0, Wr.jsxs)("div", {
-            className: tt(Iy, !_ && wy),
+            className: tt(Iy, !p && wy),
             children: [
               (0, Wr.jsx)(gx, {
                 roles: t,
-                name: _?.fullName,
-                perksAmount: p,
-                progress: _?.trainingProgress,
+                name: p?.fullName,
+                perksAmount: _,
+                progress: p?.trainingProgress,
               }),
-              _
-                ? (0, Wr.jsx)(by, { tankman: _, className: tt(jy, f && Ny) })
+              p
+                ? (0, Wr.jsx)(by, { tankman: p, className: tt(jy, f && Ny) })
                 : (0, Wr.jsx)($a, {
                     upgradeLegacy: !0,
                     className: tt(ky, n && Sy),
@@ -9179,7 +9179,7 @@ var vy = "Slot_tooltipArea_cfc61e36",
                   }),
             ],
           }),
-          (0, Wr.jsx)("div", { className: tt(Py, Ly, c && Ey, _?.bonusPerks.length && Ay) }),
+          (0, Wr.jsx)("div", { className: tt(Py, Ly, c && Ey, p?.bonusPerks.length && Ay) }),
         ],
       }),
     });
@@ -9496,14 +9496,14 @@ var qy = (e) =>
   dC =
     (fn(function () {
       return (
-        pC(),
+        _C(),
         (0, Wr.jsx)(cC, {
           initial: { selectedVehicle: Hr().model.selectedVehicle },
           children: (0, Wr.jsx)(mC, {
             children: (0, Wr.jsxs)(uC, {
               children: [
                 (0, Wr.jsx)(nC, {}),
-                (0, Wr.jsx)(_C, {}),
+                (0, Wr.jsx)(pC, {}),
                 (0, Wr.jsx)(ex, { className: oC.emptyMessage }),
               ],
             }),
@@ -9541,7 +9541,7 @@ var qy = (e) =>
       children: e.children,
     });
   }),
-  _C = fn(function (e) {
+  pC = fn(function (e) {
     const t = Hr().model.selectedVehicle(),
       a = Mo(),
       s = (0, dr.useContext)(Id),
@@ -9554,7 +9554,7 @@ var qy = (e) =>
       children: (0, Wr.jsx)(hs, { children: (0, Wr.jsx)(Gv, { extraColumns: n }) }),
     });
   });
-function pC(e) {
+function _C(e) {
   const t = it(),
     a = st(),
     s = zs(t.location, e?.match ?? lC),
@@ -9620,14 +9620,14 @@ var hC = "Header_1ce47eda",
   yC = "AllVehicles_emptyMessage_93b119d2",
   CC = fn(function () {
     return (
-      pC(),
+      _C(),
       (0, Wr.jsx)(cC, {
         initial: { selectedVehicle: Hr().model.selectedVehicle },
         children: (0, Wr.jsx)(mC, {
           children: (0, Wr.jsxs)(uC, {
             children: [
               (0, Wr.jsx)(vC, {}),
-              (0, Wr.jsx)(_C, {}),
+              (0, Wr.jsx)(pC, {}),
               (0, Wr.jsx)(ex, { className: yC }),
             ],
           }),
@@ -9826,7 +9826,7 @@ function oI(e) {
           })(e, a),
         ))[0]
       : void 0,
-    mainMechanic: e.mechanics ? up(e.mechanics) : void 0,
+    mainMechanic: e.mechanics ? u_(e.mechanics) : void 0,
   };
   var t, a;
 }
@@ -9900,7 +9900,7 @@ var lI = [AC, MC],
     return ((e[(e.NORMAL = 0)] = "NORMAL"), (e[(e.WARNING = 1)] = "WARNING"), e);
   })({}),
   mI = k.resolve("strings");
-var _I = {
+var pI = {
     base: "PanelSwitcher_5e94cb32",
     switcher: "PanelSwitcher_switcher_a8240ce9",
     switcher__warning: "PanelSwitcher_switcher__warning_a8240ce9",
@@ -9924,7 +9924,7 @@ var _I = {
     blink: "PanelSwitcher_blink_a8240ce9",
     slideUpIn: "PanelSwitcher_slideUpIn_a8240ce9",
   },
-  pI = "default",
+  _I = "default",
   hI = "warning",
   fI = "selected",
   gI = "first",
@@ -9946,7 +9946,7 @@ function yI(e) {
     s = e.itemStates[1] === uI.WARNING,
     n = 1 === e.currentIndex;
   return (0, Wr.jsxs)("div", {
-    className: tt(_I.base, e.className),
+    className: tt(pI.base, e.className),
     children: [
       (0, Wr.jsxs)(es, {
         type: es.types.vertical,
@@ -9957,27 +9957,27 @@ function yI(e) {
         size: es.sizes.small,
         checked: n,
         classNames: {
-          base: tt(_I.switcher, xI(e.currentIndex, e.itemStates) && _I.switcher__warning),
-          overlay: _I.switcherOverlay,
+          base: tt(pI.switcher, xI(e.currentIndex, e.itemStates) && pI.switcher__warning),
+          overlay: pI.switcherOverlay,
         },
         children: [
           (0, Wr.jsx)(es.Item, {
-            className: tt(_I.item, a && _I.item__warning),
-            children: (0, Wr.jsx)(h, { path: vI(gI, a ? hI : pI), className: _I.itemIcon }),
+            className: tt(pI.item, a && pI.item__warning),
+            children: (0, Wr.jsx)(h, { path: vI(gI, a ? hI : _I), className: pI.itemIcon }),
           }),
           (0, Wr.jsx)(es.Item, {
-            className: tt(_I.item, s && _I.item__warning),
-            children: (0, Wr.jsx)(h, { path: vI(bI, s ? hI : pI), className: _I.itemIcon }),
+            className: tt(pI.item, s && pI.item__warning),
+            children: (0, Wr.jsx)(h, { path: vI(bI, s ? hI : _I), className: pI.itemIcon }),
           }),
           (0, Wr.jsx)(es.SelectedItem, {
-            children: (0, Wr.jsx)(h, { path: vI(n ? bI : gI, fI), className: _I.itemIcon }),
+            children: (0, Wr.jsx)(h, { path: vI(n ? bI : gI, fI), className: pI.itemIcon }),
           }),
         ],
       }),
       (0, Wr.jsx)(h, {
         ...(e.prebattleSwitchDisabled && t),
         path: "loadout.switcher.indicator_" + (e.prebattleSwitchDisabled ? "active" : "default"),
-        className: tt(_I.indicator, !e.prebattleSwitchDisabled && _I.indicator__inactive),
+        className: tt(pI.indicator, !e.prebattleSwitchDisabled && pI.indicator__inactive),
       }),
     ],
   });
@@ -10010,7 +10010,7 @@ function wI(e) {
     lockReason: e.lockReason,
     overlayType: e.overlayType,
     highlightType: e.highlightType,
-    price: op(e.price),
+    price: o_(e.price),
     specializations: II(e.specializations),
   };
 }
@@ -10028,8 +10028,8 @@ var [NI, kI] = Ht("ConsumablesModel")(
     const t = {
         ...e.primitives(["autoloadEnabled", "hasChanges"]),
         consumables: e.arrayClone("consumables"),
-        dealData: e.transform((e) => lp(e), "dealPanel"),
-        prices: e.transform((e) => v(e, rp), "dealPanel.price"),
+        dealData: e.transform((e) => l_(e), "dealPanel"),
+        prices: e.transform((e) => v(e, r_), "dealPanel.price"),
       },
       a = ja.structural(() => {
         const e = t.dealData.get(),
@@ -10047,11 +10047,11 @@ var [NI, kI] = Ht("ConsumablesModel")(
   },
   ({ model: e, externalModel: t }) => ({
     unmount: t.createCallback(
-      (e, t) => ({ intCD: e, currentSlotId: t, actionType: ep, type: EC }),
+      (e, t) => ({ intCD: e, currentSlotId: t, actionType: e_, type: EC }),
       "onSlotAction",
     ),
     actionSlot: t.createCallback((e) => ({ ...e, type: EC }), "onSlotAction"),
-    swapSlots: t.createCallback((e) => ({ ...e, actionType: np }), "onSlotAction"),
+    swapSlots: t.createCallback((e) => ({ ...e, actionType: n_ }), "onSlotAction"),
     confirm: t.createCallbackNoArgs("dealPanel.onDealConfirmed"),
     cancel: t.createCallbackNoArgs("dealPanel.onDealCancelled"),
     toggleAutoRenewal: t.createCallback(
@@ -10096,8 +10096,8 @@ var [MI, TI] = Ht("EquipmentsModel")(
           hasModernizedEquipmentToDisassemble: "hasExperimentalEquipmentToDisassemble",
         }),
         standardEquipmentsFilters: $s.box(new Set()),
-        dealData: e.transform((e) => lp(e), "dealPanel"),
-        prices: e.transform((e) => v(e, rp), "dealPanel.price"),
+        dealData: e.transform((e) => l_(e), "dealPanel"),
+        prices: e.transform((e) => v(e, r_), "dealPanel.price"),
       },
       a = ja.structural(() => {
         const e = t.dealData.get(),
@@ -10126,11 +10126,11 @@ var [MI, TI] = Ht("EquipmentsModel")(
   },
   ({ model: e, externalModel: t }) => ({
     unmount: t.createCallback(
-      (e, t) => ({ intCD: e, currentSlotId: t, actionType: ep, type: SC }),
+      (e, t) => ({ intCD: e, currentSlotId: t, actionType: e_, type: SC }),
       "onSlotAction",
     ),
     actionSlot: t.createCallback((e) => ({ ...e, type: SC }), "onSlotAction"),
-    swapSlots: t.createCallback((e) => ({ ...e, actionType: np }), "onSlotAction"),
+    swapSlots: t.createCallback((e) => ({ ...e, actionType: n_ }), "onSlotAction"),
     getMoreCurrency: t.createCallbackNoArgs("onGetMoreCurrency"),
     confirm: t.createCallbackNoArgs("dealPanel.onDealConfirmed"),
     cancel: t.createCallbackNoArgs("dealPanel.onDealCancelled"),
@@ -10167,8 +10167,8 @@ var [DI, BI] = Ht("InstructionsModel")(
           crewInstructionsArray: $s.box([]),
           equipmentInstructions: $s.box({}),
           equipmentInstructionsArray: $s.box([]),
-          dealData: e.observableModel.transform((e) => lp(e), "dealPanel"),
-          prices: e.observableModel.transform((e) => v(e, rp), "dealPanel.price"),
+          dealData: e.observableModel.transform((e) => l_(e), "dealPanel"),
+          prices: e.observableModel.transform((e) => v(e, r_), "dealPanel.price"),
         };
       (e.cleanup(
         Fa(() => {
@@ -10217,7 +10217,7 @@ var [DI, BI] = Ht("InstructionsModel")(
     },
     ({ model: e, externalModel: t }) => ({
       unmount: t.createCallback(
-        (e, t) => ({ intCD: e, currentSlotId: t, actionType: ep, type: AC }),
+        (e, t) => ({ intCD: e, currentSlotId: t, actionType: e_, type: AC }),
         "onSlotAction",
       ),
       confirm: t.createCallbackNoArgs("dealPanel.onDealConfirmed"),
@@ -10262,23 +10262,23 @@ var RI = "Animated_90a4d541",
   };
 function HI(e) {
   switch (e) {
-    case _e.extraSmall:
-    case _e.small:
-    case _e.medium:
-      return _e.small;
-    case _e.large:
-      return _e.large;
+    case pe.extraSmall:
+    case pe.small:
+    case pe.medium:
+      return pe.small;
+    case pe.large:
+      return pe.large;
     default:
-      return _e.extraLarge;
+      return pe.extraLarge;
   }
 }
 var zI = (e) => {
   switch (e) {
-    case _e.extraSmall:
-    case _e.small:
-    case _e.medium:
+    case pe.extraSmall:
+    case pe.small:
+    case pe.medium:
       return xa.s48x48;
-    case _e.large:
+    case pe.large:
       return xa.s64x64;
     default:
       return xa.s80x80;
@@ -10286,19 +10286,19 @@ var zI = (e) => {
 };
 function $I(e) {
   switch (e) {
-    case U_:
+    case Up:
       return ca.directiveBooster;
-    case W_:
+    case Wp:
       return ca.directiveSubstitute;
-    case F_:
+    case Fp:
       return ca.builtInEquipment;
-    case q_:
+    case qp:
       return ca.improved;
-    case Q_:
+    case Qp:
       return ca.experimental;
-    case H_:
-    case z_:
-    case $_:
+    case Hp:
+    case zp:
+    case $p:
       return ca.trophy;
     default:
       return ca.none;
@@ -10332,7 +10332,7 @@ var ZI = fn(function ({ children: e, itemPosition: t, itemWidth: a, onDrop: s })
       r = (0, dr.useRef)(null),
       i = vs(),
       o = i.state,
-      l = _(),
+      l = p(),
       c = (0, dr.useContext)(UI);
     function d(e, s) {
       const n = s.getBoundingClientRect(),
@@ -10366,9 +10366,9 @@ var ZI = fn(function ({ children: e, itemPosition: t, itemWidth: a, onDrop: s })
         const t = o.dragArea.getBoundingClientRect(),
           { x: u, left: m } = d(o.currentPosition.x * l + o.startPoint.x, o.dragArea);
         ((e.style.left = `${m}px`), (e.style.transform = `translateX(${Math.trunc(u)}px)`));
-        const _ = QI(t, m, u, a) ?? null;
+        const p = QI(t, m, u, a) ?? null;
         return (
-          r.current != _ && null !== _ && ((r.current = _), c(_)),
+          r.current != p && null !== p && ((r.current = p), c(p)),
           new Xe()
             .add(
               rs.up(([e]) => {
@@ -10490,8 +10490,8 @@ var iw = "Consumable_98851be5",
   dw = "Consumable_hotKeyLabel_a0918925",
   uw = "Consumable_text_fd7e74cf",
   mw = "Consumable_unmountButton_43731923",
-  _w = "Consumable_unmountButton__hidden_250735bc",
-  pw = "Consumable_selectedOverlay_fd3226e6",
+  pw = "Consumable_unmountButton__hidden_250735bc",
+  _w = "Consumable_selectedOverlay_fd3226e6",
   hw = k.resolve("strings"),
   fw = k.resolve("aliases"),
   gw = `${EC}DropArea`,
@@ -10502,10 +10502,10 @@ var iw = "Consumable_98851be5",
       d = it(),
       u = FI(),
       m = d.location.endsWith(BC) ? i.computes.consumableById(e.intCD) : e,
-      [_, p] = (0, dr.useState)(!1),
+      [p, _] = (0, dr.useState)(!1),
       h = Me(
-        { value: _e.small },
-        { large: { value: _e.large }, extraLarge: { value: _e.extraLarge } },
+        { value: pe.small },
+        { large: { value: pe.large }, extraLarge: { value: pe.extraLarge } },
       ),
       f = hw.readOrEmpty(`readable_key_names.${e.keyName}`),
       b = s && f && "KEY_NONE" != e.keyName,
@@ -10541,7 +10541,7 @@ var iw = "Consumable_98851be5",
       w = null !== I.state.virtualItem;
     return (
       (0, dr.useEffect)(() => {
-        I.item?.getAttribute("data-drop-area") === gw && p(u === e.id);
+        I.item?.getAttribute("data-drop-area") === gw && _(u === e.id);
       }, [I.item, u, e.id]),
       (0, Wr.jsxs)("div", {
         ...v,
@@ -10550,9 +10550,9 @@ var iw = "Consumable_98851be5",
         children: [
           (0, Wr.jsx)(Za, {
             className: tt(ow, t && lw, w && cw),
-            classNames: { selectedOverlay: pw },
-            size: HI(h.value || _e.small),
-            hovered: _,
+            classNames: { selectedOverlay: _w },
+            size: HI(h.value || pe.small),
+            hovered: p,
             selected: a,
             disabled: t,
             "data-test-id": `equipmentSlot-${e.id}`,
@@ -10560,10 +10560,10 @@ var iw = "Consumable_98851be5",
               !a && n && (n(), r.play("click", { target: "loadout-panel:slot", original: e }));
             },
             onMouseEnter: function () {
-              (p(!0), w || r.play("mouse-enter", { target: "loadout-panel:slot:consumable" }));
+              (_(!0), w || r.play("mouse-enter", { target: "loadout-panel:slot:consumable" }));
             },
             onMouseLeave: function () {
-              (void 0 !== u && I.item?.getAttribute("data-drop-area") === gw) || p(!1);
+              (void 0 !== u && I.item?.getAttribute("data-drop-area") === gw) || _(!1);
             },
             dataDropItem: e.id,
             children: (0, Wr.jsx)(VI, {
@@ -10576,7 +10576,7 @@ var iw = "Consumable_98851be5",
                     dataDropArea: gw,
                     children: (0, Wr.jsx)(Ws, {
                       name: m.imageName,
-                      size: zI(h.value || _e.small),
+                      size: zI(h.value || pe.small),
                       overlayType: $I(e.overlayType),
                     }),
                   })
@@ -10594,7 +10594,7 @@ var iw = "Consumable_98851be5",
           !e.installed &&
             (0, Wr.jsx)(rw, {
               onClick: () => o.unmount(e.intCD, e.id),
-              className: tt(mw, w && _w),
+              className: tt(mw, w && pw),
             }),
         ],
       })
@@ -10649,7 +10649,7 @@ var iw = "Consumable_98851be5",
       children: [
         (0, Wr.jsx)("div", { className: tt(vw, o && Iw) }),
         (0, Wr.jsx)("div", { className: tt(xw, o && ww) }),
-        (0, Wr.jsx)(Gp, { specialization: e.type, active: e.active, classNames: { base: jw } }),
+        (0, Wr.jsx)(G_, { specialization: e.type, active: e.active, classNames: { base: jw } }),
       ],
     });
   }),
@@ -10685,11 +10685,11 @@ var zw = fn(function ({ slot: e, disabled: t, selected: a, onClick: s }) {
       d = st(),
       u = it(),
       m = FI(),
-      _ = Me(
-        { value: _e.small },
-        { large: { value: _e.large }, extraLarge: { value: _e.extraLarge } },
+      p = Me(
+        { value: pe.small },
+        { large: { value: pe.large }, extraLarge: { value: pe.extraLarge } },
       ),
-      p = l({
+      _ = l({
         resId: Rw.read((e) => e.hangar.shared.Loadout("resId")),
         args: (0, dr.useMemo)(() => ({ slotId: e.id, slotType: SC }), [e]),
       }),
@@ -10723,8 +10723,8 @@ var zw = fn(function ({ slot: e, disabled: t, selected: a, onClick: s }) {
         e.installed || d.play("mount", { target: "loadout-panel:slot:equipment" });
       }, [e.installed, d]),
       (0, dr.useEffect)(() => {
-        (x && p?.onMouseLeave(), !x && void 0 !== m && o && p?.onMouseEnter(null));
-      }, [m, x, o, p]),
+        (x && _?.onMouseLeave(), !x && void 0 !== m && o && _?.onMouseEnter(null));
+      }, [m, x, o, _]),
       (0, dr.useEffect)(() => {
         v.item?.getAttribute("data-drop-area") === Vw && c(m === e.id);
       }, [v.item, m, e.id]),
@@ -10738,16 +10738,16 @@ var zw = fn(function ({ slot: e, disabled: t, selected: a, onClick: s }) {
                 x ||
                   (t ||
                     d.play("mouse-enter", { target: "loadout-panel:slot:equipment", original: e }),
-                  p?.onMouseEnter(e)));
+                  _?.onMouseEnter(e)));
             },
             onMouseLeave: function () {
               ((void 0 !== m && v.item?.getAttribute("data-drop-area") === Vw) || c(!1),
-                p?.onMouseLeave());
+                _?.onMouseLeave());
             },
             children: (0, Wr.jsx)(Za, {
               className: tt(Aw, t && Mw, x && Tw),
               classNames: { selectedOverlay: Ow },
-              size: HI(_.value || _e.small),
+              size: HI(p.value || pe.small),
               hovered: o,
               disabled: t,
               onClick: function (t) {
@@ -10758,7 +10758,7 @@ var zw = fn(function ({ slot: e, disabled: t, selected: a, onClick: s }) {
                   e.specialization?.type &&
                     u.location.includes("/loadout") &&
                     d.play("click", { target: Hw(e.specialization.type), original: t }),
-                  p?.onClick());
+                  _?.onClick());
               },
               selected: a,
               "data-test-id": `deviceSlot-${e.id}`,
@@ -10838,14 +10838,14 @@ var Yw = fn(({ slot: e, disabled: t, selected: a, onClick: s }) => {
       d = st(),
       u = it(),
       m = Me(
-        { value: _e.small },
-        { large: { value: _e.large }, extraLarge: { value: _e.extraLarge } },
+        { value: pe.small },
+        { large: { value: pe.large }, extraLarge: { value: pe.extraLarge } },
       );
-    const _ = l({
+    const p = l({
         resId: Kw.read((e) => e.hangar.shared.Loadout("resId")),
         args: (0, dr.useMemo)(() => ({ slotId: e.id, slotType: AC }), [e]),
       }),
-      p = (0, dr.useMemo)(() => ({ disabled: t || void 0 === i?.imageName }), [i?.imageName, t]),
+      _ = (0, dr.useMemo)(() => ({ disabled: t || void 0 === i?.imageName }), [i?.imageName, t]),
       f = g(
         u.location.endsWith(LC) ? "tankSetupBattleBoosterSlot" : "tankSetupHangarBattleBoosterSlot",
         (0, dr.useMemo)(
@@ -10863,7 +10863,7 @@ var Yw = fn(({ slot: e, disabled: t, selected: a, onClick: s }) => {
           }),
           [e],
         ),
-        p,
+        _,
       ),
       b = -1 !== e.intCD ? f : {};
     return (
@@ -10876,7 +10876,7 @@ var Yw = fn(({ slot: e, disabled: t, selected: a, onClick: s }) => {
           e?.withAttention && d.play("warn", { target: "loadout-panel:slot:instruction" }));
       }, [i?.imageName, e.installed, e.overlayType, e?.withAttention, d]),
       (0, Wr.jsxs)("div", {
-        ..._,
+        ...p,
         ...b,
         className: $w,
         children: [
@@ -10894,14 +10894,14 @@ var Yw = fn(({ slot: e, disabled: t, selected: a, onClick: s }) => {
             hovered: o,
             selected: a,
             disabled: t,
-            size: HI(m.value || _e.small),
+            size: HI(m.value || pe.small),
             "data-test-id": `instructionSlot-${e.id}`,
             children:
               i?.imageName &&
               (0, Wr.jsx)(Ws, {
                 className: tt(Zw, e.withAttention && Gw),
                 name: i.imageName,
-                size: zI(m.value || _e.small),
+                size: zI(m.value || pe.small),
                 overlayType: $I(e?.overlayType),
               }),
           }),
@@ -10932,12 +10932,12 @@ var Yw = fn(({ slot: e, disabled: t, selected: a, onClick: s }) => {
   dj = "Shell_text__empty_7aaeeab0",
   uj = "Shell_text__disabled_7aaeeab0",
   mj = "Shell_shellMechanic_9bc785c8",
-  _j = "Shell_shellMechanicPosition_bbe64f90",
-  pj = "x20x20",
+  pj = "Shell_shellMechanicPosition_bbe64f90",
+  _j = "x20x20",
   hj = "x24x24",
   fj = "x40x40";
 function gj({ mechanic: e, className: t }) {
-  const a = za(Me({ size: pj }, { extraLarge: { size: hj } }).size, fj);
+  const a = za(Me({ size: _j }, { extraLarge: { size: hj } }).size, fj);
   return (0, Wr.jsx)("div", {
     className: tt(mj, t),
     style: {
@@ -10958,7 +10958,7 @@ var bj = k.resolve("aliases"),
     slot: r,
     shellsCounts: i,
   }) {
-    const { model: o } = yp(),
+    const { model: o } = y_(),
       c = it(),
       d = void 0 !== vs().item?.getAttribute("data-drop-item"),
       u = l({
@@ -10966,8 +10966,8 @@ var bj = k.resolve("aliases"),
         args: (0, dr.useMemo)(() => ({ slotId: r.id, slotType: PC }), [r.id]),
       }),
       m = Me({ value: vj }, { large: { value: xj }, extraLarge: { value: yj } }).value,
-      _ = (0, dr.useMemo)(() => ({ disabled: e }), [e]),
-      p = g(
+      p = (0, dr.useMemo)(() => ({ disabled: e }), [e]),
+      _ = g(
         c.location.endsWith(DC) ? "tankSetupShellItem" : "tankSetupHangarShellSlot",
         (0, dr.useMemo)(
           () => ({
@@ -10984,7 +10984,7 @@ var bj = k.resolve("aliases"),
           }),
           [r, i],
         ),
-        _,
+        p,
       ),
       f = t ? o.computes.shell(r.id) : r;
     if (!f) return;
@@ -10992,7 +10992,7 @@ var bj = k.resolve("aliases"),
       v = a && b && "KEY_NONE" !== r.keyName;
     return (0, Wr.jsxs)("div", {
       ...u,
-      ...p,
+      ..._,
       className: tt(ej, d && aj, t && sj, n),
       "data-test-id": `shellSlot-${r.id}`,
       children: [
@@ -11015,8 +11015,8 @@ var bj = k.resolve("aliases"),
                 children: [
                   (0, Wr.jsx)("div", { className: Jw }),
                   f.mainMechanic &&
-                    !vp.includes(f.mainMechanic.name) &&
-                    (0, Wr.jsx)(gj, { mechanic: f.mainMechanic, className: _j }),
+                    !v_.includes(f.mainMechanic.name) &&
+                    (0, Wr.jsx)(gj, { mechanic: f.mainMechanic, className: pj }),
                 ],
               }),
             }),
@@ -11083,8 +11083,8 @@ function Nj({
   const [o, l] = (0, dr.useState)(!1),
     c = st(),
     d = Me(
-      { value: _e.small },
-      { large: { value: _e.large }, extraLarge: { value: _e.extraLarge } },
+      { value: pe.small },
+      { large: { value: pe.large }, extraLarge: { value: pe.extraLarge } },
     ),
     u = (0, dr.useMemo)(() => e.map((e) => ({ intCD: e.intCD, count: e.count })), [e]),
     m = !e.some((e) => e.count && e.count > 0);
@@ -11094,7 +11094,7 @@ function Nj({
       content: wj.content,
       selectedOverlay: wj.selectedSlotOverlay,
     },
-    size: HI(d.value || _e.small),
+    size: HI(d.value || pe.small),
     hovered: o && !n && !t.warning,
     selected: r && !t.warning,
     disabled: n,
@@ -11139,7 +11139,7 @@ var kj = fn(function ({
     onClick: r,
   }) {
     const { model: i } = dI(),
-      { controls: o } = yp(),
+      { controls: o } = y_(),
       l = i.computes.sectionByIndex(e, t),
       c = i.computes.groupByIndex(e),
       d = Me({ value: vj }, { large: { value: xj }, extraLarge: { value: yj } }).value;
@@ -11157,8 +11157,8 @@ var kj = fn(function ({
             children: [
               (0, Wr.jsx)("div", { className: Jw }),
               u[e]?.mainMechanic &&
-                !vp.includes(u[e].mainMechanic.name) &&
-                (0, Wr.jsx)(gj, { mechanic: u[e].mainMechanic, className: _j }),
+                !v_.includes(u[e].mainMechanic.name) &&
+                (0, Wr.jsx)(gj, { mechanic: u[e].mainMechanic, className: pj }),
             ],
           }),
         children: (0, Wr.jsx)(Nj, {
@@ -11227,8 +11227,8 @@ var Aj = fn(function ({
       { controls: r } = TI(),
       { breakpoint: i } = xe(),
       o = Me(
-        { value: _e.small },
-        { large: { value: _e.large }, extraLarge: { value: _e.extraLarge } },
+        { value: pe.small },
+        { large: { value: pe.large }, extraLarge: { value: pe.extraLarge } },
       ),
       { model: l } = dI(),
       c = l.computes.sectionByIndex(e, t),
@@ -11249,7 +11249,7 @@ var Aj = fn(function ({
                 return c.type === EC
                   ? (0, Wr.jsx)(Ws, {
                       name: t.imageName,
-                      size: zI(o.value || _e.small),
+                      size: zI(o.value || pe.small),
                       overlayType: $I(t.overlayType),
                     })
                   : c.type === SC
@@ -11304,7 +11304,7 @@ var Aj = fn(function ({
           initial: {},
         },
       },
-      { provider: xp, props: Uj(zj.read((e) => e.hangar.shared.Shells("resId"))) },
+      { provider: x_, props: Uj(zj.read((e) => e.hangar.shared.Shells("resId"))) },
     ],
     sectionToComponent: $j,
     slotToComponent: Wj,
@@ -11317,7 +11317,7 @@ function Qj({
   children: s,
 }) {
   const n = (0, dr.useMemo)(() => ({ sectionToComponent: e, slotToComponent: t }), [e, t]),
-    r = new ps().add(qI).addWithProps(Fj.Provider, { value: n });
+    r = new _s().add(qI).addWithProps(Fj.Provider, { value: n });
   return (
     a.forEach((e) => {
       void 0 === e.props ? r.add(e.provider) : r.addWithProps(e.provider, e.props);
@@ -11344,7 +11344,7 @@ var Zj = fn(function ({ index: e, vehicleId: t, groupIndex: a, onSectionClick: s
               idToSlot: o.slots.reduce((e, t) => (t.intCD < 0 || (e[t.intCD] = t.id), e), {}),
               type: o.type,
               vehicleId: t,
-              onSwiped: _s(30, e),
+              onSwiped: ps(30, e),
             }
           : { idToSlot: {}, onSwiped: e };
       }, [o, c, t]);
@@ -11526,8 +11526,8 @@ var cN = {
   dN = "disabled",
   uN = "warning",
   mN = "noTankman",
-  _N = "selected",
-  pN = "default";
+  pN = "selected",
+  _N = "default";
 function hN({ skinId: e, customizedSkin: t }) {
   return e
     ? t
@@ -11547,7 +11547,7 @@ var fN = ue("Tankman", cN.base),
     className: o,
     ...l
   }) {
-    const c = a ? dN : r ? mN : n ? uN : s ? _N : pN,
+    const c = a ? dN : r ? mN : n ? uN : s ? pN : _N,
       d = !e;
     return (0, Wr.jsxs)(fN, {
       ...l,
@@ -11609,7 +11609,7 @@ var fN = ue("Tankman", cN.base),
         header: TN.readOrEmpty(`tooltips.hangar.crew.rudy.dog.${i}.header`),
         body: TN.readOrEmpty(`tooltips.hangar.crew.rudy.dog.${i}.body`),
       });
-    const l = pa(() => n.showDogInfo(), [n], 400);
+    const l = _a(() => n.showDogInfo(), [n], 400);
     return (0, Wr.jsxs)(DN, {
       state: r,
       children: [
@@ -11929,15 +11929,15 @@ var ck = fn(function ({
       c = st(),
       { model: d, controls: u } = nx(),
       m = d.computes.disabled(),
-      _ = -1 !== t,
-      p = _ ? d.computes.tankmanById(t) : void 0,
+      p = -1 !== t,
+      _ = p ? d.computes.tankmanById(t) : void 0,
       h = d.computes.newPerksToLearn(t),
       f = (0, dr.useMemo)(
         () =>
           (function (e) {
             if (e?.bonusPerks?.length) return e.bonusPerks.reduce((e, t) => e + t.skills.length, 0);
-          })(p),
-        [p],
+          })(_),
+        [_],
       ),
       b = (function (e, t) {
         if (e)
@@ -11948,22 +11948,22 @@ var ck = fn(function ({
             : e.perks.length > 0 || (t && t > 0)
               ? lk.withPerks
               : lk.default;
-      })(p, f),
+      })(_, f),
       v = b === lk.retrainingProgress || b === lk.unsuitableTankman,
-      x = p && h > 0,
+      x = _ && h > 0,
       [y, C] = os();
     const I = g(
         "crewMember",
         (0, dr.useMemo)(() => ({ tankmanID: t, slotIdx: a, previousViewID: null }), [t, a]),
-        (0, dr.useMemo)(() => ({ disabled: !_ || m }), [_, m]),
+        (0, dr.useMemo)(() => ({ disabled: !p || m }), [p, m]),
       ),
       w = Oa(
         "crew_info",
         (0, dr.useMemo)(
-          () => ({ tankman: p ?? {}, resId: ik.read((e) => e.mono.hangar.tooltips("resId")) }),
-          [p],
+          () => ({ tankman: _ ?? {}, resId: ik.read((e) => e.mono.hangar.tooltips("resId")) }),
+          [_],
         ),
-        { disabled: !p, showDelay: i },
+        { disabled: !_, showDelay: i },
       );
     return (0, Wr.jsxs)("div", {
       "data-name": "Slot",
@@ -11994,15 +11994,15 @@ var ck = fn(function ({
           selected: n,
           disabled: m,
           warning: v,
-          noTankman: !_,
-          skinId: p?.crewSkinId.replace("tankman_", ""),
-          customizedSkin: p?.customizedSkin ?? !1,
+          noTankman: !p,
+          skinId: _?.crewSkinId.replace("tankman_", ""),
+          customizedSkin: _?.customizedSkin ?? !1,
         }),
         b !== lk.default &&
           (0, Wr.jsx)("div", {
             className: tt(CN, m && wN),
             children: (() => {
-              if (!p)
+              if (!_)
                 return (
                   void 0 !== s &&
                   (0, Wr.jsxs)(Wr.Fragment, {
@@ -12022,11 +12022,11 @@ var ck = fn(function ({
                   });
                 case lk.retrainingProgress:
                   return (0, Wr.jsx)(YN, {
-                    value: p.currentVehicleSkillsEfficiency,
+                    value: _.currentVehicleSkillsEfficiency,
                     className: PN,
                   });
                 case lk.withPerks:
-                  return (0, Wr.jsx)(nk, { perkValue: p.perks.length, bonusPerkValue: f });
+                  return (0, Wr.jsx)(nk, { perkValue: _.perks.length, bonusPerkValue: f });
                 default:
                   return (console.error("Unknown crew slot display state: ", b), null);
               }
@@ -12038,15 +12038,15 @@ var ck = fn(function ({
   dk = "CrewPanel_border_2ccbfb54",
   uk = "CrewPanel_borderImage_50acd0ba",
   mk = "CrewPanel_slots_57c050b6",
-  _k = "CrewPanel_slotWrapper_acbcfc00",
-  pk = ue("CrewPanel", "CrewPanel_82d22bfe"),
+  pk = "CrewPanel_slotWrapper_acbcfc00",
+  _k = ue("CrewPanel", "CrewPanel_82d22bfe"),
   hk = fn(
     (0, dr.forwardRef)(function (e, t) {
       const [a, s] = (0, dr.useState)(!1),
         { model: n } = nx(),
         r = n.computes.slots(),
         i = n.withDog.get();
-      return (0, Wr.jsxs)(pk, {
+      return (0, Wr.jsxs)(_k, {
         ...e,
         ref: t,
         onMouseEnter: (t) => {
@@ -12065,7 +12065,7 @@ var ck = fn(function ({
                 (0, Wr.jsxs)(
                   "div",
                   {
-                    className: _k,
+                    className: pk,
                     children: [
                       t > 0 && (0, Wr.jsx)(Ej, {}),
                       (0, Wr.jsx)(
@@ -12086,7 +12086,7 @@ var ck = fn(function ({
               ),
               i &&
                 (0, Wr.jsxs)("div", {
-                  className: _k,
+                  className: pk,
                   children: [(0, Wr.jsx)(Ej, {}), (0, Wr.jsx)(BN, {})],
                 }),
             ],
@@ -12113,8 +12113,8 @@ var ck = fn(function ({
     const s = k.resolve("aliases"),
       n = k.resolve("views"),
       r = Me(
-        { value: _e.small },
-        { large: { value: _e.large }, extraLarge: { value: _e.extraLarge } },
+        { value: pe.small },
+        { large: { value: pe.large }, extraLarge: { value: pe.extraLarge } },
       ),
       i = Be({
         resId: s.read((e) => e.comp7.shared.RoleSkillSlot("resId")),
@@ -12124,7 +12124,7 @@ var ck = fn(function ({
         args: { tooltipId: t, roleSkill: e },
       }),
       o =
-        r.value === _e.small
+        r.value === pe.small
           ? R.images.gui.maps.icons.roleSkills.c_48x48
           : R.images.gui.maps.icons.roleSkills.c_80x80;
     return (0, Wr.jsxs)("div", {
@@ -12133,7 +12133,7 @@ var ck = fn(function ({
       children: [
         (0, Wr.jsx)(Za, {
           className: wk,
-          size: HI(r.value || _e.small),
+          size: HI(r.value || pe.small),
           children: (0, Wr.jsx)("div", {
             className: jk,
             style: { backgroundImage: `url(${o.$dyn(e)})` },
@@ -12156,12 +12156,12 @@ var ck = fn(function ({
   Mk = "LoadoutPanel_ammunitionPanel_5057857b",
   Tk = "LoadoutPanel_roleSkillSlot_baf41791";
 var Lk,
-  Dk = new ps().addWithProps(Qs, { overrides: fk }),
+  Dk = new _s().addWithProps(Qs, { overrides: fk }),
   Bk = { [AC]: Hv.instructions, [EC]: Hv.consumables, [SC]: Hv.equipments, [PC]: Hv.shells },
   Ok = k.resolve("aliases"),
   Rk = Ok.read((e) => e.hangar.shared.Crew("resId")),
   Vk = { rootId: Rk },
-  Hk = new ps().addWithProps(
+  Hk = new _s().addWithProps(
     vk,
     ((Lk = (e) => e.comp7.shared.RoleSkillSlot("resId")), { options: { rootId: Ok.read(Lk) } }),
   );
@@ -12359,8 +12359,8 @@ var lS = Sa({
       ),
     },
   })),
-  _S = "MenuButton_base__disabled_2d840da1",
-  pS = "MenuButton_base__opened_d9d84dd",
+  pS = "MenuButton_base__disabled_2d840da1",
+  _S = "MenuButton_base__opened_d9d84dd",
   hS = "MenuButton_background_80afe673",
   fS = "MenuButton_background__hidden_a0ead688",
   gS = "MenuButton_overlay_fdbd550d",
@@ -12369,7 +12369,7 @@ var lS = Sa({
   xS = ue("MenuButton", {
     element: "div",
     className: "MenuButton_3f57027c",
-    cva: { variants: { state: { [nS]: _S, opened: pS } } },
+    cva: { variants: { state: { [nS]: pS, opened: _S } } },
   }),
   yS = k.resolve("strings"),
   CS = k.resolve("views"),
@@ -12387,8 +12387,8 @@ var lS = Sa({
     ...d
   }) {
     const u = mS(),
-      [m, _] = (0, dr.useState)(!1),
-      p = st(),
+      [m, p] = (0, dr.useState)(!1),
+      _ = st(),
       f = Vt(t),
       { model: g } = dS(),
       b = u.model.vehicleMenu?.[e]?.get(),
@@ -12414,8 +12414,8 @@ var lS = Sa({
         ),
       );
     (0, dr.useEffect)(() => {
-      t && !1 === f && p.play("expand", { target: "vehicle-menu-widget:button" });
-    }, [t, f, p]);
+      t && !1 === f && _.play("expand", { target: "vehicle-menu-widget:button" });
+    }, [t, f, _]);
     const S = y && e === Fk && "battleNeeded" === x ? N : y ? void 0 : k;
     return (0, Wr.jsxs)(xS, {
       ...d,
@@ -12424,16 +12424,16 @@ var lS = Sa({
       onMouseEnter: function (e) {
         (S?.onMouseEnter(e),
           y ||
-            (p.play("mouse-enter", { target: "vehicle-menu-widget:button", original: e }),
-            _(!0),
+            (_.play("mouse-enter", { target: "vehicle-menu-widget:button", original: e }),
+            p(!0),
             i?.(e)));
       },
       onMouseLeave: function () {
-        (_(!1), S?.onMouseLeave());
+        (p(!1), S?.onMouseLeave());
       },
       onClick: function (t) {
         (S?.onClick(),
-          y || (p.play("click", { target: "vehicle-menu-widget:button", original: t }), o(e)));
+          y || (_.play("click", { target: "vehicle-menu-widget:button", original: t }), o(e)));
       },
       "data-test-id": e,
       className: l?.base,
@@ -12525,8 +12525,8 @@ var lS = Sa({
         const t = Xk.find((t) => Kk[t] === e);
         return (ss(void 0 !== t, `Unknown menu item id = ${e}`), t);
       })(e),
-      _ = u?.[m]?.get(),
-      p = _ ? Ct(_) : void 0,
+      p = u?.[m]?.get(),
+      _ = p ? Ct(p) : void 0,
       f = ye({ body: jS.readOrEmpty("crew_operations.return.error.noPrevious") }),
       g = ye({
         body: jS.readOrEmpty("crew_operations.return.warning.memberDemobilized.tooltip.body"),
@@ -12580,7 +12580,7 @@ var lS = Sa({
             }),
           }),
           (0, Wr.jsxs)("div", {
-            className: tt(wS.title, p && wS.title__hasHotkey),
+            className: tt(wS.title, _ && wS.title__hasHotkey),
             children: [
               (0, Wr.jsx)($a, {
                 path: `hangar.vehicleMenu.menuItem.${m}.title`,
@@ -12603,11 +12603,11 @@ var lS = Sa({
                   params: { count: NS.formatNumber("integral", l) },
                   className: wS.counter,
                 }),
-              p &&
+              _ &&
                 (0, Wr.jsx)(lt, {
                   silent: !0,
                   idle: !0,
-                  keyCode: p,
+                  keyCode: _,
                   classNames: {
                     base: wS.hotKey,
                     background: wS.hotKeyBackground,
@@ -12655,8 +12655,8 @@ var lS = Sa({
       });
     if (!i) return;
     const { state: u, stateReason: m } = s.computes.getMenuItem(Kk.crewAutoReturn),
-      _ = u === rS;
-    const p = e === aS || e === tS ? e : "default",
+      p = u === rS;
+    const _ = e === aS || e === tS ? e : "default",
       f = u === sS;
     return (
       i !== Qk &&
@@ -12676,13 +12676,13 @@ var lS = Sa({
                       children: [
                         (0, Wr.jsx)("div", {
                           className: RS,
-                          ...(_ && "battleNeeded" === m && c),
+                          ...(p && "battleNeeded" === m && c),
                           children: (0, Wr.jsx)(Va, {
                             checked: f,
-                            disabled: _,
+                            disabled: p,
                             onCheckedChange: () => n.navigateTo(Kk.crewAutoReturn),
                             size: we.small,
-                            className: tt(TS, f && DS, _ && BS),
+                            className: tt(TS, f && DS, p && BS),
                             classNames: { label: LS },
                             children: l.readOrEmpty(
                               "hangar.vehicleMenu.menuItem.crewAutoReturn.title",
@@ -12713,12 +12713,12 @@ var lS = Sa({
                 className: ES,
                 children: [
                   (0, Wr.jsx)(h, {
-                    path: `hangar.vehicleMenu.menu_bottom_left_${p}`,
+                    path: `hangar.vehicleMenu.menu_bottom_left_${_}`,
                     className: HS,
                   }),
                   (0, Wr.jsx)("div", { className: zS }),
                   (0, Wr.jsx)(h, {
-                    path: `hangar.vehicleMenu.menu_bottom_right_${p}`,
+                    path: `hangar.vehicleMenu.menu_bottom_right_${_}`,
                     className: HS,
                   }),
                 ],
@@ -12798,8 +12798,8 @@ var US = fn(function () {
       { state: d } = a.computes.getMenuItem(Kk.vehSkillTree),
       { state: u } = a.computes.getMenuItem(Kk.easyEquip),
       { state: m } = a.computes.getMenuItem(Kk.quickTraining),
-      { state: _ } = a.computes.getMenuItem(Kk.customization),
-      { state: p } = a.computes.getMenuItem(Kk.proBoost),
+      { state: p } = a.computes.getMenuItem(Kk.customization),
+      { state: _ } = a.computes.getMenuItem(Kk.proBoost),
       h = Js(
         (0, dr.useCallback)(() => {
           s.close();
@@ -12807,7 +12807,7 @@ var US = fn(function () {
       ),
       f = Me({ value: Wk }, { large: { value: Uk } }),
       g = r(oS[Fk]),
-      b = { [qk]: r(oS[qk]), [Fk]: g, [Qk]: _ };
+      b = { [qk]: r(oS[qk]), [Fk]: g, [Qk]: p };
     function v(e) {
       if (e === qk) {
         const e = b[qk] === nS ? "_disable" : "";
@@ -12816,7 +12816,7 @@ var US = fn(function () {
         if (i) return `${Yk[i]}${e}`;
         if (c === tS) return `${Zk.fieldModification}${e}`;
         if (d === tS) return `${Zk.vehSkillTree}${e}`;
-        if (p === tS) return `${Zk.proBoost}${e}`;
+        if (_ === tS) return `${Zk.proBoost}${e}`;
       } else if (e === Fk) {
         if (m === tS) return tS;
         if (l === aS || l === tS) return "default";
@@ -12876,7 +12876,7 @@ var YS = (e) => {
   const t = e?.showDelay || 400,
     a = (0, dr.useRef)({ ...e.args }),
     s = (0, dr.useRef)(null),
-    n = pe(),
+    n = _e(),
     r = Be({ ...e, showDelay: 0, args: a.current });
   return {
     containerRef: s,
@@ -13008,13 +13008,13 @@ function uP(e, t, a) {
     d = Cs(n.getPropValue("x")),
     u = t.getCardSize(s) !== xn.full,
     m = Math.round(d),
-    _ = Math.round(d + l) - 1,
-    p = Math.round(c),
+    p = Math.round(d + l) - 1,
+    _ = Math.round(c),
     h = {
-      top: `H${m}x${p}`,
+      top: `H${m}x${_}`,
       bottom: `H${m}x${Math.round(c + o) - 1}`,
-      left: `V${p}x${m}`,
-      right: `V${p}x${_}`,
+      left: `V${_}x${m}`,
+      right: `V${_}x${p}`,
     },
     f = {};
   return (
@@ -13033,8 +13033,8 @@ var mP = {
     [vn.small]: { gap: 0, cardHeight: 74, cardWidth: 241 },
     [vn.big]: { gap: 0, cardHeight: 74, cardWidth: 319 },
   },
-  _P = { [xn.full]: 1, [xn.medium]: 0.5, [xn.small]: 1 / 3 };
-function pP(e, t) {
+  pP = { [xn.full]: 1, [xn.medium]: 0.5, [xn.small]: 1 / 3 };
+function _P(e, t) {
   return { ...mP[e], ...t?.[e] };
 }
 var hP = class {
@@ -13117,11 +13117,11 @@ var hP = class {
             cardWidth: d,
             maxRowsAmount: u,
             layoutCreator: m,
-          } = pP(this._widgetConfig.size, n.adaptive);
+          } = _P(this._widgetConfig.size, n.adaptive);
           r > 0 && !t.has(s) && l && (r += re(l));
-          const _ = re(c),
-            p = o.filter((e) => this._cards.get(e)?.visible),
-            h = (m || n.layoutCreator || rP)(p, this._widgetConfig.media);
+          const p = re(c),
+            _ = o.filter((e) => this._cards.get(e)?.visible),
+            h = (m || n.layoutCreator || rP)(_, this._widgetConfig.media);
           let f = 0;
           for (const t of o) {
             const s = h.get(t);
@@ -13130,22 +13130,22 @@ var hP = class {
               continue;
             }
             const { rowIndex: n, columnIndex: o, size: l } = s,
-              c = Math.ceil(d * _P[l]),
+              c = Math.ceil(d * pP[l]),
               m = n + 1,
-              p = i + m,
+              _ = i + m,
               g = void 0 === u || m <= u;
-            (e.cardToRow.set(t, p),
+            (e.cardToRow.set(t, _),
               e.cardSizes.set(t, l),
               e.animationProps.set(t, {
-                height: _,
+                height: p,
                 width: re(c),
-                opacity: g && a >= p ? 1 : 0,
+                opacity: g && a >= _ ? 1 : 0,
                 x: re(o * (c - 1)),
-                y: r + n * (_ - 1),
+                y: r + n * (p - 1),
               }),
               g && (f = Math.max(m, f)));
           }
-          ((r += (_ - 1) * f), (i += f), e.rowsAmountByGroup.set(s, f));
+          ((r += (p - 1) * f), (i += f), e.rowsAmountByGroup.set(s, f));
         }),
         (e.visibleRowsAmount = i),
         e
@@ -13217,7 +13217,7 @@ var hP = class {
       const t = this.getCard(e)?.groupId;
       if (!t) return;
       const a = this._widgetConfig.groups.get(t);
-      return pP(this._widgetConfig.size, a?.adaptive).cardHeight;
+      return _P(this._widgetConfig.size, a?.adaptive).cardHeight;
     }
     getMaxCardRow(e) {
       return Math.max(...e.map((e) => this.getCardRow(e)));
@@ -13247,7 +13247,7 @@ var hP = class {
       for (let s = 0; s < this._sortedGroups.length; s++) {
         const [n] = this._sortedGroups[s];
         if (n === e) {
-          const { maxRowsAmount: e } = pP(this._widgetConfig.size, t.adaptive),
+          const { maxRowsAmount: e } = _P(this._widgetConfig.size, t.adaptive),
             s = this._widgetConfig.visibleRowsAmount - a;
           return e ? Math.min(s, e) : s;
         }
@@ -13330,8 +13330,8 @@ function yP({
       };
     })(),
     m = (0, dr.useRef)(null),
-    _ = (0, dr.useRef)(r),
-    p = (0, dr.useRef)(!1),
+    p = (0, dr.useRef)(r),
+    _ = (0, dr.useRef)(!1),
     h = (0, dr.useRef)({}),
     f = (0, dr.useRef)(new hP({ size: i, visibleRowsAmount: l, groups: t, media: o })),
     g = (0, dr.useRef)(new Map()),
@@ -13361,7 +13361,7 @@ function yP({
         b());
     }),
     x = ya(async (e = !0) => {
-      if (!_.current) return;
+      if (!p.current) return;
       let t = 0,
         a = 0;
       await v(({ id: s, settings: n }) => {
@@ -13447,8 +13447,8 @@ function yP({
           }));
     }),
     j = ya(() => {
-      (_.current ? console.warn("Animations loop already started") : ((_.current = !0), x()),
-        p.current || ((p.current = !0), u()));
+      (p.current ? console.warn("Animations loop already started") : ((p.current = !0), x()),
+        _.current || ((_.current = !0), u()));
     }),
     N = (0, dr.useMemo)(() => {
       const e = (e, t) => {
@@ -13577,7 +13577,7 @@ function yP({
           },
         },
         updateBorders: b,
-        readyForAnimations: p,
+        readyForAnimations: _,
         enqueue: d,
         start: j,
       };
@@ -13597,7 +13597,7 @@ function yP({
         I.trigger("configUpdated"));
     }, [n, I]),
     (0, dr.useEffect)(() => {
-      _.current && !p.current && ((p.current = !0), u());
+      p.current && !_.current && ((_.current = !0), u());
     }),
     (0, dr.useEffect)(
       () =>
@@ -13796,7 +13796,7 @@ function OP({ children: e }) {
         BP({ sound: r, soundCfg: o }),
         i?.skip && !i?.skipTrigger && DP({ id: e, emitter: t, providerCfg: i }));
     }),
-    _ = ya(({ complexId: e, complexCfg: s, providerCfg: i, soundCfg: o }) => {
+    p = ya(({ complexId: e, complexCfg: s, providerCfg: i, soundCfg: o }) => {
       if ((EP(n, e), !i?.skip && !i?.skipTrigger))
         for (let [t, n] of Object.entries(s))
           TP(t, n, a, (a, s) => {
@@ -13809,19 +13809,19 @@ function OP({ children: e }) {
       (BP({ sound: r, soundCfg: o }),
         i?.skip && !i?.skipTrigger && DP({ id: e, emitter: t, providerCfg: i }));
     }),
-    p = (0, dr.useMemo)(
+    _ = (0, dr.useMemo)(
       () => ({
         registerAnimation: l,
         unRegistrateAnimation: o,
         startAnimation: c,
         startGroupAnimation: m,
-        startComplexAnimation: _,
+        startComplexAnimation: p,
         checkRegisteredInStorage: i,
         emitter: t,
       }),
-      [i, t, l, c, _, m, o],
+      [i, t, l, c, p, m, o],
     );
-  return (0, Wr.jsx)(NP.Provider, { value: p, children: e });
+  return (0, Wr.jsx)(NP.Provider, { value: _, children: e });
 }
 var RP = "battlePass",
   VP = "events",
@@ -13871,19 +13871,19 @@ var UP = (function (e) {
     u,
   ) {
     const m = tP(),
-      [_, p] = se(() => aP, []),
+      [p, _] = se(() => aP, []),
       h = (0, dr.useRef)(null),
       f = (0, dr.useRef)(Q),
       g = (0, dr.useRef)(null),
       b = ya((e) => {
         g.current && h.current && !n && m.updateBorders(e ? g.current : void 0);
       }),
-      v = ya((e) => _[e].get()),
-      x = ya((e) => _[e].goal),
+      v = ya((e) => p[e].get()),
+      x = ya((e) => p[e].goal),
       y = ya(async (e) => {
         await new Promise((t) => {
           ((f.current = t),
-            Promise.all(p.start(e)).then(() => {
+            Promise.all(_.start(e)).then(() => {
               (t(), (f.current = Q));
             }));
         });
@@ -13905,8 +13905,8 @@ var UP = (function (e) {
       (0, Wr.jsxs)($.div, {
         ...d,
         style: {
-          ..._,
-          pointerEvents: _.opacity.to((e) => (1 === e ? "auto" : "none")),
+          ...p,
+          pointerEvents: p.opacity.to((e) => (1 === e ? "auto" : "none")),
           ...d?.style,
         },
         className: (0, Hd.default)(fP, !n && vP, i),
@@ -14031,7 +14031,7 @@ function dE({ id: e, elementId: t, onComplete: a }) {
         r = ya(({ immediate: e }) => n(e));
       return { maskPosition: a, config: (0, dr.useMemo)(() => ({ start: r, skip: Q }), [r]) };
     })(o),
-    _ = ya(async (t) => {
+    p = ya(async (t) => {
       s({
         groupId: e,
         groupCfg: cE,
@@ -14044,7 +14044,7 @@ function dE({ id: e, elementId: t, onComplete: a }) {
       elementId: t,
       registerAnimation: n,
       animName: lE,
-      config: (0, dr.useMemo)(() => ({ start: _, skip: Q }), [_]),
+      config: (0, dr.useMemo)(() => ({ start: p, skip: Q }), [p]),
     }),
     ZP({ id: e, elementId: t, registerAnimation: n, animName: sE, config: d }),
     ZP({ id: e, elementId: t, registerAnimation: n, animName: oE, config: m }),
@@ -14089,8 +14089,8 @@ var uE = "battlePassCardId",
     blink: "Emblem_blink_9b4d607c",
     slideUpIn: "Emblem_slideUpIn_9b4d607c",
   },
-  _E = "x60x60",
-  pE = "x74x74",
+  pE = "x60x60",
+  _E = "x74x74",
   hE = "x120x120",
   fE = "x200x200",
   gE = "x260x260",
@@ -14118,7 +14118,7 @@ var uE = "battlePassCardId",
   }) {
     const i = n ? "purchased" : "basic",
       o = String(s).slice(-1),
-      l = t === pE ? hE : t === hE ? gE : t === fE ? vE : t === gE || t === bE ? xE : yE,
+      l = t === _E ? hE : t === hE ? gE : t === fE ? vE : t === gE || t === bE ? xE : yE,
       c =
         e === CE
           ? wE
@@ -14217,8 +14217,8 @@ var [LE, DE] = Ht()(
           style: l,
           children: (0, Wr.jsx)(ME, {
             iconSize: CE,
-            shieldSize: pE,
-            containerSize: _E,
+            shieldSize: _E,
+            containerSize: pE,
             bpPurchased: r,
             chapterID: n,
             className: RE,
@@ -14256,11 +14256,11 @@ function XE(e, t) {
 var YE = fn(function ({ useAdaptiveFormat: e = !0 }) {
     const { model: t } = DE(),
       a = JS(),
-      s = a ? _a.format.compact : _a.format.default,
+      s = a ? pa.format.compact : pa.format.default,
       n = t.timeLeft.get();
     return (0, Wr.jsx)(
-      _a,
-      { start: n, size: a ? _a.size.x16x16 : _a.size.x24x24, format: e ? s : _a.format.default },
+      pa,
+      { start: n, size: a ? pa.size.x16x16 : pa.size.x24x24, format: e ? s : pa.format.default },
       n,
     );
   }),
@@ -14295,7 +14295,7 @@ var YE = fn(function ({ useAdaptiveFormat: e = !0 }) {
     const {
       labelStyle: u,
       countdownStyle: m,
-      lockStyle: _,
+      lockStyle: p,
     } = (function () {
       const e = KE(),
         { model: t } = DE(),
@@ -14307,14 +14307,14 @@ var YE = fn(function ({ useAdaptiveFormat: e = !0 }) {
         o = { duration: 400, easing: iP },
         [l, c] = se(() => ({ from: { opacity: s ? 1 : 0, x: 0 }, config: o })),
         [d, u] = se(() => ({ from: { opacity: n && !s ? 1 : 0, x: 0 }, config: o })),
-        [m, _] = se(() => ({ from: { opacity: n || s ? 0 : 1, x: 0 }, config: o }));
+        [m, p] = se(() => ({ from: { opacity: n || s ? 0 : 1, x: 0 }, config: o }));
       return (
         zE(() => {
           if (i.current === s && r.current === n) return;
-          const e = (e, t) => (e ? c : t ? u : _),
+          const e = (e, t) => (e ? c : t ? u : p),
             t = e(i.current, r.current),
             a = e(s, n),
-            o = [u, c, _];
+            o = [u, c, p];
           (Promise.all(t.start({ from: { opacity: 1, x: 0 }, to: { opacity: 0, x: re(40) } })).then(
             () => {
               (o.forEach((e) => {
@@ -14325,7 +14325,7 @@ var YE = fn(function ({ useAdaptiveFormat: e = !0 }) {
           ),
             (r.current = n),
             (i.current = s));
-        }, [u, c, _, s, n, a]),
+        }, [u, c, p, s, n, a]),
         { countdownStyle: d, lockStyle: l, labelStyle: m }
       );
     })();
@@ -14342,7 +14342,7 @@ var YE = fn(function ({ useAdaptiveFormat: e = !0 }) {
               className: tA,
               children: [
                 (0, Wr.jsxs)($.div, {
-                  style: _,
+                  style: p,
                   className: tt(aA, sA),
                   children: [
                     (0, Wr.jsx)("div", { className: nA }),
@@ -14393,8 +14393,8 @@ function uA(e, t, a, s, n) {
         (e.updateCard(uE, { visible: !0 }), dA(n, !0), e.enqueue(async () => e.applyLayout())));
 }
 var mA = { duration: 700, easing: iP },
-  _A = { from: { translateX: "-160%" }, config: mA },
-  pA = { from: { opacity: 0 }, config: mA },
+  pA = { from: { translateX: "-160%" }, config: mA },
+  _A = { from: { opacity: 0 }, config: mA },
   hA = { from: { translateX: "-160%" }, to: { translateX: "160%" } },
   fA = { from: { opacity: 0 }, to: [{ opacity: 1 }, { opacity: 0, config: { duration: 1e3 } }] };
 var gA = "HighlightAnimation_splashContainer_6f7161d2",
@@ -14418,8 +14418,8 @@ var gA = "HighlightAnimation_splashContainer_6f7161d2",
         splashStyles: l,
         config: c,
       } = (function (e) {
-        const [t, a] = se(() => _A),
-          [s, n] = se(() => pA),
+        const [t, a] = se(() => pA),
+          [s, n] = se(() => _A),
           r = ya(() => {
             (a.start({ ...hA, reset: !0 }), n.start({ ...fA, reset: !0, onRest: e }));
           });
@@ -14594,8 +14594,8 @@ function qA() {
     d = a.isExtraChapterHighlighted.get(),
     u = a.appearAnimationState.get(),
     m = a.lastSeenState.get(),
-    _ = a.widgetState.get(),
-    p = a.chapterID.get();
+    p = a.widgetState.get(),
+    _ = a.chapterID.get();
   (!(function ({
     lastSeenState: e,
     level: t,
@@ -14611,11 +14611,11 @@ function qA() {
     const { startAnimation: d, startGroupAnimation: u } = kP();
     Jt(() => {
       const m = n > 0,
-        _ = m && n != e.rewardsHash;
+        p = m && n != e.rewardsHash;
       (t != e.level || a != e.pointsEarned
         ? d({ id: uE, animName: LA, animCallParams: WA(e, t, a, s) })
-        : _ && !r && d({ id: uE, animName: wA }),
-        m && d({ ...UA.rewardIcon, providerCfg: { skip: !_ }, animCallParams: { isPaused: r } }),
+        : p && !r && d({ id: uE, animName: wA }),
+        m && d({ ...UA.rewardIcon, providerCfg: { skip: !p }, animCallParams: { isPaused: r } }),
         d({ id: uE, animName: TA, animCallParams: { isPaused: r }, providerCfg: { skip: !0 } }),
         d({ id: uE, animName: kA, animCallParams: { isPaused: r }, providerCfg: { skip: !0 } }),
         uA(i, o, c, l, u));
@@ -14658,7 +14658,7 @@ function qA() {
       api: t,
       appearAnimationState: u,
       isExtraChapterHighlighted: d,
-      widgetState: _,
+      widgetState: p,
       isFirstRender: e,
       notifyIntroAnimationPlayed: s.notifyIntroAnimationPlayed,
       play: n,
@@ -14686,7 +14686,7 @@ function qA() {
       level: i,
       pointsEarned: o,
       levelPoints: l,
-      chapterID: p,
+      chapterID: _,
     }),
     (function ({ isFirstRender: e, rewardsHash: t, isPaused: a }) {
       const { startAnimation: s } = kP(),
@@ -14834,8 +14834,8 @@ var sM = "Intro_backgroundWrapper_dc209870",
     return (0, Wr.jsx)(a, { ...e, classNames: { background: dM } });
   }),
   mM = { from: { opacity: 1, x: 0 }, config: { duration: 400, easing: iP } },
-  _M = { from: { opacity: 0, x: re(-20) }, to: { opacity: 1, x: 0 } };
-var pM = "Progression_de15ce34",
+  pM = { from: { opacity: 0, x: re(-20) }, to: { opacity: 1, x: 0 } };
+var _M = "Progression_de15ce34",
   hM = "Progression_label_67b446d",
   fM = "Progression_levelWrapper_20ffa2cd",
   gM = "Progression_countdownWrapper_32ed00dc",
@@ -14859,7 +14859,7 @@ var pM = "Progression_de15ce34",
           n = XE(e, t.widgetState.get());
         return (
           zE(() => {
-            n && s.start(_M);
+            n && s.start(pM);
           }, [n, s]),
           a
         );
@@ -14890,19 +14890,19 @@ var pM = "Progression_de15ce34",
         pointsEarnedSpring: d,
         progressPoints: u,
         deltaGlowSpring: m,
-        levelSpring: _,
+        levelSpring: p,
       } = (function ({ id: e, elementId: t, pointsEarned: a, level: s, levelPoints: n }) {
         const { startAnimation: r, registerAnimation: i } = kP(),
           [o, l] = (0, dr.useState)(a),
           [c, d] = se(() => ({ ...EA })),
           [u, m] = se(() => ({ ...AA })),
-          [_, p] = se(() => ({
+          [p, _] = se(() => ({
             from: { pointsEarned: a, level: s, deltaLeft: z(a, n), deltaWidth: 0 },
           })),
           h = ya((e) => {
             const { phase_1: t, phase_2: a } = e;
             (m.start({ opacity: 1 }),
-              p.start({
+              _.start({
                 to: async (e) => {
                   (await e({ deltaWidth: 0, deltaLeft: t.deltaLeft, immediate: !0 }),
                     await ua(500),
@@ -14938,18 +14938,18 @@ var pM = "Progression_de15ce34",
           }),
           (0, dr.useMemo)(
             () => ({
-              pointsEarnedSpring: _,
+              pointsEarnedSpring: p,
               progressPoints: o,
               deltaGlowSpring: u,
               levelSpring: c,
             }),
-            [u, c, _, o],
+            [u, c, p, o],
           )
         );
       })({ id: e, elementId: t, pointsEarned: i, level: o, levelPoints: r });
     return (0, Wr.jsxs)($.div, {
       style: c,
-      className: tt(pM, a),
+      className: tt(_M, a),
       children: [
         (0, Wr.jsxs)("div", {
           className: hM,
@@ -14958,7 +14958,7 @@ var pM = "Progression_de15ce34",
               className: fM,
               children: [
                 (0, Wr.jsx)($.div, {
-                  style: _,
+                  style: p,
                   children: (0, Wr.jsx)($a, {
                     path: "user_missions.battle_pass_widget.stage",
                     params: {
@@ -15093,22 +15093,22 @@ var pM = "Progression_de15ce34",
         })(e.tooltipID.get(), r),
       ),
       m = n - 259200,
-      [_, p] = (0, dr.useState)(n > 0 && m <= 0),
+      [p, _] = (0, dr.useState)(n > 0 && m <= 0),
       h = () => {
         l.current && ((l.current = !1), a(wP.umg_widget_event_hover_loop_stop));
       };
     ((0, dr.useEffect)(() => {
       if (m > 0) {
-        p(!1);
+        _(!1);
         const e = window.setTimeout(
           () => {
-            p(!0);
+            _(!0);
           },
           Math.min(m * aa, xt),
         );
         return () => window.clearTimeout(e);
       }
-      n > 0 && p(!0);
+      n > 0 && _(!0);
     }, [m, n]),
       (0, dr.useEffect)(() => {
         o || (r && !i && a(wP.umg_widget_event_inactive));
@@ -15139,7 +15139,7 @@ var pM = "Progression_de15ce34",
       ref: d,
       children: [
         (0, Wr.jsxs)(QE.Provider, {
-          value: _,
+          value: p,
           children: [
             f &&
               f.map((e, t) =>
@@ -15287,7 +15287,7 @@ var GM = "BannerBackground_video_accb9213",
   ) {
     const u = i === FM,
       m = YM.get(t),
-      _ = (e) => {
+      p = (e) => {
         return ((e, t, a, s) => {
           const n = `bg_${t}`,
             r = eT(e, `${n}_${a}`);
@@ -15297,9 +15297,9 @@ var GM = "BannerBackground_video_accb9213",
         })(((t = e), (n ? JM(t, ["adaptive"]) : void 0) ?? t), m, i, a);
         var t;
       },
-      p = _(aT(R.images, o, e)) || _(tT(R.images.gui.maps.icons, e)),
+      _ = p(aT(R.images, o, e)) || p(tT(R.images.gui.maps.icons, e)),
       h = aT(R.videos, l, e) ?? tT(R.videos, e),
-      f = a ? "" : _(h),
+      f = a ? "" : p(h),
       g = "" !== f,
       b = (0, dr.useRef)(null),
       [v, y] = s(() => !b.current?.getCachedKeyframes()?.length || (b.current?.play(), !1)),
@@ -15328,7 +15328,7 @@ var GM = "BannerBackground_video_accb9213",
       }, [f, u]),
       (0, Wr.jsxs)(Wr.Fragment, {
         children: [
-          (0, Wr.jsx)("div", { style: { backgroundImage: `url(${p})` }, className: XM }),
+          (0, Wr.jsx)("div", { style: { backgroundImage: `url(${_})` }, className: XM }),
           g &&
             (0, Wr.jsx)(
               x,
@@ -15355,23 +15355,23 @@ function iT({
   timerText: r,
   classNames: i,
 }) {
-  const o = e ? _a.type.cooldown : _a.type.accent,
+  const o = e ? pa.type.cooldown : pa.type.accent,
     l = s === xn.medium,
     c = s === xn.small,
     d = (0, dr.useMemo)(() => {
       if (t) {
-        if (a && c) return _a.format.superCompact;
-        if (l) return _a.format.compact;
+        if (a && c) return pa.format.superCompact;
+        if (l) return pa.format.compact;
       }
-      return c ? _a.format.compact : _a.format.default;
+      return c ? pa.format.compact : pa.format.default;
     }, [t, l, a, c]);
   return (0, Wr.jsxs)("div", {
     className: tt(nT, i?.wrapper),
     children: [
       s === xn.full && r && (0, Wr.jsx)("span", { className: rT, children: r }),
       (0, Wr.jsx)(
-        _a,
-        { classNames: { label: i?.label }, start: n, format: d, type: o, size: _a.size.x16x16 },
+        pa,
+        { classNames: { label: i?.label }, start: n, format: d, type: o, size: pa.size.x16x16 },
         n,
       ),
     ],
@@ -15437,8 +15437,8 @@ var oT = ({ show: e, extended: t = !1, children: a }) => {
   dT = "hangar_event_banners.",
   uT = `${dT}event.`,
   mT = `${dT}modeLabel`,
-  _T = ["intro", FM],
-  pT = { from: { x: 0, opacity: 1 }, to: { x: re(20), opacity: 0 } },
+  pT = ["intro", FM],
+  _T = { from: { x: 0, opacity: 1 }, to: { x: re(20), opacity: 0 } },
   hT = { from: { x: re(-20), opacity: 0 }, to: { x: 0, opacity: 1 }, delay: 200 };
 function fT({ name: e, state: t, introDescription: a, inProgressDescription: s }) {
   return "intro" === t && a.length > 0
@@ -15461,18 +15461,18 @@ function gT({
   hasRewards: d,
   isSmall: u,
   size: m,
-  showTimerBeforeEventEnd: _,
-  timerText: p,
+  showTimerBeforeEventEnd: p,
+  timerText: _,
 }) {
-  const [f, g] = (0, dr.useState)(a > 0 && a <= _),
+  const [f, g] = (0, dr.useState)(a > 0 && a <= p),
     [b, v] = (0, dr.useState)(a),
     x = m === xn.full,
     y = m === xn.medium,
     C = m === xn.small,
-    I = a - _,
+    I = a - p,
     w = fT({ name: e, state: t, introDescription: n, inProgressDescription: r }),
     j = "finished" === t && w.length > 0,
-    N = x && (!c || j) && !(_T.includes(t) && f),
+    N = x && (!c || j) && !(pT.includes(t) && f),
     k = Es(),
     { play: S } = st(),
     P = s || cT.readOrEmpty(`${uT}${e}.title`);
@@ -15481,13 +15481,13 @@ function gT({
       g(!1);
       const e = Math.min(I * aa, xt),
         t = window.setTimeout(() => {
-          (v(_), g(!0));
+          (v(p), g(!0));
         }, e);
       return () => window.clearTimeout(t);
     }
     (a > 0 && g(!0), v(a));
-  }, [I, a, _]);
-  const E = b > 0 && ((_T.includes(t) && f) || "inactive" === t),
+  }, [I, a, p]);
+  const E = b > 0 && ((pT.includes(t) && f) || "inactive" === t),
     A = "announce" === t && o > 0 && i > 0,
     M = E || A,
     T = Vt(M),
@@ -15500,8 +15500,8 @@ function gT({
     (0, dr.useEffect)(() => {
       k ||
         ((T === M && L === N) ||
-          (H.start(N ? hT : pT),
-          R.start(M ? hT : pT),
+          (H.start(N ? hT : _T),
+          R.start(M ? hT : _T),
           M && !c && (S(wP.umg_widget_event_timer), B({ id: e, animName: wA }))),
         c && c !== D && S(wP.umg_widget_event_inactive));
     }),
@@ -15531,14 +15531,14 @@ function gT({
                   children: [
                     (0, Wr.jsx)(oT, {
                       show: E,
-                      extended: Boolean(p),
+                      extended: Boolean(_),
                       children: (0, Wr.jsx)(iT, {
                         isAdaptive: u,
                         isCooldown: c,
                         isMode: l,
                         value: b,
                         size: m,
-                        timerText: p,
+                        timerText: _,
                         classNames: {
                           wrapper: (0, Hd.default)(
                             lT.timer,
@@ -15654,8 +15654,8 @@ function yT({
   eventEndDate: d,
   eventStartDate: u,
   position: m,
-  size: _,
-  isSmall: p,
+  size: p,
+  isSmall: _,
   hasRewards: h,
   onClick: f,
   nextSize: g,
@@ -15687,7 +15687,7 @@ function yT({
         }, [s, e, t]),
         { sizeTransition: $e([t || e], QM), contentStyles: a }
       );
-    })(_, g);
+    })(p, g);
   return (
     bT({ bannerState: r, id: e }),
     (0, Wr.jsxs)(FP, {
@@ -15739,7 +15739,7 @@ function yT({
                       isDisabled: C,
                       iconsPath: i,
                       videosPath: o,
-                      isSmall: p,
+                      isSmall: _,
                       isVideoWithBlending: x,
                       classNames: { dynamicVideo: vT.dynamicVideo },
                     },
@@ -15751,8 +15751,8 @@ function yT({
           }),
         }),
         (0, Wr.jsxs)($.div, {
-          style: { ...A, opacity: E.val.to([30, 50], [0, 1]) },
-          className: (0, Hd.default)(vT.container, vT[`container__${_}`]),
+          style: { ...A, opacity: E.val.to([30, 50], [0, 1], "clamp") },
+          className: (0, Hd.default)(vT.container, vT[`container__${p}`]),
           children: [
             (0, Wr.jsx)(gT, {
               name: e,
@@ -15766,8 +15766,8 @@ function yT({
               isMode: t,
               isDisabled: C,
               hasRewards: h,
-              isSmall: p,
-              size: _,
+              isSmall: _,
+              size: p,
               position: m,
               showTimerBeforeEventEnd: b,
               timerText: v,
@@ -15791,7 +15791,7 @@ function yT({
               }),
               (0, Wr.jsx)($.div, {
                 style: { opacity: A.opacity.to((e) => Math.floor(e)) },
-                children: (0, Wr.jsx)(JP, { id: e, size: _, className: vT.layer }),
+                children: (0, Wr.jsx)(JP, { id: e, size: p, className: vT.layer }),
               }),
             ],
           }),
@@ -15827,7 +15827,7 @@ var CT = fn(function () {
             const e = n.filter((e) => e.appearAnimationState === HM);
             return (d.current.push(...qM(n, e)), (c.current = n), UM(e));
           }),
-          _ = ya(async (e) => {
+          p = ya(async (e) => {
             if (i.current)
               if (void 0 !== e.data)
                 (await zM(
@@ -15852,7 +15852,7 @@ var CT = fn(function () {
                 d.current.length)
               ) {
                 const e = d.current[0];
-                await _(e);
+                await p(e);
               }
           });
         return (
@@ -15886,7 +15886,7 @@ var CT = fn(function () {
               d.current.length &&
               ((o.current = !0),
               a
-                .enqueue(async () => await _(d.current[0]))
+                .enqueue(async () => await p(d.current[0]))
                 .then(() => {
                   o.current = !1;
                 }));
@@ -16028,7 +16028,7 @@ function GT(e, t, a, s, n) {
       to: { currentProgress: r, deltaLeft: 0, deltaWidth: 0 },
       config: { duration: 1e3, easing: iP },
     })),
-    [_, p] = se(() => qT),
+    [p, _] = se(() => qT),
     [h, f] = se(() => FT),
     [g, b] = se(() => QT),
     [v, x] = Dt(s, () => ({
@@ -16037,7 +16037,7 @@ function GT(e, t, a, s, n) {
     })),
     y = ya(async (t) => {
       if (e > 0) {
-        (p.start({ opacity: 1 }), l(wP.umg_widget_quest_progress));
+        (_.start({ opacity: 1 }), l(wP.umg_widget_quest_progress));
         const a = t < i,
           s = z(a ? t : i, e);
         (await Promise.all(
@@ -16047,7 +16047,7 @@ function GT(e, t, a, s, n) {
             [a ? "onStart" : "onRest"]: () => o(t),
           }),
         ),
-          p.start({ opacity: 0 }));
+          _.start({ opacity: 0 }));
       }
     }),
     C = ya(async () => {
@@ -16068,7 +16068,7 @@ function GT(e, t, a, s, n) {
     {
       contentStyle: c,
       progressStyle: u,
-      deltaGlowStyle: _,
+      deltaGlowStyle: p,
       iconStyle: h,
       completedIconStyle: g,
       rewardStyles: v,
@@ -16159,8 +16159,8 @@ var KT = (e) =>
       missionType: d,
       bonuses: u,
       countdown: m,
-      position: _,
-      onClick: p,
+      position: p,
+      onClick: _,
       tooltipParams: f,
     },
     g,
@@ -16250,7 +16250,7 @@ var KT = (e) =>
     return (0, Wr.jsxs)(FP, {
       id: t,
       groupId: Cn.missions,
-      position: _,
+      position: p,
       ...k,
       onMouseEnter: (e) => {
         r || (v("mouse-enter"), k.onMouseEnter(e));
@@ -16262,7 +16262,7 @@ var KT = (e) =>
         y && XT.base__withTimer,
         XT[`base__${KT(a)}`],
       ),
-      onClick: p,
+      onClick: _,
       children: [
         (0, Wr.jsx)($.div, { style: { opacity: T.opacity }, className: XT.completeBg }),
         (0, Wr.jsxs)($.div, {
@@ -16339,7 +16339,7 @@ var KT = (e) =>
               (0, Wr.jsx)("div", {
                 className: XT.countdown,
                 children: (0, Wr.jsx)(
-                  _a,
+                  pa,
                   { start: m, format: b ? Ps.superCompact : Ps.default, size: La.x24x24 },
                   m,
                 ),
@@ -16362,10 +16362,10 @@ function uL() {
   return { x: re(-20), opacity: 0 };
 }
 var mL = k.resolve("aliases"),
-  _L = k.resolve("views"),
-  pL = k.resolve("strings"),
+  pL = k.resolve("views"),
+  _L = k.resolve("strings"),
   hL = mL.read((e) => e.user_missions.hangarWidget.Quests("resId")),
-  fL = _L.read((e) => e.mono.user_missions.tooltips.all_quests_done_tooltip("resId")),
+  fL = pL.read((e) => e.mono.user_missions.tooltips.all_quests_done_tooltip("resId")),
   gL = (0, dr.forwardRef)(function (
     { id: e, areAllQuestsDone: t = !1, onClick: a, position: s, tooltipResId: n },
     r,
@@ -16426,8 +16426,8 @@ var mL = k.resolve("aliases"),
                 children: (0, Wr.jsx)("div", {
                   className: XT.descriptionText,
                   children: l
-                    ? pL.read("user_missions.quests.daily_quests.completed")
-                    : pL.read("user_missions.quests.daily_quests.all_completed"),
+                    ? _L.read("user_missions.quests.daily_quests.completed")
+                    : _L.read("user_missions.quests.daily_quests.all_completed"),
                 }),
               }),
             }),
@@ -16468,7 +16468,7 @@ function yL({
     d = [],
     u = [],
     m = new Set(),
-    _ = (e, t) => {
+    p = (e, t) => {
       e && l.push({ animationHandler: t });
     };
   e.forEach((e) => {
@@ -16479,16 +16479,16 @@ function yL({
         ? d.push(e)
         : e.isCompleted || (t(e) ? u.push(e.animationId) : c.push(e)));
   });
-  const p = xL(s, o, jL),
-    h = void 0 !== p;
+  const _ = xL(s, o, jL),
+    h = void 0 !== _;
   if (r)
     for (const [g] of r)
       if (!m.has(g)) {
-        _(0 === d.length && 0 === u.length, CL);
+        p(0 === d.length && 0 === u.length, CL);
         break;
       }
-  (_(!i && a.isVisible("allQuestsCompleted"), IL),
-    _(d.length > 0, async (e) => {
+  (p(!i && a.isVisible("allQuestsCompleted"), IL),
+    p(d.length > 0, async (e) => {
       await (async function ({ api: e, play: t }, a) {
         (a.forEach((t, s) => {
           e.updateCard(t.animationId, { position: 10 + s - a.length });
@@ -16497,7 +16497,7 @@ function yL({
           await e.applyLayout(!1));
       })(e, d);
     }),
-    _(d.length > 0, async (e) => {
+    p(d.length > 0, async (e) => {
       await (async function (e, t, a) {
         const { api: s, play: n } = e,
           r = s.findMaxVisibleRowsInGroup(Cn.missions),
@@ -16509,14 +16509,14 @@ function yL({
         a || (await s.applyLayout(!1));
       })(e, d, u.length > 0 || h);
     }),
-    _(u.length > 0, async (t) => {
+    p(u.length > 0, async (t) => {
       await (async function ({ api: e, play: t }, a, s) {
         a.some((t) => e.isDisplaying(t, !1)) && t(wP.umg_widget_quest_backlog);
         (s.forEach(({ animationId: t }, a) => e.updateCard(t, { position: 10 + a })),
           await e.appear(a, yn.slideUpIn));
       })(t, u, e);
     }),
-    _(c.length > 0, async (e) => {
+    p(c.length > 0, async (e) => {
       await (async function ({ questCardRefs: e }, t) {
         await Promise.all(
           t.map(async (t) => {
@@ -16526,7 +16526,7 @@ function yL({
       })(e, c);
     }));
   const f = xL(n, i, NL);
-  return (_(h, p), _(void 0 !== f, f), l);
+  return (p(h, _), p(void 0 !== f, f), l);
 }
 async function CL({ api: e }) {
   await e.applyLayout(!1);
@@ -16577,8 +16577,8 @@ function kL() {
     d = (0, dr.useRef)(!1),
     u = (0, dr.useRef)(!1),
     m = Es(),
-    { play: _ } = st(),
-    p = (0, dr.useRef)(!1),
+    { play: p } = st(),
+    _ = (0, dr.useRef)(!1),
     h = (0, dr.useRef)([]),
     [f, g] = (0, dr.useState)(() => {
       const {
@@ -16642,7 +16642,7 @@ function kL() {
           questCardRefs: s.current,
           allDailyCompletedCard: o.current,
           allCompletedCard: l.current,
-          play: _,
+          play: p,
         }),
         h.current.shift(),
         h.current.length)
@@ -16695,14 +16695,14 @@ function kL() {
       u.current = !0;
     }, [f]),
     (0, dr.useEffect)(() => {
-      !p.current &&
+      !_.current &&
         u.current &&
         h.current.length &&
-        ((p.current = !0),
+        ((_.current = !0),
         a
           .enqueue(async () => await x(h.current[0]))
           .then(() => {
-            p.current = !1;
+            _.current = !1;
           }));
     }),
     { questData: f, questCardRefs: s, allDailyCompletedCardRef: o, allCompletedCardRef: l }
@@ -16807,7 +16807,7 @@ var [AL, ML] = Ht("EntryPointModelProvider")(
   qL = "Progress_timerContainer_7cce50a5",
   FL = "Progress_timer_8d09b3ea",
   QL = "Progress_count_4a424b58",
-  ZL = { ...pt, delta: { delay: 2e3, duration: 500 }, line: { delay: 2e3, duration: 500 } },
+  ZL = { ..._t, delta: { delay: 2e3, duration: 500 }, line: { delay: 2e3, duration: 500 } },
   GL = fn(({ className: e }) => {
     const t = k.resolve("intl"),
       { model: a, controls: s } = ML(),
@@ -16953,8 +16953,8 @@ function cD({ className: e }) {
 var dD = "EntryPoint_hoverBg_3e8223ec",
   uD = "EntryPoint_background_335b352",
   mD = "EntryPoint_ad534346",
-  _D = "EntryPoint_base__disabled_25e6c411",
-  pD = "EntryPoint_glow_97ca5fd0",
+  pD = "EntryPoint_base__disabled_25e6c411",
+  _D = "EntryPoint_glow_97ca5fd0",
   hD = "EntryPoint_emblem_ea36e29d",
   fD = "EntryPoint_content_98cb8b3e",
   gD = k.resolve("aliases"),
@@ -16988,7 +16988,7 @@ var dD = "EntryPoint_hoverBg_3e8223ec",
       position: 0,
       id: yD,
       groupId: HP,
-      className: tt(mD, a === Sn.SeasonEnd && _D),
+      className: tt(mD, a === Sn.SeasonEnd && pD),
       ref: l,
       onClick: () => {
         (o("click"), t.openMeta());
@@ -17002,7 +17002,7 @@ var dD = "EntryPoint_hoverBg_3e8223ec",
       children: [
         (0, Wr.jsx)("div", { className: uD }),
         (0, Wr.jsx)("div", { className: dD }),
-        (0, Wr.jsx)("div", { className: pD }),
+        (0, Wr.jsx)("div", { className: _D }),
         (0, Wr.jsx)("div", {
           className: fD,
           children: d((e, t) =>
@@ -17165,7 +17165,7 @@ function OD() {
       const e = n.filter(MD);
       return ((i.current = n), d.current.push(...TD({ data: e, state: r })), e);
     }),
-    _ = ya(async (e) => {
+    p = ya(async (e) => {
       const s = new Set();
       (u.forEach(({ id: e }) => {
         (a.updateCard(e, { visible: !1 }), s.add(e));
@@ -17178,15 +17178,15 @@ function OD() {
         t.markAsViewed(),
         m(e));
     }),
-    p = ya(async (e) => {
-      if (void 0 !== e.data) (await _(e.data), d.current.shift());
+    _ = ya(async (e) => {
+      if (void 0 !== e.data) (await p(e.data), d.current.shift());
       else if (
         (await e?.animationHandler?.({ api: a, questCardRefs: s.current, play: l }),
         d.current.shift(),
         d.current.length)
       ) {
         const e = d.current[0];
-        await p(e);
+        await _(e);
       }
     });
   return (
@@ -17229,7 +17229,7 @@ function OD() {
         (d.current.length &&
           ((c.current = !0),
           a
-            .enqueue(async () => await p(d.current[0]))
+            .enqueue(async () => await _(d.current[0]))
             .then(() => {
               c.current = !1;
             })));
@@ -17385,8 +17385,8 @@ var RD = "SelectableReward_7f1c236d",
     },
     m,
   ) {
-    const _ = JS(),
-      { play: p } = st(),
+    const p = JS(),
+      { play: _ } = st(),
       f = t > 0,
       g = `userMissions.missionIcons.c_32.${n}_silver`,
       { containerRef: b, tooltipProps: v } = YS({
@@ -17410,12 +17410,12 @@ var RD = "SelectableReward_7f1c236d",
       position: l,
       ...v,
       onMouseEnter: () => {
-        (p("mouse-enter"), v.onMouseEnter());
+        (_("mouse-enter"), v.onMouseEnter());
       },
       ref: Ka([b, k]),
       className: tt($D.base, $D[`base__${KT(t)}`]),
       onClick: () => {
-        (p("click"), u());
+        (_("click"), u());
       },
       children: [
         (0, Wr.jsx)("div", { className: $D.background }),
@@ -17495,11 +17495,11 @@ var RD = "SelectableReward_7f1c236d",
               (0, Wr.jsx)("div", {
                 className: $D.countdown,
                 children: (0, Wr.jsx)(
-                  _a,
+                  pa,
                   {
                     start: o,
-                    format: _ ? Ps.superCompact : Ps.default,
-                    size: _ ? La.x16x16 : La.x24x24,
+                    format: p ? Ps.superCompact : Ps.default,
+                    size: p ? La.x16x16 : La.x24x24,
                   },
                   o,
                 ),
@@ -17680,8 +17680,8 @@ var uB = "HangarWidget_3b2c10a",
       ],
     });
   }),
-  _B = { rootId: k.resolve("aliases").read((e) => e.comp7.shared.UserMissions("resId")) },
-  pB = (0, dr.memo)(function ({ className: e }) {
+  pB = { rootId: k.resolve("aliases").read((e) => e.comp7.shared.UserMissions("resId")) },
+  _B = (0, dr.memo)(function ({ className: e }) {
     return (0, Wr.jsx)(ra, {
       soundsOverrides: jP,
       children: (0, Wr.jsx)(o, {
@@ -17690,9 +17690,9 @@ var uB = "HangarWidget_3b2c10a",
             groups: WP,
             maxVisibleRowsAmount: JS() ? 4 : 6,
             children: (0, Wr.jsx)(CP, {
-              options: _B,
+              options: pB,
               children: (0, Wr.jsx)(jD, {
-                options: _B,
+                options: pB,
                 children: (0, Wr.jsx)(mB, { className: e }),
               }),
             }),
@@ -17852,19 +17852,19 @@ function $B({
       ),
     ),
     m = ke("techtreeDiscount"),
-    _ = n && "techtree" === e ? m : u;
-  const p = o ?? `${l}.battleTypes.c_64x64.${s}`;
+    p = n && "techtree" === e ? m : u;
+  const _ = o ?? `${l}.battleTypes.c_64x64.${s}`;
   return (0, Wr.jsx)("div", {
-    ..._,
+    ...p,
     className: tt(DB.base, DB[`base__${t}State`], DB[`base__${e}Name`]),
     "data-test-id": e,
     onMouseEnter: function (e) {
-      (_.onMouseEnter(e),
+      (p.onMouseEnter(e),
         "disabled" !== t &&
           c.play("mouse-enter", { target: "main-menu-widget:menu-item", original: e }));
     },
     onClick: function (a) {
-      (_.onClick(),
+      (p.onClick(),
         "disabled" !== t &&
           (i(e), c.play("click", { target: "main-menu-widget:menu-item", original: a })));
     },
@@ -17880,7 +17880,7 @@ function $B({
                   a && (0, Wr.jsx)("div", { className: DB.modeName, children: OB.toUpperCase(a) }),
                   (0, Wr.jsx)("div", {
                     className: DB.modeIcon,
-                    style: { backgroundImage: `url(${p})` },
+                    style: { backgroundImage: `url(${_})` },
                   }),
                 ],
               }),
@@ -18005,7 +18005,7 @@ var GB = "VehicleInfoWidget_b24b193a",
           }),
           (0, Wr.jsx)(Ve, {
             classNames: { base: eO, icon: tO },
-            type: t.elite ? _n.eliteXp : _n.tankXP,
+            type: t.elite ? pn.eliteXp : pn.tankXP,
             reverse: !0,
             size: Ye.extraSmall,
             children: t.xp,
@@ -18033,11 +18033,11 @@ var GB = "VehicleInfoWidget_b24b193a",
   dO = "Message_button_bedb09b4",
   uO = "Message_buttonContent_9a381f0f",
   mO = "Message_infoIcon_b6c31c50",
-  _O = (e, t) =>
+  pO = (e, t) =>
     e === Sn.Preannounce
       ? `${R.strings.comp7_ext.alertMessage.preannounce.$dyn(t)}`
       : `${R.strings.comp7_ext.alertMessage.$dyn(e)}`,
-  pO = (e) =>
+  _O = (e) =>
     e === Sn.NoVehicles
       ? R.strings.comp7_ext.alertMessage.button.moreInfo()
       : e === Sn.CeasefireAvailable
@@ -18069,7 +18069,7 @@ var GB = "VehicleInfoWidget_b24b193a",
                 (0, Wr.jsx)("div", { className: iO }),
                 (0, Wr.jsx)("div", { className: oO }),
                 (0, Wr.jsx)(Z, {
-                  text: _O(s, r),
+                  text: pO(s, r),
                   binding: {
                     expiryTime: (0, Wr.jsx)(M, {
                       duration: n,
@@ -18082,7 +18082,7 @@ var GB = "VehicleInfoWidget_b24b193a",
                       size: "small",
                       classNames: { base: dO, content: tt(uO) },
                       onClick: t.click,
-                      children: pO(s),
+                      children: _O(s),
                     }),
                     info: (0, Wr.jsx)("div", { className: mO, ...o }),
                     levels: An(e.levels.get(), R.strings.comp7_ext.listSeparator()),
@@ -18155,7 +18155,7 @@ var CO = "HangarScreen_261a5d2",
               ],
             }),
             (0, Wr.jsx)(QB, { className: PO, options: TO }),
-            (0, Wr.jsx)(u, { children: (0, Wr.jsx)(pB, { className: EO }) }),
+            (0, Wr.jsx)(u, { children: (0, Wr.jsx)(_B, { className: EO }) }),
           ],
         }),
       ],
@@ -18190,7 +18190,7 @@ var qO = "DealPanel_leftBlock_e9fb0b4a",
   JO = "DealPanel_button_d186abe4",
   eR = "DealPanel_buttonContent_25d6c73c";
 function tR(e, t) {
-  return t === _n.gold ? ot.formatNumber("gold", e) : ot.formatNumber("integral", e);
+  return t === pn.gold ? ot.formatNumber("gold", e) : ot.formatNumber("integral", e);
 }
 var aR = (0, dr.memo)(function ({ type: e, price: t }) {
     const a = Me({ value: Ye.small }, { large: { value: Ye.medium } });
@@ -18232,7 +18232,7 @@ var dR = { [LC]: oR, [DC]: iR, [BC]: rR },
       { model: s, controls: n } = kI(),
       { model: r, controls: i } = BI(),
       { model: o, controls: l } = TI(),
-      { model: c, controls: d } = yp(),
+      { model: c, controls: d } = y_(),
       { controls: u, model: m } = (() => {
         switch (e) {
           case TC:
@@ -18257,32 +18257,32 @@ var dR = { [LC]: oR, [DC]: iR, [BC]: rR },
             );
         }
       })(),
-      _ = ye({ body: sR.readOrEmpty("tank_setup.dealPanel.tooltip.notEnough") }),
-      p = dR[e],
+      p = ye({ body: sR.readOrEmpty("tank_setup.dealPanel.tooltip.notEnough") }),
+      _ = dR[e],
       h = ye(
         (0, dr.useMemo)(
           () =>
-            p === lR
+            _ === lR
               ? {
-                  header: sR.readOrEmpty(`tank_setup.tooltip.autoRenewal.header.${p}`),
-                  body: sR.readOrEmpty(`tank_setup.tooltip.autoRenewal.body.${p}`),
+                  header: sR.readOrEmpty(`tank_setup.tooltip.autoRenewal.header.${_}`),
+                  body: sR.readOrEmpty(`tank_setup.tooltip.autoRenewal.body.${_}`),
                 }
-              : p && p !== nR
+              : _ && _ !== nR
                 ? {
                     header: sR.readOrEmpty("tank_setup.tooltip.autoRenewal.header.general"),
-                    body: sR.readOrEmpty(`tank_setup.tooltip.autoRenewal.body.${p}`),
+                    body: sR.readOrEmpty(`tank_setup.tooltip.autoRenewal.body.${_}`),
                   }
                 : {
                     header: sR.readOrEmpty("tank_setup.tooltip.autoRenewal.header.general"),
                     body: void 0,
                   },
-          [p],
+          [_],
         ),
       ),
       f = m ? m.computes.dealData() : null,
       g = !!m && (f.canConfirm || f.prices.length > 0),
       b = Vt(g),
-      v = void 0 !== p,
+      v = void 0 !== _,
       x = st();
     return (
       (0, dr.useEffect)(() => {
@@ -18295,7 +18295,7 @@ var dR = { [LC]: oR, [DC]: iR, [BC]: rR },
             children: [
               (0, Wr.jsx)(Va, {
                 ...(v && h),
-                className: tt(QO, p && ZO),
+                className: tt(QO, _ && ZO),
                 classNames: { label: GO },
                 checked: v && f.autoRenewalEnabled,
                 size: a.value,
@@ -18313,7 +18313,7 @@ var dR = { [LC]: oR, [DC]: iR, [BC]: rR },
                   (0, Wr.jsxs)($O, {
                     children: [
                       (0, Wr.jsx)("div", {
-                        ...(f.disabled && _),
+                        ...(f.disabled && p),
                         className: YO,
                         children: (0, Wr.jsx)(It, {
                           className: JO,
@@ -18350,8 +18350,8 @@ var dR = { [LC]: oR, [DC]: iR, [BC]: rR },
     );
   }),
   mR = "Counter_20fd03c5",
-  _R = "Counter_current_2e9b96d1",
-  pR = "Counter_total_7d9a1992";
+  pR = "Counter_current_2e9b96d1",
+  _R = "Counter_total_7d9a1992";
 function hR({ current: e, total: t, className: a }) {
   const s = k.resolve("intl");
   return (0, Wr.jsx)($a, {
@@ -18360,8 +18360,8 @@ function hR({ current: e, total: t, className: a }) {
     upgradeLegacy: !0,
     split: !0,
     params: {
-      current: (0, Wr.jsx)("span", { className: _R, children: s.formatNumber("integral", e) }),
-      total: (0, Wr.jsx)("span", { className: pR, children: s.formatNumber("integral", t) }),
+      current: (0, Wr.jsx)("span", { className: pR, children: s.formatNumber("integral", e) }),
+      total: (0, Wr.jsx)("span", { className: _R, children: s.formatNumber("integral", t) }),
     },
   });
 }
@@ -18440,11 +18440,11 @@ function LR({
     c = n ? SR.readOrEmpty(`tank_setup.tooltips.shellMechanics.${t}.${a}Label`) : "",
     d = (function (e, t, a) {
       const s = `loadout.shell_mechanics.${e}.properties`;
-      return t && a === dp.GOLD ? `${s}.special` : s;
+      return t && a === d_.GOLD ? `${s}.special` : s;
     })(t, i, o),
     u = n ? "" : PR.readOrEmpty(`${d}.${l}.${s || a}`),
     m = ye({ body: SR.readOrEmpty(`tank_setup.tooltips.shellMechanics.${t}.${a}`) }),
-    _ = Oa(
+    p = Oa(
       "image",
       (0, dr.useMemo)(
         () => ({
@@ -18460,7 +18460,7 @@ function LR({
       ),
     );
   return (0, Wr.jsx)("div", {
-    ...(r && s ? _ : m),
+    ...(r && s ? p : m),
     className: tt(NR, n && kR, e),
     style: n ? void 0 : { backgroundImage: `url(${u})` },
     children: n && c,
@@ -18584,7 +18584,7 @@ var ZR = {
   GR = k.resolve("strings"),
   KR = { shellCalibration: "slash", replaceableStacks: "dash" };
 function XR({ item: e, columnDefsLength: t, intCD: a, rangeColumnState: s }) {
-  const n = bp.find((t) => e.values.some((e) => e.mechanic === t)),
+  const n = b_.find((t) => e.values.some((e) => e.mechanic === t)),
     r = (n && KR[n]) || "slash",
     i = n
       ? (function (e) {
@@ -18658,7 +18658,7 @@ var JR = fn(function ({ properties: e, intCD: t }) {
       n = (0, dr.useRef)(null),
       { screenHeightRem: r } = xe(),
       i = Me({ margin: 300 }, { large: { margin: 400 } }),
-      { model: o } = yp(),
+      { model: o } = y_(),
       l = o.computes.properties.maxCount(),
       c = e.columnDefs.find(({ withRangeValue: e, state: t }) => e && t === jR.On)?.state;
     return (
@@ -18741,8 +18741,8 @@ var JR = fn(function ({ properties: e, intCD: t }) {
   dV = "Purchase_sign__equals_7a1985a2",
   uV = "Purchase_discountWrapper_6bf4ebbd",
   mV = "Purchase_discountWrapper__withoutDiscount_f38adfdd",
-  _V = "Purchase_icon_76ffe763",
-  pV = "Purchase_icon__currency_d2625764",
+  pV = "Purchase_icon_76ffe763",
+  _V = "Purchase_icon__currency_d2625764",
   hV = "Purchase_icon__withDiscount_2c2820e6",
   fV = k.resolve("strings"),
   gV = fn(({ shell: e }) => {
@@ -18785,11 +18785,11 @@ var JR = fn(function ({ properties: e, intCD: t }) {
                       type: J.currency,
                       enabled: i,
                       size: o.value,
-                      classNames: { base: tt(uV, !i && mV), discount: tt(_V, i && hV) },
+                      classNames: { base: tt(uV, !i && mV), discount: tt(pV, i && hV) },
                       children: (0, Wr.jsx)(Ve, {
                         reverse: !0,
                         size: Ye.small,
-                        classNames: { base: iV, icon: tt(_V, pV) },
+                        classNames: { base: iV, icon: tt(pV, _V) },
                         type: e.currency,
                         enough: e.enough,
                         children: e.value,
@@ -18811,7 +18811,7 @@ var JR = fn(function ({ properties: e, intCD: t }) {
                     {
                       reverse: !0,
                       size: Ye.small,
-                      classNames: { base: iV, icon: tt(_V, pV) },
+                      classNames: { base: iV, icon: tt(pV, _V) },
                       type: e.currency,
                       enough: e.enough,
                       children: e.value,
@@ -18822,8 +18822,8 @@ var JR = fn(function ({ properties: e, intCD: t }) {
               : (0, Wr.jsx)(Ve, {
                   reverse: !0,
                   size: Ye.small,
-                  classNames: { base: tt(iV, oV), icon: tt(_V, pV) },
-                  type: _n.credits,
+                  classNames: { base: tt(iV, oV), icon: tt(pV, _V) },
+                  type: pn.credits,
                   children: 0,
                 }),
           ],
@@ -18883,7 +18883,7 @@ var jV = "Shell_fullArea_7aaeeab0",
   WV = "large",
   UV = ue("Shell", kV),
   qV = fn(({ value: e, index: t }) => {
-    const { model: a, controls: s } = yp(),
+    const { model: a, controls: s } = y_(),
       n = a.ammoMaxSize.get() - a.installedCount.get() + e.count,
       r = zV.toUpperCase(HV.readOrEmpty(`item_types.shell.kinds.${e.kind}`)),
       o = ke(
@@ -18900,8 +18900,8 @@ var jV = "Shell_fullArea_7aaeeab0",
             installedSlotId: t,
             itemInstalledSetupIdx: e.itemInstalledSetupIndex,
             itemInstalledSetupSlotIdx: t,
-            isMounted: e.mountedState !== mp,
-            isMountedMoreThanOne: e.mountedState === pp,
+            isMounted: e.mountedState !== m_,
+            isMountedMoreThanOne: e.mountedState === __,
             emitterUID: window.subViews.get(RV.read((e) => e.hangar.shared.Shells("resId"))).uid,
           }),
           [t, e.intCD, e.itemInstalledSetupIndex, e.mountedState],
@@ -18926,7 +18926,7 @@ var jV = "Shell_fullArea_7aaeeab0",
           ],
         }),
         e.mainMechanic &&
-          !vp.includes(e.mainMechanic.name) &&
+          !v_.includes(e.mainMechanic.name) &&
           (0, Wr.jsx)(wV, { mechanic: e.mainMechanic, className: OV }),
         (0, Wr.jsxs)(Ha, {
           soundTarget: "loadout:shells_setup:screen",
@@ -18966,7 +18966,7 @@ var jV = "Shell_fullArea_7aaeeab0",
     leftID: r,
   }) {
     const [i, o] = (0, dr.useState)(!1),
-      { model: l } = yp(),
+      { model: l } = y_(),
       c = l.computes.shellByIntCD(t),
       d = Vt(c?.intCD),
       u = r === e;
@@ -19010,7 +19010,7 @@ function eH(e, t) {
   return void 0 !== a ? e.indexOf(a) : -1;
 }
 var tH = fn(function () {
-    const { model: e, controls: t } = yp(),
+    const { model: e, controls: t } = y_(),
       a = e.computes.shellIDs(),
       s = Vt(a),
       [n, r] = (0, dr.useState)(!1),
@@ -19021,7 +19021,7 @@ var tH = fn(function () {
     (0, dr.useEffect)(() => {
       s && a !== s && s[0] && a.includes(s[0]) && (o(eH(a, s)), r(!0));
     }, [a, s]);
-    const c = pa(() => de(), [], 150);
+    const c = _a(() => de(), [], 150);
     function d() {
       r(!1);
     }
@@ -19091,8 +19091,8 @@ var cH = "Action_ab2a2b2e",
   dH = "Action_base__disabled_b9b41a41",
   uH = "Action_button_4133ceee",
   mH = "Action_icon_f3030341",
-  _H = k.resolve("images"),
-  pH = k.resolve("strings"),
+  pH = k.resolve("images"),
+  _H = k.resolve("strings"),
   hH = ["cancel", "undo"],
   fH = (e, t) => (2 === t ? `${e}_last_modernized` : `${e}_modernized`),
   gH = (0, dr.forwardRef)(function (
@@ -19112,9 +19112,9 @@ var cH = "Action_ab2a2b2e",
   ) {
     const u = a ? fH(e, s) : e,
       m = i && "cancel" !== e,
-      _ = (0, dr.useMemo)(
+      p = (0, dr.useMemo)(
         () => ({
-          backgroundImage: `url(${t || _H.readOr(`loadout.actions.${u}`, () => _H.readOrEmpty(`tanksetup.actions.${u}`))})`,
+          backgroundImage: `url(${t || pH.readOr(`loadout.actions.${u}`, () => pH.readOrEmpty(`tanksetup.actions.${u}`))})`,
         }),
         [u, t],
       );
@@ -19124,10 +19124,10 @@ var cH = "Action_ab2a2b2e",
           if (m) return { body: r };
           const t = ((e, t, a, s) => (a ? "demount_plus" : s ? fH(e, t) : e))(e, s, n, a);
           return {
-            header: pH.readOrEmpty(`tank_setup.tooltips.action.title.${t}`),
+            header: _H.readOrEmpty(`tank_setup.tooltips.action.title.${t}`),
             body: hH.includes(t)
               ? void 0
-              : pH.readOrEmpty(`tank_setup.tooltips.action.description.${o || t}`),
+              : _H.readOrEmpty(`tank_setup.tooltips.action.description.${o || t}`),
           };
         }, [e, m, r, n, a, s, o]),
       ),
@@ -19142,7 +19142,7 @@ var cH = "Action_ab2a2b2e",
         onClick: function (t) {
           (t.stopPropagation(), m || c(e));
         },
-        children: (0, Wr.jsx)("div", { className: mH, style: _ }),
+        children: (0, Wr.jsx)("div", { className: mH, style: p }),
       }),
     });
   }),
@@ -19190,19 +19190,19 @@ function xH({ availableActions: e, buyMoreDisabled: t, onActionClick: a, classNa
 }
 function yH(e) {
   switch (e) {
-    case U_:
+    case Up:
       return ca.directiveBooster;
-    case W_:
+    case Wp:
       return ca.directiveSubstitute;
-    case F_:
+    case Fp:
       return ca.builtInEquipment;
-    case q_:
+    case qp:
       return ca.improved;
-    case Q_:
+    case Qp:
       return ca.experimental;
-    case H_:
-    case z_:
-    case $_:
+    case Hp:
+    case zp:
+    case $p:
       return ca.trophy;
     default:
       return ca.none;
@@ -19278,7 +19278,7 @@ var SH = "Storage_icon_f8835a96",
   EH = "Storage_value_edb11ec6";
 function AH({ itemsInStorage: e, valueFirst: t }) {
   return (0, Wr.jsx)(Ve, {
-    type: _n.depot,
+    type: pn.depot,
     reverse: t,
     size: Ye.small,
     enough: Boolean(e),
@@ -19338,7 +19338,7 @@ var LH = "LoadoutItem_49fa5e5c",
   WH = "LoadoutItem_actions_bfa3b2fd",
   UH = "LoadoutItem_text_b7eb40cc",
   qH = "LoadoutItem_text__short_192105ec",
-  FH = [ap, ep, tp, J_],
+  FH = [a_, e_, t_, Jp],
   QH = ue("ConsumablesItem", LH),
   ZH = { colorTag: "#64ba21", whiteSpanish: "rgba(var(--color-general-primary-rgb), 0.9)" },
   GH = function ({ intCD: e, selected: t, item: a, controls: s }) {
@@ -19352,8 +19352,8 @@ var LH = "LoadoutItem_49fa5e5c",
         installedSlotId: d,
         disabled: u,
         mounted: m,
-        itemsInStorage: _,
-        mountedInOtherSetup: p,
+        itemsInStorage: p,
+        mountedInOtherSetup: _,
         price: h,
       } = a,
       f = d > -1,
@@ -19361,8 +19361,8 @@ var LH = "LoadoutItem_49fa5e5c",
         const e = new Set();
         return u || !f
           ? e
-          : (t || e.add(ap), l || (e.add(sp), (_ > 0 || m) && !p ? e.add(tp) : e.add(ep)), e);
-      }, [u, f, t, l, _, m, p]),
+          : (t || e.add(a_), l || (e.add(s_), (p > 0 || m) && !_ ? e.add(t_) : e.add(e_)), e);
+      }, [u, f, t, l, p, m, _]),
       b = (0, dr.useCallback)(
         (t) => {
           s.actionSlot({ actionType: t, intCD: e, currentSlotId: d });
@@ -19394,8 +19394,8 @@ var LH = "LoadoutItem_49fa5e5c",
           }),
           (0, Wr.jsx)(TH, {
             show: 0 === g.size,
-            itemsInStorage: _,
-            mounted: m || p,
+            itemsInStorage: p,
+            mounted: m || _,
             price: h,
             className: $H,
           }),
@@ -19544,20 +19544,20 @@ function mz({ effect: e, special: t, bonuses: a }) {
     ],
   });
 }
-var _z = "Specializations_c4673376",
-  pz = "Specializations_item_64ba5e4a",
+var pz = "Specializations_c4673376",
+  _z = "Specializations_item_64ba5e4a",
   hz = "Specializations_specializationType_b4c7a75d",
   fz = "Specializations_inactiveIcon_45a44cf7",
   gz = ue("Specializations");
 function bz({ specializations: e, className: t }) {
   return (0, Wr.jsx)(gz, {
-    className: tt(_z, t),
+    className: tt(pz, t),
     children: v(e, ({ name: e, correct: t }, a) =>
       (0, Wr.jsx)(
         "div",
         {
-          className: pz,
-          children: (0, Wr.jsx)(Gp, {
+          className: _z,
+          children: (0, Wr.jsx)(G_, {
             specialization: e,
             active: t,
             classNames: { base: hz, inactiveIcon: t ? void 0 : fz },
@@ -19590,8 +19590,8 @@ var xz = ue("EquipmentsItem", LH),
         bonuses: d,
         trophy: u,
         overlayType: m,
-        modernized: _,
-        installedSlotId: p,
+        modernized: p,
+        installedSlotId: _,
         disabled: h,
         mounted: f,
         mountedMoreThanOne: g,
@@ -19603,8 +19603,8 @@ var xz = ue("EquipmentsItem", LH),
         destroyTooltipBodyPath: I,
         price: w,
       } = a,
-      j = p > -1,
-      N = pn(),
+      j = _ > -1,
+      N = _n(),
       k = h && "similar_device_already_installed" === C,
       { availableActions: S } = (0, dr.useMemo)(() => {
         const e = new Set();
@@ -19612,7 +19612,7 @@ var xz = ue("EquipmentsItem", LH),
         return (
           j &&
             !h &&
-            (t || e.add(ap),
+            (t || e.add(a_),
             f
               ? (((a = g), a ? ["demount_from_setup", "demount_from_setups"] : ["demount"]).forEach(
                   (t) => {
@@ -19620,21 +19620,21 @@ var xz = ue("EquipmentsItem", LH),
                   },
                 ),
                 e.add("destroy"))
-              : e.add(((e, t, a) => ((e > 0 || t) && !a ? tp : ep))(b, f, v))),
+              : e.add(((e, t, a) => ((e > 0 || t) && !a ? t_ : e_))(b, f, v))),
           x && !h && e.add("upgrade"),
           { availableActions: e }
         );
       }, [j, h, x, t, f, g, b, v]),
       P = (0, dr.useCallback)(
         (t) => {
-          s.actionSlot({ actionType: t, intCD: e, currentSlotId: p });
+          s.actionSlot({ actionType: t, intCD: e, currentSlotId: _ });
         },
-        [s, e, p],
+        [s, e, _],
       ),
       E = (0, dr.useCallback)(() => {
         if (h) return;
         const e = S.values().next().value;
-        P(void 0 !== e && "upgrade" !== e ? e : J_);
+        P(void 0 !== e && "upgrade" !== e ? e : Jp);
       }, [S, P, h]),
       A = S.values().next().value;
     return (0, Wr.jsx)(xz, {
@@ -19661,13 +19661,13 @@ var xz = ue("EquipmentsItem", LH),
             mounted: f || v,
             itemsInStorage: b,
             price: w,
-            possibleZeroCount: u || _ || 0 === w.price.length,
+            possibleZeroCount: u || p || 0 === w.price.length,
             className: $H,
             show: 0 === S.size || ("upgrade" === A && !N.hover && !N.selected && !j),
           }),
           (0, Wr.jsx)(YH, {
             className: WH,
-            modernized: _,
+            modernized: p,
             level: l,
             onActionClick: P,
             availableActions: Array.from(S),
@@ -19702,14 +19702,14 @@ var xz = ue("EquipmentsItem", LH),
         disabled: d,
         mounted: u,
         itemsInStorage: m,
-        mountedInOtherSetup: _,
-        price: p,
+        mountedInOtherSetup: p,
+        price: _,
       } = t,
       h = c > -1,
       f = (0, dr.useMemo)(() => {
         const e = new Set();
-        return (d || !h || (o && e.add(sp), (m > 0 || u) && !_ ? e.add(tp) : e.add(ep)), e);
-      }, [d, h, o, m, u, _]),
+        return (d || !h || (o && e.add(s_), (m > 0 || u) && !p ? e.add(t_) : e.add(e_)), e);
+      }, [d, h, o, m, u, p]),
       g = (0, dr.useCallback)(
         (t) => {
           a.actionSlot({ actionType: t, intCD: e, currentSlotId: c });
@@ -19717,7 +19717,7 @@ var xz = ue("EquipmentsItem", LH),
         [a, e, c],
       ),
       b = (0, dr.useCallback)(() => {
-        d || (f.has("undo") ? g(ep) : f.has("cancel") ? g(tp) : g(J_));
+        d || (f.has("undo") ? g(e_) : f.has("cancel") ? g(t_) : g(Jp));
       }, [f, g, d]),
       [v, x] = CH(i, jz);
     return (0, Wr.jsx)(Iz, {
@@ -19743,9 +19743,9 @@ var xz = ue("EquipmentsItem", LH),
           (0, Wr.jsx)(TH, {
             show: 0 === f.size,
             itemsInStorage: m,
-            possibleZeroCount: 0 === p.price.length,
-            mounted: u || _,
-            price: p,
+            possibleZeroCount: 0 === _.price.length,
+            mounted: u || p,
+            price: _,
             className: $H,
           }),
           (0, Wr.jsx)(xH, {
@@ -19791,8 +19791,8 @@ var Ez = fn(function ({ card: e, type: t, currentTab: a, className: s }) {
         lockReason: d,
         locked: u,
         mountedMoreThanOne: m,
-        itemInstalledSetupIdx: _,
-        itemInstalledSetupSlotIdx: p,
+        itemInstalledSetupIdx: p,
+        itemInstalledSetupSlotIdx: _,
       } = e,
       h = n.selectedSlot.get(),
       f = u ? He.alert : -1 !== o ? He.done : void 0,
@@ -19855,8 +19855,8 @@ var Ez = fn(function ({ card: e, type: t, currentTab: a, className: s }) {
                 isMountedMoreThanOne: o,
               },
             };
-          })(t, o, i, c, p, _, r, m),
-        [t, o, i, c, p, _, r, m],
+          })(t, o, i, c, _, p, r, m),
+        [t, o, i, c, _, p, r, m],
       ),
       I = t === BC ? y : x,
       w = g(C.id, C.args),
@@ -20111,7 +20111,7 @@ var qz = "SpecializationFilter_48673c87",
         header: Qz.readOrEmpty(`tank_setup.categories.${e}`),
         body: Qz.readOrEmpty(`tank_setup.categories.body.${e}`),
       }),
-      l = pa(() => n.updateFilters(e), [n, e], 400);
+      l = _a(() => n.updateFilters(e), [n, e], 400);
     return (
       (0, dr.useEffect)(() => {
         (r && !1 === i && a.play("on", { target: Zz[e] }),
@@ -20128,7 +20128,7 @@ var qz = "SpecializationFilter_48673c87",
         size: Ns.extraSmall,
         activated: r,
         onClick: l,
-        children: (0, Wr.jsx)(Gp, { specialization: e, active: r }),
+        children: (0, Wr.jsx)(G_, { specialization: e, active: r }),
       })
     );
   }),
@@ -20228,7 +20228,7 @@ var r$ = "TabsNavigation_tabsNavigation_f7e0f60f",
         (0, Wr.jsx)(Ve, {
           ...s,
           reverse: !0,
-          type: _n.equipCoin,
+          type: pn.equipCoin,
           classNames: { base: d$.currency, icon: d$.currencyIcon },
           children: t.equipCoinCount.get(),
         }),
@@ -20247,8 +20247,8 @@ var r$ = "TabsNavigation_tabsNavigation_f7e0f60f",
       ],
     });
   }),
-  _$ = "AmmunitionSetup_14321dac",
-  p$ = "AmmunitionSetup_ammunitionHeader_7df5ac92",
+  p$ = "AmmunitionSetup_14321dac",
+  _$ = "AmmunitionSetup_ammunitionHeader_7df5ac92",
   h$ = "AmmunitionSetup_dealPanel_64ad50ed",
   f$ = "AmmunitionSetup_tabsNavigation_4504ff3c",
   g$ = "AmmunitionSetup_tabsNavigation__hidden_a99bfa94",
@@ -20270,17 +20270,17 @@ var r$ = "TabsNavigation_tabsNavigation_f7e0f60f",
   C$ = k.resolve("strings");
 function I$(e) {
   switch (e) {
-    case U_:
+    case Up:
       return iH;
-    case W_:
+    case Wp:
       return oH;
-    case q_:
+    case qp:
       return nH;
-    case Q_:
+    case Qp:
       return rH;
-    case H_:
-    case z_:
-    case $_:
+    case Hp:
+    case zp:
+    case $p:
       return sH;
     default:
       return;
@@ -20298,13 +20298,13 @@ var w$ = Object.values(RC),
       c = (0, dr.useRef)(0),
       [d, u] = (0, dr.useState)(I$(r?.type) || y$[e]),
       m = Vt(i),
-      _ = Vt(o),
-      p = Vt(n),
+      p = Vt(o),
+      _ = Vt(n),
       h = Vt(d),
       f = Vt(e);
     ((0, dr.useEffect)(() => {
-      (_ !== o || (r && (m !== i || n !== p))) && u(I$(r?.type) || y$[e]);
-    }, [m, _, p, r, i, o, n, e]),
+      (p !== o || (r && (m !== i || n !== _))) && u(I$(r?.type) || y$[e]);
+    }, [m, p, _, r, i, o, n, e]),
       (0, dr.useEffect)(() => {
         s.clearFilters();
       }, [e, s]),
@@ -20328,14 +20328,14 @@ var w$ = Object.values(RC),
       ),
       b = Me({ size: ve.small }, { large: { size: ve.medium }, extraLarge: { size: ve.large } });
     return (0, Wr.jsxs)("div", {
-      className: _$,
+      className: p$,
       children: [
         e === DC
           ? (0, Wr.jsx)(tH, {})
           : (0, Wr.jsxs)(Wr.Fragment, {
               children: [
                 (0, Wr.jsxs)("div", {
-                  className: p$,
+                  className: _$,
                   children: [
                     (0, Wr.jsx)(c$, {
                       tabsList: g,
@@ -20373,7 +20373,7 @@ var w$ = Object.values(RC),
 function P$(e, t) {
   return { options: { rootId: t.read(e) } };
 }
-var E$ = new ps()
+var E$ = new _s()
   .addWithProps(
     NI,
     P$((e) => e.hangar.shared.Consumables("resId"), S$),
@@ -20391,7 +20391,7 @@ var E$ = new ps()
     P$((e) => e.hangar.shared.Loadout("resId"), S$),
   )
   .addWithProps(
-    xp,
+    x_,
     P$((e) => e.hangar.shared.Shells("resId"), S$),
   );
 function A$(e) {
@@ -20440,7 +20440,7 @@ var M$ = "Page_c86c7327",
                 (0, Wr.jsx)(ea, { path: Vv, component: LO, exact: !0 }),
                 (0, Wr.jsx)(ea, { path: `${Hv.root}/:page`, component: A$ }),
                 (0, Wr.jsx)(ea, { path: zv, component: CC }),
-                (0, Wr.jsx)(ea, { path: $v, component: _f }),
+                (0, Wr.jsx)(ea, { path: $v, component: pf }),
               ],
             }),
             i && (0, Wr.jsx)(XS, { screenModeEnabled: e.location.endsWith(zv) }),
@@ -20564,7 +20564,7 @@ var Z$ = w([
   },
 ]);
 ha(
-  new ps()
+  new _s()
     .addWithProps(ra, { soundsOverrides: Z$ })
     .add(Ks)
     .addWithProps(
@@ -20588,7 +20588,7 @@ ha(
       Q$((e) => e.comp7.shared.SeasonModifier("resId"), F$),
     )
     .addWithProps(
-      pr,
+      _r,
       Q$((e) => e.hangar.shared.VehiclesInfo("resId"), F$),
     )
     .addWithProps(

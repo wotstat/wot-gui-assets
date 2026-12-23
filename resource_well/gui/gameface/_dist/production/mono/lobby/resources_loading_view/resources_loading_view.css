@@ -730,12 +730,6 @@
   position: relative;
 }
 
-.App_base__blur_0 .App_background_b5ce4082,
-.App_base__blur_0 .App_wrapper_f23099db {
-  filter: blur(55px);
-  transition: filter 0.3s;
-}
-
 .App_background_b5ce4082 {
   opacity: 0;
   animation: App_fadeIn_0 0.5s ease-in-out 0.25s forwards;
@@ -758,7 +752,7 @@
   top: 0;
 }
 
-.App_wrapper_f23099db {
+.App_wrapper_e10907ca {
   opacity: 0;
   animation: App_fadeIn_0 0.5s ease-in-out 0.25s forwards;
   display: flex;
@@ -770,11 +764,15 @@
   overflow: hidden;
   position: relative;
 }
-.mediaMedium .App_wrapper_f23099db {
+.mediaMedium .App_wrapper_e10907ca {
   padding-bottom: 200rem;
 }
-.mediaLarge .App_wrapper_f23099db {
+.mediaLarge .App_wrapper_e10907ca {
   padding-bottom: 228rem;
+}
+.App_base__contentHidden_0 .App_wrapper_e10907ca {
+  opacity: 1;
+  animation: App_fadeOut_0 0.3s ease-in-out 0s forwards;
 }
 
 .App_solidBackground_fab1cfb4 {

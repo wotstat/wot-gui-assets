@@ -21289,23 +21289,7 @@ function useKeydownListener(e = keyStringCodes.ESCAPE, t = defaultCallback, n = 
 function useCallbackOnEsc(e) {
   return useHandleKeydown(keyStringCodes.ESCAPE, e);
 }
-var useLayoutReady = (e, t) => {
-    (0, import_react.useEffect)(() => {
-      let t,
-        n = null;
-      return (
-        (n = requestAnimationFrame(() => {
-          n = requestAnimationFrame(() => {
-            ((n = null), (t = e()));
-          });
-        })),
-        () => {
-          ("function" == typeof t && t(), null !== n && cancelAnimationFrame(n));
-        }
-      );
-    }, t);
-  },
-  updateQueue$1 = makeQueue$1(),
+var updateQueue$1 = makeQueue$1(),
   raf$1 = (e) => schedule$1(e, updateQueue$1),
   writeQueue$1 = makeQueue$1();
 raf$1.write = (e) => schedule$1(e, writeQueue$1);
@@ -24044,20 +24028,6 @@ function useResize(e, t) {
     () => (window.addEventListener("resize", e), () => window.removeEventListener("resize", e)),
     t,
   );
-}
-function useResizeLayoutReady(e, t) {
-  (0, import_react.useEffect)(() => {
-    let t = () => {};
-    const n = () => {
-      (t(), (t = createLayoutReadyInEffect$1(e)));
-    };
-    return (
-      window.addEventListener("resize", n),
-      () => {
-        (t(), window.removeEventListener("resize", n));
-      }
-    );
-  }, t);
 }
 var useScaleState$1 = () => {
     const [e, t] = (0, import_react.useState)(getScale$2());
@@ -28779,31 +28749,29 @@ function Tabs({ active: e, theme: t, size: n, children: r, onActiveChange: a }) 
 var base$57 = "TruncateText_dcb41d92",
   truncate_text_module_default = { base: base$57 },
   TruncatedText = (0, import_react.forwardRef)(function (
-    { text: e, tooltipParams: t, className: n, ...r },
-    a,
+    { text: e, tooltipParams: t, className: n, onMouseEnter: r, onMouseLeave: a, onClick: o, ...i },
+    s,
   ) {
-    const o = useSimpleTooltip({ header: t?.header, body: t?.body || e }),
-      i = (0, import_react.useRef)(null),
-      [s, u] = (0, import_react.useState)(!1),
-      l = (0, import_react.useCallback)(() => {
-        i.current &&
-          u(i.current.scrollWidth - Math.ceil(i.current.getBoundingClientRect().width) > 0);
-      }, []);
-    return (
-      (0, import_react.useEffect)(() => {
-        s || o.onMouseLeave();
-      }, [s, o]),
-      useLayoutReady(l, [l]),
-      useResizeLayoutReady(l, [l]),
-      useRefResizeObserver(i, l),
-      (0, import_jsx_runtime.jsx)("div", {
-        ...r,
-        ref: assignRefs([a, i]),
-        className: clsx(truncate_text_module_default.base, n),
-        ...(s ? o : {}),
-        children: e,
-      })
-    );
+    const u = useSimpleTooltip({ header: t?.header, body: t?.body || e }),
+      l = (0, import_react.useRef)(null);
+    return (0, import_jsx_runtime.jsx)("div", {
+      ...i,
+      ref: assignRefs([s, l]),
+      className: clsx(truncate_text_module_default.base, n),
+      onMouseEnter: function (e) {
+        (r?.(e),
+          l.current &&
+            l.current.scrollWidth - Math.ceil(l.current.getBoundingClientRect().width) > 0 &&
+            u.onMouseEnter(e));
+      },
+      onMouseLeave: function (e) {
+        (a?.(e), u.onMouseLeave());
+      },
+      onClick: function (e) {
+        (o?.(e), u.onClick());
+      },
+      children: e,
+    });
   }),
   base$56 = "Formattext_bb80854d",
   FormatText_module_default = { base: base$56 },

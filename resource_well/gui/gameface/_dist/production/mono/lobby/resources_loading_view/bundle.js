@@ -33,11 +33,11 @@ import {
   u as k,
   ut as P,
   w as V,
-  y as D,
+  y as L,
 } from "../chunks/lib.js";
 import "../chunks/_wg-global-styles.js";
 import {
-  a as L,
+  a as D,
   c as M,
   d as H,
   f as W,
@@ -69,7 +69,21 @@ var X = e(g(), 1),
     }),
   ),
   ee = ["gold", "crystal", "credits", "freeXP"],
-  se = (e, s) => {
+  se = (e) => {
+    const s = {};
+    let t = [];
+    return (
+      e.map(({ value: e }) => {
+        (e.resources.map(({ value: e }) => {
+          t.push(e.type);
+        }),
+          (s[e.type] = t),
+          (t = []));
+      }),
+      s
+    );
+  },
+  te = (e, s) => {
     const t = {};
     let a = 0;
     for (const [r, o] of Object.entries(e)) {
@@ -78,67 +92,67 @@ var X = e(g(), 1),
     }
     return t;
   };
-function te(e) {
+function ae(e) {
   return E.formatNumber("gold", e);
 }
-var ae = d(),
-  re = (0, X.createContext)({}),
-  oe = z(function ({ children: e }) {
+var re = d(),
+  oe = (0, X.createContext)({}),
+  ne = z(function ({ children: e }) {
     const [s, t] = (0, X.useState)({}),
       [a, r] = (0, X.useState)({}),
       [o, n] = (0, X.useState)({}),
       [c, i] = (0, X.useState)(0),
       [l, u] = (0, X.useState)(),
-      [d, _] = (0, X.useState)(0),
+      [d, _] = (0, X.useState)(!1),
       [m, p] = (0, X.useState)(!1),
-      [b, f] = (0, X.useState)(!1),
-      { controls: g } = Z(),
-      x = (0, X.useCallback)(() => {
-        const e = ((e) => {
-          const s = {};
-          for (const [t, a] of Object.entries(e)) a.value > 0 && (s[t] = a.value);
-          return s;
-        })(s);
-        (g.loadResources(e), r(e));
-      }, [g, s]);
-    return (0, ae.jsx)(re.Provider, {
+      { model: b, controls: f } = Z(),
+      g = ((x = te(se(b.resourcesTabs.get()), s)), Object.values(x).reduce((e, s) => e + s, 0));
+    var x;
+    const v = (0, X.useCallback)(() => {
+      const e = ((e) => {
+        const s = {};
+        for (const [t, a] of Object.entries(e)) a.value > 0 && (s[t] = a.value);
+        return s;
+      })(s);
+      (f.loadResources(e), r(e));
+    }, [f, s]);
+    return (0, re.jsx)(oe.Provider, {
       value: {
         progression: c,
         setProgression: i,
         prevProgression: l,
         setPrevProgression: u,
-        delta: d,
-        setDelta: _,
+        delta: g,
         resources: s,
         setResources: t,
         resourcesAnimated: a,
         setResourcesAnimated: r,
-        isAnimationEnabled: m,
-        setIsAnimationEnabled: p,
-        isCardAnimationEnabled: b,
-        setIsCardAnimationEnabled: f,
+        isAnimationEnabled: d,
+        setIsAnimationEnabled: _,
+        isCardAnimationEnabled: m,
+        setIsCardAnimationEnabled: p,
         tabsAnimated: o,
         setTabsAnimated: n,
-        loadResources: x,
+        loadResources: v,
       },
       children: e,
     });
   }),
-  ne = {
+  ce = {
     base: "NumericControl_8b195b73",
     base__up: "NumericControl_base__up_50dca44e",
     base__down: "NumericControl_base__down_45f28a03",
     base__disabled: "NumericControl_base__disabled_ec26e91e",
     arrow: "NumericControl_arrow_4ae15c4d",
   };
-function ce({ className: e, enabled: s, direction: t, onChange: a, onClick: r }) {
+function ie({ className: e, enabled: s, direction: t, onChange: a, onClick: r }) {
   const o = (0, X.useRef)(null),
     n = () => {
       null !== o.current && (clearTimeout(o.current), (o.current = null));
     };
-  return (0, ae.jsx)("button", {
+  return (0, re.jsx)("button", {
     type: "button",
-    className: P(ne.base, ne[`base__${t}`], !s && ne.base__disabled, e),
+    className: P(ce.base, ce[`base__${t}`], !s && ce.base__disabled, e),
     onMouseDown: (e) => {
       (e.stopPropagation(),
         s &&
@@ -155,89 +169,95 @@ function ce({ className: e, enabled: s, direction: t, onChange: a, onClick: r })
     onMouseEnter: () => {
       s && w.sound("highlight");
     },
-    children: (0, ae.jsx)("span", { className: ne.arrow }),
+    children: (0, re.jsx)("span", { className: ce.arrow }),
   });
 }
-var ie = "NumericStepper_decoration_430dcd23",
-  le = "NumericStepper_decoration__focused_881e8c85",
-  ue = "NumericStepper_decoration__notEmpty_1a5818dd",
-  de = "NumericStepper_decoration__disabled_bd5f8631",
-  _e = "NumericStepper_field_1f69b03a",
-  me = "NumericStepper_field__notEmpty_8dbebc59",
-  pe = "NumericStepper_field__focused_56f5ba82",
-  be = "NumericStepper_control_a4673ab5",
-  fe = "NumericStepper_control__up_5cd004d3",
-  ge = "NumericStepper_control__down_59a15715";
-function xe(e, s) {
-  return s > 0 && e > 0 ? Math.round(e / s) * s : e;
-}
+var le = "NumericStepper_decoration_430dcd23",
+  ue = "NumericStepper_decoration__focused_881e8c85",
+  de = "NumericStepper_decoration__notEmpty_1a5818dd",
+  _e = "NumericStepper_decoration__disabled_bd5f8631",
+  me = "NumericStepper_field_1f69b03a",
+  pe = "NumericStepper_field__notEmpty_8dbebc59",
+  be = "NumericStepper_field__focused_56f5ba82",
+  fe = "NumericStepper_control_a4673ab5",
+  ge = "NumericStepper_control__up_5cd004d3",
+  xe = "NumericStepper_control__down_59a15715";
 function ve(e) {
   return parseInt(String(e).replace(/\D/g, ""), 10);
 }
 function he({
   currentValue: e,
   step: s,
-  addResources: t,
-  minimum: a,
-  maximum: r,
-  canIncrease: o,
-  canDecrease: c,
-  onChangeValue: i,
-  onInputMouseDown: l,
-  onInputMouseUp: d,
+  addResources: a,
+  minimum: r,
+  maximum: o,
+  canIncrease: c,
+  canDecrease: i,
+  onChangeValue: l,
+  onInputMouseDown: d,
+  onInputMouseUp: _,
 }) {
-  const { focused: _, setFocused: m, inputRef: p, disabled: b, value: f, focus: g } = T(),
-    x = u(e),
-    v = (0, X.useRef)(f),
-    R = (0, X.useRef)(!1);
+  const { focused: m, setFocused: p, inputRef: b, disabled: f, value: g, focus: x } = T(),
+    v = u(e),
+    R = (0, X.useRef)(g),
+    C = (0, X.useRef)(!1);
   ((0, X.useEffect)(() => {
-    v.current = f;
-  }, [f]),
+    R.current = g;
+  }, [g]),
     (0, X.useEffect)(() => {
-      const e = p.current;
+      const e = b.current;
       if (!e) return;
-      const s = te(ve(f)).length,
+      const s = ae(ve(g)).length,
         t = e?.selectionStart ?? 0,
         a = e?.selectionEnd ?? 0;
       0 !== t || a !== s ? e.setSelectionRange(t === a ? s : t, s) : e.setSelectionRange(s, s);
-    }, [p, f]),
+    }, [b, g]),
     (0, X.useEffect)(() => {
       const e = (e) => {
-        const s = p.current;
-        if (!s || !_) return;
+        const s = b.current;
+        if (!s || !m) return;
         const t = e.target;
-        t === s || s.contains(t) || (m(!1), (R.current = !1));
+        t === s || s.contains(t) || (p(!1), (C.current = !1));
       };
       return (
         document.addEventListener("mousedown", e),
         () => document.removeEventListener("mousedown", e)
       );
-    }, [_, p, m]),
+    }, [m, b, p]),
     (0, X.useEffect)(() => {
-      const e = p.current;
-      R.current && e && document.activeElement !== e && g();
-    }, [p, g]));
-  const C = (0, X.useCallback)(() => {
-      b || (m(!1), (R.current = !1));
-    }, [m, b]),
-    N = (0, X.useCallback)(() => {
-      b || (m(!0), (R.current = !0));
-    }, [m, b]),
-    j = () => {
-      const e = h(a, r, xe(ve(v.current) + s, s));
-      (t(e), i(te(e)), w.sound(F));
-    },
-    I = () => {
-      const e = h(a, r, xe(ve(v.current) - s, s));
-      (t(e), i(te(e)), w.sound(O));
-    },
-    E = (e, s) => {
-      (p.current && p.current.setSelectionRange(e, s),
+      const e = b.current;
+      C.current && e && document.activeElement !== e && x();
+    }, [b, x]));
+  const N = (0, X.useCallback)(() => {
+      f || (p(!1), (C.current = !1));
+    }, [p, f]),
+    j = (0, X.useCallback)(() => {
+      f || (p(!0), (C.current = !0));
+    }, [p, f]),
+    I = t((e) =>
+      h(
+        r,
+        o,
+        (function (e, s) {
+          return s > 0 && e > 0 ? Math.round(e / s) * s : e;
+        })(e, s),
+      ),
+    ),
+    E = t(() => {
+      const e = I(ve(R.current) + s);
+      (a(e), l(ae(e)), w.sound(F));
+    }),
+    y = t(() => {
+      const e = I(ve(R.current) - s);
+      (a(e), l(ae(e)), w.sound(O));
+    }),
+    k = (e, s) => {
+      (b.current && b.current.setSelectionRange(e, s),
         setTimeout(() => {
-          p.current && p.current.setSelectionRange(e, s);
+          b.current && b.current.setSelectionRange(e, s);
         }));
     },
-    y = (e) => {
+    V = (e) => {
       const { selectionStart: s, selectionEnd: t, value: a } = e.target;
       if (null === s || null === t || s !== t) return;
       const r = e.code === A.BACKSPACE,
@@ -249,102 +269,102 @@ function he({
       const u = n.test(a[i] ?? "");
       if (o && u) for (; n.test(a[l] ?? "") && l < c;) l++;
       if (r && u) for (; n.test(a[l] ?? "") && l > 0;) l--;
-      if (l !== i || (r && u)) return (e.preventDefault(), (l = l < 0 ? 0 : l), void E(l, l));
-      ((r && 1 === s && 1 === c) || o) && (e.preventDefault(), V(e.code));
+      if (l !== i || (r && u)) return (e.preventDefault(), (l = l < 0 ? 0 : l), void k(l, l));
+      ((r && 1 === s && 1 === c) || o) && (e.preventDefault(), D(e.code));
     },
-    k = n(),
-    V = (e = "") => {
-      const o = e === A.BACKSPACE,
-        n = e === A.DELETE,
-        c = p.current?.selectionStart || 0,
-        l = p.current?.selectionEnd || 0;
-      let u = p.current?.value || "";
-      const d = Math.max(c, l);
-      (n && (u = u.substring(0, d) + u.substring(d + 1, u.length)),
-        o && 1 === c && 1 === u.length && (u = "0"));
-      const m = Number(u.trim().replace(/\D/g, "")),
-        b = Number.isSafeInteger(m) ? m : Number.MAX_SAFE_INTEGER,
-        f = te(b);
-      v.current = f;
-      let g = 0;
-      for (let s = 0; s < d; s++) {
-        const e = u[s] || "",
-          t = f[g] || "";
-        if (e.match(/\d/g) || e === t) {
-          for (; e !== f[g] && g < f.length;) g++;
-          g++;
+    L = n(),
+    D = (e = "") => {
+      const s = e === A.BACKSPACE,
+        t = e === A.DELETE,
+        r = b.current?.selectionStart || 0,
+        o = b.current?.selectionEnd || 0;
+      let n = b.current?.value || "";
+      const c = Math.max(r, o);
+      (t && (n = n.substring(0, c) + n.substring(c + 1, n.length)),
+        s && 1 === r && 1 === n.length && (n = "0"));
+      const i = Number(n.trim().replace(/\D/g, "")),
+        u = Number.isSafeInteger(i) ? i : Number.MAX_SAFE_INTEGER,
+        d = ae(u);
+      R.current = d;
+      let _ = 0;
+      for (let a = 0; a < c; a++) {
+        const e = n[a] || "",
+          s = d[_] || "";
+        if (e.match(/\d/g) || e === s) {
+          for (; e !== d[_] && _ < d.length;) _++;
+          _++;
         }
       }
-      ("" === u && (g = 1),
-        p.current && p.current.setSelectionRange(0, 0),
-        E(g, g),
-        i(f),
-        k.run(() => {
-          const e = h(a, r, xe(b, s)),
-            o = e - (x ?? 0);
-          (o > 0 ? w.sound(F) : o < 0 && w.sound(O), _ && (t(e), i(te(e))), k.clear());
+      ("" === n && (_ = 1),
+        b.current && b.current.setSelectionRange(0, 0),
+        k(_, _),
+        l(d),
+        L.run(() => {
+          const e = I(u),
+            s = e - (v ?? 0);
+          (s > 0 ? w.sound(F) : s < 0 && w.sound(O), m && (a(e), l(ae(e))), L.clear());
         }, 800));
     };
-  return (0, ae.jsxs)(S.Decoration, {
-    className: P(ie, _ && le, b && de, e > 0 && ue),
+  return (0, re.jsxs)(S.Decoration, {
+    className: P(le, m && ue, f && _e, e > 0 && de),
     children: [
-      (0, ae.jsx)(S.Field, {
-        className: P(_e, _ && pe, e > 0 && me),
+      (0, re.jsx)(S.Field, {
+        className: P(me, m && be, e > 0 && pe),
         onChange: () => {
-          b || V();
+          f || D();
         },
         onWheel: (e) => {
-          !b &&
-            _ &&
+          !f &&
+            m &&
             (e.preventDefault(),
             e.stopPropagation(),
-            e.deltaY < 0 && c && I(),
-            e.deltaY > 0 && o && j());
+            e.deltaY < 0 && i && y(),
+            e.deltaY > 0 && c && E());
         },
         onKeyDown: (e) => {
-          if (_)
+          if (m)
             switch (e.code) {
               case A.ARROW_UP:
               case A.NUMPAD_ADD:
               case "Equals":
-                (e.preventDefault(), o && j());
+                (e.preventDefault(), c && E());
                 break;
               case A.ARROW_DOWN:
               case A.MINUS:
               case A.NUMPAD_SUBTRACT:
-                (e.preventDefault(), c && I());
+                (e.preventDefault(), i && y());
                 break;
               case A.PAGE_DOWN:
               case A.HOME:
-                (e.preventDefault(), t(a), i(te(a)));
+                (e.preventDefault(), a(r), l(ae(r)));
                 break;
               case A.PAGE_UP:
               case A.END:
-                (e.preventDefault(), t(r), i(te(r)));
+                (e.preventDefault(), a(o), l(ae(o)));
                 break;
               case A.BACKSPACE:
               case A.DELETE:
-                y(e);
+                V(e);
             }
         },
-        onMouseUp: d,
-        onMouseDown: l,
-        onFocus: N,
-        onBlur: C,
+        onMouseUp: _,
+        onMouseDown: d,
+        onFocus: j,
+        onBlur: N,
       }),
-      (0, ae.jsx)(ce, {
-        className: P(be, fe),
+      (0, re.jsx)(ie, {
+        className: P(fe, ge),
         direction: "up",
-        enabled: o,
-        onChange: j,
-        onClick: N,
-      }),
-      (0, ae.jsx)(ce, {
-        className: P(be, ge),
-        direction: "down",
         enabled: c,
-        onChange: I,
-        onClick: N,
+        onChange: E,
+        onClick: j,
+      }),
+      (0, re.jsx)(ie, {
+        className: P(fe, xe),
+        direction: "down",
+        enabled: i,
+        onChange: y,
+        onClick: j,
       }),
     ],
   });
@@ -360,8 +380,8 @@ var Re = "ResourceStepper_7487cb5a",
     onInputMouseDown: n,
     onInputMouseUp: c,
   }) => {
-    const { setResources: i } = (0, X.useContext)(re),
-      [l, u] = (0, X.useState)(te(t)),
+    const { setResources: i } = (0, X.useContext)(oe),
+      [l, u] = (0, X.useState)(ae(t)),
       d = (0, X.useCallback)(
         (e) => {
           const t = { value: e, rate: s };
@@ -370,15 +390,15 @@ var Re = "ResourceStepper_7487cb5a",
         [i, s, r],
       );
     (0, X.useEffect)(() => {
-      u(te(t));
+      u(ae(t));
     }, [t]);
-    return (0, ae.jsx)("div", {
+    return (0, re.jsx)("div", {
       className: P(Re, a),
-      children: (0, ae.jsx)(S.Provider, {
+      children: (0, re.jsx)(S.Provider, {
         value: l,
         type: S.types.text,
         disabled: o,
-        children: (0, ae.jsx)(he, {
+        children: (0, re.jsx)(he, {
           step: s,
           minimum: 0,
           maximum: e,
@@ -407,24 +427,24 @@ var Re = "ResourceStepper_7487cb5a",
   },
   je = function ({ type: e, rate: s }) {
     const t = x.resolve("intl");
-    return (0, ae.jsx)(D, {
+    return (0, re.jsx)(L, {
       className: P(Ne.text, Ne[`text__${e}`]),
       text: R.strings.resource_well.resourcesLoadingView.resourceRate.text(),
       params: {
-        icon: (0, ae.jsx)("span", {
+        icon: (0, re.jsx)("span", {
           className: P(
             Ne.icon,
             "intelligence" === e ? Ne.icon__intelligence : ee.includes(e) && Ne.icon__currency,
           ),
           style: Y(e),
         }),
-        minValue: (0, ae.jsx)(D, {
+        minValue: (0, re.jsx)(L, {
           className: P(Ne.text, Ne.text__min),
           text: R.strings.resource_well.commonTexts.percent(),
           params: { percent: (1).toString() },
           upgradeLegacy: !0,
         }),
-        equals: (0, ae.jsx)("span", { children: "=" }),
+        equals: (0, re.jsx)("span", { children: "=" }),
         rate: t.formatNumber("integral", s),
       },
       upgradeLegacy: !0,
@@ -435,7 +455,7 @@ var Re = "ResourceStepper_7487cb5a",
   Ie = "Storage_value_f68f8626",
   Ee = "Storage_value__zero_c2260cb9";
 function ye({ itemsInStorage: e, valueFirst: s }) {
-  return (0, ae.jsx)(y, {
+  return (0, re.jsx)(y, {
     type: _.depot,
     reverse: s,
     size: v.extraSmall,
@@ -469,7 +489,7 @@ var Te = {
   Ae = R.strings.resource_well,
   ke = ({ value: e, currentValue: s, progressionState: t }) => {
     const { type: a, inventoryCount: r, rate: n, limit: c, tooltipId: i, balance: u } = e,
-      { setResources: d, progression: _, delta: m } = (0, X.useContext)(re),
+      { setResources: d, progression: _, delta: m } = (0, X.useContext)(oe),
       b = x.resolve("intl"),
       g = s + u >= c,
       v = _ + m >= 100,
@@ -497,7 +517,7 @@ var Te = {
         }
       })(a),
       y = h || 0 === r || S;
-    return (0, ae.jsx)(j, {
+    return (0, re.jsx)(j, {
       className: Te.card,
       classNames: { status: { wrapper: Te.statusWrapper } },
       status: f.done,
@@ -514,32 +534,32 @@ var Te = {
         d((s) => ({ ...s, [a]: e }));
       },
       soundTarget: "resource-card",
-      children: (0, ae.jsxs)("div", {
+      children: (0, re.jsxs)("div", {
         className: P(Te.base, h || (0 === r && Te.base__disabled), !h && Te.base__hasVehicle),
         children: [
-          (0, ae.jsx)("div", {
+          (0, re.jsx)("div", {
             className: Te.storage,
-            children: (0, ae.jsx)(ye, { itemsInStorage: r - s }),
+            children: (0, re.jsx)(ye, { itemsInStorage: r - s }),
           }),
-          (0, ae.jsx)(o, {
+          (0, re.jsx)(o, {
             contentId:
               R.views.common.tooltip_window.backport_tooltip_content.BackportTooltipContent(
                 "resId",
               ),
             args: { tooltipId: i },
-            children: (0, ae.jsx)(l, {
+            children: (0, re.jsx)(l, {
               className: P(Te.image, S && Te.image__disabled),
               path: `R.images.resource_well.gui.maps.icons.resourcesLoading.resources.${a}`,
               width: 180,
               height: 135,
             }),
           }),
-          "string" == typeof E && (0, ae.jsx)("div", { className: Te.name, children: E }),
-          (0, ae.jsx)("div", {
+          "string" == typeof E && (0, re.jsx)("div", { className: Te.name, children: E }),
+          (0, re.jsx)("div", {
             className: Te.rate,
-            children: (0, ae.jsx)(je, { type: a, rate: n }),
+            children: (0, re.jsx)(je, { type: a, rate: n }),
           }),
-          (0, ae.jsx)(Ce, {
+          (0, re.jsx)(Ce, {
             currentValue: s,
             limit: w,
             rate: n,
@@ -555,14 +575,14 @@ var Te = {
             },
           }),
           v &&
-            (0, ae.jsx)(K, {
+            (0, re.jsx)(K, {
               header: Ae.tooltips.resourcesLoadingView.resourcesLoaded.header(),
               body: Ae.tooltips.resourcesLoadingView.resourcesLoaded.body(),
-              children: (0, ae.jsx)(D, {
+              children: (0, re.jsx)(L, {
                 className: P(Te.limitText, Te.limitText__loaded, Te.limitText__show),
                 text: Ae.resourcesLoadingView.resourceRate.resourceLoadedText(),
                 params: {
-                  iconLoaded: (0, ae.jsx)("div", { className: P(Te.icon, Te.icon__loaded) }),
+                  iconLoaded: (0, re.jsx)("div", { className: P(Te.icon, Te.icon__loaded) }),
                 },
                 upgradeLegacy: !0,
               }),
@@ -570,23 +590,23 @@ var Te = {
           C &&
             !v &&
             !h &&
-            (0, ae.jsx)(o, {
+            (0, re.jsx)(o, {
               contentId: R.views.resource_well.mono.lobby.tooltips.max_progress_tooltip("resId"),
               args: { currentValue: s + u, maxValue: c, type: a },
               children: g
-                ? (0, ae.jsx)(D, {
+                ? (0, re.jsx)(L, {
                     className: P(Te.limitText, Te.limitText__max),
                     text: Ae.resourcesLoadingView.resourceRate.maxReachedText(),
                     params: {
-                      iconMax: (0, ae.jsx)("div", { className: P(Te.icon, Te.icon__max) }),
+                      iconMax: (0, re.jsx)("div", { className: P(Te.icon, Te.icon__max) }),
                     },
                     upgradeLegacy: !0,
                   })
-                : (0, ae.jsx)(D, {
+                : (0, re.jsx)(L, {
                     className: Te.limitText,
                     text: Ae.resourcesLoadingView.resourceRate.maxText(),
                     params: {
-                      iconInfo: (0, ae.jsx)("div", { className: P(Te.icon, Te.icon__limit) }),
+                      iconInfo: (0, re.jsx)("div", { className: P(Te.icon, Te.icon__limit) }),
                       maxValue: b.formatNumber("integral", c),
                     },
                     upgradeLegacy: !0,
@@ -617,12 +637,12 @@ var Te = {
     { position: 0, index: 0 },
     { position: 0, index: 1 },
   ],
-  De = "top",
-  Le = "bottom",
+  Le = "top",
+  De = "bottom",
   Me = "both",
   He = "none";
 var We = z(function ({ activeTabIndex: e }) {
-  const { resources: s } = (0, X.useContext)(re),
+  const { resources: s } = (0, X.useContext)(oe),
     { model: a } = Z(),
     r = a.resourcesTabs.get(),
     { progressionState: o } = a.root.get(),
@@ -637,7 +657,7 @@ var We = z(function ({ activeTabIndex: e }) {
           ((e = n.getContainerSize() ?? 0),
           (s = n.getWrapperSize() ?? 0),
           (t = n.animationScroll.scrollPosition.get()),
-          e <= s ? He : t <= 10 ? Le : s + t >= e - 10 ? De : Me),
+          e <= s ? He : t <= 10 ? De : s + t >= e - 10 ? Le : Me),
         );
       },
       t = () => {
@@ -667,21 +687,21 @@ var We = z(function ({ activeTabIndex: e }) {
     (0, X.useEffect)(() => {
       f();
     }, [f, e]),
-    (0, ae.jsxs)("div", {
+    (0, re.jsxs)("div", {
       className: P(Pe.base, Pe[`base__${_}`]),
       children: [
-        (0, ae.jsx)(N, {
+        (0, re.jsx)(N, {
           classNames: { wrapper: Pe.scrollWrapper, content: Pe.scrollContent },
           children: (() => {
             if (i && 0 !== i.value.resources.length)
-              return (0, ae.jsx)(I, {
+              return (0, re.jsx)(I, {
                 className: Pe.cardsWrapper,
                 children: c(i.value.resources, (t, a) =>
-                  (0, ae.jsx)(
+                  (0, re.jsx)(
                     "div",
                     {
                       className: Pe.item,
-                      children: (0, ae.jsx)(ke, {
+                      children: (0, re.jsx)(ke, {
                         value: t,
                         currentValue: s[t.type]?.value || 0,
                         progressionState: o,
@@ -693,13 +713,13 @@ var We = z(function ({ activeTabIndex: e }) {
               });
           })(),
         }),
-        (0, ae.jsx)(k, { classNames: { base: Pe.scrollBarPosition } }),
+        (0, re.jsx)(k, { classNames: { base: Pe.scrollBarPosition } }),
       ],
     })
   );
 });
 function Ue(e) {
-  return (0, ae.jsx)(m, { children: (0, ae.jsx)(We, { ...e }) });
+  return (0, re.jsx)(m, { children: (0, re.jsx)(We, { ...e }) });
 }
 var Be = {
     base: "ResourcesHeaderItem_571dd076",
@@ -721,8 +741,8 @@ var Be = {
   },
   $e = R.strings.resource_well,
   Oe = ({ type: e, delta: s, activeTabIndex: t, tabIndex: a, onClick: r }) => {
-    const { isCardAnimationEnabled: o, tabsAnimated: n } = (0, X.useContext)(re);
-    return (0, ae.jsxs)("div", {
+    const { isCardAnimationEnabled: o, tabsAnimated: n } = (0, X.useContext)(oe);
+    return (0, re.jsxs)("div", {
       className: P(
         Be.base,
         t === a && Be.base__active,
@@ -735,17 +755,17 @@ var Be = {
         w.sound(M);
       },
       children: [
-        (0, ae.jsx)("div", { className: Be.glow }),
-        (0, ae.jsx)("div", {
+        (0, re.jsx)("div", { className: Be.glow }),
+        (0, re.jsx)("div", {
           className: Be.label,
           children: $e.resourcesLoadingView.resourcesHeader.$dyn(e)?.toString(),
         }),
-        (0, ae.jsx)(K, {
+        (0, re.jsx)(K, {
           header: $e.tooltips.resourcesLoadingView.header.$dyn(`${e}_title`)?.toString(),
           body: $e.tooltips.resourcesLoadingView.header.$dyn(`${e}_description`)?.toString(),
-          children: (0, ae.jsx)("div", { className: P(Be.image, Be[`image__${e}`]) }),
+          children: (0, re.jsx)("div", { className: P(Be.image, Be[`image__${e}`]) }),
         }),
-        (0, ae.jsx)(D, {
+        (0, re.jsx)(L, {
           className: P(Be.deltaPercent, s > 0 && Be.deltaPercent__loaded),
           text: 0 === s ? $e.commonTexts.percent() : $e.resourcesLoadingView.counter.delta(),
           params: { delta: s.toFixed(), percent: 0 },
@@ -758,43 +778,26 @@ var Be = {
   ze = z(function ({ handleTabClick: e, activeTabIndex: s }) {
     const { model: t } = Z(),
       a = t.resourcesTabs.get(),
-      { resources: r, setDelta: o, setTabsAnimated: n } = (0, X.useContext)(re),
-      c = ((e) => {
-        const s = {};
-        let t = [];
-        return (
-          e.map(({ value: e }) => {
-            (e.resources.map(({ value: e }) => {
-              t.push(e.type);
-            }),
-              (s[e.type] = t),
-              (t = []));
-          }),
-          s
-        );
-      })(a);
-    (0, X.useEffect)(() => {
-      var e;
-      o(((e = se(c, r)), Object.values(e).reduce((e, s) => e + s, 0)));
-    }, [o, c, r]);
-    const i = (0, X.useCallback)(
-      (s) => {
-        (n(se(c, r)), e(s));
-      },
-      [e, c, r, n],
-    );
-    return (0, ae.jsx)("div", {
+      { resources: r, setTabsAnimated: o } = (0, X.useContext)(oe),
+      n = se(a),
+      c = (0, X.useCallback)(
+        (s) => {
+          (o(te(n, r)), e(s));
+        },
+        [e, n, r, o],
+      );
+    return (0, re.jsx)("div", {
       className: Fe,
       children: a.map(({ value: e }, t) =>
-        (0, ae.jsx)(
+        (0, re.jsx)(
           Oe,
           {
             type: e.type,
             resources: e.resources,
-            delta: se(c, r)[e.type] || 0,
+            delta: te(n, r)[e.type] || 0,
             activeTabIndex: s,
             tabIndex: t,
-            onClick: i,
+            onClick: c,
           },
           t,
         ),
@@ -812,16 +815,16 @@ var Be = {
       r = (0, X.useCallback)((e) => {
         a(e);
       }, []);
-    return (0, ae.jsxs)("div", {
+    return (0, re.jsxs)("div", {
       className: qe,
       children: [
-        (0, ae.jsx)("div", {
+        (0, re.jsx)("div", {
           className: Ke,
-          children: (0, ae.jsx)(ze, { handleTabClick: r, activeTabIndex: t }),
+          children: (0, re.jsx)(ze, { handleTabClick: r, activeTabIndex: t }),
         }),
-        (0, ae.jsx)("div", {
+        (0, re.jsx)("div", {
           className: P(Ge, s[t] && s[t].value.resources.length <= 5 && Ye),
-          children: (0, ae.jsx)(Ue, { activeTabIndex: t }),
+          children: (0, re.jsx)(Ue, { activeTabIndex: t }),
         }),
       ],
     });
@@ -830,23 +833,23 @@ var Be = {
   Je = "Header_title_848ac8f3",
   Ze = "Header_subtitle_ebe5184e",
   es = () =>
-    (0, ae.jsxs)("div", {
+    (0, re.jsxs)("div", {
       className: Qe,
       children: [
-        (0, ae.jsx)("div", {
+        (0, re.jsx)("div", {
           className: Je,
           children: R.strings.resource_well.commonTexts.eventTitle(),
         }),
-        (0, ae.jsx)("div", {
+        (0, re.jsx)("div", {
           className: Ze,
           children: R.strings.resource_well.resourcesLoadingView.subtitle(),
         }),
       ],
     }),
   ss = "App_ee95fab5",
-  ts = "App_base__blur_0",
-  as = "App_background_b5ce4082",
-  rs = "App_wrapper_f23099db",
+  ts = "App_background_b5ce4082",
+  as = "App_wrapper_e10907ca",
+  rs = "App_base__contentHidden_0",
   os = "App_solidBackground_fab1cfb4",
   ns = "App_header_eefc9528",
   cs = "App_close_c4e6c691",
@@ -867,7 +870,7 @@ var Be = {
       setIsCardAnimationEnabled: p,
       setResourcesAnimated: b,
       setTabsAnimated: f,
-    } = (0, X.useContext)(re);
+    } = (0, X.useContext)(oe);
     ((0, X.useEffect)(() => {
       c(t);
     }, [c, t]),
@@ -892,22 +895,22 @@ var Be = {
     const g = (0, X.useCallback)(() => {
       (l(t), m || (t !== d && w.sound("resources_well_progress_done_stop")), b({}), f({}), p(!1));
     }, [l, t, m, b, f, p, d]);
-    return (0, ae.jsxs)("div", {
-      className: P(ss, o && ts),
+    return (0, re.jsxs)("div", {
+      className: P(ss, o && rs),
       children: [
-        (0, ae.jsx)("div", { className: os }),
-        (0, ae.jsx)("div", { className: as }),
-        (0, ae.jsxs)("div", {
-          className: rs,
+        (0, re.jsx)("div", { className: os }),
+        (0, re.jsx)("div", { className: ts }),
+        (0, re.jsxs)("div", {
+          className: as,
           children: [
-            (0, ae.jsx)("div", {
+            (0, re.jsx)("div", {
               className: is,
-              children: (0, ae.jsx)(q, { vehicleCounter: e.vehicleCounter.get() }),
+              children: (0, re.jsx)(q, { vehicleCounter: e.vehicleCounter.get() }),
             }),
-            (0, ae.jsx)("div", { className: ns, children: (0, ae.jsx)(es, {}) }),
-            (0, ae.jsx)(V, { className: cs, onClose: s.close }),
-            (0, ae.jsx)(Xe, {}),
-            (0, ae.jsx)(G, {
+            (0, re.jsx)("div", { className: ns, children: (0, re.jsx)(es, {}) }),
+            (0, re.jsx)(V, { className: cs, onClose: s.close }),
+            (0, re.jsx)(Xe, {}),
+            (0, re.jsx)(G, {
               className: ls,
               variant: "resources",
               counterUnavailable: !e.vehicleCounter.get().isVehicleCountAvailable,
@@ -926,8 +929,8 @@ var Be = {
     });
   });
 s(
-  (0, ae.jsx)(C, {
+  (0, re.jsx)(C, {
     soundsOverrides: r(W),
-    children: (0, ae.jsx)(J, { children: (0, ae.jsx)(oe, { children: (0, ae.jsx)(us, {}) }) }),
+    children: (0, re.jsx)(J, { children: (0, re.jsx)(ne, { children: (0, re.jsx)(us, {}) }) }),
   }),
 );

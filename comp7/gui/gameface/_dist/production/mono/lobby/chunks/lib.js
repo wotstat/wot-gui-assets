@@ -32283,31 +32283,29 @@ var base$66 = "TruncateText_dcb41d92",
     slideUpIn: slideUpIn$77,
   },
   TruncatedText = (0, import_react.forwardRef)(function (
-    { text: e, tooltipParams: t, className: n, ...r },
-    a,
+    { text: e, tooltipParams: t, className: n, onMouseEnter: r, onMouseLeave: a, onClick: o, ...i },
+    s,
   ) {
-    const o = useSimpleTooltip({ header: t?.header, body: t?.body || e }),
-      i = (0, import_react.useRef)(null),
-      [s, l] = (0, import_react.useState)(!1),
-      u = (0, import_react.useCallback)(() => {
-        i.current &&
-          l(i.current.scrollWidth - Math.ceil(i.current.getBoundingClientRect().width) > 0);
-      }, []);
-    return (
-      (0, import_react.useEffect)(() => {
-        s || o.onMouseLeave();
-      }, [s, o]),
-      useLayoutReady(u, [u]),
-      useResizeLayoutReady(u, [u]),
-      useRefResizeObserver(i, u),
-      (0, import_jsx_runtime.jsx)("div", {
-        ...r,
-        ref: assignRefs([a, i]),
-        className: clsx(truncate_text_module_default.base, n),
-        ...(s ? o : {}),
-        children: e,
-      })
-    );
+    const l = useSimpleTooltip({ header: t?.header, body: t?.body || e }),
+      u = (0, import_react.useRef)(null);
+    return (0, import_jsx_runtime.jsx)("div", {
+      ...i,
+      ref: assignRefs([s, u]),
+      className: clsx(truncate_text_module_default.base, n),
+      onMouseEnter: function (e) {
+        (r?.(e),
+          u.current &&
+            u.current.scrollWidth - Math.ceil(u.current.getBoundingClientRect().width) > 0 &&
+            l.onMouseEnter(e));
+      },
+      onMouseLeave: function (e) {
+        (a?.(e), l.onMouseLeave());
+      },
+      onClick: function (e) {
+        (o?.(e), l.onClick());
+      },
+      children: e,
+    });
   });
 function asMemoized(e) {
   return e;

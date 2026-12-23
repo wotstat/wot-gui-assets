@@ -1677,23 +1677,7 @@ var init_likeArray$1 = __esmMin(() => {
   init_createMockControls = __esmMin(() => {}),
   init_equals = __esmMin(() => {}),
   init_formatNumber = __esmMin(() => {}),
-  createLayoutReadyInEffect,
-  init_createLayoutReadyInEffect = __esmMin(() => {
-    createLayoutReadyInEffect = (e) => {
-      let t,
-        r = null;
-      return (
-        (r = requestAnimationFrame(() => {
-          r = requestAnimationFrame(() => {
-            ((r = null), (t = e()));
-          });
-        })),
-        () => {
-          ("function" == typeof t && t(), null !== r && cancelAnimationFrame(r));
-        }
-      );
-    };
-  }),
+  init_createLayoutReadyInEffect = __esmMin(() => {}),
   init_createTimeoutInEffect = __esmMin(() => {});
 function assert(e, t) {
   e || console.error(t || "Assertion failed");
@@ -2257,26 +2241,9 @@ var init_useEvent = __esmMin(() => {
       (STATIC_DEPS = []));
   }),
   import__globals_react$98,
-  useRefResizeObserver,
   init_useRefResizeObserver = __esmMin(() => {
     ((import__globals_react$98 = /* @__PURE__ */ __toESM(require__globals_react(), 1)),
-      init_useEvent(),
-      (useRefResizeObserver = (e, t, r = !0) => {
-        const a = useEvent((e) => {
-          const r = e[0];
-          r && t(r);
-        });
-        (0, import__globals_react$98.useEffect)(() => {
-          if (!e.current || !r) return;
-          const t = new ResizeObserver((e) => a(e));
-          return (
-            t.observe(e.current),
-            () => {
-              t.disconnect();
-            }
-          );
-        }, [a, r, e]);
-      }));
+      init_useEvent());
   }),
   import__globals_react$97,
   init_use_sync_size_texture = __esmMin(() => {
@@ -2341,25 +2308,8 @@ var init_useMountUnmount = __esmMin(() => {
       init_hierarchy_subscribe());
   }),
   import__globals_react$87,
-  useLayoutReady,
   init_useLayoutReady = __esmMin(() => {
-    ((import__globals_react$87 = /* @__PURE__ */ __toESM(require__globals_react(), 1)),
-      (useLayoutReady = (e, t) => {
-        (0, import__globals_react$87.useEffect)(() => {
-          let t,
-            r = null;
-          return (
-            (r = requestAnimationFrame(() => {
-              r = requestAnimationFrame(() => {
-                ((r = null), (t = e()));
-              });
-            })),
-            () => {
-              ("function" == typeof t && t(), null !== r && cancelAnimationFrame(r));
-            }
-          );
-        }, t);
-      }));
+    import__globals_react$87 = /* @__PURE__ */ __toESM(require__globals_react(), 1);
   }),
   import__globals_react$86,
   init_useLoop = __esmMin(() => {
@@ -5305,22 +5255,8 @@ var init_react_spring_web_modern = __esmMin(() => {
   init_useRepeatCallback = __esmMin(() => {
     import__globals_react$67 = /* @__PURE__ */ __toESM(require__globals_react(), 1);
   }),
-  import__globals_react$66;
-function useResizeLayoutReady(e, t) {
-  (0, import__globals_react$66.useEffect)(() => {
-    let t = () => {};
-    const r = () => {
-      (t(), (t = createLayoutReadyInEffect(e)));
-    };
-    return (
-      window.addEventListener("resize", r),
-      () => {
-        (t(), window.removeEventListener("resize", r));
-      }
-    );
-  }, t);
-}
-var init_useResize = __esmMin(() => {
+  import__globals_react$66,
+  init_useResize = __esmMin(() => {
     ((import__globals_react$66 = /* @__PURE__ */ __toESM(require__globals_react(), 1)), init_src());
   }),
   import__globals_react$65,
@@ -5666,31 +5602,37 @@ var init_use_tooltip = __esmMin(() => {
       init_truncate_text_module(),
       (import_jsx_runtime$48 = require_jsx_runtime()),
       (TruncatedText = (0, import__globals_react$43.forwardRef)(function (
-        { text: e, tooltipParams: t, className: r, ...a },
-        i,
+        {
+          text: e,
+          tooltipParams: t,
+          className: r,
+          onMouseEnter: a,
+          onMouseLeave: i,
+          onClick: n,
+          ...s
+        },
+        o,
       ) {
-        const n = useSimpleTooltip({ header: t?.header, body: t?.body || e }),
-          s = (0, import__globals_react$43.useRef)(null),
-          [o, l] = (0, import__globals_react$43.useState)(!1),
-          _ = (0, import__globals_react$43.useCallback)(() => {
-            s.current &&
-              l(s.current.scrollWidth - Math.ceil(s.current.getBoundingClientRect().width) > 0);
-          }, []);
-        return (
-          (0, import__globals_react$43.useEffect)(() => {
-            o || n.onMouseLeave();
-          }, [o, n]),
-          useLayoutReady(_, [_]),
-          useResizeLayoutReady(_, [_]),
-          useRefResizeObserver(s, _),
-          /* @__PURE__ */ /* @__PURE__ */ (0, import_jsx_runtime$48.jsx)("div", {
-            ...a,
-            ref: assignRefs([i, s]),
-            className: clsx(truncate_text_module_default.base, r),
-            ...(o ? n : {}),
-            children: e,
-          })
-        );
+        const l = useSimpleTooltip({ header: t?.header, body: t?.body || e }),
+          _ = (0, import__globals_react$43.useRef)(null); /* @__PURE__ */ /* @__PURE__ */
+        return (0, import_jsx_runtime$48.jsx)("div", {
+          ...s,
+          ref: assignRefs([o, _]),
+          className: clsx(truncate_text_module_default.base, r),
+          onMouseEnter: function (e) {
+            (a?.(e),
+              _.current &&
+                _.current.scrollWidth - Math.ceil(_.current.getBoundingClientRect().width) > 0 &&
+                l.onMouseEnter(e));
+          },
+          onMouseLeave: function (e) {
+            (i?.(e), l.onMouseLeave());
+          },
+          onClick: function (e) {
+            (n?.(e), l.onClick());
+          },
+          children: e,
+        });
       })));
   }),
   init_truncate_text = __esmMin(() => {

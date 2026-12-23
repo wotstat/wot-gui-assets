@@ -17063,23 +17063,7 @@ function useKeydownListener(e = keyStringCodes.ESCAPE, t = defaultCallback, n = 
 function useCallbackOnEsc(e) {
   return useHandleKeydown(keyStringCodes.ESCAPE, e);
 }
-var useLayoutReady = (e, t) => {
-    (0, import_react.useEffect)(() => {
-      let t,
-        n = null;
-      return (
-        (n = requestAnimationFrame(() => {
-          n = requestAnimationFrame(() => {
-            ((n = null), (t = e()));
-          });
-        })),
-        () => {
-          ("function" == typeof t && t(), null !== n && cancelAnimationFrame(n));
-        }
-      );
-    }, t);
-  },
-  updateQueue = makeQueue(),
+var updateQueue = makeQueue(),
   raf = (e) => schedule(e, updateQueue),
   writeQueue = makeQueue();
 raf.write = (e) => schedule(e, writeQueue);
@@ -19812,20 +19796,6 @@ function useRepeatCallback(e, t, n = []) {
       a,
     ]
   );
-}
-function useResizeLayoutReady(e, t) {
-  (0, import_react.useEffect)(() => {
-    let t = () => {};
-    const n = () => {
-      (t(), (t = createLayoutReadyInEffect$1(e)));
-    };
-    return (
-      window.addEventListener("resize", n),
-      () => {
-        (t(), window.removeEventListener("resize", n));
-      }
-    );
-  }, t);
 }
 var NO_RAF_ID = 0;
 function useSkipFrame() {
@@ -24027,31 +23997,29 @@ var VideoForwarded = (0, import_react.forwardRef)(function (
     slideUpIn: slideUpIn$7,
   },
   TruncatedText = (0, import_react.forwardRef)(function (
-    { text: e, tooltipParams: t, className: n, ...r },
-    a,
+    { text: e, tooltipParams: t, className: n, onMouseEnter: r, onMouseLeave: a, onClick: o, ...i },
+    u,
   ) {
-    const o = useSimpleTooltip({ header: t?.header, body: t?.body || e }),
-      i = (0, import_react.useRef)(null),
-      [u, s] = (0, import_react.useState)(!1),
-      l = (0, import_react.useCallback)(() => {
-        i.current &&
-          s(i.current.scrollWidth - Math.ceil(i.current.getBoundingClientRect().width) > 0);
-      }, []);
-    return (
-      (0, import_react.useEffect)(() => {
-        u || o.onMouseLeave();
-      }, [u, o]),
-      useLayoutReady(l, [l]),
-      useResizeLayoutReady(l, [l]),
-      useRefResizeObserver(i, l),
-      (0, import_jsx_runtime.jsx)("div", {
-        ...r,
-        ref: assignRefs([a, i]),
-        className: clsx(truncate_text_module_default.base, n),
-        ...(u ? o : {}),
-        children: e,
-      })
-    );
+    const s = useSimpleTooltip({ header: t?.header, body: t?.body || e }),
+      l = (0, import_react.useRef)(null);
+    return (0, import_jsx_runtime.jsx)("div", {
+      ...i,
+      ref: assignRefs([u, l]),
+      className: clsx(truncate_text_module_default.base, n),
+      onMouseEnter: function (e) {
+        (r?.(e),
+          l.current &&
+            l.current.scrollWidth - Math.ceil(l.current.getBoundingClientRect().width) > 0 &&
+            s.onMouseEnter(e));
+      },
+      onMouseLeave: function (e) {
+        (a?.(e), s.onMouseLeave());
+      },
+      onClick: function (e) {
+        (o?.(e), s.onClick());
+      },
+      children: e,
+    });
   }),
   getFromCallStack = (e = 1) => {
     const t = new Error().stack;
