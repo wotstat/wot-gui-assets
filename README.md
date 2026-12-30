@@ -1,4 +1,4 @@
-# wot-gui-assets • mt-ru • 1.47.0.0 #2339
+# wot-gui-assets • mt-ru • 1.47.0.0 #2340
 
 [![wot-eu status](https://img.shields.io/endpoint?url=https%3A%2F%2Fwotstat.github.io%2Fgame-unpack-pipeline%2Fbadges%2Fwot-eu.json)](https://github.com/wotstat/wot-gui-assets/tree/wot-eu)
 [![wot-na status](https://img.shields.io/endpoint?url=https%3A%2F%2Fwotstat.github.io%2Fgame-unpack-pipeline%2Fbadges%2Fwot-na.json)](https://github.com/wotstat/wot-gui-assets/tree/wot-na)
@@ -56,9 +56,9 @@ locales/<LANG>/<RESOURCE_ROOT>/gui/
 
 - Target: `mt-ru`
 - Ветка: `mt-ru`
-- Версия: `1.47.0.8942`
+- Версия: `1.47.0.8953`
 - Publisher: `lesta`
-- GameSnapshot: `sha256:2935e959b0d042c93600058efd0ccca9169eb35fdafcafeb406ca3b5192040d6`
+- GameSnapshot: `sha256:a8eeaaf75d573d99651044fea462f436021b74a518eead10604859ca905971f9`
 
 Машиночитаемые метаданные и контрольные идентификаторы находятся в `.publication.json`.
 
